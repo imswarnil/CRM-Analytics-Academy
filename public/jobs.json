@@ -1,15 +1,15 @@
 {
-  "updated": "2026-11-27T12:56:12.445Z",
+  "updated": "2026-11-28T12:09:07.669Z",
   "week": "2026-W48",
   "meta": {
-    "generatedAt": "2026-11-27T12:56:12.445Z",
-    "checkedAt": "2026-11-27T12:56:12.445Z",
+    "generatedAt": "2026-11-28T12:09:07.669Z",
+    "checkedAt": "2026-11-28T12:09:07.669Z",
     "counts": {
       "total": 7,
-      "live": 1,
+      "live": 2,
       "expired": 1,
-      "unknown": 5,
-      "unverified": 1
+      "unknown": 4,
+      "unverified": 3
     },
     "sources": [
       {
@@ -21,13 +21,17 @@
       {
         "name": "Company board",
         "n": 10
+      },
+      {
+        "name": "Arbeitnow",
+        "n": 1
       }
     ],
     "dropped": {
       "notOwner": 0,
-      "closedOnArrival": 0,
+      "closedOnArrival": 1,
       "expiredGone": 0,
-      "old": 11
+      "old": 10
     },
     "rules": {
       "keepDays": 30,
@@ -53,10 +57,11 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-27T12:56:12.445Z",
-      "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-11-27T12:56:12.445Z"
+      "checkedAt": "2026-11-28T12:09:07.669Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "verifiedAt": "2026-11-27T12:56:12.445Z",
+      "reason": "Workday: 429"
     },
     {
       "id": "b229bf998c4297b9",
@@ -75,8 +80,8 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-27T12:56:12.445Z",
-      "unknownRuns": 2,
+      "checkedAt": "2026-11-28T12:09:07.669Z",
+      "unknownRuns": 3,
       "status": "expired",
       "reason": "Workday: 429",
       "expiredAt": "2026-11-25T13:21:02.449Z"
@@ -99,8 +104,8 @@
         "Service Cloud"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-27T12:56:12.445Z",
-      "unknownRuns": 2,
+      "checkedAt": "2026-11-28T12:09:07.669Z",
+      "unknownRuns": 3,
       "status": "unknown",
       "verifiedAt": "2026-11-25T13:21:02.449Z",
       "reason": "Workday: 429"
@@ -120,11 +125,10 @@
         "Tableau"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-27T12:56:12.445Z",
-      "unknownRuns": 2,
-      "status": "unknown",
-      "verifiedAt": "2026-11-25T13:21:02.449Z",
-      "reason": "Workday: 429"
+      "checkedAt": "2026-11-28T12:09:07.669Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-11-28T12:09:07.669Z"
     },
     {
       "id": "512560ba15cdadc5",
@@ -146,11 +150,11 @@
         "Apex"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-27T12:56:12.445Z",
-      "unknownRuns": 2,
+      "checkedAt": "2026-11-28T12:09:07.669Z",
+      "unknownRuns": 3,
       "status": "unknown",
       "verifiedAt": "2026-11-25T13:21:02.449Z",
-      "reason": "Workday: 403"
+      "reason": "Workday: 429"
     },
     {
       "id": "5dfd49c52bca0dee",
@@ -165,11 +169,10 @@
       "source": "Workday",
       "skills": [],
       "via": "Company board",
-      "checkedAt": "2026-11-27T12:56:12.445Z",
-      "unknownRuns": 2,
-      "status": "unknown",
-      "verifiedAt": "2026-11-25T13:21:02.449Z",
-      "reason": "Workday: 429"
+      "checkedAt": "2026-11-28T12:09:07.669Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-11-28T12:09:07.669Z"
     },
     {
       "id": "21fd23164d461dbd",
@@ -184,8 +187,8 @@
       "source": "Workday",
       "skills": [],
       "via": "Company board",
-      "checkedAt": "2026-11-27T12:56:12.445Z",
-      "unknownRuns": 4,
+      "checkedAt": "2026-11-28T12:09:07.669Z",
+      "unknownRuns": 5,
       "status": "unknown",
       "reason": "Workday: 429"
     }
