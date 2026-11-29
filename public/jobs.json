@@ -1,26 +1,26 @@
 {
-  "updated": "2026-11-28T12:09:07.669Z",
+  "updated": "2026-11-29T12:22:22.441Z",
   "week": "2026-W48",
   "meta": {
-    "generatedAt": "2026-11-28T12:09:07.669Z",
-    "checkedAt": "2026-11-28T12:09:07.669Z",
+    "generatedAt": "2026-11-29T12:22:22.441Z",
+    "checkedAt": "2026-11-29T12:22:22.441Z",
     "counts": {
-      "total": 7,
+      "total": 8,
       "live": 2,
       "expired": 1,
-      "unknown": 4,
-      "unverified": 3
+      "unknown": 5,
+      "unverified": 1
     },
     "sources": [
       {
         "name": "Workday",
-        "n": 7
+        "n": 8
       }
     ],
     "found": [
       {
         "name": "Company board",
-        "n": 10
+        "n": 17
       },
       {
         "name": "Arbeitnow",
@@ -28,10 +28,10 @@
       }
     ],
     "dropped": {
-      "notOwner": 0,
+      "notOwner": 1,
       "closedOnArrival": 1,
       "expiredGone": 0,
-      "old": 10
+      "old": 13
     },
     "rules": {
       "keepDays": 30,
@@ -40,6 +40,49 @@
     }
   },
   "jobs": [
+    {
+      "title": "Specialist Solution Engineer, Data & Analytics",
+      "company": "Salesforce",
+      "location": "Australia - Sydney",
+      "remote": false,
+      "country": "AU",
+      "level": "mid",
+      "posted": "2026-11-26",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Australia---Sydney/Specialist-Solution-Engineer--Data---Analytics_JR366399",
+      "via": "Company board",
+      "skills": [
+        "Recipes",
+        "Tableau"
+      ],
+      "id": "1163d6428b00ecf9",
+      "source": "Workday",
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "reason": "Workday: 429"
+    },
+    {
+      "title": "System Analyst",
+      "company": "Salesforce",
+      "location": "India - Hyderabad",
+      "remote": false,
+      "country": "IN",
+      "level": "mid",
+      "posted": "2026-11-25",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/System-Analyst_JR367594",
+      "via": "Company board",
+      "skills": [
+        "Tableau",
+        "Apex",
+        "SQL"
+      ],
+      "id": "1e64779a46086f9a",
+      "source": "Workday",
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "reason": "Workday: 429"
+    },
     {
       "id": "fe7d3b61ffeb674d",
       "title": "Salesforce System Specialist Lead",
@@ -57,11 +100,10 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 1,
-      "status": "unknown",
-      "verifiedAt": "2026-11-27T12:56:12.445Z",
-      "reason": "Workday: 429"
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-11-29T12:22:22.441Z"
     },
     {
       "id": "b229bf998c4297b9",
@@ -80,14 +122,13 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 3,
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 4,
       "status": "expired",
-      "reason": "Workday: 429",
+      "reason": "Workday: 403",
       "expiredAt": "2026-11-25T13:21:02.449Z"
     },
     {
-      "id": "5f66659ab7e42858",
       "title": "Customer Success Manager, Director - Core (Sales & Service) Clouds",
       "company": "Salesforce",
       "location": "Illinois - Chicago",
@@ -96,18 +137,42 @@
       "level": "lead",
       "posted": "2026-11-05",
       "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Illinois---Chicago/Customer-Success-Manager--Director---Core--Sales---Service--Clouds_JR366808",
-      "source": "Workday",
+      "via": "Company board",
       "skills": [
         "Data Cloud",
         "Tableau",
         "Sales Cloud",
         "Service Cloud"
       ],
+      "id": "5f66659ab7e42858",
+      "source": "Workday",
+      "status": "live",
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "verifiedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 0
+    },
+    {
+      "title": "Director, Technical Consulting (Salesforce & Tableau Next)",
+      "company": "Salesforce",
+      "location": "India - Bangalore",
+      "remote": false,
+      "country": "IN",
+      "level": "lead",
+      "posted": "2026-11-03",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Director---Life-Sciences---Strategic-Technology-Practice_JR344397",
       "via": "Company board",
-      "checkedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 3,
+      "skills": [
+        "Einstein Discovery",
+        "Data Cloud",
+        "Tableau",
+        "Apex",
+        "Security predicates"
+      ],
+      "id": "33080746a067b6ce",
+      "source": "Workday",
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 1,
       "status": "unknown",
-      "verifiedAt": "2026-11-25T13:21:02.449Z",
       "reason": "Workday: 429"
     },
     {
@@ -125,10 +190,11 @@
         "Tableau"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-11-28T12:09:07.669Z"
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "verifiedAt": "2026-11-28T12:09:07.669Z",
+      "reason": "Workday: 429"
     },
     {
       "id": "512560ba15cdadc5",
@@ -150,46 +216,10 @@
         "Apex"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 3,
+      "checkedAt": "2026-11-29T12:22:22.441Z",
+      "unknownRuns": 4,
       "status": "unknown",
       "verifiedAt": "2026-11-25T13:21:02.449Z",
-      "reason": "Workday: 429"
-    },
-    {
-      "id": "5dfd49c52bca0dee",
-      "title": "Life Sciences Ecosystem Lead Director",
-      "company": "Salesforce",
-      "location": "United Kingdom - London",
-      "remote": false,
-      "country": "GB",
-      "level": "lead",
-      "posted": "2026-10-29",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Life-Sciences-Ecosystem-Lead-Director_JR361664",
-      "source": "Workday",
-      "skills": [],
-      "via": "Company board",
-      "checkedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-11-28T12:09:07.669Z"
-    },
-    {
-      "id": "21fd23164d461dbd",
-      "title": "Assessment Insights & Operations Manager",
-      "company": "Salesforce",
-      "location": "United Kingdom - London",
-      "remote": false,
-      "country": "GB",
-      "level": "lead",
-      "posted": "2026-10-29",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Assessment-Insights---Operations-Manager_JR363778",
-      "source": "Workday",
-      "skills": [],
-      "via": "Company board",
-      "checkedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 5,
-      "status": "unknown",
       "reason": "Workday: 429"
     }
   ]
