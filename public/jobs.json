@@ -1,26 +1,30 @@
 {
-  "updated": "2026-11-30T14:12:26.049Z",
+  "updated": "2026-12-01T21:48:51.883Z",
   "week": "2026-W49",
   "meta": {
-    "generatedAt": "2026-11-30T14:12:26.049Z",
-    "checkedAt": "2026-11-30T14:12:26.049Z",
+    "generatedAt": "2026-12-01T21:48:51.883Z",
+    "checkedAt": "2026-12-01T21:48:51.883Z",
     "counts": {
-      "total": 10,
-      "live": 4,
-      "expired": 1,
-      "unknown": 5,
-      "unverified": 0
+      "total": 13,
+      "live": 7,
+      "expired": 2,
+      "unknown": 4,
+      "unverified": 1
     },
     "sources": [
       {
         "name": "Workday",
-        "n": 10
+        "n": 12
+      },
+      {
+        "name": "Greenhouse",
+        "n": 1
       }
     ],
     "found": [
       {
         "name": "Company board",
-        "n": 19
+        "n": 21
       }
     ],
     "dropped": {
@@ -37,6 +41,68 @@
   },
   "jobs": [
     {
+      "title": "Salesforce Technical Architect",
+      "company": "NeuraFlash",
+      "location": "6 countries",
+      "remote": false,
+      "level": "lead",
+      "posted": "2026-12-01",
+      "url": "https://job-boards.greenhouse.io/neuraflash/jobs/6249854004",
+      "via": "Company board",
+      "ref": "greenhouse/neuraflash/6249854004",
+      "skills": [
+        "Dataflows",
+        "Apex",
+        "Service Cloud"
+      ],
+      "id": "9a955b77faa41ce3",
+      "source": "Greenhouse",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-01T21:48:51.883Z"
+    },
+    {
+      "title": "Analytics Specialist SE (Commercial FINS & Canada) - Senior/Lead Solution Engineer",
+      "company": "Salesforce",
+      "location": "Canada - Vancouver",
+      "remote": true,
+      "country": "CA",
+      "level": "lead",
+      "posted": "2026-12-01",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Canada---Vancouver/Analytics-Specialist-SE--Commercial-FINS---Canada----Senior-Lead-Solution-Engineer_JR365736",
+      "via": "Company board",
+      "skills": [
+        "Tableau"
+      ],
+      "id": "f5b882d222d7d026",
+      "source": "Workday",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "reason": "Workday: 429"
+    },
+    {
+      "title": "Analytics Specialist SE (Commercial FINS & Canada) - Lead Solution Engineer",
+      "company": "Salesforce",
+      "location": "California - San Francisco",
+      "remote": true,
+      "country": "US",
+      "level": "lead",
+      "posted": "2026-11-30",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Specialist-Solution-Engineer-7_JR365737",
+      "via": "Company board",
+      "skills": [
+        "Tableau"
+      ],
+      "id": "a2a13e020ea3d758",
+      "source": "Workday",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-01T21:48:51.883Z"
+    },
+    {
       "title": "Specialist Solution Engineer, Data & Analytics",
       "company": "Salesforce",
       "location": "Australia - Sydney",
@@ -52,10 +118,10 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-11-30T14:12:26.049Z"
+      "verifiedAt": "2026-12-01T21:48:51.883Z"
     },
     {
       "title": "System Analyst",
@@ -75,8 +141,8 @@
       "id": "1e64779a46086f9a",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
-      "verifiedAt": "2026-11-30T14:12:26.049Z",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "verifiedAt": "2026-12-01T21:48:51.883Z",
       "unknownRuns": 0
     },
     {
@@ -96,30 +162,11 @@
       ],
       "id": "13e27a88b25dae74",
       "source": "Workday",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
-      "unknownRuns": 1,
-      "status": "unknown",
-      "reason": "Workday: 429"
-    },
-    {
-      "title": "Productivity Senior Manager",
-      "company": "Salesforce",
-      "location": "California - San Francisco",
-      "remote": false,
-      "country": "US",
-      "level": "lead",
-      "posted": "2026-11-24",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Productivity-Senior-Manager_JR365317",
-      "via": "Company board",
-      "skills": [
-        "Tableau"
-      ],
-      "id": "51fd6a83459d7dc3",
-      "source": "Workday",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
-      "unknownRuns": 1,
-      "status": "unknown",
-      "reason": "Workday: 429"
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 0,
+      "status": "expired",
+      "reason": "Workday: unposted",
+      "expiredAt": "2026-12-01T21:48:51.883Z"
     },
     {
       "title": "Technical Architect — Tableau Next",
@@ -141,9 +188,29 @@
       ],
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
-      "unknownRuns": 1,
+      "status": "live",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "verifiedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 0
+    },
+    {
+      "title": "Productivity Senior Manager",
+      "company": "Salesforce",
+      "location": "California - San Francisco",
+      "remote": false,
+      "country": "US",
+      "level": "lead",
+      "posted": "2026-11-24",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Productivity-Senior-Manager_JR365317",
+      "via": "Company board",
+      "skills": [
+        "Tableau"
+      ],
+      "id": "51fd6a83459d7dc3",
+      "source": "Workday",
       "status": "unknown",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 2,
       "reason": "Workday: 429"
     },
     {
@@ -163,10 +230,10 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-11-30T14:12:26.049Z"
+      "verifiedAt": "2026-12-01T21:48:51.883Z"
     },
     {
       "id": "b229bf998c4297b9",
@@ -185,10 +252,10 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
-      "unknownRuns": 5,
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 0,
       "status": "expired",
-      "reason": "Workday: 403",
+      "reason": "Workday: unposted",
       "expiredAt": "2026-11-25T13:21:02.449Z"
     },
     {
@@ -209,10 +276,11 @@
       ],
       "id": "5f66659ab7e42858",
       "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
+      "status": "unknown",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
       "verifiedAt": "2026-11-30T14:12:26.049Z",
-      "unknownRuns": 0
+      "unknownRuns": 1,
+      "reason": "Workday: 429"
     },
     {
       "title": "Director, Technical Consulting (Salesforce & Tableau Next)",
@@ -234,17 +302,17 @@
       "id": "33080746a067b6ce",
       "source": "Workday",
       "status": "unknown",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
-      "unknownRuns": 2,
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 3,
       "reason": "Workday: 429"
     },
     {
-      "title": "Deal Desk Senior Manager",
+      "title": "Deal Desk Analyst",
       "company": "Salesforce",
       "location": "Japan - Tokyo",
       "remote": false,
       "country": "JP",
-      "level": "lead",
+      "level": "mid",
       "posted": "2026-11-02",
       "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Japan---Tokyo/Deal-Desk-Manager_JR353297",
       "via": "Company board",
@@ -253,11 +321,10 @@
       ],
       "id": "d8d681d6472161fc",
       "source": "Workday",
-      "status": "unknown",
-      "checkedAt": "2026-11-30T14:12:26.049Z",
-      "verifiedAt": "2026-11-28T12:09:07.669Z",
-      "unknownRuns": 2,
-      "reason": "Workday: 429"
+      "status": "live",
+      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "verifiedAt": "2026-12-01T21:48:51.883Z",
+      "unknownRuns": 0
     }
   ]
 }
