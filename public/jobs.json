@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-01T21:48:51.883Z",
+  "updated": "2026-12-03T02:54:16.023Z",
   "week": "2026-W49",
   "meta": {
-    "generatedAt": "2026-12-01T21:48:51.883Z",
-    "checkedAt": "2026-12-01T21:48:51.883Z",
+    "generatedAt": "2026-12-03T02:54:16.023Z",
+    "checkedAt": "2026-12-03T02:54:16.023Z",
     "counts": {
-      "total": 13,
-      "live": 7,
-      "expired": 2,
-      "unknown": 4,
-      "unverified": 1
+      "total": 12,
+      "live": 6,
+      "expired": 1,
+      "unknown": 5,
+      "unverified": 0
     },
     "sources": [
       {
         "name": "Workday",
-        "n": 12
+        "n": 11
       },
       {
         "name": "Greenhouse",
@@ -24,14 +24,18 @@
     "found": [
       {
         "name": "Company board",
-        "n": 21
+        "n": 17
+      },
+      {
+        "name": "Arbeitnow",
+        "n": 3
       }
     ],
     "dropped": {
-      "notOwner": 1,
-      "closedOnArrival": 0,
-      "expiredGone": 0,
-      "old": 12
+      "notOwner": 3,
+      "closedOnArrival": 1,
+      "expiredGone": 1,
+      "old": 13
     },
     "rules": {
       "keepDays": 30,
@@ -57,10 +61,34 @@
       ],
       "id": "9a955b77faa41ce3",
       "source": "Greenhouse",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "status": "live",
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "verifiedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 0
+    },
+    {
+      "title": "Member of Technical Staff, Software Engineering",
+      "company": "Salesforce",
+      "location": "India - Hyderabad",
+      "remote": false,
+      "country": "IN",
+      "level": "senior",
+      "posted": "2026-12-01",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Member-of-Technical-Staff--Software-Engineering_JR356805",
+      "via": "Company board",
+      "skills": [
+        "Data Cloud",
+        "Apex",
+        "SOQL",
+        "Sales Cloud",
+        "Service Cloud"
+      ],
+      "id": "58bb3fb97d1418b0",
+      "source": "Workday",
+      "checkedAt": "2026-12-03T02:54:16.023Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-01T21:48:51.883Z"
+      "verifiedAt": "2026-12-03T02:54:16.023Z"
     },
     {
       "title": "Analytics Specialist SE (Commercial FINS & Canada) - Senior/Lead Solution Engineer",
@@ -77,8 +105,8 @@
       ],
       "id": "f5b882d222d7d026",
       "source": "Workday",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 1,
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 2,
       "status": "unknown",
       "reason": "Workday: 429"
     },
@@ -97,10 +125,11 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-01T21:48:51.883Z"
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "verifiedAt": "2026-12-01T21:48:51.883Z",
+      "reason": "Workday: 429"
     },
     {
       "title": "Specialist Solution Engineer, Data & Analytics",
@@ -118,10 +147,11 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-01T21:48:51.883Z"
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "verifiedAt": "2026-12-01T21:48:51.883Z",
+      "reason": "Workday: 429"
     },
     {
       "title": "System Analyst",
@@ -140,10 +170,11 @@
       ],
       "id": "1e64779a46086f9a",
       "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
+      "status": "unknown",
+      "checkedAt": "2026-12-03T02:54:16.023Z",
       "verifiedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 0
+      "unknownRuns": 1,
+      "reason": "Workday: 429"
     },
     {
       "title": "Capacity Management Analyst (Immediate joiners preferred)",
@@ -162,10 +193,10 @@
       ],
       "id": "13e27a88b25dae74",
       "source": "Workday",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 0,
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 1,
       "status": "expired",
-      "reason": "Workday: unposted",
+      "reason": "Workday: 429",
       "expiredAt": "2026-12-01T21:48:51.883Z"
     },
     {
@@ -189,8 +220,8 @@
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "verifiedAt": "2026-12-01T21:48:51.883Z",
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "verifiedAt": "2026-12-03T02:54:16.023Z",
       "unknownRuns": 0
     },
     {
@@ -208,10 +239,10 @@
       ],
       "id": "51fd6a83459d7dc3",
       "source": "Workday",
-      "status": "unknown",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 2,
-      "reason": "Workday: 429"
+      "status": "live",
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 0,
+      "verifiedAt": "2026-12-03T02:54:16.023Z"
     },
     {
       "id": "fe7d3b61ffeb674d",
@@ -230,33 +261,11 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-01T21:48:51.883Z"
-    },
-    {
-      "id": "b229bf998c4297b9",
-      "title": "Systems Analyst",
-      "company": "Salesforce",
-      "location": "Ireland - Dublin",
-      "remote": false,
-      "country": "IE",
-      "level": "mid",
-      "posted": "2026-11-19",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Ireland---Dublin/Systems-Analyst_JR363731",
-      "source": "Workday",
-      "skills": [
-        "Tableau",
-        "Apex",
-        "SQL"
-      ],
-      "via": "Company board",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 0,
-      "status": "expired",
-      "reason": "Workday: unposted",
-      "expiredAt": "2026-11-25T13:21:02.449Z"
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 1,
+      "status": "unknown",
+      "verifiedAt": "2026-12-01T21:48:51.883Z",
+      "reason": "Workday: 429"
     },
     {
       "title": "Customer Success Manager, Director - Core (Sales & Service) Clouds",
@@ -276,11 +285,10 @@
       ],
       "id": "5f66659ab7e42858",
       "source": "Workday",
-      "status": "unknown",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "verifiedAt": "2026-11-30T14:12:26.049Z",
-      "unknownRuns": 1,
-      "reason": "Workday: 429"
+      "status": "live",
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "verifiedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 0
     },
     {
       "title": "Director, Technical Consulting (Salesforce & Tableau Next)",
@@ -301,29 +309,9 @@
       ],
       "id": "33080746a067b6ce",
       "source": "Workday",
-      "status": "unknown",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 3,
-      "reason": "Workday: 429"
-    },
-    {
-      "title": "Deal Desk Analyst",
-      "company": "Salesforce",
-      "location": "Japan - Tokyo",
-      "remote": false,
-      "country": "JP",
-      "level": "mid",
-      "posted": "2026-11-02",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Japan---Tokyo/Deal-Desk-Manager_JR353297",
-      "via": "Company board",
-      "skills": [
-        "Tableau"
-      ],
-      "id": "d8d681d6472161fc",
-      "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-01T21:48:51.883Z",
-      "verifiedAt": "2026-12-01T21:48:51.883Z",
+      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "verifiedAt": "2026-12-03T02:54:16.023Z",
       "unknownRuns": 0
     }
   ]
