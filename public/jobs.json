@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-03T02:54:16.023Z",
+  "updated": "2026-12-04T04:41:18.803Z",
   "week": "2026-W49",
   "meta": {
-    "generatedAt": "2026-12-03T02:54:16.023Z",
-    "checkedAt": "2026-12-03T02:54:16.023Z",
+    "generatedAt": "2026-12-04T04:41:18.803Z",
+    "checkedAt": "2026-12-04T04:41:18.803Z",
     "counts": {
-      "total": 12,
-      "live": 6,
+      "total": 14,
+      "live": 7,
       "expired": 1,
-      "unknown": 5,
-      "unverified": 0
+      "unknown": 6,
+      "unverified": 1
     },
     "sources": [
       {
         "name": "Workday",
-        "n": 11
+        "n": 13
       },
       {
         "name": "Greenhouse",
@@ -24,18 +24,18 @@
     "found": [
       {
         "name": "Company board",
-        "n": 17
+        "n": 20
       },
       {
         "name": "Arbeitnow",
-        "n": 3
+        "n": 2
       }
     ],
     "dropped": {
-      "notOwner": 3,
+      "notOwner": 2,
       "closedOnArrival": 1,
-      "expiredGone": 1,
-      "old": 13
+      "expiredGone": 0,
+      "old": 11
     },
     "rules": {
       "keepDays": 30,
@@ -44,6 +44,71 @@
     }
   },
   "jobs": [
+    {
+      "title": "Senior Success Guide-Analytics (Government)",
+      "company": "Salesforce",
+      "location": "Washington - Seattle",
+      "remote": false,
+      "country": "US",
+      "level": "senior",
+      "posted": "2026-12-03",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Washington---Seattle/Senior-Success-Guide-Analytics--Government-_JR369136",
+      "via": "Company board",
+      "skills": [
+        "SAQL",
+        "Recipes",
+        "Einstein Discovery",
+        "Data Cloud",
+        "Tableau"
+      ],
+      "id": "d439c787d64842f1",
+      "source": "Workday",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-04T04:41:18.803Z"
+    },
+    {
+      "title": "Principal Solution Engineer, Tableau - Regulated Industries",
+      "company": "Salesforce",
+      "location": "Illinois - Chicago",
+      "remote": true,
+      "country": "US",
+      "level": "lead",
+      "posted": "2026-12-03",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Illinois---Chicago/Principal-Solution-Engineer--Tableau---Regulated-Industries_JR369366",
+      "via": "Company board",
+      "skills": [
+        "Tableau"
+      ],
+      "id": "c4938bfd6b39905b",
+      "source": "Workday",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-04T04:41:18.803Z"
+    },
+    {
+      "title": "Director, Enterprise Data Platform Reliability (Triage and Sev 0/1)",
+      "company": "Salesforce",
+      "location": "India - Hyderabad",
+      "remote": false,
+      "country": "IN",
+      "level": "lead",
+      "posted": "2026-12-03",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Director--Enterprise-Data-Platform-Reliability--Triage-and-Sev-0-1-_JR368837",
+      "via": "Company board",
+      "skills": [
+        "Data Cloud",
+        "Tableau"
+      ],
+      "id": "7c68e73480ad87cc",
+      "source": "Workday",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-04T04:41:18.803Z"
+    },
     {
       "title": "Salesforce Technical Architect",
       "company": "NeuraFlash",
@@ -62,8 +127,8 @@
       "id": "9a955b77faa41ce3",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "verifiedAt": "2026-12-03T02:54:16.023Z",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "verifiedAt": "2026-12-04T04:41:18.803Z",
       "unknownRuns": 0
     },
     {
@@ -85,10 +150,11 @@
       ],
       "id": "58bb3fb97d1418b0",
       "source": "Workday",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-03T02:54:16.023Z"
+      "status": "unknown",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "verifiedAt": "2026-12-03T02:54:16.023Z",
+      "unknownRuns": 1,
+      "reason": "Workday: 429"
     },
     {
       "title": "Analytics Specialist SE (Commercial FINS & Canada) - Senior/Lead Solution Engineer",
@@ -105,8 +171,8 @@
       ],
       "id": "f5b882d222d7d026",
       "source": "Workday",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 2,
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 3,
       "status": "unknown",
       "reason": "Workday: 429"
     },
@@ -125,11 +191,10 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 1,
-      "status": "unknown",
-      "verifiedAt": "2026-12-01T21:48:51.883Z",
-      "reason": "Workday: 429"
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-04T04:41:18.803Z"
     },
     {
       "title": "Specialist Solution Engineer, Data & Analytics",
@@ -147,8 +212,8 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 1,
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 2,
       "status": "unknown",
       "verifiedAt": "2026-12-01T21:48:51.883Z",
       "reason": "Workday: 429"
@@ -171,9 +236,9 @@
       "id": "1e64779a46086f9a",
       "source": "Workday",
       "status": "unknown",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
       "verifiedAt": "2026-12-01T21:48:51.883Z",
-      "unknownRuns": 1,
+      "unknownRuns": 2,
       "reason": "Workday: 429"
     },
     {
@@ -193,11 +258,31 @@
       ],
       "id": "13e27a88b25dae74",
       "source": "Workday",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 1,
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 0,
       "status": "expired",
-      "reason": "Workday: 429",
+      "reason": "Workday: unposted",
       "expiredAt": "2026-12-01T21:48:51.883Z"
+    },
+    {
+      "title": "Productivity Senior Manager",
+      "company": "Salesforce",
+      "location": "California - San Francisco",
+      "remote": false,
+      "country": "US",
+      "level": "lead",
+      "posted": "2026-11-24",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Productivity-Senior-Manager_JR365317",
+      "via": "Company board",
+      "skills": [
+        "Tableau"
+      ],
+      "id": "51fd6a83459d7dc3",
+      "source": "Workday",
+      "status": "live",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "verifiedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 0
     },
     {
       "title": "Technical Architect — Tableau Next",
@@ -219,30 +304,11 @@
       ],
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
+      "status": "unknown",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
       "verifiedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 0
-    },
-    {
-      "title": "Productivity Senior Manager",
-      "company": "Salesforce",
-      "location": "California - San Francisco",
-      "remote": false,
-      "country": "US",
-      "level": "lead",
-      "posted": "2026-11-24",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Productivity-Senior-Manager_JR365317",
-      "via": "Company board",
-      "skills": [
-        "Tableau"
-      ],
-      "id": "51fd6a83459d7dc3",
-      "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 0,
-      "verifiedAt": "2026-12-03T02:54:16.023Z"
+      "unknownRuns": 1,
+      "reason": "Workday: 429"
     },
     {
       "id": "fe7d3b61ffeb674d",
@@ -261,8 +327,8 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 1,
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "unknownRuns": 2,
       "status": "unknown",
       "verifiedAt": "2026-12-01T21:48:51.883Z",
       "reason": "Workday: 429"
@@ -286,32 +352,8 @@
       "id": "5f66659ab7e42858",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "verifiedAt": "2026-12-03T02:54:16.023Z",
-      "unknownRuns": 0
-    },
-    {
-      "title": "Director, Technical Consulting (Salesforce & Tableau Next)",
-      "company": "Salesforce",
-      "location": "India - Bangalore",
-      "remote": false,
-      "country": "IN",
-      "level": "lead",
-      "posted": "2026-11-03",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Director---Life-Sciences---Strategic-Technology-Practice_JR344397",
-      "via": "Company board",
-      "skills": [
-        "Einstein Discovery",
-        "Data Cloud",
-        "Tableau",
-        "Apex",
-        "Security predicates"
-      ],
-      "id": "33080746a067b6ce",
-      "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-03T02:54:16.023Z",
-      "verifiedAt": "2026-12-03T02:54:16.023Z",
+      "checkedAt": "2026-12-04T04:41:18.803Z",
+      "verifiedAt": "2026-12-04T04:41:18.803Z",
       "unknownRuns": 0
     }
   ]
