@@ -371,6 +371,13 @@
       },
       "pathLead": "Fundamentals first, then one dashboard after another.",
       "seeCourse": "See the whole course"
+    },
+    "scenes": {
+      "alt": "The course in use: a lesson, its quiz, a practice exam and interview questions",
+      "lesson": "Lesson",
+      "quiz": "Quiz",
+      "exam": "Exam",
+      "interview": "Interviews"
     }
   },
   "footer": {

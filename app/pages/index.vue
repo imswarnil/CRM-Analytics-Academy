@@ -4,7 +4,7 @@ import { ROADMAP } from '~/data/roadmap'
 
 /**
  * The home page, pictures over paragraphs and one action: the hero (the
- * promise, "Start the course" → /course, the course as a moving diagram),
+ * promise, "Start the course" → /course, the real product played as scenes),
  * what you will build (four drawn dashboards), the seven sections as icon
  * tiles with how a lesson works in three icons, certification (the
  * certificate itself), the prices, the FAQ, one closing action. Section
@@ -207,7 +207,7 @@ const heroFacts = computed(() => [
             </ul>
           </div>
         </div>
-        <HomeFlowArt class="mx-auto w-full max-w-md lg:max-w-none" />
+        <HomeScenes class="mx-auto w-full max-w-xl lg:max-w-none" />
       </div>
     </section>
 

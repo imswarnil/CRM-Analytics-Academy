@@ -371,6 +371,13 @@
       },
       "pathLead": "Les fondamentaux d'abord, puis un tableau de bord après l'autre.",
       "seeCourse": "Voir tout le cours"
+    },
+    "scenes": {
+      "alt": "Le cours en cours: une leçon, son quiz, un examen pratique et des questions d'entrevue",
+      "lesson": "Leçon",
+      "quiz": "Quiz",
+      "exam": "Examen",
+      "interview": "Entretiens"
     }
   },
   "footer": {

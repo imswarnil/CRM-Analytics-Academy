@@ -2543,7 +2543,12 @@
     "capstone.sent": "f3ffaaf5f106fb51",
     "cert.coverage": "af4ece22d971d074",
     "cert.coverageQ": "7f9db9a9639220d4",
-    "cert.otherPapers": "d2dcfbc7ded47825"
+    "cert.otherPapers": "d2dcfbc7ded47825",
+    "home.scenes.alt": "cd3057b3e426f4ad",
+    "home.scenes.lesson": "6e2b26d9de4033b9",
+    "home.scenes.quiz": "03aa7dc16797a82b",
+    "home.scenes.exam": "02044af3237c651d",
+    "home.scenes.interview": "0b9e49cf035bd75b"
   },
   "ui:de": {
     "language": "ba118bf7fc9c1aed",
@@ -5089,7 +5094,12 @@
     "capstone.sent": "f3ffaaf5f106fb51",
     "cert.coverage": "af4ece22d971d074",
     "cert.coverageQ": "7f9db9a9639220d4",
-    "cert.otherPapers": "d2dcfbc7ded47825"
+    "cert.otherPapers": "d2dcfbc7ded47825",
+    "home.scenes.alt": "cd3057b3e426f4ad",
+    "home.scenes.lesson": "6e2b26d9de4033b9",
+    "home.scenes.quiz": "03aa7dc16797a82b",
+    "home.scenes.exam": "02044af3237c651d",
+    "home.scenes.interview": "0b9e49cf035bd75b"
   },
   "ui:pt": {
     "language": "ba118bf7fc9c1aed",
@@ -7635,7 +7645,12 @@
     "capstone.sent": "f3ffaaf5f106fb51",
     "cert.coverage": "af4ece22d971d074",
     "cert.coverageQ": "7f9db9a9639220d4",
-    "cert.otherPapers": "d2dcfbc7ded47825"
+    "cert.otherPapers": "d2dcfbc7ded47825",
+    "home.scenes.alt": "cd3057b3e426f4ad",
+    "home.scenes.lesson": "6e2b26d9de4033b9",
+    "home.scenes.quiz": "03aa7dc16797a82b",
+    "home.scenes.exam": "02044af3237c651d",
+    "home.scenes.interview": "0b9e49cf035bd75b"
   },
   "ui:ja": {
     "language": "ba118bf7fc9c1aed",
@@ -10181,7 +10196,12 @@
     "capstone.sent": "f3ffaaf5f106fb51",
     "cert.coverage": "af4ece22d971d074",
     "cert.coverageQ": "7f9db9a9639220d4",
-    "cert.otherPapers": "d2dcfbc7ded47825"
+    "cert.otherPapers": "d2dcfbc7ded47825",
+    "home.scenes.alt": "cd3057b3e426f4ad",
+    "home.scenes.lesson": "6e2b26d9de4033b9",
+    "home.scenes.quiz": "03aa7dc16797a82b",
+    "home.scenes.exam": "02044af3237c651d",
+    "home.scenes.interview": "0b9e49cf035bd75b"
   },
   "es:exam/admin.md": "e130d9fe2ce190a3",
   "es:exam/dashboard-design.md": "55ee1d6b7d8a06a3",
@@ -12423,7 +12443,12 @@
     "capstone.sent": "f3ffaaf5f106fb51",
     "cert.coverage": "af4ece22d971d074",
     "cert.coverageQ": "7f9db9a9639220d4",
-    "cert.otherPapers": "d2dcfbc7ded47825"
+    "cert.otherPapers": "d2dcfbc7ded47825",
+    "home.scenes.alt": "cd3057b3e426f4ad",
+    "home.scenes.lesson": "6e2b26d9de4033b9",
+    "home.scenes.quiz": "03aa7dc16797a82b",
+    "home.scenes.exam": "02044af3237c651d",
+    "home.scenes.interview": "0b9e49cf035bd75b"
   },
   "ui:hi": {
     "language": "ba118bf7fc9c1aed",
@@ -14025,7 +14050,12 @@
     "capstone.sent": "f3ffaaf5f106fb51",
     "cert.coverage": "af4ece22d971d074",
     "cert.coverageQ": "7f9db9a9639220d4",
-    "cert.otherPapers": "d2dcfbc7ded47825"
+    "cert.otherPapers": "d2dcfbc7ded47825",
+    "home.scenes.alt": "cd3057b3e426f4ad",
+    "home.scenes.lesson": "6e2b26d9de4033b9",
+    "home.scenes.quiz": "03aa7dc16797a82b",
+    "home.scenes.exam": "02044af3237c651d",
+    "home.scenes.interview": "0b9e49cf035bd75b"
   },
   "fr:course/01.foundations/.navigation.yml": "8bee96ad3568a06d",
   "fr:course/01.foundations/01.index.md": "f80a078ef40919b4",

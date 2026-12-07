@@ -371,6 +371,13 @@
       },
       "pathLead": "Fundamentos primeiro, depois um painel atrás do outro.",
       "seeCourse": "Veja todo o curso"
+    },
+    "scenes": {
+      "alt": "O curso em uso: uma lição, seu questionário, um exame de prática e perguntas de entrevista",
+      "lesson": "Lição",
+      "quiz": "Quiz",
+      "exam": "Exame",
+      "interview": "Entrevistas"
     }
   },
   "footer": {

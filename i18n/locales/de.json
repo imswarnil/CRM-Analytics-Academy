@@ -371,6 +371,13 @@
       },
       "pathLead": "Zuerst die Grundlagen, dann ein Dashboard nach dem anderen.",
       "seeCourse": "Sehen Sie den gesamten Kurs"
+    },
+    "scenes": {
+      "alt": "Der Kurs in Gebrauch: eine Lektion, sein Quiz, eine Praxisprüfung und Interviewfragen",
+      "lesson": "Lektion",
+      "quiz": "Quiz",
+      "exam": "Prüfung",
+      "interview": "Interviews"
     }
   },
   "footer": {
