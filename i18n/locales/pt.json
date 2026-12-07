@@ -1300,7 +1300,10 @@
     },
     "setsTitle": "Conjuntos completos de exames",
     "drillsTitle": "Perfurações de domínio",
-    "sealed": "Selados"
+    "sealed": "Selados",
+    "coverage": "O que este documento cobre",
+    "coverageQ": "{n} perguntas",
+    "otherPapers": "Outros papéis"
   },
   "companies": {
     "eyebrow": "Empresas",

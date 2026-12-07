@@ -3,11 +3,12 @@ import type { ContentNavigationItem } from '@nuxt/content'
 import { ROADMAP } from '~/data/roadmap'
 
 /**
- * The home page, little text and one action: the hero (the promise, the
- * course as a moving diagram, "Start the course" → /course), what you will
- * build (four drawn dashboards), the seven sections as icon tiles, how a
- * lesson works, certification, interview prep, the prices, the FAQ, one
- * closing action. Prerendered per locale; nothing here fetches at runtime.
+ * The home page, pictures over paragraphs and one action: the hero (the
+ * promise, "Start the course" → /course, the course as a moving diagram),
+ * what you will build (four drawn dashboards), the seven sections as icon
+ * tiles with how a lesson works in three icons, certification (the
+ * certificate itself), the prices, the FAQ, one closing action. Section
+ * blurbs are hover titles, not text. Prerendered per locale; nothing here fetches at runtime.
  */
 const { t, tm, rt, locale, locales } = useI18n()
 const localePath = useLocalePath()
@@ -170,24 +171,21 @@ const heroFacts = computed(() => [
 
 <template>
   <div>
-    <!-- HERO: one line, two buttons, the whole course moving on the right -->
+    <!-- HERO: the promise, one action, the course as a moving diagram -->
     <section class="relative overflow-hidden bg-(--navy) text-white">
       <div
         class="hero-grid pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
-      <div class="relative mx-auto grid max-w-(--ui-container) items-center gap-8 px-4 pb-10 pt-12 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8">
+      <div class="relative mx-auto grid max-w-(--ui-container) items-center gap-10 px-4 pb-12 pt-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8">
         <div class="hero-in">
           <p class="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[.09em] text-blueprint-200">
             <span class="live-dot size-1.5 rounded-full bg-blueprint-400" />{{ t('home.hero.eyebrow') }}
           </p>
-          <h1 class="mt-5 text-[2.5rem] font-bold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
+          <h1 class="mt-5 max-w-xl text-[2.5rem] font-bold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
             {{ t('home.hero.title') }}
           </h1>
-          <p class="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
-            {{ t('home.hero.lead') }}
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
             <UButton
               :to="localePath('/course')"
               size="xl"
@@ -195,63 +193,39 @@ const heroFacts = computed(() => [
             >
               {{ t('home.hero.start') }}
             </UButton>
-            <UButton
-              :to="SITE.youtube"
-              target="_blank"
-              size="xl"
-              color="neutral"
-              variant="ghost"
-              icon="i-simple-icons-youtube"
-              class="text-white ring-1 ring-inset ring-white/30 hover:bg-white/10 hover:text-white max-sm:hidden"
-            >
-              YouTube
-            </UButton>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/70">
+              <li
+                v-for="f in heroFacts"
+                :key="f.icon"
+                class="flex items-center gap-1.5"
+              >
+                <UIcon
+                  :name="f.icon"
+                  class="size-4 text-blueprint-200"
+                />{{ f.label }}
+              </li>
+            </ul>
           </div>
-          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-            <li
-              v-for="f in heroFacts"
-              :key="f.icon"
-              class="flex items-center gap-2"
-            >
-              <UIcon
-                :name="f.icon"
-                class="size-4 text-blueprint-200"
-              />{{ f.label }}
-            </li>
-          </ul>
         </div>
-        <HomeFlowArt class="mx-auto max-w-md lg:max-w-xl" />
+        <HomeFlowArt class="mx-auto w-full max-w-md lg:max-w-none" />
       </div>
     </section>
 
     <!-- WHAT YOU WILL BUILD: four dashboards, drawn -->
     <section class="mx-auto max-w-(--ui-container) px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="reveal max-w-2xl">
-        <p class="eyebrow">
-          {{ t('home.v3.buildEyebrow') }}
-        </p>
-        <h2 class="bp-h2 mt-3">
-          {{ t('home.v3.buildTitle') }}
-        </h2>
-      </div>
+      <h2 class="reveal bp-h2 max-w-2xl">
+        {{ t('home.v3.buildTitle') }}
+      </h2>
       <HomeOutcomes class="mt-10" />
     </section>
 
-    <!-- THE COURSE: seven tiles, icons first -->
+    <!-- THE COURSE: seven icon tiles, and how a lesson works in three icons -->
     <section class="border-y border-(--line) bg-(--card)">
       <div class="mx-auto max-w-(--ui-container) px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div class="reveal flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-2xl">
-            <p class="eyebrow">
-              {{ t('home.v2.learnEyebrow') }}
-            </p>
-            <h2 class="bp-h2 mt-3">
-              {{ t('home.v2.learnTitle') }}
-            </h2>
-            <p class="bp-lead mt-3">
-              {{ t('home.v3.pathLead') }}
-            </p>
-          </div>
+          <h2 class="bp-h2">
+            {{ t('home.v2.learnTitle') }}
+          </h2>
           <UButton
             :to="localePath('/course')"
             size="lg"
@@ -262,7 +236,7 @@ const heroFacts = computed(() => [
             {{ t('home.v3.seeCourse') }}
           </UButton>
         </div>
-        <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <li
             v-for="(s, i) in path"
             :key="s.key"
@@ -271,84 +245,73 @@ const heroFacts = computed(() => [
           >
             <NuxtLink
               :to="localePath(`/course#${s.key}`)"
-              class="tile group relative flex h-full flex-col rounded-[8px] border border-(--line) bg-(--paper) p-5 sm:p-6"
+              :title="t(`roadmap.${s.key}.blurb`)"
+              class="tile group flex h-full items-center gap-4 rounded-[8px] border border-(--line) bg-(--paper) p-4"
             >
-              <span class="flex items-center justify-between">
-                <span class="tile-icon flex size-12 items-center justify-center rounded-[8px] bg-(--ice) text-(--signal)">
-                  <UIcon
-                    :name="s.icon"
-                    class="size-6"
+              <span class="tile-icon flex size-12 flex-none items-center justify-center rounded-[8px] bg-(--ice) text-(--signal)">
+                <UIcon
+                  :name="s.icon"
+                  class="size-6"
+                />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-xs font-bold tabular-nums text-(--label)">{{ String(i + 1).padStart(2, '0') }}</span>
+                <span class="block font-bold leading-snug text-(--ink) group-hover:text-(--signal)">{{ t(`roadmap.${s.key}.title`) }}</span>
+                <span class="mt-0.5 flex items-center gap-1.5 text-xs text-(--ink2)">
+                  {{ t('home.v2.lessons', { n: s.lessons }) }}
+                  <span
+                    v-if="s.live"
+                    class="size-1.5 rounded-full bg-success"
+                    :title="t('home.v2.live', { n: s.live })"
                   />
                 </span>
-                <span class="text-3xl font-bold tabular-nums text-(--x)">{{ String(i + 1).padStart(2, '0') }}</span>
               </span>
-              <h3 class="mt-5 text-lg font-bold text-(--ink) group-hover:text-(--signal)">
-                {{ t(`roadmap.${s.key}.title`) }}
-              </h3>
-              <p class="mt-1.5 flex-1 text-[0.9375rem] leading-relaxed text-(--ink2)">
-                {{ t(`roadmap.${s.key}.blurb`) }}
-              </p>
-              <p class="mt-4 flex items-center gap-1.5 text-xs font-semibold text-(--ink2)">
-                <UIcon
-                  name="i-lucide-circle-play"
-                  class="size-3.5 text-(--signal)"
-                />{{ t('home.v2.lessons', { n: s.lessons }) }}
-                <span
-                  v-if="s.live"
-                  class="ms-auto rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.06em] text-success"
-                >{{ t('home.v2.live', { n: s.live }) }}</span>
-                <span
-                  v-else
-                  class="ms-auto rounded-full bg-(--paper) px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.06em] text-(--label)"
-                >{{ t('curriculumPage.coming') }}</span>
-              </p>
             </NuxtLink>
           </li>
+        </ol>
+
+        <ol
+          class="mt-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-6 sm:gap-x-8"
+          :aria-label="t('home.v2.howTitle')"
+        >
+          <template
+            v-for="(st, k) in steps"
+            :key="st.key"
+          >
+            <li
+              v-if="k"
+              class="max-sm:hidden"
+              aria-hidden="true"
+            >
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="size-5 text-(--x)"
+              />
+            </li>
+            <li class="reveal flex items-center gap-3">
+              <span class="step-ring relative flex size-12 items-center justify-center rounded-full bg-(--navy) text-white">
+                <UIcon
+                  :name="st.icon"
+                  class="size-5"
+                  :class="`anim-${st.key}`"
+                />
+              </span>
+              <span class="text-lg font-bold text-(--ink)">{{ t(`home.v2.${st.key}`) }}</span>
+            </li>
+          </template>
         </ol>
       </div>
     </section>
 
-    <!-- HOW IT WORKS: three steps -->
-    <section>
-      <div class="mx-auto max-w-(--ui-container) px-4 py-16 sm:px-6 lg:px-8">
-        <h2 class="reveal text-center text-2xl font-bold tracking-tight text-(--ink)">
-          {{ t('home.v2.howTitle') }}
-        </h2>
-        <div class="relative mt-10">
-          <div
-            class="steps-line max-sm:hidden"
-            aria-hidden="true"
-          >
-            <span class="steps-fill" />
-          </div>
-          <ol class="relative grid gap-8 sm:grid-cols-3">
-            <li
-              v-for="(st, k) in steps"
-              :key="st.key"
-              class="reveal flex flex-col items-center text-center"
-            >
-              <span class="step-ring relative z-10 flex size-16 items-center justify-center rounded-full bg-(--navy) text-white">
-                <UIcon
-                  :name="st.icon"
-                  class="size-7"
-                  :class="`anim-${st.key}`"
-                />
-                <span class="absolute -end-1 -top-2 flex size-6 items-center justify-center rounded-full bg-(--signal) text-xs font-bold text-white">{{ k + 1 }}</span>
-              </span>
-              <h3 class="mt-4 text-lg font-bold text-(--ink)">
-                {{ t(`home.v2.${st.key}`) }}
-              </h3>
-              <p class="mt-1 max-w-[16rem] text-(--ink2)">
-                {{ t(`home.v2.${st.key}Text`) }}
-              </p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- GET CERTIFIED: exams, drills, capstone, and the certificate -->
+    <!-- GET CERTIFIED: the certificate, three numbers, two buttons -->
     <section class="mx-auto grid max-w-(--ui-container) items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div class="reveal lg:order-2">
+        <CourseCertificate
+          sample
+          animate
+          wide
+        />
+      </div>
       <div class="reveal">
         <p class="eyebrow">
           {{ t('home.v2.certEyebrow') }}
@@ -356,7 +319,7 @@ const heroFacts = computed(() => [
         <h2 class="bp-h2 mt-3">
           {{ t('home.v2.certTitle') }}
         </h2>
-        <ul class="mt-8 grid gap-3 sm:grid-cols-3">
+        <ul class="mt-8 grid grid-cols-3 gap-3">
           <li
             v-for="c in certFacts"
             :key="c.key"
@@ -383,59 +346,13 @@ const heroFacts = computed(() => [
             {{ t('home.v2.certCta') }}
           </UButton>
           <UButton
-            :to="localePath('/capstone')"
+            :to="localePath('/interview-questions')"
             size="lg"
             color="neutral"
             variant="outline"
-            icon="i-lucide-award"
-          >
-            {{ t('home.v2.capstone') }}
-          </UButton>
-        </div>
-      </div>
-      <div class="reveal">
-        <CourseCertificate
-          sample
-          animate
-          wide
-        />
-      </div>
-    </section>
-
-    <!-- INTERVIEW PREP: real questions, by company -->
-    <section class="bg-(--navy) text-white">
-      <div class="mx-auto flex max-w-(--ui-container) flex-col items-start gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
-        <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-white/10 text-blueprint-200">
-          <UIcon
-            name="i-lucide-messages-square"
-            class="size-7"
-          />
-        </span>
-        <div class="min-w-0 flex-1">
-          <h2 class="text-2xl font-bold tracking-tight">
-            {{ t('home.v2.ivTitle') }}
-          </h2>
-          <p class="mt-1 text-white/75">
-            {{ t('home.v2.ivLead') }}
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <UButton
-            :to="localePath('/interview-questions')"
-            size="lg"
-            trailing-icon="i-lucide-arrow-right"
+            icon="i-lucide-messages-square"
           >
             {{ t('home.v2.ivCta') }}
-          </UButton>
-          <UButton
-            :to="localePath('/interview-questions/new')"
-            size="lg"
-            color="neutral"
-            variant="ghost"
-            icon="i-lucide-gift"
-            class="text-white ring-1 ring-inset ring-white/30 hover:bg-white/10 hover:text-white"
-          >
-            {{ t('interview.reward.short') }}
           </UButton>
         </div>
       </div>
@@ -526,9 +443,6 @@ const heroFacts = computed(() => [
         <h2 class="max-w-2xl text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
           {{ t('home.v2.closeTitle') }}
         </h2>
-        <p class="mt-3 text-white/70">
-          {{ t('home.v2.closeLead') }}
-        </p>
         <UButton
           :to="localePath('/course')"
           size="xl"
@@ -555,16 +469,13 @@ const heroFacts = computed(() => [
 .hero-in > *:nth-child(5) { animation-delay: .32s }
 .live-dot { animation: pulse 2s ease-in-out infinite }
 .tile { transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, border-color .25s }
-.tile:hover { transform: translateY(-4px); border-color: var(--signal); box-shadow: 0 12px 28px -16px rgb(3 45 96 / .45) }
+.tile:hover { transform: translateY(-2px); border-color: var(--signal); box-shadow: 0 12px 28px -16px rgb(3 45 96 / .45) }
 .tile-icon { transition: transform .3s cubic-bezier(.2, .8, .2, 1), background-color .3s, color .3s }
 .tile:hover .tile-icon { transform: rotate(-6deg) scale(1.08); background: var(--signal); color: #fff }
-.step-ring::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 2px dashed var(--line); animation: spin 18s linear infinite }
-.steps-line { position: absolute; top: 32px; left: 16.66%; right: 16.66%; height: 3px; background: var(--line); border-radius: 3px; list-style: none }
-.steps-fill { display: block; height: 100%; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--signal), #1b96ff); transform-origin: left; animation: fill 1.6s cubic-bezier(.2, .8, .2, 1) both; animation-timeline: view(); animation-range: entry 20% cover 50% }
+.step-ring::after { content: ''; position: absolute; inset: -5px; border-radius: 9999px; border: 2px dashed var(--line); animation: spin 18s linear infinite }
 .anim-watch { animation: watch 2.4s ease-in-out infinite }
 .anim-build { transform-origin: 70% 70%; animation: build 2.4s ease-in-out infinite .4s }
 .anim-check { animation: check 2.4s ease-in-out infinite .8s }
-@keyframes fill { from { transform: scaleX(0) } }
 @keyframes watch { 0%, 100% { transform: scale(1) } 15% { transform: scale(1.18) } 30% { transform: scale(1) } }
 @keyframes build { 0%, 40%, 100% { transform: rotate(0) } 10% { transform: rotate(-24deg) } 20% { transform: rotate(8deg) } }
 @keyframes check { 0%, 50%, 100% { transform: translateY(0) } 60% { transform: translateY(-5px) } 70% { transform: translateY(0) } }
@@ -572,7 +483,7 @@ const heroFacts = computed(() => [
 @keyframes pulse { 50% { opacity: .35 } }
 @keyframes spin { to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-in > *, .live-dot, .step-ring::after, .steps-fill, .anim-watch, .anim-build, .anim-check { animation: none }
+  .hero-in > *, .live-dot, .step-ring::after, .anim-watch, .anim-build, .anim-check { animation: none }
   .tile, .tile-icon { transition: none }
 }
 </style>

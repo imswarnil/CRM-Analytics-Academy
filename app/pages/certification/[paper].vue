@@ -210,6 +210,22 @@ const reviewList = computed(() => questions.value
   .filter(({ i }) => reviewFilter.value === 'all' || (reviewFilter.value === 'wrong' ? !correct(i) : flags.value[i])))
 
 const letter = (i: number) => String.fromCharCode(65 + i)
+
+// The intro's right column: what the paper covers, domain by domain. Counted
+// from the drawn paper once the bank has loaded, from the exam weights before.
+const coverage = computed(() => {
+  const keys = paper!.domain ? [paper!.domain] : (Object.keys(DOMAINS) as ExamDomain[])
+  const drawn: Record<string, number> = {}
+  for (const q of questions.value) drawn[q.domain] = (drawn[q.domain] ?? 0) + 1
+  const rows = keys.map(k => ({
+    key: k,
+    label: DOMAINS[k].label,
+    n: questions.value.length ? (drawn[k] ?? 0) : Math.round((DOMAINS[k].weight / 100) * paper!.questions) || paper!.questions
+  }))
+  const max = Math.max(1, ...rows.map(r => r.n))
+  return rows.map(r => ({ ...r, w: r.n / max }))
+})
+const otherPapers = computed(() => PAPERS.filter(p => p.id !== paper!.id && p.kind === paper!.kind).slice(0, 4))
 const facts = computed(() => [
   { icon: 'i-lucide-list-checks', value: paper!.questions, label: t('cert.facts.questions') },
   { icon: 'i-lucide-timer', value: paper!.minutes, label: t('cert.facts.minutes') },
@@ -283,90 +299,143 @@ const shareText = computed(() => t('cert.shareResult', { pct: pct.value, paper: 
     <!-- INTRO ---------------------------------------------------------- -->
     <section
       v-if="phase === 'intro'"
-      class="mx-auto flex min-h-[calc(100dvh-var(--ui-header-height))] max-w-2xl flex-col justify-center px-4 py-8"
+      class="mx-auto grid min-h-[calc(100dvh-var(--ui-header-height))] max-w-6xl content-center items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:px-8"
     >
-      <NuxtLink
-        :to="localePath('/certification')"
-        class="inline-flex items-center gap-1 text-sm font-medium text-(--ink2) hover:text-(--ink)"
-      >
-        <UIcon
-          name="i-lucide-chevron-left"
-          class="size-4"
-        />{{ t('cert.eyebrow') }}
-      </NuxtLink>
-      <h1 class="mt-3 text-3xl font-bold tracking-tight text-(--ink) sm:text-4xl">
-        {{ paper!.title }}
-      </h1>
-      <p class="mt-2 text-(--ink2)">
-        {{ EXAM.name }}
-      </p>
-
-      <dl class="mt-6 grid grid-cols-3 overflow-hidden rounded-[8px] border border-(--line) bg-(--card)">
-        <div
-          v-for="f in facts"
-          :key="f.label"
-          class="flex flex-col items-center gap-1 border-e border-(--line) px-4 py-4 last:border-e-0"
+      <div class="min-w-0">
+        <NuxtLink
+          :to="localePath('/certification')"
+          class="inline-flex items-center gap-1 text-sm font-medium text-(--ink2) hover:text-(--ink)"
         >
           <UIcon
-            :name="f.icon"
-            class="size-5 text-(--signal)"
-          />
-          <dd class="text-3xl font-semibold tabular-nums tracking-tight text-(--ink)">
-            {{ f.value }}
-          </dd>
-          <dt class="text-xs font-medium text-(--ink2)">
-            {{ f.label }}
-          </dt>
+            name="i-lucide-chevron-left"
+            class="size-4"
+          />{{ t('cert.eyebrow') }}
+        </NuxtLink>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-(--ink) sm:text-4xl">
+          {{ paper!.title }}
+        </h1>
+        <p class="mt-2 text-(--ink2)">
+          {{ EXAM.name }}
+        </p>
+
+        <dl class="mt-6 grid grid-cols-3 overflow-hidden rounded-[8px] border border-(--line) bg-(--card)">
+          <div
+            v-for="f in facts"
+            :key="f.label"
+            class="flex flex-col items-center gap-1 border-e border-(--line) px-4 py-4 last:border-e-0"
+          >
+            <UIcon
+              :name="f.icon"
+              class="size-5 text-(--signal)"
+            />
+            <dd class="text-3xl font-semibold tabular-nums tracking-tight text-(--ink)">
+              {{ f.value }}
+            </dd>
+            <dt class="text-xs font-medium text-(--ink2)">
+              {{ f.label }}
+            </dt>
+          </div>
+        </dl>
+
+        <ul class="mt-6 space-y-2">
+          <li
+            v-for="i in 4"
+            :key="i"
+            class="flex gap-3 text-[15px] leading-relaxed text-(--ink2)"
+          >
+            <UIcon
+              name="i-lucide-check"
+              class="mt-1 size-4 flex-none text-(--signal)"
+            />{{ t(`cert.rules.${i}`) }}
+          </li>
+        </ul>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <UButton
+            size="xl"
+            class="px-7"
+            icon="i-lucide-play"
+            :loading="!questions.length"
+            @click="start()"
+          >
+            {{ t('cert.begin') }}
+          </UButton>
+          <UButton
+            v-if="resumable"
+            size="xl"
+            color="neutral"
+            variant="outline"
+
+            icon="i-lucide-history"
+            @click="start(true)"
+          >
+            {{ t('cert.resume') }}
+          </UButton>
         </div>
-      </dl>
-
-      <ul class="mt-6 space-y-2">
-        <li
-          v-for="i in 4"
-          :key="i"
-          class="flex gap-3 text-[15px] leading-relaxed text-(--ink2)"
-        >
+        <p class="mt-5 flex items-center gap-2 text-sm text-(--ink2)">
           <UIcon
-            name="i-lucide-check"
-            class="mt-1 size-4 flex-none text-(--signal)"
-          />{{ t(`cert.rules.${i}`) }}
-        </li>
-      </ul>
-
-      <div class="mt-7 flex flex-wrap items-center gap-3">
-        <UButton
-          size="xl"
-          class="px-7"
-          icon="i-lucide-play"
-          :loading="!questions.length"
-          @click="start()"
+            name="i-lucide-keyboard"
+            class="size-4"
+          />{{ t('cert.keys') }}
+        </p>
+        <p
+          v-if="!isSignedIn"
+          class="mt-2 text-sm text-(--ink2)"
         >
-          {{ t('cert.begin') }}
-        </UButton>
-        <UButton
-          v-if="resumable"
-          size="xl"
-          color="neutral"
-          variant="outline"
-
-          icon="i-lucide-history"
-          @click="start(true)"
-        >
-          {{ t('cert.resume') }}
-        </UButton>
+          {{ t('cert.signInToSave') }}
+        </p>
       </div>
-      <p class="mt-5 flex items-center gap-2 text-sm text-(--ink2)">
-        <UIcon
-          name="i-lucide-keyboard"
-          class="size-4"
-        />{{ t('cert.keys') }}
-      </p>
-      <p
-        v-if="!isSignedIn"
-        class="mt-2 text-sm text-(--ink2)"
-      >
-        {{ t('cert.signInToSave') }}
-      </p>
+
+      <!-- What the paper covers, and the other papers like it -->
+      <aside class="min-w-0 rounded-[8px] border border-(--line) bg-(--card)">
+        <div class="border-b border-(--line) bg-(--navy) px-6 py-5 text-white">
+          <p class="text-[11px] font-bold uppercase tracking-[.09em] text-blueprint-200">
+            {{ paper!.kind === 'full' ? EXAM.name : t('cert.eyebrow') }}
+          </p>
+          <p class="mt-1 text-lg font-bold">
+            {{ t('cert.coverage') }}
+          </p>
+        </div>
+        <ul class="space-y-4 px-6 py-5">
+          <li
+            v-for="r in coverage"
+            :key="r.key"
+          >
+            <div class="flex items-baseline justify-between gap-3 text-sm">
+              <span class="min-w-0 truncate font-medium text-(--ink)">{{ r.label }}</span>
+              <span class="shrink-0 tabular-nums text-(--ink2)">{{ t('cert.coverageQ', { n: r.n }) }}</span>
+            </div>
+            <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-(--line)">
+              <div
+                class="cov-bar h-full rounded-full bg-(--signal)"
+                :style="{ width: `${r.w * 100}%` }"
+              />
+            </div>
+          </li>
+        </ul>
+        <div
+          v-if="otherPapers.length"
+          class="border-t border-(--line) px-6 py-4"
+        >
+          <p class="eyebrow">
+            {{ t('cert.otherPapers') }}
+          </p>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            <li
+              v-for="o in otherPapers"
+              :key="o.id"
+            >
+              <UButton
+                :to="localePath(`/certification/${o.id}`)"
+                size="sm"
+                color="neutral"
+                variant="outline"
+                :label="o.title"
+              />
+            </li>
+          </ul>
+        </div>
+      </aside>
     </section>
 
     <!-- RUNNING -------------------------------------------------------- -->
@@ -596,62 +665,88 @@ const shareText = computed(() => t('cert.shareResult', { pct: pct.value, paper: 
     <!-- RESULTS -------------------------------------------------------- -->
     <div
       v-else-if="phase === 'done'"
-      class="mx-auto max-w-3xl space-y-8 px-4 py-14 sm:px-6"
+      class="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 lg:px-8"
     >
-      <section class="rounded-[8px] border border-(--line) bg-(--card) p-8 text-center sm:p-12">
-        <div class="relative mx-auto size-40">
-          <svg
-            viewBox="0 0 120 120"
-            class="size-full -rotate-90"
-            aria-hidden="true"
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <section class="flex flex-col items-center justify-center rounded-[8px] border border-(--line) bg-(--card) p-8 text-center sm:p-10">
+          <div class="relative mx-auto size-40">
+            <svg
+              viewBox="0 0 120 120"
+              class="size-full -rotate-90"
+              aria-hidden="true"
+            >
+              <circle
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                stroke="var(--line)"
+                stroke-width="10"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                :stroke="passed ? 'var(--signal)' : 'var(--ui-warning)'"
+                stroke-width="10"
+                stroke-linecap="round"
+                :stroke-dasharray="`${(pct / 100) * 326.7} 326.7`"
+              />
+            </svg>
+            <span class="absolute inset-0 flex items-center justify-center text-4xl font-semibold tabular-nums tracking-tight text-(--ink)">{{ pct }}%</span>
+          </div>
+          <p
+            class="mt-6 text-2xl font-semibold tracking-tight"
+            :class="passed ? 'text-(--signal)' : 'text-(--ink)'"
           >
-            <circle
-              cx="60"
-              cy="60"
-              r="52"
-              fill="none"
-              stroke="var(--line)"
-              stroke-width="10"
-            />
-            <circle
-              cx="60"
-              cy="60"
-              r="52"
-              fill="none"
-              :stroke="passed ? 'var(--signal)' : 'var(--ui-warning)'"
-              stroke-width="10"
-              stroke-linecap="round"
-              :stroke-dasharray="`${(pct / 100) * 326.7} 326.7`"
-            />
-          </svg>
-          <span class="absolute inset-0 flex items-center justify-center text-4xl font-semibold tabular-nums tracking-tight text-(--ink)">{{ pct }}%</span>
-        </div>
-        <p
-          class="mt-6 text-2xl font-semibold tracking-tight"
-          :class="passed ? 'text-(--signal)' : 'text-(--ink)'"
-        >
-          {{ passed ? t('cert.passed') : t('cert.failed', { p: EXAM.passPct }) }}
-        </p>
-        <p class="mt-1 text-(--ink2)">
-          {{ t('cert.scoreLine', { score, total: questions.length }) }} · {{ t('cert.timeUsed', { t: used }) }}<span v-if="saved"> · {{ t('cert.saved') }}</span>
-        </p>
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <UButton
-            icon="i-lucide-rotate-ccw"
-            size="lg"
+            {{ passed ? t('cert.passed') : t('cert.failed', { p: EXAM.passPct }) }}
+          </p>
+          <p class="mt-1 text-(--ink2)">
+            {{ t('cert.scoreLine', { score, total: questions.length }) }} · {{ t('cert.timeUsed', { t: used }) }}<span v-if="saved"> · {{ t('cert.saved') }}</span>
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <UButton
+              icon="i-lucide-rotate-ccw"
+              size="lg"
 
-            @click="retake"
-          >
-            {{ t('cert.retake') }}
-          </UButton>
-          <ShareBar
-            :title="paper!.title"
-            :text="shareText"
-            path="/certification"
-            compact
-          />
-        </div>
-      </section>
+              @click="retake"
+            >
+              {{ t('cert.retake') }}
+            </UButton>
+            <ShareBar
+              :title="paper!.title"
+              :text="shareText"
+              path="/certification"
+              compact
+            />
+          </div>
+        </section>
+
+        <section class="rounded-[8px] border border-(--line) bg-(--card) p-6 sm:p-8">
+          <h2 class="text-lg font-semibold text-(--ink)">
+            {{ t('cert.byDomain') }}
+          </h2>
+          <ul class="mt-5 space-y-4">
+            <li
+              v-for="(d, key) in byDomain"
+              :key="key"
+            >
+              <div class="flex justify-between text-sm">
+                <span class="font-medium text-(--ink)">{{ DOMAINS[key as ExamDomain].label }}</span>
+                <span class="tabular-nums text-(--ink2)">{{ d.score }}/{{ d.total }} · {{ Math.round((d.score / d.total) * 100) }}%</span>
+              </div>
+              <div class="mt-2 h-2 overflow-hidden rounded-full bg-(--line)">
+                <div
+                  class="h-full rounded-full"
+                  :class="d.score / d.total >= EXAM.passPct / 100 ? 'bg-(--signal)' : 'bg-warning'"
+                  :style="{ width: `${(d.score / d.total) * 100}%` }"
+                />
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <!-- Passed: the certificate, ready to save -->
       <section
@@ -673,30 +768,6 @@ const shareText = computed(() => t('cert.shareResult', { pct: pct.value, paper: 
             {{ t('cert.paper.download') }}
           </UButton>
         </div>
-      </section>
-
-      <section class="rounded-[8px] border border-(--line) bg-(--card) p-6 sm:p-8">
-        <h2 class="text-lg font-semibold text-(--ink)">
-          {{ t('cert.byDomain') }}
-        </h2>
-        <ul class="mt-5 space-y-4">
-          <li
-            v-for="(d, key) in byDomain"
-            :key="key"
-          >
-            <div class="flex justify-between text-sm">
-              <span class="font-medium text-(--ink)">{{ DOMAINS[key as ExamDomain].label }}</span>
-              <span class="tabular-nums text-(--ink2)">{{ d.score }}/{{ d.total }} · {{ Math.round((d.score / d.total) * 100) }}%</span>
-            </div>
-            <div class="mt-2 h-2 overflow-hidden rounded-full bg-(--line)">
-              <div
-                class="h-full rounded-full"
-                :class="d.score / d.total >= EXAM.passPct / 100 ? 'bg-(--signal)' : 'bg-warning'"
-                :style="{ width: `${(d.score / d.total) * 100}%` }"
-              />
-            </div>
-          </li>
-        </ul>
       </section>
 
       <PromoSlot unit="horizontal" />
@@ -769,3 +840,9 @@ const shareText = computed(() => t('cert.shareResult', { pct: pct.value, paper: 
     </div>
   </div>
 </template>
+
+<style scoped>
+.cov-bar { transform-origin: left; animation: grow .8s cubic-bezier(.2, .8, .2, 1) both }
+@keyframes grow { from { transform: scaleX(0) } }
+@media (prefers-reduced-motion: reduce) { .cov-bar { animation: none } }
+</style>

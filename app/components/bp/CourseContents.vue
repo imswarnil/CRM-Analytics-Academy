@@ -4,8 +4,10 @@ import { ROADMAP } from '~/data/roadmap'
 
 /**
  * The player's course contents: every section with its number, lesson count,
- * minutes and a mini donut, and under the open section every lesson with a
- * 3px active bar and a length bar proportional to its minutes.
+ * minutes and a mini donut, and under the open section every lesson — one
+ * line each, the full title on hover, a lock on Pro lessons the reader cannot
+ * open. Under the current lesson, its headings, with the one being read
+ * highlighted as the page scrolls (useLessonToc).
  *
  * Collapsed, it becomes a 60px rail of section donuts and a vertical
  * "CONTENTS · N%" label — enough to see where you are without the list.
@@ -64,7 +66,6 @@ function toggleSection(path: string) {
   open.value = next
 }
 
-const maxMin = computed(() => Math.max(1, ...sections.value.flatMap(s => s.lessons.map(l => l.minutes))))
 const doneAll = computed(() => sections.value.reduce((n, s) => n + s.done, 0))
 const pct = computed(() => (total.value ? Math.round((doneAll.value / total.value) * 100) : 0))
 
@@ -92,6 +93,24 @@ function revealCurrent(center: boolean) {
   else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight
 }
 watch(() => route.path, () => nextTick(() => revealCurrent(false)))
+
+const { links: headings, active: activeHeading } = useLessonToc()
+// Follow the heading being read inside the sidebar's own scroll box.
+watch(activeHeading, () => nextTick(() => {
+  const el = list.value?.querySelector<HTMLElement>('[data-toc-active]')
+  if (!el) return
+  let box: HTMLElement | null = el.parentElement
+  while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement
+  if (!box) return
+  const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
+  if (top < box.scrollTop + 48 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 48) {
+    box.scrollTo({ top: top - box.clientHeight / 3, behavior: 'smooth' })
+  }
+}))
+function goToHeading(id: string) {
+  emit('navigate')
+  activeHeading.value = id
+}
 onMounted(() => revealCurrent(true))
 </script>
 
@@ -212,6 +231,7 @@ onMounted(() => revealCurrent(true))
             <NuxtLink
               :to="localePath(l.path)"
               :aria-current="isHere(l.path) ? 'page' : undefined"
+              :title="l.title"
               class="relative flex items-center gap-2.5 py-2.5 pe-4 ps-10 text-sm hover:bg-(--ice)/60"
               :class="isHere(l.path) ? 'bg-(--card) font-bold text-(--signal)' : 'text-(--ink)'"
               @click="emit('navigate')"
@@ -226,26 +246,35 @@ onMounted(() => revealCurrent(true))
                 :class="isDone(l.path) ? 'text-(--signal)' : 'text-(--ink2)'"
               />
               <span class="min-w-0 flex-1 truncate">{{ l.title }}</span>
-              <!-- Free or Pro, on every lesson: Pro is locked unless the reader has it. -->
-              <span
-                v-if="!l.soon"
-                class="flex flex-none items-center gap-0.5 rounded-full px-1.5 text-[10px] font-bold uppercase tracking-[.06em]"
-                :class="l.pro ? 'bg-(--navy) text-white' : 'bg-success/10 text-success'"
-                :title="l.pro ? t('pro.eyebrow') : t('pro.freeLesson')"
-              ><UIcon
-                v-if="l.pro && !hasPro"
+              <UIcon
+                v-if="l.pro && !l.soon && !hasPro"
                 name="i-lucide-lock-keyhole"
-                class="size-2.5"
-              />{{ l.pro ? t('pro.tag') : t('pro.freeTag') }}</span>
-              <span class="flex w-8 justify-end">
-                <span
-                  class="h-1.5"
-                  :class="l.type === 'video' ? 'bg-(--signal)' : 'bg-(--frost)'"
-                  :style="{ width: `${Math.max(12, (l.minutes / maxMin) * 100)}%` }"
-                />
-              </span>
-              <span class="w-8 text-end text-xs tabular-nums text-(--ink2)">{{ l.minutes }}m</span>
+                class="size-3.5 flex-none text-(--ink2)"
+                :aria-label="t('pro.tag')"
+              />
             </NuxtLink>
+            <!-- The open lesson's headings, the one being read marked. -->
+            <ol
+              v-if="isHere(l.path) && headings.length"
+              class="relative mb-1 ms-[2.85rem] me-4 border-s border-(--line)"
+            >
+              <li
+                v-for="h in headings"
+                :key="h.id"
+              >
+                <a
+                  :href="`#${h.id}`"
+                  :title="h.text"
+                  :data-toc-active="activeHeading === h.id ? '' : undefined"
+                  class="-ms-px block truncate border-s-2 py-1 text-[13px] transition-colors"
+                  :class="[
+                    h.depth > 2 ? 'ps-6' : 'ps-3',
+                    activeHeading === h.id ? 'border-(--signal) font-semibold text-(--signal)' : 'border-transparent text-(--ink2) hover:text-(--ink)'
+                  ]"
+                  @click="goToHeading(h.id)"
+                >{{ h.text }}</a>
+              </li>
+            </ol>
           </li>
         </ol>
       </li>
@@ -296,5 +325,14 @@ onMounted(() => revealCurrent(true))
         </ol>
       </li>
     </ol>
+    <div
+      v-if="collapsible"
+      class="flex justify-center px-2 py-4"
+    >
+      <PromoSlot
+        :key="`contents-${route.path}`"
+        unit="square300x250"
+      />
+    </div>
   </div>
 </template>

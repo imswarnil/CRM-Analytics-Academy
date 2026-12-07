@@ -159,6 +159,9 @@
 html {
   font-size: 16.5px;
   scroll-behavior: smooth;
+  /* An anchor jump (the lesson headings in the course contents) lands below
+     the sticky header, not under it. */
+  scroll-padding-top: calc(var(--ui-header-height, 64px) + 1.25rem);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

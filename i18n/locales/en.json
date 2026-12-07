@@ -1300,7 +1300,10 @@
     },
     "setsTitle": "Full exam sets",
     "drillsTitle": "Domain drills",
-    "sealed": "Sealed"
+    "sealed": "Sealed",
+    "coverage": "What this paper covers",
+    "coverageQ": "{n} questions",
+    "otherPapers": "Other papers"
   },
   "companies": {
     "eyebrow": "Companies",

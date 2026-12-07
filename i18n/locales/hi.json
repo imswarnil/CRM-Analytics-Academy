@@ -1300,7 +1300,10 @@
     },
     "setsTitle": "परीक्षा सेट",
     "drillsTitle": "डोमेन ड्रिल",
-    "sealed": "सील"
+    "sealed": "सील",
+    "coverage": "इस पेपर में क्या शामिल है",
+    "coverageQ": "{n} प्रश्न",
+    "otherPapers": "अन्य कागज़"
   },
   "companies": {
     "eyebrow": "कंपनी",

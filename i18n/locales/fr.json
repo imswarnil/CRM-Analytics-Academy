@@ -1300,7 +1300,10 @@
     },
     "setsTitle": "Ensembles d'examens complets",
     "drillsTitle": "Exercices de domaine",
-    "sealed": "Scellé"
+    "sealed": "Scellé",
+    "coverage": "Ce que ce document couvre",
+    "coverageQ": "{n} questions",
+    "otherPapers": "Autres documents"
   },
   "companies": {
     "eyebrow": "Entreprises",

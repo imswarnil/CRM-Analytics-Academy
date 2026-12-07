@@ -2540,7 +2540,10 @@
     "capstone.approved": "4f3e290ce67d752b",
     "capstone.credential": "b1c42b3ce118093b",
     "capstone.print": "6183be0883d2a89c",
-    "capstone.sent": "f3ffaaf5f106fb51"
+    "capstone.sent": "f3ffaaf5f106fb51",
+    "cert.coverage": "af4ece22d971d074",
+    "cert.coverageQ": "7f9db9a9639220d4",
+    "cert.otherPapers": "d2dcfbc7ded47825"
   },
   "ui:de": {
     "language": "ba118bf7fc9c1aed",
@@ -5083,7 +5086,10 @@
     "capstone.approved": "4f3e290ce67d752b",
     "capstone.credential": "b1c42b3ce118093b",
     "capstone.print": "6183be0883d2a89c",
-    "capstone.sent": "f3ffaaf5f106fb51"
+    "capstone.sent": "f3ffaaf5f106fb51",
+    "cert.coverage": "af4ece22d971d074",
+    "cert.coverageQ": "7f9db9a9639220d4",
+    "cert.otherPapers": "d2dcfbc7ded47825"
   },
   "ui:pt": {
     "language": "ba118bf7fc9c1aed",
@@ -7626,7 +7632,10 @@
     "capstone.approved": "4f3e290ce67d752b",
     "capstone.credential": "b1c42b3ce118093b",
     "capstone.print": "6183be0883d2a89c",
-    "capstone.sent": "f3ffaaf5f106fb51"
+    "capstone.sent": "f3ffaaf5f106fb51",
+    "cert.coverage": "af4ece22d971d074",
+    "cert.coverageQ": "7f9db9a9639220d4",
+    "cert.otherPapers": "d2dcfbc7ded47825"
   },
   "ui:ja": {
     "language": "ba118bf7fc9c1aed",
@@ -10169,7 +10178,10 @@
     "capstone.approved": "4f3e290ce67d752b",
     "capstone.credential": "b1c42b3ce118093b",
     "capstone.print": "6183be0883d2a89c",
-    "capstone.sent": "f3ffaaf5f106fb51"
+    "capstone.sent": "f3ffaaf5f106fb51",
+    "cert.coverage": "af4ece22d971d074",
+    "cert.coverageQ": "7f9db9a9639220d4",
+    "cert.otherPapers": "d2dcfbc7ded47825"
   },
   "es:exam/admin.md": "e130d9fe2ce190a3",
   "es:exam/dashboard-design.md": "55ee1d6b7d8a06a3",
@@ -12408,7 +12420,10 @@
     "capstone.approved": "4f3e290ce67d752b",
     "capstone.credential": "b1c42b3ce118093b",
     "capstone.print": "6183be0883d2a89c",
-    "capstone.sent": "f3ffaaf5f106fb51"
+    "capstone.sent": "f3ffaaf5f106fb51",
+    "cert.coverage": "af4ece22d971d074",
+    "cert.coverageQ": "7f9db9a9639220d4",
+    "cert.otherPapers": "d2dcfbc7ded47825"
   },
   "ui:hi": {
     "language": "ba118bf7fc9c1aed",
@@ -14007,7 +14022,10 @@
     "capstone.approved": "4f3e290ce67d752b",
     "capstone.credential": "b1c42b3ce118093b",
     "capstone.print": "6183be0883d2a89c",
-    "capstone.sent": "f3ffaaf5f106fb51"
+    "capstone.sent": "f3ffaaf5f106fb51",
+    "cert.coverage": "af4ece22d971d074",
+    "cert.coverageQ": "7f9db9a9639220d4",
+    "cert.otherPapers": "d2dcfbc7ded47825"
   },
   "fr:course/01.foundations/.navigation.yml": "8bee96ad3568a06d",
   "fr:course/01.foundations/01.index.md": "f80a078ef40919b4",

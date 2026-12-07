@@ -1300,7 +1300,10 @@
     },
     "setsTitle": "完全な試験セット",
     "drillsTitle": "ドメインドリル",
-    "sealed": "シーリング"
+    "sealed": "シーリング",
+    "coverage": "この紙カバーについて",
+    "coverageQ": "{n} お問い合わせ",
+    "otherPapers": "その他の論文"
   },
   "companies": {
     "eyebrow": "会社案内",

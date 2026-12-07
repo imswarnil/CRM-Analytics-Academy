@@ -14,7 +14,6 @@ const route = useRoute()
 if (import.meta.server && !import.meta.prerender && !import.meta.dev) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
-const { toc } = useAppConfig()
 const localePath = useLocalePath()
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
@@ -194,21 +193,6 @@ const breadcrumbItems = computed(() => {
   return [{ label: tCrumb('nav.home'), icon: 'i-lucide-house', to: localePath('/') }, ...items]
 })
 
-// Edit-this-page + community links shown under the TOC ad.
-const tocBottomLinks = computed(() => {
-  const links = []
-  if (toc?.bottom?.edit) {
-    links.push({
-      icon: 'i-lucide-external-link',
-      label: 'Edit this page',
-      to: `${toc.bottom.edit}/${page.value?.stem}.${page.value?.extension}`,
-      target: '_blank'
-    })
-  }
-
-  return [...links, ...(toc?.bottom?.links || [])].filter(Boolean)
-})
-
 const lessonMeta = useLessonMeta().of(route.path)
 // Free lessons say so; Pro lessons use Google's paywalled-content markup,
 // pointing at the locked card that stands in for the members-only part.
@@ -360,7 +344,6 @@ const { of: metaOf } = useLessonMeta()
 const meta = computed(() => metaOf(route.path))
 const done = computed(() => isDone(route.path))
 const mobileContents = useState('bp-contents-mobile', () => false)
-const tocOpen = useCookie<boolean>('bp-toc-open', { default: () => true, sameSite: 'lax' })
 
 const saved = computed(() => isSaved(route.path))
 async function toggleSaved() {
@@ -404,6 +387,29 @@ const lesson = computed(() => unlocked.value
 
 const lessonVideo = computed(() => (unlocked.value ? proLesson.value?.video : null) ?? page.value?.video ?? englishVideo.value)
 const hasMedia = computed(() => Boolean(lessonVideo.value?.id))
+
+// The lesson's headings, shown under the current lesson in the course
+// contents with the one being read highlighted (useLessonToc). Prerendered
+// from the content TOC; on the client re-read from the page itself, since a
+// Pro or draft body arrives later as MDC and has headings the stub does not.
+const prose = ref<HTMLElement | null>(null)
+const { links: tocLinks, track } = useLessonToc(true)
+tocLinks.value = flattenToc(page.value?.body?.toc?.links)
+function readHeadings() {
+  const found = [...(prose.value?.querySelectorAll<HTMLElement>('h2[id], h3[id]') ?? [])]
+    .map(h => ({ id: h.id, text: h.textContent?.trim() ?? '', depth: h.tagName === 'H3' ? 3 : 2 }))
+  if (found.length) tocLinks.value = found
+}
+onMounted(() => {
+  readHeadings()
+  track()
+})
+watch(unlocked, (open) => {
+  if (open) setTimeout(readHeadings, 300)
+})
+onBeforeUnmount(() => {
+  tocLinks.value = []
+})
 </script>
 
 <template>
@@ -415,8 +421,7 @@ const hasMedia = computed(() => Boolean(lessonVideo.value?.id))
     <header class="border-b border-(--line) bg-(--card)">
       <!-- Same column as the lesson body below, so the title lines up with the
            text whether the course contents are open or collapsed. -->
-      <div class="relative mx-auto max-w-[76rem] overflow-hidden px-4 pb-10 pt-6 sm:px-8">
-        <BpFloatCharts />
+      <div class="relative mx-auto max-w-[68rem] px-4 pb-8 pt-6 sm:px-8">
         <div class="relative flex items-center justify-between gap-3">
           <nav
             aria-label="Breadcrumb"
@@ -447,7 +452,7 @@ const hasMedia = computed(() => Boolean(lessonVideo.value?.id))
           />
         </div>
 
-        <div class="relative mt-6 grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div class="relative mt-6">
           <div class="min-w-0">
             <p class="eyebrow">
               <template v-if="page.comingSoon">
@@ -531,13 +536,6 @@ const hasMedia = computed(() => Boolean(lessonVideo.value?.id))
               <PageHeaderLinks />
             </div>
           </div>
-          <CourseLessonArt
-            :image="page.image"
-            :icon="current?.moduleIcon"
-            :section="current?.moduleTitle || headline"
-            :minutes="meta.minutes"
-            :video="Boolean(lessonVideo?.id)"
-          />
         </div>
       </div>
     </header>
@@ -639,130 +637,30 @@ const hasMedia = computed(() => Boolean(lessonVideo.value?.id))
         :director="admin"
       />
 
-      <details
-        v-if="page?.body?.toc?.links?.length"
-        class="group mb-8 border border-(--line) bg-(--card) xl:hidden rounded-2xl"
-      >
-        <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-medium text-[11px]">
-          {{ toc?.title || 'On this page' }}
-          <UIcon
-            name="i-lucide-chevron-down"
-            class="size-4 transition-transform group-open:rotate-180"
-          />
-        </summary>
-        <ul class="border-t border-dashed border-(--line) px-4 py-3 text-sm">
-          <li
-            v-for="l in page.body.toc.links"
-            :key="l.id"
-            class="py-1"
-          >
-            <a
-              :href="`#${l.id}`"
-              class="hover:text-(--signal)"
-            >{{ l.text }}</a>
-          </li>
-        </ul>
-      </details>
-
       <div
-        class="relative xl:grid xl:gap-10"
-        :class="tocOpen ? 'xl:grid-cols-[minmax(0,1fr)_13rem]' : 'xl:grid-cols-[minmax(0,1fr)_2.25rem]'"
+        ref="prose"
+        class="bp-prose min-w-0"
       >
-        <div class="bp-prose min-w-0">
-          <MDC
-            v-if="unlocked"
-            :value="proLesson!.markdown"
+        <MDC
+          v-if="unlocked"
+          :value="proLesson!.markdown"
+        />
+        <CourseComingSoonCard
+          v-else-if="isDraft"
+          :title="page.title"
+          :loading="admin && proStatus === 'pending'"
+        />
+        <template v-else>
+          <ContentRenderer
+            v-if="renderedPage"
+            :value="renderedPage"
           />
-          <CourseComingSoonCard
-            v-else-if="isDraft"
-            :title="page.title"
-            :loading="admin && proStatus === 'pending'"
+          <CourseProLockedCard
+            v-if="isProLesson"
+            :loading="proStatus === 'pending' || (member && !progressLoaded)"
+            :lesson-title="page.title"
           />
-          <template v-else>
-            <ContentRenderer
-              v-if="renderedPage"
-              :value="renderedPage"
-            />
-            <CourseProLockedCard
-              v-if="isProLesson"
-              :loading="proStatus === 'pending' || (member && !progressLoaded)"
-              :lesson-title="page.title"
-            />
-          </template>
-        </div>
-
-        <aside
-          v-if="page?.body?.toc?.links?.length"
-          class="hidden xl:block"
-        >
-          <!-- Collapsed: a narrow rail with the reopen button, and the prose
-               takes the width back. Remembered per reader in a cookie. -->
-          <div
-            v-if="!tocOpen"
-            class="sticky top-24 flex flex-col items-center gap-3"
-          >
-            <UButton
-              icon="i-lucide-panel-right-open"
-              color="neutral"
-              variant="outline"
-              size="xs"
-              square
-              :aria-label="t('lesson.toc.show')"
-              @click="tocOpen = true"
-            />
-            <span class="font-medium text-[11px] text-(--ink2) [writing-mode:vertical-rl]">{{ toc?.title || 'On this page' }}</span>
-          </div>
-          <div v-else>
-            <div class="mb-3 flex items-center justify-between gap-2">
-              <p class="mono-label">
-                {{ toc?.title || 'On this page' }}
-              </p>
-              <UButton
-                icon="i-lucide-panel-right-close"
-                color="neutral"
-                variant="ghost"
-                size="xs"
-                square
-                :aria-label="t('lesson.toc.collapse')"
-                @click="tocOpen = false"
-              />
-            </div>
-            <ul class="space-y-2 border-s border-(--line) text-[13px]">
-              <li
-                v-for="l in page.body.toc.links"
-                :key="l.id"
-              >
-                <a
-                  :href="`#${l.id}`"
-                  class="-ms-[1.5px] block border-s-[3px] border-transparent ps-3 text-(--ink2) hover:border-(--signal) hover:text-(--ink)"
-                >{{ l.text }}</a>
-              </li>
-            </ul>
-            <div
-              v-if="tocBottomLinks.length"
-              class="mt-6 space-y-2 border-t border-dashed border-(--line) pt-4"
-            >
-              <NuxtLink
-                v-for="l in tocBottomLinks"
-                :key="l.label"
-                :to="l.to"
-                :target="l.target"
-                class="flex items-center gap-2 font-medium text-[11px] text-(--ink2) hover:text-(--signal)"
-              >
-                <UIcon
-                  :name="l.icon"
-                  class="size-3.5"
-                />{{ l.label }}
-              </NuxtLink>
-            </div>
-            <!-- One unit beside the lesson, nothing more. -->
-            <PromoSlot
-              :key="`toc-square-${route.path}`"
-              unit="square250"
-              class="mt-6"
-            />
-          </div>
-        </aside>
+        </template>
       </div>
 
       <CourseQuizCard
