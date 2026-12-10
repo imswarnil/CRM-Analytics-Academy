@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-09T17:11:13.896Z",
+  "updated": "2026-12-10T18:44:31.626Z",
   "week": "2026-W50",
   "meta": {
-    "generatedAt": "2026-12-09T17:11:13.896Z",
-    "checkedAt": "2026-12-09T17:11:13.896Z",
+    "generatedAt": "2026-12-10T18:44:31.626Z",
+    "checkedAt": "2026-12-10T18:44:31.626Z",
     "counts": {
       "total": 14,
-      "live": 10,
-      "expired": 4,
+      "live": 8,
+      "expired": 6,
       "unknown": 0,
       "unverified": 0
     },
@@ -24,14 +24,14 @@
     "found": [
       {
         "name": "Company board",
-        "n": 18
+        "n": 14
       }
     ],
     "dropped": {
-      "notOwner": 1,
+      "notOwner": 0,
       "closedOnArrival": 0,
-      "expiredGone": 1,
-      "old": 13
+      "expiredGone": 0,
+      "old": 11
     },
     "rules": {
       "keepDays": 30,
@@ -56,10 +56,12 @@
       ],
       "id": "71fd387191fb55ac",
       "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "status": "expired",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "verifiedAt": "2026-12-09T17:11:13.896Z",
-      "unknownRuns": 0
+      "unknownRuns": 0,
+      "expiredAt": "2026-12-10T18:44:31.626Z",
+      "reason": "Workday: unposted"
     },
     {
       "title": "Director, Enterprise Data Platform Reliability",
@@ -80,8 +82,8 @@
       "id": "e238fa710525d496",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
-      "verifiedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "verifiedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0
     },
     {
@@ -104,8 +106,8 @@
       "id": "d439c787d64842f1",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
-      "verifiedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "verifiedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0
     },
     {
@@ -124,8 +126,8 @@
       "id": "c4938bfd6b39905b",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
-      "verifiedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "verifiedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0
     },
     {
@@ -144,10 +146,12 @@
       ],
       "id": "7c68e73480ad87cc",
       "source": "Workday",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-09T17:11:13.896Z"
+      "status": "expired",
+      "verifiedAt": "2026-12-09T17:11:13.896Z",
+      "expiredAt": "2026-12-10T18:44:31.626Z",
+      "reason": "Workday: unposted"
     },
     {
       "title": "Salesforce Technical Architect",
@@ -167,8 +171,8 @@
       "id": "9a955b77faa41ce3",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
-      "verifiedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "verifiedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0
     },
     {
@@ -191,7 +195,7 @@
       "id": "58bb3fb97d1418b0",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "verifiedAt": "2026-12-03T02:54:16.023Z",
       "unknownRuns": 0,
       "reason": "Workday: unposted",
@@ -212,7 +216,7 @@
       ],
       "id": "f5b882d222d7d026",
       "source": "Workday",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0,
       "status": "expired",
       "reason": "Workday: unposted",
@@ -233,10 +237,10 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-09T17:11:13.896Z"
+      "verifiedAt": "2026-12-10T18:44:31.626Z"
     },
     {
       "title": "Specialist Solution Engineer, Data & Analytics",
@@ -254,10 +258,10 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-09T17:11:13.896Z"
+      "verifiedAt": "2026-12-10T18:44:31.626Z"
     },
     {
       "title": "System Analyst",
@@ -277,7 +281,7 @@
       "id": "1e64779a46086f9a",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "verifiedAt": "2026-12-01T21:48:51.883Z",
       "unknownRuns": 0,
       "reason": "Workday: unposted",
@@ -304,8 +308,8 @@
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
-      "verifiedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "verifiedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0
     },
     {
@@ -324,7 +328,7 @@
       "id": "51fd6a83459d7dc3",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "verifiedAt": "2026-12-04T04:41:18.803Z",
       "unknownRuns": 0,
       "expiredAt": "2026-12-05T12:26:16.139Z",
@@ -347,10 +351,10 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-12-09T17:11:13.896Z",
+      "checkedAt": "2026-12-10T18:44:31.626Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-09T17:11:13.896Z"
+      "verifiedAt": "2026-12-10T18:44:31.626Z"
     }
   ]
 }
