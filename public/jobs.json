@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-10T18:44:31.626Z",
+  "updated": "2026-12-11T19:57:53.893Z",
   "week": "2026-W50",
   "meta": {
-    "generatedAt": "2026-12-10T18:44:31.626Z",
-    "checkedAt": "2026-12-10T18:44:31.626Z",
+    "generatedAt": "2026-12-11T19:57:53.893Z",
+    "checkedAt": "2026-12-11T19:57:53.893Z",
     "counts": {
-      "total": 14,
-      "live": 8,
+      "total": 16,
+      "live": 10,
       "expired": 6,
       "unknown": 0,
       "unverified": 0
@@ -14,24 +14,28 @@
     "sources": [
       {
         "name": "Workday",
-        "n": 13
+        "n": 14
       },
       {
         "name": "Greenhouse",
-        "n": 1
+        "n": 2
       }
     ],
     "found": [
       {
         "name": "Company board",
-        "n": 14
+        "n": 15
+      },
+      {
+        "name": "Arbeitnow",
+        "n": 2
       }
     ],
     "dropped": {
-      "notOwner": 0,
-      "closedOnArrival": 0,
+      "notOwner": 1,
+      "closedOnArrival": 1,
       "expiredGone": 0,
-      "old": 11
+      "old": 10
     },
     "rules": {
       "keepDays": 30,
@@ -40,6 +44,49 @@
     }
   },
   "jobs": [
+    {
+      "title": "Manager, Tableau",
+      "company": "Salesforce",
+      "location": "Taiwan - Remote",
+      "remote": true,
+      "level": "lead",
+      "posted": "2026-12-11",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Taiwan---Remote/Manager--Tableau_JR371573-1",
+      "via": "Company board",
+      "skills": [
+        "Data Cloud",
+        "Tableau"
+      ],
+      "id": "be7d02425ea6405e",
+      "source": "Workday",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-11T19:57:53.893Z"
+    },
+    {
+      "title": "Salesforce Technical Architect",
+      "company": "NeuraFlash",
+      "location": "Remote - United States",
+      "remote": true,
+      "country": "US",
+      "level": "lead",
+      "posted": "2026-12-11",
+      "url": "https://job-boards.greenhouse.io/neuraflash/jobs/6017830004",
+      "via": "Company board",
+      "ref": "greenhouse/neuraflash/6017830004",
+      "skills": [
+        "Dataflows",
+        "Apex",
+        "Service Cloud"
+      ],
+      "id": "38729831452cc551",
+      "source": "Greenhouse",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-11T19:57:53.893Z"
+    },
     {
       "title": "Director of Customer Operations",
       "company": "Salesforce",
@@ -57,7 +104,7 @@
       "id": "71fd387191fb55ac",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "verifiedAt": "2026-12-09T17:11:13.896Z",
       "unknownRuns": 0,
       "expiredAt": "2026-12-10T18:44:31.626Z",
@@ -82,8 +129,8 @@
       "id": "e238fa710525d496",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
-      "verifiedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
+      "verifiedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0
     },
     {
@@ -106,8 +153,8 @@
       "id": "d439c787d64842f1",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
-      "verifiedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
+      "verifiedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0
     },
     {
@@ -126,8 +173,8 @@
       "id": "c4938bfd6b39905b",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
-      "verifiedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
+      "verifiedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0
     },
     {
@@ -146,7 +193,7 @@
       ],
       "id": "7c68e73480ad87cc",
       "source": "Workday",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-09T17:11:13.896Z",
@@ -171,8 +218,8 @@
       "id": "9a955b77faa41ce3",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
-      "verifiedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
+      "verifiedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0
     },
     {
@@ -195,7 +242,7 @@
       "id": "58bb3fb97d1418b0",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "verifiedAt": "2026-12-03T02:54:16.023Z",
       "unknownRuns": 0,
       "reason": "Workday: unposted",
@@ -216,7 +263,7 @@
       ],
       "id": "f5b882d222d7d026",
       "source": "Workday",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0,
       "status": "expired",
       "reason": "Workday: unposted",
@@ -237,10 +284,10 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-10T18:44:31.626Z"
+      "verifiedAt": "2026-12-11T19:57:53.893Z"
     },
     {
       "title": "Specialist Solution Engineer, Data & Analytics",
@@ -258,10 +305,10 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-10T18:44:31.626Z"
+      "verifiedAt": "2026-12-11T19:57:53.893Z"
     },
     {
       "title": "System Analyst",
@@ -281,7 +328,7 @@
       "id": "1e64779a46086f9a",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "verifiedAt": "2026-12-01T21:48:51.883Z",
       "unknownRuns": 0,
       "reason": "Workday: unposted",
@@ -308,8 +355,8 @@
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
-      "verifiedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
+      "verifiedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0
     },
     {
@@ -328,7 +375,7 @@
       "id": "51fd6a83459d7dc3",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "verifiedAt": "2026-12-04T04:41:18.803Z",
       "unknownRuns": 0,
       "expiredAt": "2026-12-05T12:26:16.139Z",
@@ -351,10 +398,10 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-12-10T18:44:31.626Z",
+      "checkedAt": "2026-12-11T19:57:53.893Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-10T18:44:31.626Z"
+      "verifiedAt": "2026-12-11T19:57:53.893Z"
     }
   ]
 }
