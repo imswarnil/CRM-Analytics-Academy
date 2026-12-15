@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-14T19:52:43.771Z",
+  "updated": "2026-12-15T23:38:51.678Z",
   "week": "2026-W51",
   "meta": {
-    "generatedAt": "2026-12-14T19:52:43.771Z",
-    "checkedAt": "2026-12-14T19:52:43.771Z",
+    "generatedAt": "2026-12-15T23:38:51.678Z",
+    "checkedAt": "2026-12-15T23:38:51.678Z",
     "counts": {
-      "total": 13,
-      "live": 11,
-      "expired": 2,
+      "total": 14,
+      "live": 9,
+      "expired": 5,
       "unknown": 0,
       "unverified": 0
     },
     "sources": [
       {
         "name": "Workday",
-        "n": 11
+        "n": 12
       },
       {
         "name": "Greenhouse",
@@ -41,6 +41,27 @@
   },
   "jobs": [
     {
+      "title": "Customer Operations Director - Qualified",
+      "company": "Salesforce",
+      "location": "California - San Francisco",
+      "remote": false,
+      "country": "US",
+      "level": "lead",
+      "posted": "2026-12-15",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Customer-Operations-Director---Qualified_JR371450",
+      "via": "Company board",
+      "skills": [
+        "Tableau",
+        "SQL"
+      ],
+      "id": "87305241fb75fbba",
+      "source": "Workday",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-15T23:38:51.678Z"
+    },
+    {
       "title": "Life Sciences Ecosystem Lead Director",
       "company": "Salesforce",
       "location": "United Kingdom - London",
@@ -53,10 +74,12 @@
       "skills": [],
       "id": "5dfd49c52bca0dee",
       "source": "Workday",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-14T19:52:43.771Z"
+      "status": "expired",
+      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "expiredAt": "2026-12-15T23:38:51.678Z",
+      "reason": "Workday: unposted"
     },
     {
       "title": "Manager, Tableau",
@@ -74,16 +97,15 @@
       "id": "be7d02425ea6405e",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
+      "verifiedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0
     },
     {
       "title": "Salesforce Technical Architect",
       "company": "NeuraFlash",
-      "location": "Remote - United States",
+      "location": "Remote - Colombia",
       "remote": true,
-      "country": "US",
       "level": "lead",
       "posted": "2026-12-11",
       "url": "https://job-boards.greenhouse.io/neuraflash/jobs/6017830004",
@@ -97,8 +119,8 @@
       "id": "38729831452cc551",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
+      "verifiedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0
     },
     {
@@ -118,7 +140,7 @@
       "id": "71fd387191fb55ac",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
       "verifiedAt": "2026-12-09T17:11:13.896Z",
       "unknownRuns": 0,
       "expiredAt": "2026-12-10T18:44:31.626Z",
@@ -142,10 +164,12 @@
       ],
       "id": "e238fa710525d496",
       "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
+      "status": "expired",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
       "verifiedAt": "2026-12-14T19:52:43.771Z",
-      "unknownRuns": 0
+      "unknownRuns": 0,
+      "expiredAt": "2026-12-15T23:38:51.678Z",
+      "reason": "Workday: unposted"
     },
     {
       "title": "Senior Success Guide-Analytics (Government)",
@@ -167,8 +191,8 @@
       "id": "d439c787d64842f1",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
+      "verifiedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0
     },
     {
@@ -187,8 +211,8 @@
       "id": "c4938bfd6b39905b",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
+      "verifiedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0
     },
     {
@@ -207,7 +231,7 @@
       ],
       "id": "7c68e73480ad87cc",
       "source": "Workday",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-09T17:11:13.896Z",
@@ -232,8 +256,8 @@
       "id": "9a955b77faa41ce3",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
+      "verifiedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0
     },
     {
@@ -251,10 +275,10 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-14T19:52:43.771Z"
+      "verifiedAt": "2026-12-15T23:38:51.678Z"
     },
     {
       "title": "Specialist Solution Engineer, Data & Analytics",
@@ -272,10 +296,12 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-14T19:52:43.771Z"
+      "status": "expired",
+      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "expiredAt": "2026-12-15T23:38:51.678Z",
+      "reason": "Workday: unposted"
     },
     {
       "title": "Technical Architect — Tableau Next",
@@ -298,8 +324,8 @@
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
+      "verifiedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0
     },
     {
@@ -319,10 +345,10 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-15T23:38:51.678Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-14T19:52:43.771Z"
+      "verifiedAt": "2026-12-15T23:38:51.678Z"
     }
   ]
 }
