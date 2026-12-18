@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-17T10:18:30.532Z",
+  "updated": "2026-12-18T09:56:57.470Z",
   "week": "2026-W51",
   "meta": {
-    "generatedAt": "2026-12-17T10:18:30.532Z",
-    "checkedAt": "2026-12-17T10:18:30.532Z",
+    "generatedAt": "2026-12-18T09:56:57.470Z",
+    "checkedAt": "2026-12-18T09:56:57.470Z",
     "counts": {
-      "total": 14,
-      "live": 9,
-      "expired": 5,
+      "total": 12,
+      "live": 8,
+      "expired": 4,
       "unknown": 0,
       "unverified": 0
     },
     "sources": [
       {
         "name": "Workday",
-        "n": 12
+        "n": 10
       },
       {
         "name": "Greenhouse",
@@ -30,7 +30,7 @@
     "dropped": {
       "notOwner": 0,
       "closedOnArrival": 0,
-      "expiredGone": 0,
+      "expiredGone": 2,
       "old": 10
     },
     "rules": {
@@ -40,6 +40,28 @@
     }
   },
   "jobs": [
+    {
+      "title": "Salesforce Technical Architect",
+      "company": "NeuraFlash",
+      "location": "6 countries",
+      "remote": false,
+      "level": "lead",
+      "posted": "2026-12-17",
+      "url": "https://job-boards.greenhouse.io/neuraflash/jobs/6298208004",
+      "via": "Company board",
+      "ref": "greenhouse/neuraflash/6298208004",
+      "skills": [
+        "Dataflows",
+        "Apex",
+        "Service Cloud"
+      ],
+      "id": "7fb0299c07fdf821",
+      "source": "Greenhouse",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
+      "unknownRuns": 0,
+      "status": "live",
+      "verifiedAt": "2026-12-18T09:56:57.470Z"
+    },
     {
       "title": "Customer Operations Director - Qualified",
       "company": "Salesforce",
@@ -57,8 +79,8 @@
       "id": "87305241fb75fbba",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
+      "verifiedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0
     },
     {
@@ -74,7 +96,7 @@
       "skills": [],
       "id": "5dfd49c52bca0dee",
       "source": "Workday",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-14T19:52:43.771Z",
@@ -97,8 +119,8 @@
       "id": "be7d02425ea6405e",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
+      "verifiedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0
     },
     {
@@ -119,32 +141,9 @@
       "id": "38729831452cc551",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
+      "verifiedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0
-    },
-    {
-      "title": "Director of Customer Operations",
-      "company": "Salesforce",
-      "location": "California - Remote",
-      "remote": true,
-      "country": "US",
-      "level": "lead",
-      "posted": "2026-12-07",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Remote/Lead-Qualified-Success-Architect_JR352183",
-      "via": "Company board",
-      "skills": [
-        "Tableau",
-        "SQL"
-      ],
-      "id": "71fd387191fb55ac",
-      "source": "Workday",
-      "status": "expired",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-09T17:11:13.896Z",
-      "unknownRuns": 0,
-      "expiredAt": "2026-12-10T18:44:31.626Z",
-      "reason": "Workday: unposted"
     },
     {
       "title": "Director, Enterprise Data Platform Reliability",
@@ -165,7 +164,7 @@
       "id": "e238fa710525d496",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
       "verifiedAt": "2026-12-14T19:52:43.771Z",
       "unknownRuns": 0,
       "expiredAt": "2026-12-15T23:38:51.678Z",
@@ -191,8 +190,8 @@
       "id": "d439c787d64842f1",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
+      "verifiedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0
     },
     {
@@ -211,53 +210,8 @@
       "id": "c4938bfd6b39905b",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-17T10:18:30.532Z",
-      "unknownRuns": 0
-    },
-    {
-      "title": "Director, Enterprise Data Platform Reliability (Triage and Sev 0/1)",
-      "company": "Salesforce",
-      "location": "India - Hyderabad",
-      "remote": false,
-      "country": "IN",
-      "level": "lead",
-      "posted": "2026-12-03",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Director--Enterprise-Data-Platform-Reliability--Triage-and-Sev-0-1-_JR368837",
-      "via": "Company board",
-      "skills": [
-        "Data Cloud",
-        "Tableau"
-      ],
-      "id": "7c68e73480ad87cc",
-      "source": "Workday",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "unknownRuns": 0,
-      "status": "expired",
-      "verifiedAt": "2026-12-09T17:11:13.896Z",
-      "expiredAt": "2026-12-10T18:44:31.626Z",
-      "reason": "Workday: unposted"
-    },
-    {
-      "title": "Salesforce Technical Architect",
-      "company": "NeuraFlash",
-      "location": "6 countries",
-      "remote": false,
-      "level": "lead",
-      "posted": "2026-12-01",
-      "url": "https://job-boards.greenhouse.io/neuraflash/jobs/6249854004",
-      "via": "Company board",
-      "ref": "greenhouse/neuraflash/6249854004",
-      "skills": [
-        "Dataflows",
-        "Apex",
-        "Service Cloud"
-      ],
-      "id": "9a955b77faa41ce3",
-      "source": "Greenhouse",
-      "status": "live",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
+      "verifiedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0
     },
     {
@@ -275,10 +229,12 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0,
-      "status": "live",
-      "verifiedAt": "2026-12-17T10:18:30.532Z"
+      "status": "expired",
+      "verifiedAt": "2026-12-17T10:18:30.532Z",
+      "expiredAt": "2026-12-18T09:56:57.470Z",
+      "reason": "Workday: unposted"
     },
     {
       "title": "Specialist Solution Engineer, Data & Analytics",
@@ -296,7 +252,7 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-14T19:52:43.771Z",
@@ -324,8 +280,8 @@
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
-      "verifiedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
+      "verifiedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0
     },
     {
@@ -345,10 +301,10 @@
         "SQL"
       ],
       "via": "Company board",
-      "checkedAt": "2026-12-17T10:18:30.532Z",
+      "checkedAt": "2026-12-18T09:56:57.470Z",
       "unknownRuns": 0,
       "status": "live",
-      "verifiedAt": "2026-12-17T10:18:30.532Z"
+      "verifiedAt": "2026-12-18T09:56:57.470Z"
     }
   ]
 }
