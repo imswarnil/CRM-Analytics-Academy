@@ -1,0 +1,72 @@
+<template>
+    <div class="cockpit">
+        <div class="head">
+            <div class="head-title">
+                <span class="eyebrow">Sales cockpit</span>
+                <h2>Your pipeline at a glance</h2>
+            </div>
+            <div class="segs">
+                <div class="seg-group" role="group" aria-label="Scope">
+                    <button class={meClass} data-v="me" onclick={setScope}>My deals</button>
+                    <button class={allClass} data-v="all" onclick={setScope}>All</button>
+                </div>
+                <div class="seg-group" role="group" aria-label="Period">
+                    <button class={quarterClass} data-v="quarter" onclick={setPeriod}>Quarter</button>
+                    <button class={yearClass} data-v="year" onclick={setPeriod}>Year</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick">
+            <button class="q" onclick={newLead}><span class="q-ic">+</span> New lead</button>
+            <button class="q" onclick={newOpp}><span class="q-ic">+</span> New deal</button>
+            <button class="q" onclick={newTask}><span class="q-ic">+</span> Log task</button>
+            <button class="q q-accent" onclick={openCart}><span class="q-ic">⚡</span> Build a quote</button>
+        </div>
+
+        <div class="kpis">
+            <template for:each={kpis} for:item="k">
+                <div key={k.key} class="tile">
+                    <div class="tile-label">{k.label}</div>
+                    <div class="tile-value">{k.display}</div>
+                    <div class="tile-sub">{k.sub}</div>
+                </div>
+            </template>
+        </div>
+
+        <div class="cols">
+            <div class="col">
+                <div class="col-h">Open pipeline by stage</div>
+                <template if:true={noPipeline}>
+                    <div class="muted">No open deals in this period.</div>
+                </template>
+                <template for:each={stages} for:item="s">
+                    <div key={s.key} class="bar-row">
+                        <div class="bar-top">
+                            <span class="bar-name">{s.name}</span>
+                            <span class="bar-amt">{s.display}</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style={s.style}></div></div>
+                        <div class="bar-sub">{s.count} deals</div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="col">
+                <div class="col-h">Top open deals</div>
+                <template if:true={noPipeline}>
+                    <div class="muted">Nothing open yet — start a quote.</div>
+                </template>
+                <template for:each={deals} for:item="d">
+                    <div key={d.key} class="deal" data-id={d.id} onclick={openDeal}>
+                        <div class="deal-main">
+                            <span class="deal-name">{d.name}</span>
+                            <span class="deal-amt">{d.display}</span>
+                        </div>
+                        <div class="deal-sub">{d.account} · {d.stage} · <lightning-formatted-date-time value={d.closeDate}></lightning-formatted-date-time></div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>
