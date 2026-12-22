@@ -53,9 +53,35 @@ export default class AcademySalesCockpit extends NavigationMixin(LightningElemen
         }));
     }
 
+    get hotLeads() {
+        if (!this.data) return [];
+        return this.data.hotLeads.map((l) => ({
+            id: l.id,
+            name: l.name,
+            company: l.company,
+            status: l.status,
+            score: Math.round(Number(l.score || 0)),
+            grade: l.grade || '—',
+            gradeClass: 'chip chip_' + (l.grade || '').toLowerCase()
+        }));
+    }
+
+    get customers() {
+        if (!this.data) return [];
+        return this.data.customers.map((a) => ({
+            id: a.id,
+            name: a.name,
+            seats: a.seats ? `${Math.round(Number(a.seats))} seats` : 'No seats',
+            mrr: this.fmt(a.mrr, 'currency')
+        }));
+    }
+
     get noPipeline() {
         return this.data && this.data.stages.length === 0;
     }
+
+    get noLeads() { return this.data && this.data.hotLeads.length === 0; }
+    get noCustomers() { return this.data && this.data.customers.length === 0; }
 
     fmt(v, format) {
         const n = Number(v || 0);
@@ -99,12 +125,16 @@ export default class AcademySalesCockpit extends NavigationMixin(LightningElemen
         });
     }
 
-    openDeal(e) {
+    openDeal(e) { this.openRecord(e, 'Opportunity'); }
+    openLead(e) { this.openRecord(e, 'Lead'); }
+    openAccount(e) { this.openRecord(e, 'Account'); }
+
+    openRecord(e, objectApiName) {
         this[NavigationMixin.Navigate]({
             type: 'standard__recordPage',
             attributes: {
                 recordId: e.currentTarget.dataset.id,
-                objectApiName: 'Opportunity',
+                objectApiName,
                 actionName: 'view'
             }
         });

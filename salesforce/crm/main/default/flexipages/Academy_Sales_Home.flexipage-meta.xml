@@ -32,24 +32,6 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>entityName</name>
-                    <value>Lead</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>filterName</name>
-                    <value>Academy_Hot_Leads</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>pageSize</name>
-                    <value>5</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:filterListCard</componentName>
-                <identifier>list_hot</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
                     <name>label</name>
                     <value>Where leads come from</value>
                 </componentInstanceProperties>
@@ -87,46 +69,10 @@
                 <identifier>chart_pipeline</identifier>
             </componentInstance>
         </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>entityName</name>
-                    <value>Opportunity</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>filterName</name>
-                    <value>Academy_Open_Seat_Deals</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>pageSize</name>
-                    <value>5</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:filterListCard</componentName>
-                <identifier>list_deals</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>entityName</name>
-                    <value>Account</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>filterName</name>
-                    <value>Academy_Customers</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>pageSize</name>
-                    <value>5</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:filterListCard</componentName>
-                <identifier>list_customers</identifier>
-            </componentInstance>
-        </itemInstances>
         <name>bottomRight</name>
         <type>Region</type>
     </flexiPageRegions>
-    <description>Sales home: a live cockpit (KPIs, pipeline by stage, top deals, quick actions with My/All and Quarter/Year toggles) above the lifecycle funnel, hot leads, lead sources, seat pipeline, open deals and customers.</description>
+    <description>Sales home: a full-width live cockpit (KPIs, pipeline by stage, top deals, hottest leads and top customers as cards, with quick actions and My/All, Quarter/Year toggles) above the lifecycle funnel, lead sources and seat pipeline charts.</description>
     <masterLabel>Academy Sales Home</masterLabel>
     <template>
         <name>home:desktopTemplate</name>

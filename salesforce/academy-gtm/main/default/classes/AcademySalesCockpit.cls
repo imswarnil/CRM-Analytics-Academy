@@ -24,10 +24,27 @@ public with sharing class AcademySalesCockpit {
         @AuraEnabled public String stage;
         @AuraEnabled public Date closeDate;
     }
+    public class LeadRow {
+        @AuraEnabled public String id;
+        @AuraEnabled public String name;
+        @AuraEnabled public String company;
+        @AuraEnabled public Decimal score;
+        @AuraEnabled public String grade;
+        @AuraEnabled public String status;
+    }
+    public class CustomerRow {
+        @AuraEnabled public String id;
+        @AuraEnabled public String name;
+        @AuraEnabled public Decimal mrr;
+        @AuraEnabled public Decimal seats;
+        @AuraEnabled public String stage;
+    }
     public class Cockpit {
         @AuraEnabled public List<Kpi> kpis = new List<Kpi>();
         @AuraEnabled public List<Stage> stages = new List<Stage>();
         @AuraEnabled public List<Deal> topDeals = new List<Deal>();
+        @AuraEnabled public List<LeadRow> hotLeads = new List<LeadRow>();
+        @AuraEnabled public List<CustomerRow> customers = new List<CustomerRow>();
     }
 
     @AuraEnabled(cacheable=true)
@@ -106,6 +123,35 @@ public with sharing class AcademySalesCockpit {
             d.stage = o.StageName;
             d.closeDate = o.CloseDate;
             c.topDeals.add(d);
+        }
+
+        // Hottest open leads
+        for (Lead l : Database.query(
+                'SELECT Id, Name, Company, Lead_Score__c, Lead_Grade__c, Status FROM Lead ' +
+                'WHERE IsConverted = false' + mine +
+                ' ORDER BY Lead_Score__c DESC NULLS LAST LIMIT 5')) {
+            LeadRow lr = new LeadRow();
+            lr.id = l.Id;
+            lr.name = l.Name;
+            lr.company = l.Company;
+            lr.score = (Decimal) l.get('Lead_Score__c');
+            lr.grade = (String) l.get('Lead_Grade__c');
+            lr.status = l.Status;
+            c.hotLeads.add(lr);
+        }
+
+        // Top customers by MRR
+        for (Account a : Database.query(
+                'SELECT Id, Name, MRR__c, Seats_Purchased__c, Lifecycle_Stage__c FROM Account ' +
+                'WHERE Lifecycle_Stage__c = \'customer\'' + mine +
+                ' ORDER BY MRR__c DESC NULLS LAST LIMIT 5')) {
+            CustomerRow cr = new CustomerRow();
+            cr.id = a.Id;
+            cr.name = a.Name;
+            cr.mrr = (Decimal) a.get('MRR__c');
+            cr.seats = (Decimal) a.get('Seats_Purchased__c');
+            cr.stage = (String) a.get('Lifecycle_Stage__c');
+            c.customers.add(cr);
         }
         return c;
     }

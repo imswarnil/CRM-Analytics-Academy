@@ -68,5 +68,42 @@
                 </template>
             </div>
         </div>
+
+        <div class="cols">
+            <div class="col">
+                <div class="col-h">🔥 Hottest leads</div>
+                <template if:true={noLeads}>
+                    <div class="muted">No open leads yet.</div>
+                </template>
+                <template for:each={hotLeads} for:item="l">
+                    <div key={l.id} class="lead" data-id={l.id} onclick={openLead}>
+                        <div class="lead-score">{l.score}</div>
+                        <div class="lead-body">
+                            <div class="lead-top">
+                                <span class="lead-name">{l.name}</span>
+                                <span class={l.gradeClass}>{l.grade}</span>
+                            </div>
+                            <div class="lead-sub">{l.company} · {l.status}</div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="col">
+                <div class="col-h">⭐ Top customers</div>
+                <template if:true={noCustomers}>
+                    <div class="muted">No customers yet.</div>
+                </template>
+                <template for:each={customers} for:item="a">
+                    <div key={a.id} class="cust" data-id={a.id} onclick={openAccount}>
+                        <div class="cust-main">
+                            <span class="cust-name">{a.name}</span>
+                            <span class="cust-mrr">{a.mrr}<span class="cust-per">/mo</span></span>
+                        </div>
+                        <div class="cust-sub">{a.seats}</div>
+                    </div>
+                </template>
+            </div>
+        </div>
     </div>
 </template>
