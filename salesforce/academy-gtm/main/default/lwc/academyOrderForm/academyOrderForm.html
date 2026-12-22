@@ -1,0 +1,143 @@
+<template>
+    <lightning-card>
+        <div class="of">
+            <template lwc:if={ready}>
+                <div class="of-head">
+                    <div>
+                        <p class="of-eyebrow">Order Form</p>
+                        <h2 class="of-title">{quoteName}</h2>
+                    </div>
+                    <div class="of-head-right">
+                        <template lwc:if={signed}>
+                            <span class="of-badge of-badge-signed">Signed</span>
+                        </template>
+                        <template lwc:else>
+                            <span class="of-badge">Draft</span>
+                        </template>
+                        <lightning-button label="Print" icon-name="utility:print" onclick={print} variant="neutral"></lightning-button>
+                    </div>
+                </div>
+
+                <div class="of-grid">
+                    <div>
+                        <p class="of-label">From</p>
+                        <p class="of-strong">CRM Analytics Academy</p>
+                        <p class="of-muted">GTM engineering, end to end</p>
+                    </div>
+                    <div>
+                        <p class="of-label">Bill to</p>
+                        <p class="of-strong">{accountName}</p>
+                        <p class="of-muted">Prepared by {preparedBy}</p>
+                    </div>
+                    <div>
+                        <p class="of-label">Billing</p>
+                        <p class="of-strong">{billing}</p>
+                        <p class="of-muted">Valid until
+                            <lightning-formatted-date-time value={expiration}></lightning-formatted-date-time>
+                        </p>
+                    </div>
+                </div>
+
+                <table class="of-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="r">Seats / Qty</th>
+                            <th class="r">Term</th>
+                            <th class="r">List</th>
+                            <th class="r">Disc</th>
+                            <th class="r">Net</th>
+                            <th class="r">Line total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={lineRows} for:item="l">
+                            <tr key={l.key}>
+                                <td>{l.product}</td>
+                                <td class="r">{l.qty}</td>
+                                <td class="r">{l.term}</td>
+                                <td class="r">{l.list}</td>
+                                <td class="r">{l.disc}</td>
+                                <td class="r">{l.net}</td>
+                                <td class="r b">{l.total}</td>
+                            </tr>
+                        </template>
+                        <template lwc:if={hasLines}></template>
+                        <template lwc:else>
+                            <tr>
+                                <td colspan="7" class="of-empty">No line items yet — use the “Add Line Item” action above.</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+
+                <div class="of-totals">
+                    <div class="of-total-row">
+                        <span>Subtotal</span><span>{subtotalFmt}</span>
+                    </div>
+                    <div class="of-total-row">
+                        <span>Discount ({discountPctLabel})</span><span>−{discountFmt}</span>
+                    </div>
+                    <div class="of-total-row of-grand">
+                        <span>Total</span><span>{grandTotalFmt}</span>
+                    </div>
+                </div>
+
+                <template lwc:if={signed}>
+                    <div class="of-signed">
+                        <div class="of-signed-sig">
+                            <p class="of-label">Signature</p>
+                            <img src={signatureUrl} class="of-sig-img" alt="Captured signature" />
+                        </div>
+                        <div>
+                            <p class="of-strong">{signedByName}</p>
+                            <p class="of-muted">Signed
+                                <lightning-formatted-date-time value={signedDate} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                            </p>
+                            <p class="of-muted">Payment: {cardLabel}</p>
+                        </div>
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <div class="of-pay">
+                        <p class="of-label">Card on file — demo, last 4 digits only</p>
+                        <div class="of-pay-row">
+                            <lightning-combobox variant="label-hidden" placeholder="Method" value={paymentBrand} options={brandOptions} onchange={onBrand} class="of-pay-brand"></lightning-combobox>
+                            <lightning-input type="text" variant="label-hidden" placeholder="•••• last 4" value={paymentLast4} maxlength="4" onchange={onLast4} class="of-pay-last4"></lightning-input>
+                            <lightning-input type="text" variant="label-hidden" placeholder="MM/YY" value={paymentExpiry} maxlength="5" onchange={onExpiry} class="of-pay-exp"></lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="of-sign">
+                        <p class="of-label">Sign to accept</p>
+                        <lightning-input type="text" label="Full name" placeholder="Type your full name" value={signedBy} onchange={onName}></lightning-input>
+                        <p class="of-pad-hint">Draw your signature in the box</p>
+                        <canvas class="of-pad" width="640" height="170"
+                            onmousedown={start} onmousemove={move} onmouseup={end} onmouseleave={end}
+                            ontouchstart={start} ontouchmove={move} ontouchend={end}></canvas>
+                        <div class="of-actions">
+                            <lightning-button label="Clear" onclick={clearPad} variant="neutral"></lightning-button>
+                            <lightning-button label="Sign & accept order" onclick={sign} variant="brand" disabled={signDisabled}></lightning-button>
+                        </div>
+                        <p class="of-legal">By signing, you accept this order for {accountName}, billed {billing}.</p>
+                    </div>
+                </template>
+            </template>
+
+            <template lwc:if={error}>
+                <div class="of-error">{error}</div>
+            </template>
+
+            <template lwc:if={ready}></template>
+            <template lwc:else>
+                <template lwc:if={error}></template>
+                <template lwc:else>
+                    <div class="of-loading">
+                        <lightning-spinner alternative-text="Loading order form"></lightning-spinner>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
