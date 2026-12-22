@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Role__c</fullName>
+    <description>How this instructor serves on the cohort.</description>
+    <label>Role</label>
+    <externalId>false</externalId>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Lead Instructor</fullName><default>true</default><label>Lead Instructor</label></value>
+            <value><fullName>TA</fullName><default>false</default><label>TA</label></value>
+            <value><fullName>Guest</fullName><default>false</default><label>Guest</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

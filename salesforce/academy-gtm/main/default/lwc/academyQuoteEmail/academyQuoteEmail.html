@@ -1,0 +1,83 @@
+<template>
+    <div class="qe">
+        <div class="qe-head">
+            <div>
+                <p class="eyebrow">Send</p>
+                <p class="title">Email this quote</p>
+            </div>
+            <lightning-icon icon-name="utility:email" size="small" alternative-text="Email"></lightning-icon>
+        </div>
+
+        <template lwc:if={error}>
+            <div class="err">{error}</div>
+        </template>
+
+        <template lwc:if={ready}>
+            <div class="qe-grid">
+                <!-- compose -->
+                <div class="compose">
+                    <template lwc:if={sent}>
+                        <div class="sent">
+                            <lightning-icon icon-name="utility:success" variant="success" size="small"></lightning-icon>
+                            <div>
+                                <p class="sent-t">Sent to {toAddress}</p>
+                                <p class="sent-s">Logged as an activity and the quote is marked Sent.</p>
+                            </div>
+                        </div>
+                        <lightning-button label="Compose again" onclick={composeAgain} class="again"></lightning-button>
+                    </template>
+                    <template lwc:else>
+                        <lightning-input type="email" label="To" value={toAddress} onchange={onTo} placeholder="buyer@company.com"></lightning-input>
+                        <lightning-input label="Subject" value={subject} onchange={onSubject}></lightning-input>
+                        <lightning-textarea label="Message" value={message} onchange={onMessage} class="msg"></lightning-textarea>
+                        <div class="actions">
+                            <lightning-button variant="brand" label="Send quote" icon-name="utility:send" onclick={send} disabled={sendDisabled}></lightning-button>
+                        </div>
+                        <p class="note">Logs the email to the quote and marks it Sent. Live delivery needs org email deliverability.</p>
+                    </template>
+                </div>
+
+                <!-- preview -->
+                <div class="preview">
+                    <p class="prev-label">Preview</p>
+                    <div class="mail">
+                        <div class="mail-line"><span class="k">To</span><span>{toAddress}</span></div>
+                        <div class="mail-line"><span class="k">Subject</span><span class="b">{subject}</span></div>
+                        <div class="mail-body">
+                            <template for:each={messageLines} for:item="ln">
+                                <p key={ln.key}>{ln.text}</p>
+                            </template>
+                        </div>
+                        <div class="card">
+                            <div class="card-head">
+                                <span class="brand">CRM Analytics Academy</span>
+                                <span class="qname">{quoteName}</span>
+                            </div>
+                            <p class="card-acct">Prepared for {accountName}</p>
+                            <template lwc:if={hasLines}>
+                                <table class="mini">
+                                    <tbody>
+                                        <template for:each={lineRows} for:item="r">
+                                            <tr key={r.key}>
+                                                <td>{r.product}</td>
+                                                <td class="r">x{r.qty}</td>
+                                                <td class="r b">{r.total}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                                <div class="mini-tot"><span>Subtotal</span><span>{subtotalFmt}</span></div>
+                                <div class="mini-tot"><span>Discount</span><span>{discountFmt}</span></div>
+                                <div class="mini-tot grand"><span>Total</span><span>{grandTotalFmt}</span></div>
+                            </template>
+                            <template lwc:else>
+                                <p class="empty">No line items on this quote yet.</p>
+                            </template>
+                            <p class="valid" lwc:if={expiration}>Valid through <lightning-formatted-date-time value={expiration}></lightning-formatted-date-time></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -49,8 +49,20 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>c:academyQuoteCart</componentName>
+                <identifier>quote_cart</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>academyOrderForm</componentName>
                 <identifier>order_form</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>c:academyQuoteEmail</componentName>
+                <identifier>quote_email</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -63,6 +75,12 @@
         <type>Region</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>c:academyCopilot</componentName>
+                <identifier>copilot</identifier>
+            </componentInstance>
+        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>

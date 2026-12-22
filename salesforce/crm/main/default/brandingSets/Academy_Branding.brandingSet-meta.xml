@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BrandingSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brandingSetProperty>
+        <propertyName>brandNavigationColor</propertyName>
+        <propertyValue>#032D60</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>brandNavigationBarStyle</propertyName>
+        <propertyValue>dark</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>brandColor</propertyName>
+        <propertyValue>#0176D3</propertyValue>
+    </brandingSetProperty>
+    <description>CRM Analytics Academy brand colours: deep navy navigation, Salesforce-blue accent.</description>
+    <masterLabel>CRM Analytics Academy</masterLabel>
+</BrandingSet>

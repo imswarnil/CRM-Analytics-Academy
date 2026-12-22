@@ -1,0 +1,62 @@
+<template>
+    <div class="cp">
+        <div class="cp-head">
+            <div>
+                <p class="eyebrow">Insights</p>
+                <p class="title">Deal copilot</p>
+            </div>
+            <lightning-icon icon-name="utility:light_bulb" size="small" alternative-text="Insights"></lightning-icon>
+        </div>
+
+        <template lwc:if={error}>
+            <div class="err">{error}</div>
+        </template>
+
+        <template lwc:if={ready}>
+            <div class="health">
+                <div class={scoreClass}>{score}</div>
+                <div class="health-main">
+                    <div class="health-top">
+                        <span class="health-label">{label}</span>
+                        <span class="health-cap">Deal health</span>
+                    </div>
+                    <div class="meter">
+                        <div class={meterClass} style={meterStyle}></div>
+                    </div>
+                </div>
+            </div>
+
+            <template lwc:if={hasSignals}>
+                <ul class="signals">
+                    <template for:each={signals} for:item="s" for:index="i">
+                        <li key={s}>
+                            <lightning-icon icon-name="utility:info_alt" size="xx-small"></lightning-icon>
+                            <span>{s}</span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <div class="block">
+                <p class="block-label">Next best action</p>
+                <p class="block-body strong">{nextAction}</p>
+            </div>
+
+            <div class="block upsell">
+                <p class="block-label">Suggested upsell</p>
+                <p class="block-body">{upsell}</p>
+            </div>
+
+            <div class="block">
+                <div class="draft-head">
+                    <p class="block-label">Draft follow-up</p>
+                    <lightning-button-icon icon-name="utility:copy" variant="border-filled" size="small"
+                        alternative-text="Copy draft" title="Copy draft" onclick={copyDraft}></lightning-button-icon>
+                </div>
+                <p class="draft-subj">{draftSubject}</p>
+                <p class="draft-body">{draftBody}</p>
+                <textarea class="copy-src" readonly tabindex="-1" aria-hidden="true"></textarea>
+            </div>
+        </template>
+    </div>
+</template>

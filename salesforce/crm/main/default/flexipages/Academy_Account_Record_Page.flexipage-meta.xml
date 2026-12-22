@@ -61,6 +61,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>c:academyCopilot</componentName>
+                <identifier>copilot</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>c:academySeats</componentName>
                 <identifier>academy_seats</identifier>
             </componentInstance>
