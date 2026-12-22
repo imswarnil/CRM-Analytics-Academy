@@ -65,6 +65,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Academy_Quote_Line__c.Product2__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Academy_Quote_Line__c.List_Unit_Price__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -236,6 +241,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Academy_Seat_Assignment__c.Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Academy_Subscription__c.Product2__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

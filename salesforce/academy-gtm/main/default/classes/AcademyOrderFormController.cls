@@ -78,7 +78,7 @@ public with sharing class AcademyOrderFormController {
     public static List<Line> getLines(Id quoteId) {
         List<Line> out = new List<Line>();
         for (Academy_Quote_Line__c l : [
-            SELECT Id, Product__r.Name, Quantity__c, Seats__c, Term_Months__c,
+            SELECT Id, Product2__r.Name, Quantity__c, Seats__c, Term_Months__c,
                    List_Unit_Price__c, Discount_Percent__c, Net_Unit_Price__c, Line_Subtotal__c
             FROM Academy_Quote_Line__c
             WHERE Quote__c = :quoteId
@@ -86,7 +86,7 @@ public with sharing class AcademyOrderFormController {
         ]) {
             Line o = new Line();
             o.id = l.Id;
-            o.product = l.Product__r != null ? l.Product__r.Name : '';
+            o.product = l.Product2__r != null ? l.Product2__r.Name : '';
             o.quantity = l.Quantity__c;
             o.seats = l.Seats__c;
             o.termMonths = l.Term_Months__c;
