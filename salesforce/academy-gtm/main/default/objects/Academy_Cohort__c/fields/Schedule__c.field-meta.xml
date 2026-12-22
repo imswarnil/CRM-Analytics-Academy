@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Schedule__c</fullName>
+    <description>When the cohort meets.</description>
+    <label>Schedule</label>
+    <externalId>false</externalId>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Weekday</fullName><default>false</default><label>Weekday</label></value>
+            <value><fullName>Weekend</fullName><default>false</default><label>Weekend</label></value>
+            <value><fullName>Self-paced</fullName><default>false</default><label>Self-paced</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

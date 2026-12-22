@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Academy_Cohort</fullName>
+    <fields>Name</fields>
+    <fields>Status__c</fields>
+    <fields>Start_Date__c</fields>
+    <fields>Instructor__c</fields>
+    <fields>Enrolled_Count__c</fields>
+    <fields>Capacity__c</fields>
+    <label>Academy Cohort</label>
+</CompactLayout>

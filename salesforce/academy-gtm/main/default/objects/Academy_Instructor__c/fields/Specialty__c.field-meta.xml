@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Specialty__c</fullName>
+    <description>The course area this instructor leads.</description>
+    <label>Specialty</label>
+    <externalId>false</externalId>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Foundations</fullName><default>false</default><label>Foundations</label></value>
+            <value><fullName>Data Prep</fullName><default>false</default><label>Data Prep</label></value>
+            <value><fullName>Visualization</fullName><default>false</default><label>Visualization</label></value>
+            <value><fullName>SAQL</fullName><default>false</default><label>SAQL</label></value>
+            <value><fullName>Interactions and Bindings</fullName><default>false</default><label>Interactions and Bindings</label></value>
+            <value><fullName>Sharing and Embedding</fullName><default>false</default><label>Sharing and Embedding</label></value>
+            <value><fullName>Einstein Discovery</fullName><default>false</default><label>Einstein Discovery</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

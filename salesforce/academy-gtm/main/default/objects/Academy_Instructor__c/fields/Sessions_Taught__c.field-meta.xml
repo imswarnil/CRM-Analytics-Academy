@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sessions_Taught__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Running count of sessions delivered.</description>
+    <label>Sessions Taught</label>
+    <precision>6</precision>
+    <scale>0</scale>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
