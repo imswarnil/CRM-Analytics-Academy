@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-21T11:00:38.595Z",
+  "updated": "2026-12-22T10:38:32.256Z",
   "week": "2026-W52",
   "meta": {
-    "generatedAt": "2026-12-21T11:00:38.595Z",
-    "checkedAt": "2026-12-21T11:00:38.595Z",
+    "generatedAt": "2026-12-22T10:38:32.256Z",
+    "checkedAt": "2026-12-22T10:38:32.256Z",
     "counts": {
       "total": 15,
       "live": 11,
@@ -24,14 +24,14 @@
     "found": [
       {
         "name": "Company board",
-        "n": 18
+        "n": 17
       }
     ],
     "dropped": {
       "notOwner": 0,
       "closedOnArrival": 0,
       "expiredGone": 0,
-      "old": 9
+      "old": 8
     },
     "rules": {
       "keepDays": 30,
@@ -57,8 +57,8 @@
       "id": "407f73e7aaeed169",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -78,8 +78,8 @@
       "id": "50496cd5c911d973",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -101,8 +101,8 @@
       "id": "e6e871c9d89ca98e",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -124,8 +124,8 @@
       "id": "129d00e1d67943b2",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -146,8 +146,8 @@
       "id": "7fb0299c07fdf821",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -167,8 +167,8 @@
       "id": "87305241fb75fbba",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -184,7 +184,7 @@
       "skills": [],
       "id": "5dfd49c52bca0dee",
       "source": "Workday",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-14T19:52:43.771Z",
@@ -207,8 +207,8 @@
       "id": "be7d02425ea6405e",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -229,8 +229,8 @@
       "id": "38729831452cc551",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -252,7 +252,7 @@
       "id": "e238fa710525d496",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
       "verifiedAt": "2026-12-14T19:52:43.771Z",
       "unknownRuns": 0,
       "expiredAt": "2026-12-15T23:38:51.678Z",
@@ -278,8 +278,8 @@
       "id": "d439c787d64842f1",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -298,8 +298,8 @@
       "id": "c4938bfd6b39905b",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     },
     {
@@ -317,7 +317,7 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-17T10:18:30.532Z",
@@ -340,7 +340,7 @@
       ],
       "id": "1163d6428b00ecf9",
       "source": "Workday",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-14T19:52:43.771Z",
@@ -368,8 +368,8 @@
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-21T11:00:38.595Z",
-      "verifiedAt": "2026-12-21T11:00:38.595Z",
+      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0
     }
   ]
