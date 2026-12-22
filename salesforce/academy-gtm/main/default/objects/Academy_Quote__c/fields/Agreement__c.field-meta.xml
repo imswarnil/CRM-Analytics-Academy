@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agreement__c</fullName>
+    <label>Agreement</label>
+    <type>Lookup</type>
+    <referenceTo>Contract</referenceTo>
+    <relationshipLabel>Quotes</relationshipLabel>
+    <relationshipName>Academy_Quotes</relationshipName>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The agreement (Contract) created when this quote was accepted.</description>
+</CustomField>
