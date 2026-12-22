@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Persona: Customer Success Manager. Owns the post-sale relationship — subscriptions, seats, renewals and support cases — in the Service app. Pair with Academy GTM Access.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Persona - Customer Success</label>
+    <applicationVisibilities>
+        <application>standard__LightningService</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <tabSettings>
+        <tab>Academy_Subscription__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Academy_Seat_Assignment__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Demo_Request_Needs_Email</fullName>
+    <active>true</active>
+    <description>A lead that requested a demo must have an email address to follow up.</description>
+    <errorConditionFormula>AND(Demo_Requested__c, ISBLANK(Email))</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage>A demo request needs an email address.</errorMessage>
+</ValidationRule>

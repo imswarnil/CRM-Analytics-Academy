@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seat_Case_Needs_Subscription</fullName>
+    <active>true</active>
+    <description>An Access and Seats case must be linked to the subscription it concerns.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Category__c, &quot;Access and Seats&quot;), ISBLANK(Subscription__c))</errorConditionFormula>
+    <errorDisplayField>Subscription__c</errorDisplayField>
+    <errorMessage>Link the subscription for an Access and Seats case.</errorMessage>
+</ValidationRule>

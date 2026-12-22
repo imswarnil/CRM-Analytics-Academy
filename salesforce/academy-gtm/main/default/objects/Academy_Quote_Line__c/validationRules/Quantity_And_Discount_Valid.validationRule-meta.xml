@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantity_And_Discount_Valid</fullName>
+    <active>true</active>
+    <description>Quantity must be positive and the line discount within 0–100%.</description>
+    <errorConditionFormula>OR(Quantity__c &lt;= 0, Discount_Percent__c &lt; 0, Discount_Percent__c &gt; 1)</errorConditionFormula>
+    <errorDisplayField>Quantity__c</errorDisplayField>
+    <errorMessage>Quantity must be greater than zero and the discount between 0% and 100%.</errorMessage>
+</ValidationRule>

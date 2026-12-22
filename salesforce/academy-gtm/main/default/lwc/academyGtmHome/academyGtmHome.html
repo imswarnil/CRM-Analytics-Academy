@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Academy GTM — Revenue at a glance" icon-name="custom:custom63">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={errorMsg}>
+                <div class="slds-text-color_error slds-p-vertical_small">
+                    Couldn't load live metrics: {errorMsg}
+                </div>
+            </template>
+
+            <template lwc:if={loaded}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                        <div class="kpi">
+                            <div class="kpi-label">Active MRR</div>
+                            <div class="kpi-value">{mrrFmt}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                        <div class="kpi">
+                            <div class="kpi-label">ARR (run-rate)</div>
+                            <div class="kpi-value">{arrFmt}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                        <div class="kpi">
+                            <div class="kpi-label">Active subscriptions</div>
+                            <div class="kpi-value">{activeCount}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                        <div class="kpi">
+                            <div class="kpi-label">Open pipeline</div>
+                            <div class="kpi-value">{pipelineFmt}</div>
+                            <div class="kpi-sub">{openCount} open deals</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                        <div class="kpi">
+                            <div class="kpi-label">Renewals ≤ 90 days</div>
+                            <div class="kpi-value">{renewalsDueCount}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-vertical_x-small">
+                        <div class="kpi kpi-risk">
+                            <div class="kpi-label">Churned</div>
+                            <div class="kpi-value">{churnedCount}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <template lwc:if={hasRenewals}>
+                    <div class="slds-text-title_caps slds-m-top_medium slds-m-bottom_x-small">
+                        Upcoming renewals
+                    </div>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col"><div class="slds-truncate">Account</div></th>
+                                <th scope="col"><div class="slds-truncate">Subscription</div></th>
+                                <th scope="col"><div class="slds-truncate">Renews</div></th>
+                                <th scope="col" class="slds-text-align_right"><div class="slds-truncate">MRR</div></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={renewals} for:item="r">
+                                <tr key={r.id}>
+                                    <td><div class="slds-truncate">{r.account}</div></td>
+                                    <td><div class="slds-truncate">{r.name}</div></td>
+                                    <td><lightning-formatted-date-time value={r.renewal}></lightning-formatted-date-time></td>
+                                    <td class="slds-text-align_right">
+                                        <lightning-formatted-number value={r.mrr} format-style="currency" currency-code="USD" maximum-fraction-digits="0"></lightning-formatted-number>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+            </template>
+
+            <template lwc:if={notLoaded}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>
