@@ -19,6 +19,10 @@
     <tabs>standard-Product2</tabs>
     <tabs>standard-Pricebook2</tabs>
     <tabs>Seat_Assignment__c</tabs>
+    <tabs>Academy_Product__c</tabs>
+    <tabs>Academy_Price_Book_Entry__c</tabs>
+    <tabs>Academy_Quote__c</tabs>
+    <tabs>Academy_Subscription__c</tabs>
     <tabs>standard-Campaign</tabs>
     <tabs>standard-Dashboard</tabs>
     <tabs>standard-report</tabs>

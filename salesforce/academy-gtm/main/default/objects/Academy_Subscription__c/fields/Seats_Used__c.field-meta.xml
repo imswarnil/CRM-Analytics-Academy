@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seats_Used__c</fullName>
+    <description>Active seat assignments on this subscription (roll-up).</description>
+    <externalId>false</externalId>
+    <label>Seats Used</label>
+    <summaryFilterItems>
+        <field>Academy_Seat_Assignment__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Academy_Seat_Assignment__c.Subscription__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

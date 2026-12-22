@@ -135,6 +135,36 @@ first sync creates a second Account for that org.
 To stop the sync at any time: delete `SF_CLIENT_SECRET` from the Worker, or
 deactivate the External Client App. The Web-to-Lead path does not depend on it.
 
+## 2026-12-22 — the GTM revenue model (`academy-gtm`)
+
+A second package directory, `salesforce/academy-gtm/`, adds the **quote-to-cash
+and customer-success** layer the GTM positioning asks for: six custom objects —
+`Academy_Product__c`, `Academy_Price_Book_Entry__c`, `Academy_Quote__c`,
+`Academy_Quote_Line__c`, `Academy_Subscription__c`, `Academy_Seat_Assignment__c` —
+plus GTM fields on Lead, Account, Contact, Opportunity and Case (segment, region,
+budget band, product interest, a priority score/grade on Lead; tier, health and the
+`Total_MRR__c` / `Active_Subscriptions__c` roll-ups on Account; persona on Contact;
+motion, ARR, seat count and primary quote on Opportunity; subscription, severity,
+category, CSAT and churn risk on Case). The model's roll-ups and formulas compute
+MRR, quote totals and seats used on the platform.
+
+It is registered in `sfdx-project.json` and its tabs join the existing **Sales**
+(Product, Price Book Entry, Quote, Subscription) and **Service** (Subscription,
+Seat Assignment) apps, so **deploy it together with `crm/`**. No field API name
+collides with `crm/` on any standard object; this package's
+`Academy_Seat_Assignment__c` (a seat on a *sold subscription*) is distinct from
+`crm/`'s `Seat_Assignment__c` (the *site org* seat model). Full detail and the
+deploy/seed commands are in `academy-gtm/README.md`.
+
+```bash
+# From salesforce/, after `sf org login web` — validate (changes nothing), then deploy.
+# academy-gtm + the two edited app files is enough; no Apex is redeployed:
+sf project deploy validate --source-dir academy-gtm --source-dir crm/main/default/applications --target-org crma-learning
+sf project deploy start    --source-dir academy-gtm --source-dir crm/main/default/applications --target-org crma-learning
+# Assign Academy_GTM_Access + load fictional demo data (one Apex run; undo: gtm-seed-remove.apex):
+sf apex run --file scripts/apex/gtm-seed.apex --target-org crma-learning
+```
+
 ## What the org holds
 
 | Piece | What it is for |

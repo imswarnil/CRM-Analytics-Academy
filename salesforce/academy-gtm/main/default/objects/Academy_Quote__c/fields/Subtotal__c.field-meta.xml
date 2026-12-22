@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subtotal__c</fullName>
+    <description>Sum of every line subtotal, before the header discount (roll-up).</description>
+    <externalId>false</externalId>
+    <label>Subtotal</label>
+    <summarizedField>Academy_Quote_Line__c.Line_Subtotal__c</summarizedField>
+    <summaryForeignKey>Academy_Quote_Line__c.Quote__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

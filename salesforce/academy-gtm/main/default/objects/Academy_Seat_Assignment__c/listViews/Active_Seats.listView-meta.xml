@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Seats</fullName>
+    <columns>NAME</columns>
+    <columns>Subscription__c</columns>
+    <columns>Member_Name__c</columns>
+    <columns>Member_Email__c</columns>
+    <columns>Role__c</columns>
+    <columns>Status__c</columns>
+    <columns>Joined_On__c</columns>
+    <columns>Last_Active__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <label>Active Seats</label>
+</ListView>

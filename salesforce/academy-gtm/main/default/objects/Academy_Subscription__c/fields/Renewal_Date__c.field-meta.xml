@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Renewal_Date__c</fullName>
+    <description>When the subscription next renews (blank for a lifetime plan).</description>
+    <externalId>false</externalId>
+    <label>Renewal Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

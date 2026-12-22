@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Priority_Score__c</fullName>
+    <description>Fit and intent, 0 to 100: product interest + segment + budget + whether a demo was asked for.</description>
+    <externalId>false</externalId>
+    <formula>MIN(100,
+  CASE(Product_Interest__c, "Team Seats", 40, "Consulting", 30, "Training", 25, "Certification", 20, "Pro", 10, 0)
+  + CASE(Segment__c, "Enterprise", 20, "Mid-Market", 15, "Education", 10, "SMB", 5, 0)
+  + CASE(Budget_Band__c, "$50k+", 25, "$10k-$50k", 20, "$1k-$10k", 10, "Under $1k", 5, 0)
+  + IF(Demo_Requested__c, 15, 0)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Priority Score</label>
+    <precision>3</precision>
+    <scale>0</scale>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+</CustomField>

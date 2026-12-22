@@ -9,6 +9,9 @@
     },
     {
       "path": "crm"
+    },
+    {
+      "path": "academy-gtm"
     }
   ],
   "name": "salesforce",
