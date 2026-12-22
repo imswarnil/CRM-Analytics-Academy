@@ -7,7 +7,7 @@
 // touches real records. Deletes children before parents (master-detail would
 // cascade, but explicit is safer). Safe to re-run.
 
-delete [SELECT Id FROM Case WHERE Description LIKE '%[gtm-demo]%'];
+delete [SELECT Id FROM Case WHERE Subscription__r.External_Id__c LIKE 'gtm-demo-%'];
 delete [SELECT Id FROM Academy_Seat_Assignment__c WHERE External_Id__c LIKE 'gtm-demo-%'];
 delete [SELECT Id FROM Academy_Quote_Line__c WHERE Quote__r.External_Id__c LIKE 'gtm-demo-%'];
 delete [SELECT Id FROM Academy_Quote__c WHERE External_Id__c LIKE 'gtm-demo-%'];

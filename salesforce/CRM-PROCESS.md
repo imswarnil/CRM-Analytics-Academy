@@ -157,12 +157,16 @@ collides with `crm/` on any standard object; this package's
 deploy/seed commands are in `academy-gtm/README.md`.
 
 ```bash
-# From salesforce/, after `sf org login web` — validate (changes nothing), then deploy.
-# academy-gtm + the two edited app files is enough; no Apex is redeployed:
-sf project deploy validate --source-dir academy-gtm --source-dir crm/main/default/applications --target-org crma-learning
-sf project deploy start    --source-dir academy-gtm --source-dir crm/main/default/applications --target-org crma-learning
-# Assign Academy_GTM_Access + load fictional demo data (one Apex run; undo: gtm-seed-remove.apex):
+# From salesforce/, after `sf org login web`. No Apex in the package, so a metadata
+# deploy runs no tests. (Don't use `deploy validate` here — it force-runs the org's
+# pre-existing low-coverage sample tests and fails for unrelated reasons.)
+sf project deploy start --source-dir academy-gtm --source-dir crm/main/default/applications --target-org crma-learning
+# Assign the permset BEFORE seeding (anonymous Apex compiles against the user's FLS),
+# then load fictional demo data (undo: gtm-seed-remove.apex):
+sf org assign permset --name Academy_GTM_Access --target-org crma-learning
 sf apex run --file scripts/apex/gtm-seed.apex --target-org crma-learning
+# Full 5-year dataset for analytics/CPQ work (undo: gtm-history-remove.apex):
+sf apex run --file scripts/apex/gtm-history-seed.apex --target-org crma-learning
 ```
 
 ## What the org holds
