@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Academy_Score_Snapshot__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Monthly GTM snapshots for trending lead score, pipeline, win rate and MRR.</description>
+    <label>Score Snapshots</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Snapshot_Month__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Avg_Lead_Score__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Hot_Leads__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Warm_Leads__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>New_Leads__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Open_Pipeline__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Won_Amount__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Win_Rate__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>MRR__c</field>
+            <table>Academy_Score_Snapshot__c</table>
+        </columns>
+        <masterLabel>Score Snapshots</masterLabel>
+    </sections>
+</ReportType>
