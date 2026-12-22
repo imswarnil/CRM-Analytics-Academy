@@ -9,7 +9,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>numVisibleActions</name>
-                    <value>5</value>
+                    <value>6</value>
                 </componentInstanceProperties>
                 <componentName>force:highlightsPanel</componentName>
                 <identifier>highlights</identifier>
@@ -23,6 +23,24 @@
             <componentInstance>
                 <componentName>c:academyJourney</componentName>
                 <identifier>academy_journey</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Leads by first source</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>Academy_Leads_by_Source</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>chart_source</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -50,7 +68,7 @@
         <name>sidebar</name>
         <type>Region</type>
     </flexiPageRegions>
-    <description>Lead: the Academy widgets above the standard details, activity and related lists.</description>
+    <description>Lead: the lifecycle journey and first-source mix above the details, with activity and related lists.</description>
     <masterLabel>Academy Lead Record Page</masterLabel>
     <sobjectType>Lead</sobjectType>
     <template>
