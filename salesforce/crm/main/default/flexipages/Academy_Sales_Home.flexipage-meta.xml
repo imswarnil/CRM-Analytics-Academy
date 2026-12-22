@@ -3,8 +3,8 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentName>academyPulse</componentName>
-                <identifier>academy_pulse</identifier>
+                <componentName>c:academyGtmHome</componentName>
+                <identifier>salesHomeKpis</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -144,7 +144,7 @@
         <name>bottomRight</name>
         <type>Region</type>
     </flexiPageRegions>
-    <description>Academy home for the Sales app: the GTM funnel, hot and self-serve leads, open seat deals and customers.</description>
+    <description>Custom Academy home for the Sales app: live GTM KPIs (MRR, ARR, pipeline, renewals) above the lifecycle funnel, with hot and self-serve leads, open seat deals and customers.</description>
     <masterLabel>Academy Sales Home</masterLabel>
     <template>
         <name>home:desktopTemplate</name>
