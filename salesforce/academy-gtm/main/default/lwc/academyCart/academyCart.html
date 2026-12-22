@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Academy Cart" icon-name="standard:product_item">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={stage2}>
+                <div class="started">
+                    <p class="started__msg">Draft quote created. Configure products below, then add them to the quote.</p>
+                    <div class="started__actions">
+                        <lightning-button label="Open quote" variant="brand" onclick={openQuote}></lightning-button>
+                        <lightning-button label="New cart" onclick={newCart} class="slds-m-left_x-small"></lightning-button>
+                    </div>
+                </div>
+                <c-academy-quote-cart record-id={quoteId}></c-academy-quote-cart>
+            </template>
+
+            <template lwc:else>
+                <p class="intro">Start a cart for an account or an open opportunity — we create a draft quote you can configure, discount, send and turn into an agreement.</p>
+                <lightning-record-picker
+                    label="Account"
+                    object-api-name="Account"
+                    placeholder="Search accounts"
+                    onchange={onAccount}
+                    class="slds-m-bottom_small">
+                </lightning-record-picker>
+                <lightning-record-picker
+                    label="Opportunity (optional)"
+                    object-api-name="Opportunity"
+                    placeholder="Search opportunities"
+                    onchange={onOpportunity}
+                    class="slds-m-bottom_small">
+                </lightning-record-picker>
+                <lightning-button label="Start cart" variant="brand" onclick={start} disabled={startDisabled}></lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

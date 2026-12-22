@@ -115,6 +115,25 @@ public with sharing class AcademyQuoteCartController {
         return rows.size();
     }
 
+    // ---------- Start a cart: create a draft quote for an account/opportunity ----------
+    @AuraEnabled
+    public static Id startQuote(Id accountId, Id opportunityId) {
+        if (accountId == null && opportunityId != null) {
+            Opportunity o = [SELECT AccountId FROM Opportunity WHERE Id = :opportunityId];
+            accountId = o.AccountId;
+        }
+        Academy_Quote__c q = new Academy_Quote__c(
+            Account__c = accountId,
+            Opportunity__c = opportunityId,
+            Status__c = 'Draft',
+            Order_Status__c = 'Draft',
+            Primary__c = opportunityId != null,
+            Expiration_Date__c = Date.today().addDays(30)
+        );
+        insert q;
+        return q.Id;
+    }
+
     // ---------- Log a quote email as an activity (demo send) ----------
     @AuraEnabled
     public static void logEmail(Id quoteId, String toAddress, String subject, String body) {

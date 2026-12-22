@@ -65,6 +65,22 @@ private class AcademyQuoteCartControllerTest {
     }
 
     @isTest
+    static void startQuoteFromCart() {
+        Account a = [SELECT Id FROM Account LIMIT 1];
+        Opportunity o = [SELECT Id FROM Opportunity LIMIT 1];
+        Test.startTest();
+        Id fromAccount = AcademyQuoteCartController.startQuote(a.Id, null);
+        Id fromOpp = AcademyQuoteCartController.startQuote(null, o.Id);
+        Test.stopTest();
+        Academy_Quote__c q1 = [SELECT Account__c, Status__c, Primary__c FROM Academy_Quote__c WHERE Id = :fromAccount];
+        System.assertEquals(a.Id, q1.Account__c, 'quote on the chosen account');
+        System.assertEquals('Draft', q1.Status__c);
+        Academy_Quote__c q2 = [SELECT Account__c, Opportunity__c, Primary__c FROM Academy_Quote__c WHERE Id = :fromOpp];
+        System.assertEquals(a.Id, q2.Account__c, 'account resolved from opportunity');
+        System.assertEquals(true, q2.Primary__c, 'opportunity quote is primary');
+    }
+
+    @isTest
     static void insightsForBoth() {
         Academy_Quote__c q = [SELECT Id FROM Academy_Quote__c LIMIT 1];
         Opportunity o = [SELECT Id FROM Opportunity LIMIT 1];

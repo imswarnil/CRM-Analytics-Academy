@@ -1,0 +1,29 @@
+.intro {
+    font-size: 0.8125rem;
+    color: #5c6670;
+    margin-bottom: 1rem;
+    max-width: 48rem;
+}
+
+.started {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.8rem;
+    background: #f4f6f8;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.started__msg {
+    font-size: 0.8125rem;
+    color: #032d60;
+    font-weight: 600;
+    margin: 0;
+}
+
+.started__actions {
+    display: flex;
+    flex-shrink: 0;
+}

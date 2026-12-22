@@ -14,6 +14,7 @@
     <label>Academy CPQ</label>
     <navType>Standard</navType>
     <tabs>standard-home</tabs>
+    <tabs>Academy_Cart</tabs>
     <tabs>Academy_Quote__c</tabs>
     <tabs>standard-Opportunity</tabs>
     <tabs>standard-Product2</tabs>
