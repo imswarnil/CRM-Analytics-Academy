@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-22T10:38:32.256Z",
+  "updated": "2026-12-23T10:39:46.331Z",
   "week": "2026-W52",
   "meta": {
-    "generatedAt": "2026-12-22T10:38:32.256Z",
-    "checkedAt": "2026-12-22T10:38:32.256Z",
+    "generatedAt": "2026-12-23T10:39:46.331Z",
+    "checkedAt": "2026-12-23T10:39:46.331Z",
     "counts": {
-      "total": 15,
-      "live": 11,
-      "expired": 4,
+      "total": 12,
+      "live": 9,
+      "expired": 3,
       "unknown": 0,
       "unverified": 0
     },
     "sources": [
       {
         "name": "Workday",
-        "n": 11
+        "n": 8
       },
       {
         "name": "Greenhouse",
@@ -24,13 +24,13 @@
     "found": [
       {
         "name": "Company board",
-        "n": 17
+        "n": 16
       }
     ],
     "dropped": {
       "notOwner": 0,
       "closedOnArrival": 0,
-      "expiredGone": 0,
+      "expiredGone": 3,
       "old": 8
     },
     "rules": {
@@ -57,8 +57,8 @@
       "id": "407f73e7aaeed169",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     },
     {
@@ -78,8 +78,8 @@
       "id": "50496cd5c911d973",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     },
     {
@@ -101,8 +101,8 @@
       "id": "e6e871c9d89ca98e",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     },
     {
@@ -124,8 +124,8 @@
       "id": "129d00e1d67943b2",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     },
     {
@@ -146,8 +146,8 @@
       "id": "7fb0299c07fdf821",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     },
     {
@@ -167,48 +167,8 @@
       "id": "87305241fb75fbba",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
-      "unknownRuns": 0
-    },
-    {
-      "title": "Life Sciences Ecosystem Lead Director",
-      "company": "Salesforce",
-      "location": "United Kingdom - London",
-      "remote": false,
-      "country": "GB",
-      "level": "lead",
-      "posted": "2026-12-14",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Life-Sciences-Ecosystem-Lead-Director_JR361664",
-      "via": "Company board",
-      "skills": [],
-      "id": "5dfd49c52bca0dee",
-      "source": "Workday",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "unknownRuns": 0,
-      "status": "expired",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
-      "expiredAt": "2026-12-15T23:38:51.678Z",
-      "reason": "Workday: unposted"
-    },
-    {
-      "title": "Manager, Tableau",
-      "company": "Salesforce",
-      "location": "Taiwan - Remote",
-      "remote": true,
-      "level": "lead",
-      "posted": "2026-12-11",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Taiwan---Remote/Manager--Tableau_JR371573-1",
-      "via": "Company board",
-      "skills": [
-        "Data Cloud",
-        "Tableau"
-      ],
-      "id": "be7d02425ea6405e",
-      "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     },
     {
@@ -229,34 +189,51 @@
       "id": "38729831452cc551",
       "source": "Greenhouse",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     },
     {
-      "title": "Director, Enterprise Data Platform Reliability",
+      "title": "Manager, Tableau",
       "company": "Salesforce",
-      "location": "California - San Francisco",
-      "remote": false,
-      "country": "US",
+      "location": "Taiwan - Remote",
+      "remote": true,
       "level": "lead",
-      "posted": "2026-12-04",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Director--Enterprise-Data-Platform-Reliability_JR368832",
+      "posted": "2026-12-11",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Taiwan---Remote/Manager--Tableau_JR371573-1",
       "via": "Company board",
       "skills": [
         "Data Cloud",
-        "Tableau",
-        "Apex",
-        "SQL"
+        "Tableau"
       ],
-      "id": "e238fa710525d496",
+      "id": "be7d02425ea6405e",
       "source": "Workday",
       "status": "expired",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-22T10:38:32.256Z",
       "unknownRuns": 0,
-      "expiredAt": "2026-12-15T23:38:51.678Z",
+      "expiredAt": "2026-12-23T10:39:46.331Z",
       "reason": "Workday: unposted"
+    },
+    {
+      "title": "Principal Solution Engineer, Tableau - Regulated Industries",
+      "company": "Salesforce",
+      "location": "Illinois - Chicago",
+      "remote": true,
+      "country": "US",
+      "level": "lead",
+      "posted": "2026-12-03",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Illinois---Chicago/Principal-Solution-Engineer--Tableau---Regulated-Industries_JR369366",
+      "via": "Company board",
+      "skills": [
+        "Tableau"
+      ],
+      "id": "c4938bfd6b39905b",
+      "source": "Workday",
+      "status": "live",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
+      "unknownRuns": 0
     },
     {
       "title": "Senior Success Guide-Analytics (Government)",
@@ -277,30 +254,12 @@
       ],
       "id": "d439c787d64842f1",
       "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "status": "expired",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
       "verifiedAt": "2026-12-22T10:38:32.256Z",
-      "unknownRuns": 0
-    },
-    {
-      "title": "Principal Solution Engineer, Tableau - Regulated Industries",
-      "company": "Salesforce",
-      "location": "Illinois - Chicago",
-      "remote": true,
-      "country": "US",
-      "level": "lead",
-      "posted": "2026-12-03",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Illinois---Chicago/Principal-Solution-Engineer--Tableau---Regulated-Industries_JR369366",
-      "via": "Company board",
-      "skills": [
-        "Tableau"
-      ],
-      "id": "c4938bfd6b39905b",
-      "source": "Workday",
-      "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
-      "unknownRuns": 0
+      "unknownRuns": 0,
+      "expiredAt": "2026-12-23T10:39:46.331Z",
+      "reason": "Workday: unposted"
     },
     {
       "title": "Analytics Specialist SE (Commercial FINS & Canada) - Lead Solution Engineer",
@@ -317,34 +276,11 @@
       ],
       "id": "a2a13e020ea3d758",
       "source": "Workday",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0,
       "status": "expired",
       "verifiedAt": "2026-12-17T10:18:30.532Z",
       "expiredAt": "2026-12-18T09:56:57.470Z",
-      "reason": "Workday: unposted"
-    },
-    {
-      "title": "Specialist Solution Engineer, Data & Analytics",
-      "company": "Salesforce",
-      "location": "Australia - Sydney",
-      "remote": false,
-      "country": "AU",
-      "level": "mid",
-      "posted": "2026-11-26",
-      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Australia---Sydney/Specialist-Solution-Engineer--Data---Analytics_JR366399",
-      "via": "Company board",
-      "skills": [
-        "Recipes",
-        "Tableau"
-      ],
-      "id": "1163d6428b00ecf9",
-      "source": "Workday",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "unknownRuns": 0,
-      "status": "expired",
-      "verifiedAt": "2026-12-14T19:52:43.771Z",
-      "expiredAt": "2026-12-15T23:38:51.678Z",
       "reason": "Workday: unposted"
     },
     {
@@ -368,8 +304,8 @@
       "id": "47d4bb9f80900ad6",
       "source": "Workday",
       "status": "live",
-      "checkedAt": "2026-12-22T10:38:32.256Z",
-      "verifiedAt": "2026-12-22T10:38:32.256Z",
+      "checkedAt": "2026-12-23T10:39:46.331Z",
+      "verifiedAt": "2026-12-23T10:39:46.331Z",
       "unknownRuns": 0
     }
   ]
