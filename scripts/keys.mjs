@@ -39,11 +39,6 @@ const KEYS = [
   { name: 'SF_INSTANCE_URL', where: ['env', 'worker'], shape: /^https:\/\/[a-z0-9.-]+\.my\.salesforce\.com\/?$/i, help: 'Optional (account sync). The org\'s My Domain URL: Setup → My Domain, e.g. https://<name>.my.salesforce.com' },
   { name: 'SF_CLIENT_ID', where: ['env', 'worker'], shape: /^\S{20,}$/, help: 'Optional. External Client App → OAuth Settings → Consumer Key (salesforce/CRM-PROCESS.md → Account sync).' },
   { name: 'SF_CLIENT_SECRET', where: ['env', 'worker'], shape: /^\S{20,}$/, help: 'Optional. The same app → Consumer Secret.' },
-  { name: 'APOLLO_API_KEY', where: ['env', 'worker'], shape: /^\S{16,}$/, help: 'Optional (Prospecting). Apollo.io → Settings → Integrations → API → Create new key (master key for search).' },
-  { name: 'HUNTER_API_KEY', where: ['env', 'worker'], shape: /^[a-f0-9]{30,}$/i, help: 'Optional (Prospecting). Hunter.io → API → Your API key.' },
-  { name: 'SMTP_USER', where: ['env', 'worker'], shape: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, help: 'Optional (Prospecting). The outreach mailbox address on Hostinger (hPanel → Emails).' },
-  { name: 'SMTP_PASS', where: ['worker'], shape: /^\S.{5,}$/, help: 'Optional. The outreach mailbox password — sent to the Worker only, never written to .env.' },
-  { name: 'OUTREACH_FROM', where: ['env', 'worker'], shape: /^.*<?[^\s@]+@[^\s@]+\.[^\s@]+>?$/, help: 'Optional. "Your Name <address>" outreach is sent as (same address as SMTP_USER).' },
   { name: 'N8N_WEBHOOK_SECRET', where: ['env', 'worker'], shape: /^[a-f0-9]{64}$/, generate: true, help: 'Optional (n8n). Leave blank to generate; paste the same value into n8n.' },
   { name: 'STUDIO_GITHUB_CLIENT_ID', where: ['worker'], shape: /^\S{10,}$/, help: 'GitHub → Settings → Developer settings → OAuth Apps.' },
   { name: 'STUDIO_GITHUB_CLIENT_SECRET', where: ['worker'], shape: /^\S{20,}$/, help: 'Same OAuth app → Generate a new client secret.' }
