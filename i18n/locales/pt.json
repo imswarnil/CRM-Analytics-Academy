@@ -2,6 +2,8 @@
   "language": "Português",
   "nav": {
     "resources": "Recursos",
+    "dashboards": "Painéis",
+    "academy": "Campus",
     "about": "Sobre",
     "github": "Ver em GitHub",
     "theme": "Tema",
@@ -29,10 +31,9 @@
     "billing": "Acesso",
     "main": {
       "course": "Comece aqui",
-      "exam": "Certificação",
-      "interview": "Preparação da entrevista",
-      "pricing": "Preços",
-      "jobs": "Trabalhos"
+      "concept": "Conceitos",
+      "about": "Sobre",
+      "pricing": "Preços"
     },
     "team": "Equipa",
     "forTeams": "Para equipas e colégios",
@@ -65,15 +66,22 @@
         "a": "Não. Partimos do básico do CRM e introduzimos SAQL gradualmente, passo a passo."
       },
       {
-        "q": "Isto vai ajudar-me a ser certificada?",
-        "a": "Os mapas curriculares para o CRM Analytics & Einstein Discovery Tópicos de exame de consultor."
+        "q": "Preciso de ser bom com ferramentas de IA?",
+        "a": "Não. Você aprende a usar um co-piloto de IA como você vai — elaboração de receitas e SAQL, verificando o modelo, zombando de painéis — e como distinguir boa saída de ruim."
+      },
+      {
+        "q": "O que vou construir?",
+        "a": "Uma pilha completa de análise de mercado: Salesforce fundação de dados, receitas de preparação de dados, os painéis em que uma equipe de vendas roda, e Einstein Discovery previsões no topo."
       }
     ],
     "hero": {
-      "eyebrow": "Salesforce CRM Analytics",
-      "title": "Aprender CRM Analytics do fim ao fim, em dados reais.",
-      "lead": "Os fundamentos primeiro. Em seguida, cada painel um negócio roda em: conversão, adoção, instantâneos. Então AI com CRM Analytics.",
+      "eyebrow": "Engenharia GTM + análise",
+      "title": "Aprenda engenharia GTM, fim a fim.",
+      "lead": "Constrói toda a pilha de go-to-market em dados reais: Salesforce fundação, o analytics um negócio é executado em, pipeline e receita, e a IA que o pontua. Construído com IA, desde o primeiro conjunto de dados até o último painel.",
       "start": "Iniciar o curso",
+      "watch": "Assista no YouTube",
+      "social": "Junte-se aos alunos construindo seu primeiro painel.",
+      "companies": "Empresas que operam em CRM Analytics",
       "curriculum": "Começa aqui",
       "proof": {
         "free": "Livre, sem cartão",
@@ -169,29 +177,19 @@
       }
     },
     "story": {
-      "label": "O que você vai construir, passo a passo",
-      "step": "O que você vai construir",
-      "data": {
-        "title": "Traga seus dados",
-        "body": "Salesforce objetos e CSV arquivos se tornam um CRM Analytics Conjunto de dados."
-      },
-      "recipe": {
-        "title": "Moldá-lo com uma receita",
-        "body": "Juntar, filtrar e agrupar Data Prep, sem código."
-      },
-      "saql": {
-        "title": "Pergunta-o. SAQL",
-        "body": "Escreva as consultas por trás de cada gráfico, e saiba o que cada linha faz."
-      },
-      "dashboard": {
-        "title": "Compilar o painel",
-        "body": "Gráficos, números e filtros que sua equipe de vendas irá realmente usar."
-      },
-      "ai": {
-        "title": "Adicionar IA",
-        "body": "Prever resultados com Einstein e usar assistentes de IA para escrever SAQL e explicar os resultados.",
-        "ask": "Que acordos fecharão este trimestre?",
-        "answer": "Três acordos são susceptíveis de fechar. A renovação do Acme é a aposta mais segura."
+      "model": "Modelar os dados",
+      "prep": "Compilar a receita",
+      "saql": "Consulta com SAQL",
+      "dashboard": "Desenhe o painel",
+      "ai": "Pontuação com Einstein",
+      "share": "Compartilhar o que importa",
+      "cap": {
+        "model": "Objetos, e as relações entre eles.",
+        "prep": "Filtrar, juntar e moldar os dados brutos.",
+        "saql": "Pergunte ao conjunto de dados exatamente o que você precisa.",
+        "dashboard": "Os números que uma equipa verifica todos os dias.",
+        "ai": "Prever o que vai fechar, e porquê.",
+        "share": "A visão certa para as pessoas certas."
       }
     },
     "approach": {
@@ -373,11 +371,77 @@
       "seeCourse": "Veja todo o curso"
     },
     "scenes": {
-      "alt": "O curso em uso: uma lição, seu questionário, um exame de prática e perguntas de entrevista",
+      "alt": "A CRM Analytics painel: pipeline KPIs, um gráfico de barras mensal, um donut de palco e um funil de conversão",
       "lesson": "Lição",
       "quiz": "Quiz",
       "exam": "Exame",
       "interview": "Entrevistas"
+    },
+    "learn": {
+      "eyebrow": "Aprender em público",
+      "title": "Tudo aberto e livre.",
+      "lead": "Todo o curso, os conjuntos de dados de amostra, as notas de uma página e a fonte — livre, código aberto e em 7 idiomas. Novas lições chegam ao YouTube como trilhas de vídeo.",
+      "open": "Abrir",
+      "yt": {
+        "tag": "YouTube",
+        "title": "Assista a cada lição construída, passo a passo",
+        "text": "Passagens curtas que seguem o curso, uma ideia de cada vez.",
+        "cta": "Assista no YouTube"
+      },
+      "cards": {
+        "notes": {
+          "title": "Notas de uma página",
+          "text": "Uma folha imprimível que resume cada seção de relance."
+        },
+        "datasets": {
+          "title": "Conjuntos de dados da amostra",
+          "text": "Os dados reais de vendas por trás de cada lição, prontos para carregar em sua org."
+        },
+        "resources": {
+          "title": "Recursos curados",
+          "text": "Os blogs, documentos e ferramentas valem seu tempo, escolhidos a dedo."
+        },
+        "github": {
+          "title": "Abrir código-fonte ligado GitHub",
+          "text": "Todo o site, lições e construir — leia-o, forque-o, envie uma correção."
+        }
+      }
+    },
+    "build": {
+      "eyebrow": "Construir, não apenas assistir",
+      "title": "Os painéis em que uma equipe de receita funciona",
+      "lead": "Pipeline, previsão, perda de ganho, retenção — mais padrões reutilizáveis para qualquer conjunto de dados. Cada um construído com um co-piloto IA ao seu lado.",
+      "cta": "Veja o catálogo do painel"
+    },
+    "ai": {
+      "eyebrow": "Construído com IA",
+      "title": "Construi-o com IA, não à mão.",
+      "lead": "Cada estágio de engenharia GTM vai mais rápido com um copiloto IA ao seu lado. Você aprende a promovê-lo bem, verificar o que ele dá de volta, e enviar apenas as partes que se sustentam.",
+      "cards": {
+        "recipes": {
+          "title": "Rascunho de receitas e SAQL",
+          "text": "Descreva a transformação ou consulta em palavras simples, então refine a saída em algo que corre."
+        },
+        "model": {
+          "title": "Teste de pressão do modelo",
+          "text": "Faça com que a IA reveja seu modelo de dados e painéis para as lacunas que você perderia sozinho."
+        },
+        "dashboards": {
+          "title": "Mock painéis rápido",
+          "text": "Transforme uma idéia áspera em um layout que você pode reagir, muito antes de construí-lo de verdade."
+        },
+        "einstein": {
+          "title": "Explique as previsões",
+          "text": "Ler Einstein Discovery e transformar os principais fatores em linguagem simples."
+        }
+      }
+    },
+    "hire": {
+      "eyebrow": "Trabalha comigo",
+      "title": "Precisas disto para a tua equipa?",
+      "lead": "Eu projeto e construo Salesforce Análises GTM para empresas reais — modelos de dados, CRM Analytics Painéis e IA em cima. Swarnil Singhai.",
+      "cta": "Contrate-me",
+      "linkedin": "Conectar no LinkedIn"
     }
   },
   "footer": {
@@ -393,7 +457,250 @@
     "aboutTitle": "Sobre",
     "aboutDesc": "A história por trás CRM Analytics Academia — um currículo de código aberto para Salesforce CRM Analytics — e a pessoa que a constrói.",
     "resourcesTitle": "Recursos",
-    "resourcesDesc": "Uma lista dos melhores Salesforce CRM Analytics recursos — documentos oficiais, Trailhead, SAQL referências, comunidade e ferramentas."
+    "resourcesDesc": "Uma lista dos melhores Salesforce CRM Analytics recursos — documentos oficiais, Trailhead, SAQL referências, comunidade e ferramentas.",
+    "conceptTitle": "Conceitos — como CRM Analytics e GTM se encaixam",
+    "conceptDesc": "O quadro geral: CRM Analytics A Academia funciona como uma verdadeira empresa de mercado. SalesforceVeja como o CRM, as análises, a IA e o compartilhamento se encaixam antes de construí-lo."
+  },
+  "concept": {
+    "eyebrow": "O quadro geral",
+    "title": "Um negócio, construído e medido ponta a ponta.",
+    "lead": "CRM Analytics A Academia funciona como uma verdadeira empresa de mercado — em SalesforceVocê aprende cada camada construindo o negócio que vende o curso que você está tomando.",
+    "layer": {
+      "crm": "Salesforce CRM",
+      "data": "CRM Analytics",
+      "ai": "Einstein AI",
+      "share": "Partilha"
+    },
+    "biz": {
+      "eyebrow": "O negócio",
+      "title": "Uma empresa que funciona Salesforce",
+      "lead": "Líderes, ofertas, clientes e renovações todos vivem em um CRM. Tudo a jusante — a análise, a IA, a previsão — lê a partir dessa única fonte de verdade.",
+      "points": {
+        "crm": "Salesforce O CRM detém cada vantagem, conta, oportunidade e caso.",
+        "data": "CRM Analytics transforma esses dados em painéis onde as pessoas agem.",
+        "ai": "Einstein marca o que vai fechar, e o que vai agitar.",
+        "share": "As regras de partilha decidem quem pode ver quais os números."
+      }
+    },
+    "gtm": {
+      "eyebrow": "A moção",
+      "title": "O movimento de ir ao mercado, começa ao fim",
+      "lead": "Cada etapa deixa dados para trás, e esses dados são exatamente o que você aprende a modelar, consultar e visualizar.",
+      "stages": {
+        "attract": {
+          "t": "Atrair",
+          "d": "Marketing traz pistas e as entrega."
+        },
+        "qualify": {
+          "t": "Qualificar",
+          "d": "Vendas trabalha o gasoduto, fase por fase."
+        },
+        "close": {
+          "t": "Fechar",
+          "d": "Os acordos tornam-se receitas e as empresas de previsão aumentam."
+        },
+        "retain": {
+          "t": "Manter e crescer",
+          "d": "O sucesso renova, atualiza e mantém os clientes."
+        }
+      }
+    },
+    "answers": {
+      "eyebrow": "O que a análise responde",
+      "title": "As perguntas que um negócio realmente faz",
+      "items": {
+        "win": "Que acordos vamos ganhar, e quais estão a fugir?",
+        "pipe": "Há o suficiente para acertar o número neste trimestre?",
+        "adopt": "A equipe está realmente usando o CRM, ou trabalhando em torno dele?",
+        "churn": "Que clientes correm o risco de nos deixar?"
+      }
+    },
+    "share": {
+      "eyebrow": "Partilhar o que importa",
+      "title": "A visão correta para a pessoa certa",
+      "lead": "Um representante vê seu próprio oleoduto, um gerente vê a região, finanças vê os custos. Os mesmos dados, lentes diferentes — forçados por compartilhar, não por esconder abas.",
+      "roles": {
+        "rep": {
+          "t": "Rep",
+          "d": "As suas próprias contas, acordos e quotas."
+        },
+        "manager": {
+          "t": "Gestor",
+          "d": "Toda a equipa e a sua região."
+        },
+        "exec": {
+          "t": "Liderança",
+          "d": "Toda a empresa, com previsão e tendência."
+        }
+      }
+    },
+    "cta": "Começa a construí-lo",
+    "stack": {
+      "eyebrow": "A pilha",
+      "title": "Quatro camadas, base construída para ativação",
+      "lead": "Todas as camadas se sentam na camada abaixo. Acerte a fundação e a análise diz a verdade.",
+      "layers": {
+        "foundation": {
+          "t": "Fundação",
+          "tag": "Modelo de dados de CRM",
+          "d": "Salesforce objectos, campos e relações — a forma do negócio."
+        },
+        "prep": {
+          "t": "Preparação dos dados",
+          "tag": "Receitas e conjuntos de dados",
+          "d": "Receitas juntam, limpam e moldam dados de CRM brutos em conjuntos de dados confiáveis."
+        },
+        "analytics": {
+          "t": "Análise",
+          "tag": "Painéis SAQL",
+          "d": "Lenses, painéis e SAQL transformar conjuntos de dados em respostas que as pessoas agem."
+        },
+        "activation": {
+          "t": "Activação",
+          "tag": "IA e partilha",
+          "d": "As previsões e partilhas de Einstein colocam o número certo nas mãos certas."
+        }
+      }
+    },
+    "ai": {
+      "eyebrow": "Construído com IA",
+      "title": "Como a pilha é construída, com IA no loop",
+      "lead": "A IA é uma companheira de equipe em cada camada — ela faz rascunhos, você decide.",
+      "steps": {
+        "model": {
+          "t": "Modelar os dados",
+          "d": "A IA propõe os objetos e campos, e você refinar o esquema para caber o negócio."
+        },
+        "build": {
+          "t": "Construir o gasoduto",
+          "d": "Descreva a associação em linguagem simples e deixe AI redigir a receita e o SAQL."
+        },
+        "validate": {
+          "t": "Validar os números",
+          "d": "A IA verifica a lógica e sinaliza os casos de borda antes que alguém confie em um gráfico."
+        },
+        "ship": {
+          "t": "Navegar e explicar",
+          "d": "Os painéis funcionam ao vivo, e Einstein explica o que está impulsionando o resultado."
+        }
+      }
+    },
+    "vs": {
+      "eyebrow": "Por que assim?",
+      "title": "Painéis à mão, ou uma pilha que compõe",
+      "old": {
+        "label": "À maneira antiga",
+        "items": {
+          "a": "Puxar a CSV, gráfico uma vez, vê-lo ficar velho.",
+          "b": "Lógica presa num analista e numa folha de cálculo.",
+          "c": "Cada nova pergunta começa outro relatório pontual.",
+          "d": "Nenhuma linha de um número de volta para o registro por trás dele."
+        }
+      },
+      "new": {
+        "label": "Engenharia GTM",
+        "items": {
+          "a": "Os conjuntos de dados ao vivo atualizam-se do CRM.",
+          "b": "A lógica vive em receitas versionadas que qualquer um pode ler.",
+          "c": "Um modelo também responde à próxima pergunta.",
+          "d": "Clique em um número e pousar no registro por trás dele."
+        }
+      }
+    },
+    "glossary": {
+      "eyebrow": "Os blocos de construção",
+      "title": "Sete palavras que usará todos os dias",
+      "lead": "O núcleo CRM Analytics vocabulário, uma linha cada.",
+      "terms": {
+        "dataset": {
+          "t": "Conjunto de dados",
+          "d": "Uma cópia colunar otimizada dos seus dados, construída para consultas rápidas."
+        },
+        "recipe": {
+          "t": "Receitas",
+          "d": "Um pipeline visual que junta, limpa e transforma dados em um conjunto de dados."
+        },
+        "lens": {
+          "t": "Lens",
+          "d": "Uma única exploração salva, uma pergunta feita de um conjunto de dados."
+        },
+        "dashboard": {
+          "t": "Painel",
+          "d": "Gráficos e filtros vinculados em uma página que as pessoas lêem e agem."
+        },
+        "saql": {
+          "t": "SAQL",
+          "d": "A linguagem de consulta por trás dos gráficos, para lógica os cliques não podem expressar."
+        },
+        "binding": {
+          "t": "Encadernação",
+          "d": "A fiação que faz um widget reagir a outro, ao vivo."
+        },
+        "discovery": {
+          "t": "Einstein Discovery",
+          "d": "Aprendizagem de máquina que prevê um resultado e explica por quê."
+        }
+      }
+    },
+    "close": {
+      "eyebrow": "Começa aqui",
+      "title": "Construir a pilha inteira, uma lição de cada vez",
+      "lead": "O curso caminha as mesmas quatro camadas que você acabou de ler, em dados reais.",
+      "hire": "Contrata-me para o construir"
+    }
+  },
+  "dashboardsPage": {
+    "eyebrow": "Catálogo do painel",
+    "title": "Os painéis que irá construir",
+    "lead": "Cada painel do curso, agrupado em go-to-market e genérico, cada um com os passos para construí-lo e onde AI faz o levantamento pesado.",
+    "cat": {
+      "gtm": "Ir ao mercado",
+      "generic": "Genérico e reutilizável"
+    },
+    "catDesc": {
+      "gtm": "Os conselhos de administração uma equipe de receita funciona em — pipeline, previsão, conversão, retenção.",
+      "generic": "Padrões que você pode soltar em qualquer conjunto de dados, em qualquer negócio."
+    },
+    "uses": "Usos",
+    "build": "Como construí-lo",
+    "ctaTitle": "Construa isto comigo, passo a passo.",
+    "cta": "Iniciar o curso"
+  },
+  "academyPage": {
+    "demoTitle": "Demo educacional.",
+    "demo": "Um instituto de treinamento fictício para construir o stack go-to-market ponta ao fim. Não uma escola real — sem matrícula e sem pagamento. O formulário de juros escreve uma amostra Salesforce Então há dados reais para aprender.",
+    "eyebrow": "Campus presenciais",
+    "title": "CRM Analytics Academia, em todo o mundo",
+    "lead": "Nossos campus dirigem coortes presenciais em algumas cidades da Índia, Europa, EUA e China. Nem perto de um? O curso auto-acelerado está online em todos os lugares, e gratuito.",
+    "cta": "Juros expressos",
+    "free": "Ou começar online grátis",
+    "campusesWord": "campus",
+    "regionsWord": "regiões",
+    "freeCore": "Auto-paced on-line é sempre gratuito",
+    "inPerson": "Em pessoa",
+    "onlineEverywhere": "Online em todos os lugares",
+    "plansTitle": "Três maneiras de aprender",
+    "plansLead": "O curso self-paced é o local real, e livre. Coorte e mentor são os níveis pagos da demo.",
+    "popular": "Mais populares",
+    "startFree": "Iniciar gratuitamente",
+    "interest": "Juros expressos",
+    "campusesTitle": "Campus presenciais",
+    "campusesLead": "Estes funcionam no local apenas em cidades seleccionadas. Escolha um para o próximo grupo em pessoa. Os preços são ilustrativos — isto é uma demonstração, não uma inscrição real.",
+    "seatsLeft": "{n} bancos à esquerda",
+    "cohortLabel": "Coorte",
+    "mentorLabel": "Mentorizado",
+    "nextCohort": "Próxima coorte",
+    "modalTitle": "Juros expressos",
+    "modalDesc": "Diga-nos onde e como gostaria de aprender. Seguiremos por e-mail.",
+    "nameLabel": "Nome",
+    "emailLabel": "E- mail",
+    "campusLabel": "Campus",
+    "planLabel": "Plano",
+    "employerLabel": "Empregador (opcional)",
+    "msgLabel": "Queres que saibamos alguma coisa?",
+    "send": "Enviar juros",
+    "sentTitle": "Obrigado — anotado.",
+    "sentBody": "Esta foi uma apresentação demo; nenhum pagamento foi tomado. Seguiremos por e-mail."
   },
   "course": {
     "collapseContents": "Recolher o conteúdo do curso",
@@ -981,7 +1288,10 @@
       "sections": "secções",
       "lessons": "lições planeadas",
       "live": "viver agora",
-      "minutes": "minutos ao vivo"
+      "minutes": "minutos ao vivo",
+      "languages": "idiomas",
+      "free": "para sempre",
+      "freeValue": "Livre"
     },
     "crumb": "Curso",
     "path": "O caminho",

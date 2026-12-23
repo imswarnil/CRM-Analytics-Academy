@@ -46,8 +46,8 @@ const PRIVATE_PATHS = ['/dashboard', '/account', '/team', '/submit', '/admin', '
 
 /** Pages that were removed, and where their visitors now go. */
 const RETIRED: Record<string, string> = {
-  // 2026-11-20: exam papers moved to permalinks (app/utils/exam.ts PAPER_REDIRECTS).
-  '/certification/paper-1': '/certification/salesforce-crm-analytics-einstein-consultant-exam-set-1',
+  // 2026-12-22: certification retired — old exam permalinks fold into the course.
+  '/certification/paper-1': '/course',
   '/leaderboard': '/dashboard',
   // 2026-11-23: the notes sheet is named after its section's new slug.
   '/notes/salesforce-foundations': '/notes/foundations',
@@ -79,7 +79,18 @@ const RETIRED: Record<string, string> = {
   '/curriculum': '/course',
   '/introduction': '/course',
   '/introduction/**': '/course',
-  '/sponsor/**': '/sponsor'
+  // 2026-12-21: three thin pages retired to keep the site focused on learning.
+  '/sponsor': '/about',
+  '/sponsor/**': '/about',
+  '/companies': '/course',
+  '/contribute': '/about',
+  // 2026-12-22: focus on GTM engineering — certification, interview prep and the
+  // jobs feed retired; their visitors land on the course.
+  '/certification': '/course',
+  '/certification/**': '/course',
+  '/interview-questions': '/course',
+  '/interview-questions/**': '/course',
+  '/jobs': '/course'
 }
 
 // 2026-11-23: lessons moved from /<section>/<lesson> to /course/<section>/<lesson>

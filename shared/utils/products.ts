@@ -71,5 +71,5 @@ export function accessOf(value: unknown): Access {
 export const ORG_KINDS = ['company', 'college', 'team'] as const
 export type OrgKind = typeof ORG_KINDS[number]
 
-/** Anything a lead can be about. */
-export const LEAD_INTERESTS = ['seats', 'sponsorship', 'salesforce-setup', 'consulting', 'mentoring'] as const
+/** Anything a lead can be about. ('enroll' = interest in a demo campus cohort.) */
+export const LEAD_INTERESTS = ['seats', 'sponsorship', 'salesforce-setup', 'consulting', 'mentoring', 'enroll'] as const

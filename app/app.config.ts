@@ -333,10 +333,6 @@ export default defineAppConfig({
         label: 'Star on GitHub',
         to: 'https://github.com/imswarnil/CRM-Analytics-Academy',
         target: '_blank'
-      }, {
-        icon: 'i-lucide-git-pull-request',
-        label: 'Contribute',
-        to: '/contribute'
       }]
     }
   }

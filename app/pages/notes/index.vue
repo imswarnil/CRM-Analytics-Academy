@@ -52,7 +52,7 @@ usePageSchema(() => ({
   <div class="notes-page bg-(--paper)">
     <!-- PRODUCT: gallery on the left, the product card on the right -->
     <section class="no-print border-b border-(--line) bg-(--card)">
-      <div class="mx-auto grid max-w-(--ui-container) gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8 lg:py-14">
+      <div class="mx-auto grid max-w-(--ui-container) items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8 lg:py-10">
         <NotesGallery :sheets="ready.map(r => r.sheet!)" />
 
         <div class="lg:sticky lg:top-24 lg:self-start">
@@ -72,11 +72,11 @@ usePageSchema(() => ({
             />
             {{ t('notes.readReviews') }}
           </a>
-          <p class="mt-4 text-[1.0625rem] leading-relaxed text-(--ink2)">
+          <p class="mt-3 text-[1.0625rem] leading-relaxed text-(--ink2)">
             {{ t('notes.lead') }}
           </p>
 
-          <div class="mt-6 rounded-[6px] border border-(--line) p-5">
+          <div class="mt-5 rounded-[6px] border border-(--line) p-4">
             <div class="flex items-baseline justify-between gap-3">
               <p class="text-3xl font-bold text-(--ink)">
                 {{ t('notes.free') }}
@@ -124,11 +124,11 @@ usePageSchema(() => ({
             </div>
           </div>
 
-          <ul class="mt-6 space-y-2.5">
+          <ul class="mt-5 grid gap-2 sm:grid-cols-2">
             <li
               v-for="(f, i) in ['f1', 'f2', 'f3', 'f4']"
               :key="f"
-              class="flex items-start gap-2.5 text-(--ink)"
+              class="flex items-start gap-2.5 text-sm text-(--ink)"
             >
               <UIcon
                 :name="['i-lucide-file-text', 'i-lucide-chart-column', 'i-lucide-file-down', 'i-lucide-languages'][i]!"

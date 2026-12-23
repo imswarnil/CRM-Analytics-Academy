@@ -13,9 +13,8 @@ const route = useRoute()
 // states, so the room left for the links (and whether titles fit) is too.
 const NAV = [
   { key: 'course', icon: 'i-lucide-graduation-cap', to: '/course' },
-  { key: 'exam', icon: 'i-lucide-badge-check', to: '/certification' },
-  { key: 'interview', icon: 'i-lucide-messages-square', to: '/interview-questions' },
-  { key: 'jobs', icon: 'i-lucide-briefcase-business', to: '/jobs' }
+  { key: 'concept', icon: 'i-lucide-lightbulb', to: '/concept' },
+  { key: 'about', icon: 'i-lucide-badge-info', to: '/about' }
 ] as const
 // Exam mode (a running practice paper): the bar shrinks to the logo, the
 // paper's name and one way out, like a test centre's screen.
@@ -53,15 +52,12 @@ function isActive(item: { to: string, exact?: boolean }) {
 
 // The rest of the site, for the mobile slideover only.
 const extraItems = computed(() => [
-  { label: t('nav.jobs'), icon: 'i-lucide-briefcase-business', to: localePath('/jobs') },
   { label: t('nav.notes'), icon: 'i-lucide-notebook-pen', to: localePath('/notes') },
   { label: t('nav.resources'), icon: 'i-lucide-library-big', to: localePath('/resources') },
   { label: t('nav.wallOfFame'), icon: 'i-lucide-heart-handshake', to: localePath('/wall-of-fame') },
-  { label: t('nav.companies'), icon: 'i-lucide-building-2', to: localePath('/companies') },
   { label: t('nav.datasets'), icon: 'i-lucide-database', to: localePath('/datasets') },
   { label: t('nav.about'), icon: 'i-lucide-badge-info', to: localePath('/about') },
   { label: t('nav.hire'), icon: 'i-lucide-briefcase', to: localePath('/hire') },
-  { label: t('nav.contribute'), icon: 'i-lucide-git-pull-request', to: localePath('/contribute') },
   { label: t('nav.youtube'), icon: 'i-simple-icons-youtube', to: SITE.youtube, target: '_blank' },
   { label: t('nav.github'), icon: 'i-simple-icons-github', to: SITE.github, target: '_blank' }
 ])
@@ -191,7 +187,7 @@ const localeItems = computed(() =>
     <template #right>
       <UButton
         v-if="examMode && !examRunning"
-        :to="localePath('/certification')"
+        :to="localePath('/course')"
         icon="i-lucide-x"
         color="neutral"
         variant="outline"
@@ -257,13 +253,23 @@ const localeItems = computed(() =>
               v-if="!pro"
               :to="localePath('/pro')"
               size="sm"
-              variant="soft"
+              variant="ghost"
+              color="neutral"
               icon="i-lucide-crown"
-              class="ms-1 max-sm:hidden"
+              class="max-lg:hidden"
             >
               {{ t('pro.tag') }}
             </UButton>
           </ClientOnly>
+          <UButton
+            :to="localePath('/hire')"
+            size="sm"
+            variant="soft"
+            icon="i-lucide-briefcase"
+            class="ms-1 max-sm:hidden"
+          >
+            {{ t('nav.hire') }}
+          </UButton>
         </div>
 
         <span

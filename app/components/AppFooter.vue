@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * The navy footer: the brand, three short columns, one bottom line. Everything
- * the header leaves out on purpose (Jobs, YouTube, GitHub, the theme) lives
- * here, so the header can stay at four links.
+ * the header leaves out on purpose (notes, resources, datasets, YouTube,
+ * GitHub, the theme) lives here, so the header can stay focused.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -13,28 +13,25 @@ const columns = computed(() => [
     label: t('footer.learn'),
     children: [
       { label: t('nav.main.course'), to: localePath('/course') },
-      { label: t('nav.main.exam'), to: localePath('/certification') },
-      { label: t('nav.main.interview'), to: localePath('/interview-questions') },
+      { label: t('nav.main.concept'), to: localePath('/concept') },
+      { label: t('nav.dashboards'), to: localePath('/dashboards') },
       { label: t('nav.notes'), to: localePath('/notes') },
-      { label: t('nav.jobs'), to: localePath('/jobs') }
+      { label: t('nav.resources'), to: localePath('/resources') }
     ]
   },
   {
     label: t('footer.community'),
     children: [
-      { label: t('nav.resources'), to: localePath('/resources') },
-      { label: t('nav.datasets'), to: localePath('/datasets') },
       { label: t('nav.wallOfFame'), to: localePath('/wall-of-fame') },
-      { label: t('nav.submit'), to: localePath('/submit') },
-      { label: t('nav.contribute'), to: localePath('/contribute') }
+      { label: t('nav.submit'), to: localePath('/submit') }
     ]
   },
   {
     label: t('footer.project'),
     children: [
       { label: t('nav.pro'), to: localePath('/pro') },
+      { label: t('nav.academy'), to: localePath('/academy') },
       { label: t('nav.forTeams'), to: `${localePath('/pro')}#teams` },
-      { label: t('nav.sponsor'), to: localePath('/sponsor') },
       { label: t('nav.about'), to: localePath('/about') },
       { label: t('nav.hire'), to: localePath('/hire') }
     ]

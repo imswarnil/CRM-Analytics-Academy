@@ -58,7 +58,6 @@ const sections = computed(() => ROADMAP.map((sec, i) => {
 }))
 
 const liveCount = computed(() => sections.value.reduce((n, s) => n + s.live, 0))
-const liveMinutes = computed(() => sections.value.reduce((n, s) => n + s.minutes, 0))
 const doneIn = (s: { rows: Row[] }) => s.rows.filter(r => r.path && !r.soon && isDone(r.path)).length
 const doneTotal = computed(() => sections.value.reduce((n, s) => n + doneIn(s), 0))
 const plannedCount = computed(() => sections.value.reduce((n, s) => n + s.rows.length, 0))
@@ -172,8 +171,8 @@ usePageSchema(() => ({
               v-for="stat in [
                 { n: sections.length, label: t('curriculumPage.stat.sections') },
                 { n: plannedCount, label: t('curriculumPage.stat.lessons') },
-                { n: liveCount, label: t('curriculumPage.stat.live') },
-                { n: liveMinutes, label: t('curriculumPage.stat.minutes') }
+                { n: locales.length, label: t('curriculumPage.stat.languages') },
+                { n: t('curriculumPage.stat.freeValue'), label: t('curriculumPage.stat.free') }
               ]"
               :key="stat.label"
               class="bg-(--navy) px-4 py-3"

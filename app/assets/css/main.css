@@ -5,8 +5,10 @@
 /* Tailwind's scanner reads "[...slug].vue" as a glob character class and
    skips it, so utilities used only in the lesson page were never generated. */
 @source "../../pages/*slug*.vue";
-@source "../../pages/interview-questions/*slug*.vue";
-@source "../../pages/certification/*paper*.vue";
+/* Scan every component explicitly too: utilities that appear ONLY in a
+   component (not in any page) are otherwise missed, so a component-unique
+   class like h-72 silently renders as nothing. */
+@source "../../components/**/*.vue";
 
 /* ===========================================================================
    CRM Analytics Academy — on the Namaste Salesforce design system
@@ -506,74 +508,6 @@ button:hover > .bp-arrow {
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Wall of Fame — polaroids hung on a drawing board
---------------------------------------------------------------------------- */
-.bp-wall {
-  position: relative;
-  border: 1.5px solid var(--ink);
-  background-color: var(--paper2);
-  background-image:
-    linear-gradient(var(--rmaj) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rmaj) 1px, transparent 1px),
-    linear-gradient(var(--rmin) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rmin) 1px, transparent 1px);
-  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
-}
-.bp-polaroid {
-  position: relative;
-  display: block;
-  background: #fff;
-  padding: 10px 10px 0;
-  border: 1px solid rgba(12, 27, 51, .18);
-  box-shadow: 0 1px 1px rgba(12, 27, 51, .12), 0 10px 22px -8px rgba(12, 27, 51, .35);
-  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0deg));
-  transition: transform .35s var(--ease-bounce), box-shadow .35s;
-  color: #0C1B33;
-}
-.bp-polaroid:hover,
-.bp-polaroid:focus-within {
-  transform: translate(0, -6px) rotate(0deg) scale(1.03);
-  box-shadow: 0 1px 1px rgba(12, 27, 51, .12), 0 22px 34px -12px rgba(12, 27, 51, .45);
-  z-index: 3;
-}
-.bp-polaroid__caption {
-  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
-  font-size: 1.45rem;
-  line-height: 1.05;
-}
-/* A strip of translucent tape, or a pushpin, holding each photo up. */
-.bp-polaroid__tape {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  width: 84px;
-  height: 24px;
-  transform: translateX(-50%) rotate(var(--tape, -3deg));
-  background: rgba(221, 235, 250, .78);
-  border: 1px solid rgba(127, 178, 234, .55);
-  box-shadow: 0 1px 2px rgba(12, 27, 51, .12);
-}
-.bp-polaroid__pin {
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  width: 16px;
-  height: 16px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: radial-gradient(circle at 35% 35%, #7FB2EA, var(--signal) 60%, #15306F);
-  box-shadow: 0 3px 4px rgba(12, 27, 51, .35);
-}
-.dark .bp-polaroid {
-  background: #F4F7FB;
-}
-@media (prefers-reduced-motion: reduce) {
-  .bp-polaroid {
-    transition: none;
   }
 }
 
