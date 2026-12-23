@@ -3,13 +3,17 @@ import account from '@salesforce/apex/AcademyRecordViz.account';
 import deal from '@salesforce/apex/AcademyRecordViz.deal';
 import lead from '@salesforce/apex/AcademyRecordViz.lead';
 import campaign from '@salesforce/apex/AcademyRecordViz.campaign';
+import agreement from '@salesforce/apex/AcademyRecordViz.agreement';
+import subscription from '@salesforce/apex/AcademyRecordViz.subscription';
 
-const FN = { account, deal, lead, campaign };
+const FN = { account, deal, lead, campaign, agreement, subscription };
 const TITLE = {
     account: 'Account at a glance',
     deal: 'What this deal sells',
     lead: 'Lead quality',
-    campaign: 'Campaign performance'
+    campaign: 'Campaign performance',
+    agreement: 'Agreement and renewal',
+    subscription: 'Subscription health'
 };
 
 export default class AcademyRecordViz extends LightningElement {

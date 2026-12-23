@@ -143,4 +143,68 @@ public with sharing class AcademyRecordViz {
         v.caption = 'Response rate and sourced pipeline tell you whether this campaign earned its budget.';
         return v;
     }
+
+    // ---------- Agreement (Contract: term progress + renewal) ----------
+    @AuraEnabled(cacheable=true)
+    public static Viz agreement(Id recordId) {
+        Viz v = new Viz();
+        Contract c = [SELECT AccountId, Account.Name, Status, StartDate, EndDate, ContractTerm,
+                      Annual_Value__c, Renewal_Status__c, Renewal_Notice_Date__c, Auto_Renew__c, Academy_Quote__c
+                      FROM Contract WHERE Id = :recordId];
+        Date today = Date.today();
+        Integer daysToRenewal = (c.EndDate != null) ? today.daysBetween(c.EndDate) : null;
+
+        v.tiles.add(new Tile('Annual value', usd(c.Annual_Value__c), 'Contract value'));
+        v.tiles.add(new Tile('Status', c.Status != null ? c.Status : '—',
+            c.ContractTerm != null ? c.ContractTerm + '-month term' : 'Agreement'));
+        v.tiles.add(new Tile('Renewal', c.Renewal_Status__c != null ? c.Renewal_Status__c : '—',
+            c.Auto_Renew__c ? 'Auto-renews' : 'Manual renewal'));
+        if (daysToRenewal != null) {
+            v.tiles.add(new Tile('Renews in', String.valueOf(Math.abs(daysToRenewal)),
+                daysToRenewal >= 0 ? 'days to go' : 'days overdue'));
+        }
+
+        if (c.StartDate != null && c.EndDate != null) {
+            Integer total = c.StartDate.daysBetween(c.EndDate);
+            Integer elapsed = c.StartDate.daysBetween(today);
+            if (total > 0) {
+                Decimal p = pct(elapsed, total);
+                if (p < 0) p = 0;
+                if (p > 100) p = 100;
+                v.bars.add(new Bar('Term elapsed', p, p.setScale(0) + '%'));
+                v.bars.add(new Bar('Remaining', 100 - p, Math.max(daysToRenewal, 0) + ' days'));
+            }
+        }
+        v.barTitle = 'Where this agreement is in its term';
+        if (c.Account != null) v.notes.add('Customer: ' + c.Account.Name);
+        if (c.Renewal_Notice_Date__c != null) v.notes.add('Open the renewal by ' + c.Renewal_Notice_Date__c.format());
+        v.notes.add(c.Academy_Quote__c != null ? 'Created from an accepted quote' : 'No source quote linked');
+        v.caption = 'Watch the term bar and the renewal clock — renew before it runs out, or it churns.';
+        return v;
+    }
+
+    // ---------- Subscription (adoption, health, renewal) ----------
+    @AuraEnabled(cacheable=true)
+    public static Viz subscription(Id recordId) {
+        Viz v = new Viz();
+        Academy_Subscription__c s = [SELECT Account__r.Name, Status__c, Plan__c, MRR__c, Seats__c, Seats_Used__c,
+            Health_Score__c, Renewal_Date__c, Days_To_Renewal__c, Auto_Renew__c
+            FROM Academy_Subscription__c WHERE Id = :recordId];
+        Decimal seats = s.Seats__c != null ? s.Seats__c : 0;
+        Decimal used = s.Seats_Used__c != null ? s.Seats_Used__c : 0;
+
+        v.tiles.add(new Tile('MRR', usd(s.MRR__c), s.Plan__c != null ? s.Plan__c + ' plan' : 'Recurring'));
+        v.tiles.add(new Tile('Status', s.Status__c != null ? s.Status__c : '—', s.Auto_Renew__c ? 'Auto-renews' : 'Manual'));
+        v.tiles.add(new Tile('Seats', used.setScale(0).format() + ' / ' + seats.setScale(0).format(), 'Used of purchased'));
+        if (s.Health_Score__c != null) v.tiles.add(new Tile('Health', s.Health_Score__c.setScale(0) + ' / 100', 'Account health'));
+        if (s.Days_To_Renewal__c != null) v.tiles.add(new Tile('Renews in', s.Days_To_Renewal__c.setScale(0).format(), 'days'));
+
+        v.bars.add(new Bar('Seat utilization', pct(used, seats), used.setScale(0) + ' of ' + seats.setScale(0)));
+        if (s.Health_Score__c != null) v.bars.add(new Bar('Health', pct(s.Health_Score__c, 100), s.Health_Score__c.setScale(0) + ' / 100'));
+        v.barTitle = 'Adoption and health';
+        if (s.Account__r != null) v.notes.add('Customer: ' + s.Account__r.Name);
+        v.notes.add(pct(used, seats) >= 80 ? 'High seat usage — expansion opportunity' : 'Seats available — drive adoption');
+        v.caption = 'Low utilization or health is a churn signal; high utilization is your expansion opening.';
+        return v;
+    }
 }

@@ -9,7 +9,7 @@
     </targets>
     <targetConfigs>
         <targetConfig targets="lightning__RecordPage">
-            <property name="variant" type="String" datasource="account,deal,lead,campaign" default="account" label="What to show" description="Match this to the object: account, deal (Opportunity), lead or campaign."/>
+            <property name="variant" type="String" datasource="account,deal,lead,campaign,agreement,subscription" default="account" label="What to show" description="Match this to the object: account, deal (Opportunity), lead, campaign, agreement (Contract) or subscription."/>
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

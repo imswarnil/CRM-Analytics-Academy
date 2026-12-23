@@ -49,6 +49,16 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>variant</name>
+                    <value>subscription</value>
+                </componentInstanceProperties>
+                <componentName>c:academyRecordViz</componentName>
+                <identifier>sub_viz</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>force:detailPanel</componentName>
                 <identifier>details</identifier>
             </componentInstance>
