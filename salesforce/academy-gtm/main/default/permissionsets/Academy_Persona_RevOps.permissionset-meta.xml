@@ -4,11 +4,19 @@
     <hasActivationRequired>false</hasActivationRequired>
     <label>Persona - RevOps / Sales Manager</label>
     <applicationVisibilities>
-        <application>standard__LightningSales</application>
+        <application>Academy_Sales</application>
         <visible>true</visible>
     </applicationVisibilities>
     <applicationVisibilities>
-        <application>standard__LightningService</application>
+        <application>Academy_Service</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <applicationVisibilities>
+        <application>Academy_Marketing</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <applicationVisibilities>
+        <application>Academy_CPQ</application>
         <visible>true</visible>
     </applicationVisibilities>
     <tabSettings>

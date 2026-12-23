@@ -4,7 +4,7 @@
     <hasActivationRequired>false</hasActivationRequired>
     <label>Persona - Customer Success</label>
     <applicationVisibilities>
-        <application>standard__LightningService</application>
+        <application>Academy_Service</application>
         <visible>true</visible>
     </applicationVisibilities>
     <tabSettings>

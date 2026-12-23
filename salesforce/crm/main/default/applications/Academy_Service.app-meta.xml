@@ -11,7 +11,7 @@
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
-    <label>Academy Service</label>
+    <label>Service</label>
     <navType>Standard</navType>
     <tabs>standard-home</tabs>
     <tabs>standard-Case</tabs>

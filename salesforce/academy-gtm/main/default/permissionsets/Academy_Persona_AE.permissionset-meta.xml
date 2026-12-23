@@ -4,7 +4,11 @@
     <hasActivationRequired>false</hasActivationRequired>
     <label>Persona - Account Executive</label>
     <applicationVisibilities>
-        <application>standard__LightningSales</application>
+        <application>Academy_Sales</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <applicationVisibilities>
+        <application>Academy_CPQ</application>
         <visible>true</visible>
     </applicationVisibilities>
     <tabSettings>
