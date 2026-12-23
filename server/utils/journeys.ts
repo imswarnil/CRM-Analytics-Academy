@@ -1,5 +1,3 @@
-import { DOMAINS, PAPERS, type ExamDomain } from '../../app/utils/exam'
-
 /**
  * Email journeys, run every hour by the `email:journeys` task (Cron Trigger).
  * Each journey is a query for who is due a step, and the email for that step.
@@ -14,7 +12,7 @@ import { DOMAINS, PAPERS, type ExamDomain } from '../../app/utils/exam'
  */
 const SITE = 'https://crmanalytics.imswarnil.com'
 const JOURNEYS_START = '2026-11-22'
-const MARKETING = ['welcome', 'stalled', 'exam', 'checkout']
+const MARKETING = ['welcome', 'stalled', 'checkout']
 const PER_RUN = 40
 
 interface Due {
@@ -37,7 +35,6 @@ export interface JourneyReport {
 }
 
 const firstName = (name: string | null) => (name ?? '').trim().split(/\s+/)[0]?.replace(/[^\p{L}'-]/gu, '') || 'there'
-const drillFor = (d: ExamDomain) => PAPERS.find(p => p.domain === d)?.id
 
 async function findDue(): Promise<Due[]> {
   const sql = useDb()
@@ -75,12 +72,6 @@ async function findDue(): Promise<Due[]> {
             lines: [`Hi ${n},`, `You have finished ${done} lesson${done === 1 ? '' : 's'} already. Your dashboard keeps your place and shows what comes next.`],
             cta: { label: 'Continue where you left off', url: `${SITE}/dashboard` }
           } })
-    } else if (last === 1 && age >= 120) {
-      due.push({ ...base, step: 2, mail: n => ({
-        subject: 'Try one exam drill: 15 questions, 25 minutes',
-        lines: [`Hi ${n},`, 'If you are aiming for the CRM Analytics and Einstein Discovery Consultant exam, a short drill shows you where you stand before you study.', 'Each drill is 15 questions from one exam domain, with the answer explained.'],
-        cta: { label: 'Pick a drill', url: `${SITE}/certification` }
-      }) })
     }
   }
 
@@ -100,28 +91,6 @@ async function findDue(): Promise<Due[]> {
       subject: 'Pick up where you left off',
       lines: [`Hi ${n},`, `You have ${u.done} lesson${u.done === 1 ? '' : 's'} done. A week goes quickly, so here is the shortest way back in: your dashboard opens on the next lesson.`],
       cta: { label: 'Continue the course', url: `${SITE}/dashboard` }
-    }) })
-  }
-
-  // Exam: after a finished paper, the weakest domain and its drill. Not more than once in three days.
-  const exams = await sql`
-    select distinct on (a.user_id) a.id::text as attempt, a.user_id as id, u.email, u.name, a.score, a.total, a.domains
-    from app.exam_attempt a join neon_auth."user" u on u.id::text = a.user_id
-    where u."emailVerified" and u."createdAt" >= ${JOURNEYS_START}::date
-      and a.created_at between now() - interval '48 hours' and now() - interval '15 minutes'
-      and not exists (select 1 from app.email_sent s where s.user_id = a.user_id and s.journey = 'exam' and s.sent_at > now() - interval '3 days')
-    order by a.user_id, a.created_at desc`
-  for (const a of exams) {
-    const domains = Object.entries((a.domains ?? {}) as Record<string, { score: number, total: number }>)
-      .filter(([k, v]) => k in DOMAINS && v.total > 0)
-      .sort((x, y) => x[1].score / x[1].total - y[1].score / y[1].total)
-    const weak = domains[0]?.[0] as ExamDomain | undefined
-    const pct = Math.round((a.score as number) / (a.total as number) * 100)
-    const drill = weak ? drillFor(weak) : undefined
-    due.push({ userId: a.id as string, email: a.email as string, name: a.name as string | null, journey: 'exam', step: 0, ref: a.attempt as string, mail: n => ({
-      subject: `You scored ${pct}%. Here is what to practise next`,
-      lines: [`Hi ${n},`, `You scored ${pct}% on your practice paper (the real exam passes at 68%).`, weak ? `Your weakest area was ${DOMAINS[weak].label}. A 15-question drill on just that domain is the fastest way to lift it.` : 'A 15-question drill on one domain is the fastest way to lift your score.'],
-      cta: { label: weak ? `Practise ${DOMAINS[weak].label}` : 'Open the drills', url: drill ? `${SITE}/certification/${drill}` : `${SITE}/certification` }
     }) })
   }
 

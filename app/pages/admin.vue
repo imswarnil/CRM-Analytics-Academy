@@ -17,14 +17,13 @@ useSeoMeta({
   robots: 'noindex, nofollow'
 })
 
-type Tab = 'overview' | 'leads' | 'teams' | 'users' | 'submissions' | 'interview' | 'comments' | 'emails' | 'integrations'
+type Tab = 'overview' | 'leads' | 'teams' | 'users' | 'submissions' | 'comments' | 'emails' | 'integrations'
 const TABS: { key: Tab, label: string, icon: string }[] = [
   { key: 'overview', label: 'Overview', icon: 'i-lucide-gauge' },
   { key: 'leads', label: 'Leads', icon: 'i-lucide-handshake' },
   { key: 'teams', label: 'Teams', icon: 'i-lucide-building-2' },
   { key: 'users', label: 'Users', icon: 'i-lucide-users' },
   { key: 'submissions', label: 'Submissions', icon: 'i-lucide-inbox' },
-  { key: 'interview', label: 'Interview Q&A', icon: 'i-lucide-messages-square' },
   { key: 'comments', label: 'Comments', icon: 'i-lucide-message-square' },
   { key: 'emails', label: 'Emails', icon: 'i-lucide-mail' },
   { key: 'integrations', label: 'Integrations', icon: 'i-lucide-plug' }
@@ -161,36 +160,16 @@ async function review(item: Submission, action: 'approve' | 'reject' | 'delete')
   }
 }
 
-/* --- Interview questions ---------------------------------------------------- */
-interface InterviewItem { id: number, slug: string, question: string, answer: string, type: string, topic: string, level: string, company: string | null, role: string | null, status: string, createdAt: string, email: string | null }
-const iqStatus = ref<'pending' | 'approved' | 'rejected'>('pending')
-const { data: iq, refresh: refreshIq } = await useLazyAsyncData('admin-interview', () =>
-  $fetch<InterviewItem[]>('/api/admin/interview', { query: { status: iqStatus.value } }), { server: false, immediate: false, default: () => [], watch: [iqStatus] })
-async function reviewIq(item: InterviewItem, action: 'approve' | 'reject' | 'delete') {
-  busy.value = true
-  try {
-    await $fetch('/api/admin/interview', { method: 'PATCH', body: { id: item.id, action } })
-    await refreshIq()
-  } catch (e) {
-    error.value = apiError(e) || 'Could not update the question.'
-  } finally {
-    busy.value = false
-  }
-}
-
 watch(isAdmin, (ok) => {
   if (!ok) return
   refreshUsers()
   refreshQueue()
-  refreshIq()
 }, { immediate: true })
 
 // Live counts beside each section, and the overview's to-do list.
-const pendingIq = computed(() => iqStatus.value === 'pending' ? iq.value.length : 0)
 function badge(key: Tab) {
   if (key === 'submissions') return stats.value?.totals.pendingSubmissions ?? 0
   if (key === 'leads') return stats.value?.totals.newLeads ?? 0
-  if (key === 'interview') return pendingIq.value
   return 0
 }
 /* Money first: All Access sales and YouTube subscribers (GET /api/admin/revenue). */
@@ -210,8 +189,7 @@ const moneyTiles = computed(() => {
 
 const attention = computed(() => [
   { tab: 'leads' as Tab, icon: 'i-lucide-handshake', n: badge('leads'), label: `${badge('leads')} new lead(s) to follow up` },
-  { tab: 'submissions' as Tab, icon: 'i-lucide-inbox', n: badge('submissions'), label: `${badge('submissions')} submission(s) to review` },
-  { tab: 'interview' as Tab, icon: 'i-lucide-messages-square', n: pendingIq.value, label: `${pendingIq.value} interview question(s) to review` }
+  { tab: 'submissions' as Tab, icon: 'i-lucide-inbox', n: badge('submissions'), label: `${badge('submissions')} submission(s) to review` }
 ].filter(a => a.n > 0))
 
 // The services this site runs on, one click away.
@@ -751,90 +729,6 @@ const date = (d: string | null) => d ? new Date(d).toLocaleDateString([], { day:
                     class="ms-auto"
                     :disabled="busy"
                     @click="review(item, 'delete')"
-                  />
-                </div>
-              </li>
-            </ul>
-          </section>
-
-          <!-- ========================= INTERVIEW Q&A ========================== -->
-          <section v-else-if="tab === 'interview'">
-            <p class="mb-4 border-s-[3px] border-(--signal) bg-(--ice) px-4 py-3 text-sm text-(--ink)">
-              Approving does not publish yet: your next local <code>pnpm build</code> writes approved questions to
-              <code>content/en/interview-questions/</code>, translates them, and they go live with the push.
-            </p>
-            <div class="mb-4 flex gap-2">
-              <UButton
-                v-for="st in (['pending', 'approved', 'rejected'] as const)"
-                :key="st"
-                :label="st"
-                :color="iqStatus === st ? 'primary' : 'neutral'"
-                :variant="iqStatus === st ? 'solid' : 'outline'"
-                size="xs"
-                @click="iqStatus = st"
-              />
-              <span class="ms-auto font-mono text-xs text-(--ink2)">Community submissions only; the Academy's own are seeded from server/db/seed.</span>
-            </div>
-            <p
-              v-if="!iq.length"
-              class="py-12 text-center text-sm text-(--ink2)"
-            >
-              Nothing {{ iqStatus }}.
-            </p>
-            <ul class="space-y-4">
-              <li
-                v-for="item in iq"
-                :key="item.id"
-                class="bp-card p-5"
-              >
-                <p class="font-medium text-[11px] text-(--ink2)">
-                  {{ item.type }} · {{ item.level }} · {{ item.topic }}<span v-if="item.company"> · {{ item.company }}</span><span v-if="item.role"> · {{ item.role }}</span> · {{ item.email || 'unknown' }} · {{ date(item.createdAt) }}
-                </p>
-                <p class="mt-2 text-lg font-bold text-(--ink)">
-                  {{ item.question }}
-                </p>
-                <div class="bp-prose mt-3 max-h-80 overflow-y-auto border border-dashed border-(--line) p-3 text-sm">
-                  <!-- Shown as plain text: this is unreviewed community input,
-                       and rendering it would run its markup in the admin's
-                       session. -->
-                  <pre class="whitespace-pre-wrap font-sans text-sm text-(--ink)">{{ item.answer }}</pre>
-                </div>
-                <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-dashed border-(--line) pt-4">
-                  <UButton
-                    label="Approve"
-                    icon="i-lucide-check"
-                    size="sm"
-                    :disabled="busy || item.status === 'approved'"
-                    @click="reviewIq(item, 'approve')"
-                  />
-                  <UButton
-                    label="Reject"
-                    icon="i-lucide-x"
-                    color="neutral"
-                    variant="outline"
-                    size="sm"
-                    :disabled="busy || item.status === 'rejected'"
-                    @click="reviewIq(item, 'reject')"
-                  />
-                  <UButton
-                    v-if="item.status === 'approved'"
-                    :to="`/interview-questions/${item.slug}`"
-                    target="_blank"
-                    label="View"
-                    icon="i-lucide-external-link"
-                    color="neutral"
-                    variant="ghost"
-                    size="sm"
-                  />
-                  <UButton
-                    label="Delete"
-                    icon="i-lucide-trash-2"
-                    color="error"
-                    variant="ghost"
-                    size="sm"
-                    class="ms-auto"
-                    :disabled="busy"
-                    @click="reviewIq(item, 'delete')"
                   />
                 </div>
               </li>

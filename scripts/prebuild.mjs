@@ -29,14 +29,6 @@ const run = (cmd, args) => {
   if (r.status !== 0) process.exit(r.status ?? 1)
 }
 
-// Approved community interview questions become English source files first,
-// so the translation below covers them (needs DATABASE_URL; never in CI).
-// A database that cannot be reached only skips the pull; it never fails the build.
-if (!process.env.CI && existsSync(path.join(ROOT, '.env'))) {
-  const r = spawnSync('node', ['--env-file=.env', 'scripts/pull-interview.mjs'], { cwd: ROOT, stdio: 'inherit' })
-  if (r.status !== 0) console.warn('[prebuild] could not pull community interview questions (database unreachable?) — building with what is committed')
-}
-
 if (process.env.CI || process.env.SKIP_TRANSLATE) {
   console.log('[prebuild] translation skipped (CI or SKIP_TRANSLATE) — using the committed locales')
 } else if (!existsSync(path.join(ROOT, '.libretranslate/venv/bin/libretranslate'))) {

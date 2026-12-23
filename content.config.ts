@@ -10,28 +10,6 @@ const gatedFiles: string[] = existsSync('.gated-files.json')
 
 export default defineContentConfig({
   collections: {
-    // The interview question bank, one file per question, per locale:
-    // content/<locale>/interview-questions/<slug>.md. English is written (or
-    // pulled from approved community submissions by scripts/pull-interview.mjs);
-    // the other locales are translated by the build like lessons. The body is
-    // the model answer.
-    interview: defineCollection({
-      type: 'page',
-      source: '*/interview-questions/*.md',
-      schema: z.object({
-        type: z.enum(['conceptual', 'technical', 'scenario', 'behavioral', 'saql']).default('conceptual'),
-        topic: z.string(),
-        level: z.enum(['junior', 'mid', 'senior']).default('mid'),
-        company: z.string().optional(),
-        role: z.string().optional(),
-        source: z.enum(['academy', 'community']).default('academy')
-      })
-    }),
-
-    // Certification practice questions, one file per exam domain, per locale:
-    // content/<locale>/exam/<domain>.md. Translated by the build (q and
-    // options); scripts/build-search-index.mjs writes public/exam/<locale>.json
-    // for the exam runner.
     // Section notes (handwritten style, downloadable): one file per finished
     // section, per locale — content/<locale>/notes/<section-slug>.md. The body
     // is markdown with hand-drawn figures (::hand-chart). Translated by the
@@ -44,23 +22,7 @@ export default defineContentConfig({
         lessons: z.number().int().optional()
       })
     }),
-    exam: defineCollection({
-      type: 'data',
-      source: '*/exam/*.md',
-      schema: z.object({
-        title: z.string(),
-        domain: z.string(),
-        quiz: z.array(z.object({
-          id: z.string(),
-          q: z.string(),
-          options: z.array(z.string()),
-          answer: z.number().int(),
-          topic: z.string()
-        }))
-      })
-    }),
-
-    // The people registry: instructors, the bloggers and creators whose work
+    // The people registry:    // The people registry: instructors, the bloggers and creators whose work
     // lessons embed, and community contributors. One YAML file per person,
     // content/people/<slug>.yml; lessons name their authors by that slug
     // (`authors: [slug]`). Not localized — a name is a name. Rendered on
@@ -96,7 +58,7 @@ export default defineContentConfig({
       source: [
         {
           include: '**',
-          exclude: ['people/**', '*/interview-questions/**', '*/exam/**', '*/notes/**', ...gatedFiles]
+          exclude: ['people/**', '*/notes/**', ...gatedFiles]
         },
         ...(gatedFiles.length ? [{ cwd: resolve('.gated-stubs'), include: '**' }] : [])
       ],
@@ -171,12 +133,6 @@ export default defineContentConfig({
             seconds: z.number().optional()
           })).min(1)
         }).optional(),
-        // Optional interview-prep Q&A rendered after the lesson body; also
-        // emitted as FAQPage JSON-LD for SEO.
-        interview: z.array(z.object({
-          q: z.string(),
-          a: z.string()
-        })).optional(),
         // Optional graded quiz rendered after the lesson body. `answer` is the
         // index into `options`. The answers necessarily ship in the payload —
         // this content is public, open-source markdown — so grading happens

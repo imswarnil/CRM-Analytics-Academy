@@ -43,7 +43,7 @@ const LLMS_BLURB = 'A free, open-source curriculum for mastering Salesforce CRM 
 const OUT = path.join(ROOT, 'public', 'ask-index.json')
 const TEXT_CAP = 2000
 
-const NON_LESSON = new Set(['interview-questions', 'exam', 'notes'])
+const NON_LESSON = new Set(['notes'])
 
 // Pro lessons publish only their stub (scripts/gate-content.mjs): the search
 // index, /raw/*.md and llms-full.txt never carry a members-only body.
@@ -65,7 +65,7 @@ async function walk(dir, out = []) {
   }
   for (const entry of entries) {
     const full = path.join(dir, entry.name)
-    // Interview questions and exam banks are their own collections, not lessons.
+    // Notes are their own collection, not lessons.
     if (entry.isDirectory() && NON_LESSON.has(entry.name)) continue
     if (entry.isDirectory()) await walk(full, out)
     else if (full.endsWith('.md')) out.push(full)
@@ -248,8 +248,8 @@ async function buildLlms() {
     '## How to learn with this course',
     '',
     '- The sections are numbered and build on each other; take them in order: Salesforce Foundations → Data Prep → Visualization → SAQL → Interactions and Bindings → Sharing and Embedding → Einstein Discovery. Every lesson is at ' + SITE + '/course/<section>/<lesson>. The course is published lesson by lesson; ' + SITE + '/course shows the whole plan and what is live.',
-    '- Free lessons are open to everyone. Pro (monthly, or one lifetime payment) unlocks every lesson, every dataset and the full exam review with no ads. Companies, colleges and teams buy seats for their people.',
-    '- Every lesson opens with what it teaches, ends with a quiz and interview questions, and embeds its YouTube video.',
+    '- Free lessons are open to everyone. Pro (monthly, or one lifetime payment) unlocks every lesson and every dataset with no ads. Companies, colleges and teams buy seats for their people.',
+    '- Every lesson opens with what it teaches, ends with a quiz, and embeds its YouTube video.',
     '- Practise in a free Salesforce Developer Edition org; the datasets are at ' + SITE + '/datasets.',
     '- Each lesson link below is the raw markdown of that lesson. The rendered page is the same path without /raw and .md.',
     `- Translations: every lesson is translated into Spanish, Portuguese, German, French, Japanese and Hindi; each has its own index at ${SITE}/<locale>/llms.txt (es, pt, de, fr, ja, hi).`,
@@ -290,9 +290,7 @@ async function buildLlms() {
     `- [Full text](${SITE}/llms-full.txt): this index followed by all ${n} lessons in order.`,
     ''
   ]
-  const interview = await interviewLlmsLines()
-  const interviewBlock = interview.length ? [`## Interview questions (${interview.length})`, '', ...interview, ''] : []
-  await writeFile(path.join(ROOT, 'public', 'llms.txt'), [...head, `## The curriculum (${sections.length} sections, ${n} lessons)`, '', ...index, ...interviewBlock, ...more].join('\n'), 'utf8')
+  await writeFile(path.join(ROOT, 'public', 'llms.txt'), [...head, `## The curriculum (${sections.length} sections, ${n} lessons)`, '', ...index, ...more].join('\n'), 'utf8')
   await writeFile(path.join(ROOT, 'public', 'llms-full.txt'), [...head, ...index, ...full].join('\n'), 'utf8')
   console.log(`[llms] ${n} lessons -> public/llms.txt, public/llms-full.txt`)
 }
@@ -350,49 +348,6 @@ async function buildSearch() {
 }
 
 /**
- * The exam runner's question bank, per locale: public/exam/<locale>.json,
- * from content/<locale>/exam/*.md (translated by the build). A locale whose
- * domain file is missing borrows the English one.
- */
-async function buildExamBanks() {
-  const dir = path.join(ROOT, 'public', 'exam')
-  await mkdir(dir, { recursive: true })
-  const domains = (await readdir(path.join(CONTENT, 'exam')).catch(() => [])).filter(f => f.endsWith('.md'))
-  for (const locale of LOCALES) {
-    // Section titles in this locale, for the runner's "Study <section>" links.
-    const titles = {}
-    for (const d of await readdir(path.join(CONTENT_ROOT, locale, 'course'), { withFileTypes: true }).catch(() => [])) {
-      const m = d.isDirectory() && d.name.match(/^\d+\.(.+)$/)
-      if (!m) continue
-      const nav = await readFile(path.join(CONTENT_ROOT, locale, 'course', d.name, '.navigation.yml'), 'utf8').catch(() => '')
-      const tm = nav.match(/^title:\s*['"]?(.+?)['"]?\s*$/m)
-      if (tm) titles[m[1]] = tm[1]
-    }
-    const bank = []
-    for (const f of domains) {
-      const own = path.join(CONTENT_ROOT, locale, 'exam', f)
-      const raw = await readFile(own, 'utf8').catch(() => readFile(path.join(CONTENT, 'exam', f), 'utf8'))
-      const { data } = parseFrontmatter(raw)
-      for (const q of data.quiz ?? []) bank.push({ ...q, domain: data.domain, topicTitle: titles[q.topic] ?? q.topic })
-    }
-    await writeFile(path.join(dir, `${locale}.json`), JSON.stringify(bank), 'utf8')
-  }
-  console.log(`[exam] ${LOCALES.length} locale bank(s) -> public/exam/`)
-}
-
-/** Every interview question, in llms.txt terms: title, page URL, short answer. */
-async function interviewLlmsLines() {
-  const dir = path.join(CONTENT, 'interview-questions')
-  const files = (await readdir(dir).catch(() => [])).filter(f => f.endsWith('.md')).sort()
-  const lines = []
-  for (const f of files) {
-    const { data } = parseFrontmatter(await readFile(path.join(dir, f), 'utf8'))
-    lines.push(`- [${data.title}](${SITE}/interview-questions/${f.replace(/\.md$/, '')}): ${data.description ?? ''}`.trim())
-  }
-  return lines
-}
-
-/**
  * public/offline-pages.json — what the service worker saves for offline use
  * after install: the core pages and every English lesson (each with its Nuxt
  * payload, so moving between them works without a connection).
@@ -401,10 +356,10 @@ async function buildOfflineList() {
   const lessons = (await walk(CONTENT)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => toRoute(f))
   const notesDir = path.join(CONTENT, 'notes')
   const notes = existsSync(notesDir) ? (await readdir(notesDir)).filter(f => f.endsWith('.md')).map(f => `/notes/${f.replace(/\.md$/, '')}`) : []
-  const pages = ['/', '/course', '/pro', '/certification', '/certification/salesforce-crm-analytics-einstein-consultant-exam-set-1', '/interview-questions', '/notes', ...notes, ...lessons]
+  const pages = ['/', '/course', '/pro', '/notes', ...notes, ...lessons]
   // The notes PDFs (scripts/notes-pdf.mjs, committed) in English, when printed.
   const pdfs = existsSync(path.join(ROOT, 'public', 'notes', 'en')) ? (await readdir(path.join(ROOT, 'public', 'notes', 'en'))).filter(f => f.endsWith('.pdf')).map(f => `/notes/en/${f}`) : []
-  const urls = [...pages.flatMap(p => [p, `${p === '/' ? '' : p}/_payload.json`]), ...pdfs, '/exam/en.json', '/search/en.json']
+  const urls = [...pages.flatMap(p => [p, `${p === '/' ? '' : p}/_payload.json`]), ...pdfs, '/search/en.json']
   await writeFile(path.join(ROOT, 'public', 'offline-pages.json'), JSON.stringify({ urls }), 'utf8')
   console.log(`[offline] ${pages.length} pages -> public/offline-pages.json`)
 }
@@ -412,7 +367,6 @@ async function buildOfflineList() {
 async function main() {
   await buildSearch()
   await buildLlms()
-  await buildExamBanks()
   await buildOfflineList()
 
   // Numeric-aware sort so 2.setup precedes 10.whatever — the index order is

@@ -12,7 +12,7 @@
  *
  * No cookies: the visitor id and the first touch live in localStorage.
  */
-const MILESTONES = new Set(['sign_up', 'sign_in', 'lesson_complete', 'exam_finish', 'checkout'])
+const MILESTONES = new Set(['sign_up', 'sign_in', 'lesson_complete', 'checkout'])
 
 function store(key: string, make: () => string) {
   try {

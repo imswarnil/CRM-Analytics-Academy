@@ -320,20 +320,6 @@ if (video?.id) {
   })
 }
 
-// FAQPage from the interview questions (rich-result eligible Q&A).
-const interview = page.value?.interview
-if (interview?.length) {
-  jsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': interview.map(i => ({
-      '@type': 'Question',
-      'name': i.q,
-      'acceptedAnswer': { '@type': 'Answer', 'text': i.a }
-    }))
-  })
-}
-
 useJsonLd(jsonLd)
 
 // Player chrome: position in the course, prev / next, completion.
@@ -363,11 +349,10 @@ async function toggleDone() {
 }
 
 // Pro lessons: the prerendered page is a teaser stub (scripts/gate-content.mjs).
-// Members fetch the real body, quiz, interview, walkthrough and video.
+// Members fetch the real body, quiz, walkthrough and video.
 interface ProLesson {
   markdown: string
   quiz?: NonNullable<NonNullable<typeof page.value>['quiz']>
-  interview?: { q: string, a: string }[]
   walkthrough?: NonNullable<typeof page.value>['walkthrough']
   video?: { id: string, start?: number, end?: number }
 }
@@ -382,7 +367,7 @@ const { data: proLesson, status: proStatus } = useLazyAsyncData(`pro-${route.pat
   fetchBody.value ? $fetch<ProLesson>(`/api/lesson${page.value!.path}`).catch(() => null) : Promise.resolve(null), { server: false, watch: [fetchBody] })
 const unlocked = computed(() => Boolean(proLesson.value?.markdown))
 const lesson = computed(() => unlocked.value
-  ? { ...page.value!, quiz: proLesson.value!.quiz ?? page.value!.quiz, interview: proLesson.value!.interview, walkthrough: proLesson.value!.walkthrough }
+  ? { ...page.value!, quiz: proLesson.value!.quiz ?? page.value!.quiz, walkthrough: proLesson.value!.walkthrough }
   : page.value!)
 
 const lessonVideo = computed(() => (unlocked.value ? proLesson.value?.video : null) ?? page.value?.video ?? englishVideo.value)
@@ -666,11 +651,6 @@ onBeforeUnmount(() => {
       <CourseQuizCard
         v-if="lesson.quiz?.length"
         :questions="lesson.quiz"
-      />
-
-      <LessonInterview
-        v-if="lesson.interview?.length"
-        :items="lesson.interview"
       />
 
       <CourseLessonAuthors

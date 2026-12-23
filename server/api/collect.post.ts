@@ -9,7 +9,7 @@
  */
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|monitor|curl|wget|python|node-fetch/i
 const ID = /^[a-z0-9]{8,40}$/i
-const EVENTS = new Set(['sign_up', 'sign_in', 'lesson_complete', 'exam_finish', 'checkout'])
+const EVENTS = new Set(['sign_up', 'sign_in', 'lesson_complete', 'checkout'])
 
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '')
 

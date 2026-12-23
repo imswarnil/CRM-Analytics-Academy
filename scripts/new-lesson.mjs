@@ -82,9 +82,6 @@ const fm = [
   ...(quizN
     ? ['quiz:', ...Array.from({ length: quizN }, (_, i) => [`  - q: ${q(`Question ${i + 1}?`)}`, '    options:', '      - "Right answer"', '      - "Plausible wrong answer"', '      - "Another wrong answer"', '    answer: 0']).flat()]
     : []),
-  'interview:',
-  `  - q: ${q(`How would you explain ${title.toLowerCase()} in an interview?`)}`,
-  '    a: "Two or three sentences a hiring manager would want to hear."',
   '---',
   '',
   `# ${title}`,
