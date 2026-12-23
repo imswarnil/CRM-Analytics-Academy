@@ -10,31 +10,6 @@ const gatedFiles: string[] = existsSync('.gated-files.json')
 
 export default defineContentConfig({
   collections: {
-    // Community-submitted resources. One markdown file per link, under
-    // content/resources/. Contributors open a PR adding a file; once it's
-    // merged the resource appears on /resources — no database, no moderation
-    // queue, the PR review *is* the moderation.
-    //
-    // `data` rather than `page`: these never render as their own route, they
-    // are just structured records the /resources page queries.
-    resources: defineCollection({
-      type: 'data',
-      source: 'resources/**/*.md',
-      schema: z.object({
-        title: z.string(),
-        description: z.string(),
-        url: z.string().url(),
-        category: z.enum(['Docs', 'Learning', 'Books', 'Blogs', 'Tools', 'Community']),
-        // Any i-lucide-* or i-simple-icons-* name; falls back if omitted.
-        icon: z.string().optional(),
-        // Credit the person who submitted it, if they want it.
-        submittedBy: z.string().optional(),
-        submittedByUrl: z.string().url().optional(),
-        // Curated picks that shipped with the site, vs community submissions.
-        featured: z.boolean().default(false)
-      })
-    }),
-
     // The interview question bank, one file per question, per locale:
     // content/<locale>/interview-questions/<slug>.md. English is written (or
     // pulled from approved community submissions by scripts/pull-interview.mjs);
@@ -121,7 +96,7 @@ export default defineContentConfig({
       source: [
         {
           include: '**',
-          exclude: ['resources/**', 'people/**', '*/interview-questions/**', '*/exam/**', '*/notes/**', ...gatedFiles]
+          exclude: ['people/**', '*/interview-questions/**', '*/exam/**', '*/notes/**', ...gatedFiles]
         },
         ...(gatedFiles.length ? [{ cwd: resolve('.gated-stubs'), include: '**' }] : [])
       ],

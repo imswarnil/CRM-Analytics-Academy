@@ -141,20 +141,6 @@ async function findDue(): Promise<Due[]> {
     }) })
   }
 
-  // Capstone approved: the certificate. Transactional.
-  const capstones = await sql`
-    select s.id::text as sub, s.user_id as id, u.email, u.name
-    from app.submission s join neon_auth."user" u on u.id::text = s.user_id
-    where s.kind = 'showcase' and s.details->>'type' = 'capstone' and s.status = 'approved'
-      and s.reviewed_at > now() - interval '14 days'`
-  for (const c of capstones) {
-    due.push({ userId: c.id as string, email: c.email as string, name: c.name as string | null, journey: 'capstone', step: 0, ref: c.sub as string, transactional: true, mail: n => ({
-      subject: 'Your certificate of completion is ready',
-      lines: [`Hi ${n},`, 'Your capstone demo is approved. Congratulations, that is the whole course put to work.', 'Your certificate of completion is on the capstone page, with its credential id. Add it to LinkedIn so recruiters can see it.'],
-      cta: { label: 'View your certificate', url: `${SITE}/capstone` }
-    }) })
-  }
-
   // Drop what was already sent, opted-out people, the demo account and anyone over the weekly cap.
   if (!due.length) return []
   const ids = [...new Set(due.map(d => d.userId))]

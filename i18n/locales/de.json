@@ -1,7 +1,6 @@
 {
   "language": "Deutsch",
   "nav": {
-    "resources": "Ressourcen",
     "dashboards": "Dashboards",
     "academy": "Campus",
     "about": "Über",
@@ -23,7 +22,6 @@
     "homeAria": "CRM Analytics Akademie — zu Hause",
     "starOnGithub": "Stern CRM Analytics Akademie auf GitHub",
     "youtube": "CRM Analytics Akademie auf YouTube",
-    "wallOfFame": "Wall of Fame",
     "certification": "Prüfungen",
     "interview": "Interviews",
     "companies": "Unternehmen",

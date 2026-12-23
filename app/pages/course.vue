@@ -625,36 +625,6 @@ usePageSchema(() => ({
           </template>
 
           <!-- The finish line -->
-          <li class="relative pl-12 sm:pl-14">
-            <span
-              class="rail-node border-(--navy) bg-(--navy) text-blueprint-200"
-              aria-hidden="true"
-            >
-              <UIcon
-                name="i-lucide-flag"
-                class="size-4"
-              />
-            </span>
-            <NuxtLink
-              :to="localePath('/capstone')"
-              class="group flex items-center gap-4 rounded-[8px] bg-(--navy) p-5 text-white"
-            >
-              <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-blueprint-200">
-                <UIcon
-                  name="i-lucide-award"
-                  class="size-6"
-                />
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="block font-bold">{{ t('capstone.title') }}</span>
-                <span class="block text-sm text-white/70">{{ t('capstone.lead') }}</span>
-              </span>
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="size-5 transition-transform group-hover:translate-x-1"
-              />
-            </NuxtLink>
-          </li>
         </ol>
       </div>
     </div>

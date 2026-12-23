@@ -11,7 +11,6 @@ const localePath = useLocalePath()
 const CARDS = [
   { key: 'notes', icon: 'i-lucide-notebook-pen', to: '/notes', external: false },
   { key: 'datasets', icon: 'i-lucide-database', to: '/datasets', external: false },
-  { key: 'resources', icon: 'i-lucide-library-big', to: '/resources', external: false },
   { key: 'github', icon: 'i-simple-icons-github', to: SITE.github, external: true }
 ] as const
 </script>

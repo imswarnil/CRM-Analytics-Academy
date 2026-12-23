@@ -285,11 +285,8 @@ async function buildLlms() {
     '',
     `- [Start here](${SITE}/course): the whole course on one page — every planned lesson, what is live, length and Free or Pro.`,
     `- [Plans](${SITE}/pro): Free; Pro Monthly; Pro Lifetime (one payment); Teams & institutions — seats for companies, colleges and teams.`,
-    `- [Certification practice](${SITE}/certification): one timed practice exam in the format of the CRM Analytics and Einstein Discovery Consultant exam (60 questions, 105 minutes, 68% to pass).`,
-    `- [Interview questions](${SITE}/interview-questions): a growing bank of CRM Analytics interview questions with model answers, by type, topic, level and company.`,
     `- [YouTube channel](https://www.youtube.com/@crmanalyticsacademy): the lesson videos.`,
     `- [Datasets](${SITE}/datasets): practice data for the exercises.`,
-    `- [Resources](${SITE}/resources): curated CRM Analytics resources.`,
     `- [Full text](${SITE}/llms-full.txt): this index followed by all ${n} lessons in order.`,
     ''
   ]

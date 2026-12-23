@@ -1,7 +1,6 @@
 {
   "language": "हिन्दी",
   "nav": {
-    "resources": "संसाधन",
     "dashboards": "डैशबोर्ड",
     "academy": "परिसर",
     "about": "के बारे में",
@@ -23,7 +22,6 @@
     "homeAria": "CRM Analytics होम",
     "starOnGithub": "स्टार CRM Analytics पर अकादमी GitHub",
     "youtube": "CRM Analytics YouTube पर अकादमी",
-    "wallOfFame": "वॉल ऑफ फेम",
     "certification": "परीक्षा",
     "interview": "साक्षात्कार",
     "companies": "कंपनी",

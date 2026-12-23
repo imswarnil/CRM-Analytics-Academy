@@ -150,9 +150,8 @@ got opened every Monday or never at all) is not in any official course. This is 
 
 ## Contributing
 
-Fix a typo with **Edit this page** on any lesson, suggest a resource at
-[/submit](https://crmanalytics.imswarnil.com/submit), or read [CONTRIBUTING.md](CONTRIBUTING.md) for setup,
-the lesson format and pull requests. Star the repo if it helped you.
+Fix a typo with **Edit this page** on any lesson, or suggest a lesson at
+[/submit](https://crmanalytics.imswarnil.com/submit). Star the repo if it helped you.
 
 CRM Analytics Academy is independent and not affiliated with Salesforce, Inc.
 

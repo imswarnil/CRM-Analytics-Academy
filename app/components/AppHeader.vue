@@ -53,8 +53,6 @@ function isActive(item: { to: string, exact?: boolean }) {
 // The rest of the site, for the mobile slideover only.
 const extraItems = computed(() => [
   { label: t('nav.notes'), icon: 'i-lucide-notebook-pen', to: localePath('/notes') },
-  { label: t('nav.resources'), icon: 'i-lucide-library-big', to: localePath('/resources') },
-  { label: t('nav.wallOfFame'), icon: 'i-lucide-heart-handshake', to: localePath('/wall-of-fame') },
   { label: t('nav.datasets'), icon: 'i-lucide-database', to: localePath('/datasets') },
   { label: t('nav.about'), icon: 'i-lucide-badge-info', to: localePath('/about') },
   { label: t('nav.hire'), icon: 'i-lucide-briefcase', to: localePath('/hire') },

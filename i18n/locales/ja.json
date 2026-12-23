@@ -1,7 +1,6 @@
 {
   "language": "日本語",
   "nav": {
-    "resources": "リソース",
     "dashboards": "ダッシュボード",
     "academy": "キャンパス",
     "about": "お問い合わせ",
@@ -23,7 +22,6 @@
     "homeAria": "CRM Analytics アカデミー — ホーム",
     "starOnGithub": "ログイン CRM Analytics アカデミー GitHub",
     "youtube": "CRM Analytics YouTubeのアカデミー",
-    "wallOfFame": "ファメの壁",
     "certification": "試験",
     "interview": "インタビュー",
     "companies": "会社案内",

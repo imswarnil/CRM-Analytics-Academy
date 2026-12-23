@@ -62,7 +62,7 @@ const RETIRED: Record<string, string> = {
   '/pricing': '/pro',
   '/teams': '/pro',
   '/join': '/sign-up',
-  '/nominate': '/wall-of-fame',
+  '/nominate': '/course',
   // 2026-10-23: lessons published section by section; these pages retired.
   '/showcase': '/course',
   '/showcase/**': '/course',
@@ -90,7 +90,11 @@ const RETIRED: Record<string, string> = {
   '/certification/**': '/course',
   '/interview-questions': '/course',
   '/interview-questions/**': '/course',
-  '/jobs': '/course'
+  '/jobs': '/course',
+  // 2026-12-23: simplified — capstone, wall of fame and the resources list retired.
+  '/capstone': '/course',
+  '/wall-of-fame': '/course',
+  '/resources': '/course'
 }
 
 // 2026-11-23: lessons moved from /<section>/<lesson> to /course/<section>/<lesson>

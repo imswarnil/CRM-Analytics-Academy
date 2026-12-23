@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The navy footer: the brand, three short columns, one bottom line. Everything
- * the header leaves out on purpose (notes, resources, datasets, YouTube,
+ * the header leaves out on purpose (notes, datasets, YouTube,
  * GitHub, the theme) lives here, so the header can stay focused.
  */
 const { t } = useI18n()
@@ -15,14 +15,12 @@ const columns = computed(() => [
       { label: t('nav.main.course'), to: localePath('/course') },
       { label: t('nav.main.concept'), to: localePath('/concept') },
       { label: t('nav.dashboards'), to: localePath('/dashboards') },
-      { label: t('nav.notes'), to: localePath('/notes') },
-      { label: t('nav.resources'), to: localePath('/resources') }
+      { label: t('nav.notes'), to: localePath('/notes') }
     ]
   },
   {
     label: t('footer.community'),
     children: [
-      { label: t('nav.wallOfFame'), to: localePath('/wall-of-fame') },
       { label: t('nav.submit'), to: localePath('/submit') }
     ]
   },
