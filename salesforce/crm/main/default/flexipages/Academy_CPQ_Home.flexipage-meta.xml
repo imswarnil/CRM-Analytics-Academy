@@ -3,10 +3,14 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentName>c:academyGtmHome</componentName>
-                <identifier>cpqHomeKpis</identifier>
+                <componentName>c:academyCpqCockpit</componentName>
+                <identifier>cpqCockpit</identifier>
             </componentInstance>
         </itemInstances>
+        <name>top</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
@@ -22,29 +26,7 @@
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:reportChart</componentName>
-                <identifier>cpq_chart_pipeline</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>top</name>
-        <type>Region</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>entityName</name>
-                    <value>Opportunity</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>filterName</name>
-                    <value>Academy_Open_Seat_Deals</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>pageSize</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:filterListCard</componentName>
-                <identifier>cpq_list_deals</identifier>
+                <identifier>chart_pipeline</identifier>
             </componentInstance>
         </itemInstances>
         <name>bottomLeft</name>
@@ -54,25 +36,25 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>entityName</name>
-                    <value>Account</value>
+                    <name>label</name>
+                    <value>Lifecycle funnel</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>filterName</name>
-                    <value>Academy_Customers</value>
+                    <name>reportName</name>
+                    <value>Academy_Lifecycle_Funnel</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>pageSize</name>
-                    <value>5</value>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:filterListCard</componentName>
-                <identifier>cpq_list_customers</identifier>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>chart_funnel</identifier>
             </componentInstance>
         </itemInstances>
         <name>bottomRight</name>
         <type>Region</type>
     </flexiPageRegions>
-    <description>Academy CPQ home: the seat pipeline, open seat deals ready to quote, and the customer base to expand.</description>
+    <description>CPQ home: a full-width cockpit (agreement/ARR/renewal/quote KPIs, open quotes by status, renewals due and largest open quotes, with quote/product/price-book/agreement quick actions) above the seat pipeline chart and the up-for-renewal agreements.</description>
     <masterLabel>Academy CPQ Home</masterLabel>
     <template>
         <name>home:desktopTemplate</name>
