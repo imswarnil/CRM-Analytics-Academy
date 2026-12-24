@@ -96,7 +96,7 @@ useHead({
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     // Matches manifest.webmanifest; a stale value here shows as the wrong
     // colour in the Android status bar of an installed app.
-    { name: 'theme-color', content: '#032D60' }
+    { name: 'theme-color', content: '#0176D3' }
   ],
   link: [
     { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
@@ -203,6 +203,7 @@ const focus = computed(() => Boolean(route.meta.focus) || focusState.value)
     </UMain>
 
     <AppFooter v-if="!focus" />
+    <AppTabBar v-if="!focus" />
 
     <ClientOnly>
       <LazyUContentSearch

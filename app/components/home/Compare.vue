@@ -57,7 +57,7 @@ const COLS = ['anytime', 'gtm', 'practice', 'keep'] as const
       </p>
     </div>
 
-    <div class="mt-10 overflow-x-auto rounded-[6px] border border-(--line) bg-(--card)">
+    <div class="mt-10 overflow-x-auto rounded-lg border border-(--line) bg-(--card)">
       <table class="w-full min-w-[44rem] text-start">
         <thead class="bg-(--paper)">
           <tr>

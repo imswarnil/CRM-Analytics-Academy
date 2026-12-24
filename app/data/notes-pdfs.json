@@ -1,30 +1,30 @@
 {
   "de/foundations": {
-    "hash": "aba71bea0a8a1e22",
-    "bytes": 347749
+    "hash": "38819472fd93cc31",
+    "bytes": 349222
   },
   "en/foundations": {
-    "hash": "352d0d43d424c061",
-    "bytes": 319391
+    "hash": "7b70dc40d7bb0759",
+    "bytes": 305114
   },
   "es/foundations": {
-    "hash": "9929cdbea6c8831c",
-    "bytes": 225944
+    "hash": "3afc536914d638ca",
+    "bytes": 310639
   },
   "fr/foundations": {
-    "hash": "224ed971d80c176b",
-    "bytes": 226183
+    "hash": "2c97894de3662c27",
+    "bytes": 318447
   },
   "hi/foundations": {
-    "hash": "58c3a4136ea50fe0",
-    "bytes": 255093
+    "hash": "7af1755168c0dd67",
+    "bytes": 294952
   },
   "ja/foundations": {
-    "hash": "84e2e5ed1bba8607",
-    "bytes": 475313
+    "hash": "0c17d789ff7fa50b",
+    "bytes": 513721
   },
   "pt/foundations": {
-    "hash": "ff612d7a18fb54e6",
-    "bytes": 231370
+    "hash": "237ba4bb7fba1847",
+    "bytes": 323695
   }
 }

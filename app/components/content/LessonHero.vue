@@ -25,7 +25,7 @@ const { t } = useI18n()
 <template>
   <section
     v-if="props.points.length"
-    class="not-prose my-6 rounded-[6px] border border-(--line) bg-(--card) px-5 py-4"
+    class="not-prose my-6 rounded-lg border border-(--line) bg-(--card) px-5 py-4"
   >
     <p class="eyebrow">
       {{ props.label || t('lesson.outcomes') }}

@@ -36,7 +36,7 @@ const CARDS = [
           :href="SITE.youtube"
           target="_blank"
           rel="noopener"
-          class="yt reveal group relative flex flex-col justify-between overflow-hidden rounded-[10px] bg-(--navy) p-6 text-white sm:p-8 lg:col-span-3"
+          class="yt reveal group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-(--navy) p-6 text-white sm:p-8 lg:col-span-3"
         >
           <div
             class="hero-grid pointer-events-none absolute inset-0 opacity-70"
@@ -87,9 +87,9 @@ const CARDS = [
               :to="c.external ? c.to : localePath(c.to)"
               :target="c.external ? '_blank' : undefined"
               :rel="c.external ? 'noopener' : undefined"
-              class="lib group flex h-full flex-col rounded-[10px] border border-(--line) bg-(--paper) p-5"
+              class="lib group flex h-full flex-col rounded-2xl border border-(--line) bg-(--paper) p-5"
             >
-              <span class="flex size-11 items-center justify-center rounded-[8px] bg-(--ice) text-(--signal) transition-colors group-hover:bg-(--signal) group-hover:text-white">
+              <span class="flex size-11 items-center justify-center rounded-xl bg-(--ice) text-(--signal) transition-colors group-hover:bg-(--signal) group-hover:text-white">
                 <UIcon
                   :name="c.icon"
                   class="size-5"

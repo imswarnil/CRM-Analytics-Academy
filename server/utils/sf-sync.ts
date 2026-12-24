@@ -1,4 +1,5 @@
 import type { FetchLike, LearnerRow, OrgRow, SeatRow, UpsertResult } from './sf-api'
+import { SALESFORCE_LINKED } from './salesforce'
 import type { DomainKind, NetworkKind } from './score'
 
 /**
@@ -36,6 +37,7 @@ export interface SyncReport {
 const empty = (status: SyncStatus): SyncReport => ({ status, candidates: 0, changed: 0, sent: 0, created: 0, updated: 0, failed: 0, calls: 0, errors: [] })
 
 export async function runSalesforceSync(opts: { trigger: 'cron' | 'admin', fetchImpl?: FetchLike } = { trigger: 'cron' }): Promise<SyncReport> {
+  if (!SALESFORCE_LINKED) return empty('not_configured')
   const cfg = sfConfigFromEnv()
   if (!cfg) return empty('not_configured')
   const sql = useDb()

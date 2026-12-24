@@ -177,10 +177,12 @@ export default defineNuxtConfig({
   },
 
   app: {
+    // Pages cross-fade like an app (.page-* in main.css).
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       meta: [
         // PWA chrome colour — navy in the title bar when installed.
-        { name: 'theme-color', content: '#032D60' },
+        { name: 'theme-color', content: '#0176D3' },
         // AdSense site ownership (ads.txt is in public/).
         { name: 'google-adsense-account', content: 'ca-pub-1291242080282540' }
       ],
@@ -291,7 +293,8 @@ export default defineNuxtConfig({
     // Email journeys, hourly. The Cron Trigger itself is triggers.crons in
     // wrangler.jsonc; Nitro runs the task whose schedule matches it.
     experimental: { tasks: true },
-    scheduledTasks: { '0 * * * *': ['email:journeys', 'salesforce:sync'] },
+    // 'salesforce:sync' is unscheduled while SALESFORCE_LINKED is off (server/utils/salesforce.ts).
+    scheduledTasks: { '0 * * * *': ['email:journeys'] },
 
     cloudflare: {
       // The Neon driver and h3 both reach for node builtins. Declared here as

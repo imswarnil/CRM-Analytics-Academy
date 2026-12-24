@@ -2,7 +2,7 @@
   "id": "/?source=pwa",
   "name": "CRM Analytics Academy",
   "short_name": "CRMA Academy",
-  "description": "Learn Salesforce CRM Analytics the way GTM teams use it: the Salesforce data model, data architecture, and the dashboards revenue teams open every week. Works offline.",
+  "description": "Learn Salesforce CRM Analytics with short video lessons: recipes, SAQL and the dashboards revenue teams open every week. Works offline.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -14,8 +14,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#032D60",
-  "theme_color": "#032D60",
+  "background_color": "#0176D3",
+  "theme_color": "#0176D3",
   "categories": [
     "education",
     "productivity"

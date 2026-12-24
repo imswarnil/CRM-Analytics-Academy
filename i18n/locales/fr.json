@@ -31,7 +31,8 @@
       "course": "Commencer ici",
       "concept": "Concepts",
       "about": "À propos",
-      "pricing": "Prix"
+      "pricing": "Prix",
+      "dashboards": "Tableaux de bord"
     },
     "team": "Équipe",
     "forTeams": "Pour les équipes et les collèges",
@@ -41,7 +42,13 @@
     "jobs": "Emploi",
     "examMode": "Examen de pratique en cours",
     "exitExam": "Examen de sortie",
-    "hire": "Embauchez-moi"
+    "hire": "Embauchez-moi",
+    "tab": {
+      "home": "Sommaire",
+      "course": "Cours",
+      "build": "Construire",
+      "me": "Moi"
+    }
   },
   "home": {
     "modules": {
@@ -73,13 +80,13 @@
       }
     ],
     "hero": {
-      "eyebrow": "Ingénierie GTM + analyse",
-      "title": "Apprenez l'ingénierie GTM, fin à fin.",
-      "lead": "Construire l'ensemble de la pile aller-à-marché sur les données réelles: Salesforce la fondation, l'analyse d'une entreprise, le pipeline et les revenus, et l'IA qui la note. Construit avec AI, du premier jeu de données au dernier tableau de bord.",
+      "eyebrow": "Cours vidéo pour Salesforce CRM Analytics",
+      "title": "Regardez une leçon. Construire un tableau de bord.",
+      "lead": "De courtes leçons vidéo dans votre langue. Suivez dans votre propre libre Salesforce org: apportez les données, créez des recettes, écrivez des requêtes et expédiez les tableaux de bord une équipe de recettes ouvre chaque matin.",
       "start": "Commencez le cours",
       "watch": "Regardez sur YouTube",
       "social": "Rejoignez les apprenants qui construisent leur premier tableau de bord.",
-      "companies": "Entreprises qui fonctionnent CRM Analytics",
+      "companies": "Les vraies équipes courent CRM Analytics",
       "curriculum": "Commencez ici",
       "proof": {
         "free": "Gratuit, pas de carte",
@@ -274,10 +281,11 @@
       "free": "pour commencer, pas de carte"
     },
     "how": {
-      "watch": "Regardez la vidéo",
-      "read": "Lire la leçon",
-      "quiz": "Prenez le quiz",
-      "notes": "Gardez les notes"
+      "eyebrow": "Comment ça marche",
+      "title": "Regarde. Construire. Vérifiez.",
+      "lead": "Chaque leçon est une courte vidéo d'abord. La page ci-dessous est la même leçon à lire, dans votre langue.",
+      "langTitle": "Dans votre langue",
+      "langText": "Choisissez une langue une fois. La vidéo, ses légendes et la page suivent."
     },
     "close": {
       "title": "Construisez votre premier modèle de données aujourd'hui.",
@@ -311,12 +319,12 @@
       "build": "Construire",
       "buildText": "Faites-le dans votre propre org libre, sur les données de l'Académie.",
       "check": "Vérifier",
-      "checkText": "Un quiz et des questions d'entrevue pour le verrouiller.",
-      "priceTitle": "Libre de commencer. Pro quand vous êtes sérieux.",
+      "checkText": "Un quiz rapide et une note d'une page pour le verrouiller.",
+      "priceTitle": "Libre de commencer. Pro pour toute la plateforme.",
       "free": "Gratuit",
-      "freeText": "La plupart des leçons, des quiz et des exemples de données.",
+      "freeText": "La plupart des cours vidéo, des quiz et des notes.",
       "pro": "Pour",
-      "proText": "Chaque leçon, l'examen complet, aucune annonce.",
+      "proText": "Toute la plateforme : chaque leçon, ensemble de données et téléchargement, aucune annonce.",
       "perMonth": "par mois",
       "orYear": "ou {price} une année",
       "orLifetime": "ou {price} une fois",
@@ -339,7 +347,11 @@
       "certCta": "Examens pratiques",
       "ivTitle": "Interview prép, entreprise par entreprise",
       "ivLead": "Réel CRM Analytics interviewer des questions avec des réponses modèles, regroupées par l'entreprise qui les a posées.",
-      "ivCta": "Questions d'entretien"
+      "ivCta": "Questions d'entretien",
+      "teams": "Équipes",
+      "teamsText": "Pro pour chaque siège, avec une réduction de volume.",
+      "teamsCta": "Prix pour votre équipe",
+      "teamsFrom": "de {price} un siège"
     },
     "v3": {
       "buildEyebrow": "Ce que vous allez construire",
@@ -440,6 +452,35 @@
       "lead": "Je dessine et construis Salesforce Analyse GTM pour les entreprises réelles — modèles de données, CRM Analytics tableaux de bord et l'IA en haut. Swarnil Singhai.",
       "cta": "Embauchez-moi",
       "linkedin": "Connectez-vous sur LinkedIn"
+    },
+    "art": {
+      "alt": "Une personne à un ordinateur portable, avec Salesforce des données, une recette, une requête et un tableau de bord autour d'eux"
+    },
+    "companies": {
+      "eyebrow": "Dans le monde réel",
+      "title": "Les vraies équipes courent CRM Analytics",
+      "lead": "Chaque nom ouvre une source publique : une histoire de client, une conférence ou un poste.",
+      "uses": "Ils l'utilisent",
+      "hires": "Ils engagent pour ça",
+      "partner": "Ils le construisent pour les clients"
+    },
+    "salary": {
+      "eyebrow": "Carrières",
+      "title": "Ce que la compétence peut payer",
+      "lead": "La base médiane paie pour les deux Salesforce les rôles les plus proches de ce cours, par niveau et par pays.",
+      "roleLabel": "Rôle",
+      "role": {
+        "developer": "Développeur",
+        "analyst": "Analyste des entreprises"
+      },
+      "level": {
+        "junior": "Junior",
+        "mid": "Intermédiaire",
+        "senior": "Personnes âgées"
+      },
+      "country": "Pays",
+      "note": "Médians du SF Ben Salesforce Enquête sur les salaires 2025-26 ({n} les répondants). Les niveaux sont la propre enquête, et non des années d'expérience, et un tiret signifie qu'il avait trop peu de réponses. Payez également les changements avec l'entreprise et la ville.",
+      "source": "Lire l'enquête"
     }
   },
   "footer": {
@@ -451,7 +492,7 @@
   },
   "seo": {
     "homeTitle": "Apprendre Salesforce CRM Analytics — CRM Analytics Académie",
-    "homeDesc": "Apprendre Salesforce CRM Analytics sur les données de ventes réelles. Cours vidéo courts, quiz, examen pratique et notes. Construisez les tableaux de bord utilisés par votre équipe commerciale. Libre de commencer.",
+    "homeDesc": "Apprendre Salesforce CRM Analytics avec de courtes leçons vidéo en 7 langues. Construire des recettes, SAQL requêtes et tableaux de bord dans votre propre org libre. Libre de commencer.",
     "aboutTitle": "À propos",
     "aboutDesc": "L'histoire derrière CRM Analytics L'Académie — un programme d'enseignement ouvert pour Salesforce CRM Analytics — et la personne qui la construit.",
     "resourcesTitle": "Ressources",
@@ -1333,7 +1374,13 @@
     "positionTip": "Où se trouve cette leçon dans le cours",
     "videoTip": "Durée de la leçon vidéo",
     "readTip": "Temps de lecture",
-    "quizTip": "Questions à la fin"
+    "quizTip": "Questions à la fin",
+    "transcript": {
+      "title": "Transcription vidéo",
+      "lead": "Le script de la vidéo ci-dessus, pour lire ou rechercher.",
+      "noVideo": "Suivez dans votre propre org. La vidéo de cette leçon n'est pas encore enregistrée.",
+      "open": "Avoir ouvert"
+    }
   },
   "credits": {
     "title": "Crédits & sources",
@@ -1788,10 +1835,10 @@
   },
   "store": {
     "eyebrow": "Prix",
-    "seoTitle": "CRM Analytics Prix de l'académie: Gratuit, Pro mensuel, Pro vie, équipes",
-    "seoDesc": "Apprendre Salesforce CRM Analytics gratuit, ou obtenir Pro pour chaque leçon, jeu de données et examen sans publicité — 19 $ par mois, 119 $ par an ou 249 $ une fois. Sièges pour les entreprises et les collèges.",
-    "title": "Commencez gratuitement. Allez pro quand ça paie.",
-    "lead": "Les leçons gratuites restent gratuites. Pro débloque chaque leçon, ensemble de données et examen des réponses.",
+    "seoTitle": "CRM Analytics Tarifs de l'académie: Gratuit, Pro et les sièges d'équipe",
+    "seoDesc": "Apprendre Salesforce CRM Analytics gratuit, ou obtenir Pro pour toute la plateforme sans publicité. Prix sièges pour une entreprise, un collège ou une équipe avec la calculatrice, puis parler à la vente.",
+    "title": "Commencez gratuitement. Allez Pro pour toute la plateforme.",
+    "lead": "Les leçons gratuites restent gratuites. Pro ouvre chaque leçon, jeu de données et téléchargement.",
     "sentTitle": "Merci — votre demande est acceptée.",
     "sentBody": "Swarnil répondra par email dans les deux jours ouvrables avec les prochaines étapes.",
     "f": {
@@ -1846,14 +1893,14 @@
       "tagline": "Commence aujourd'hui. Pas besoin de carte.",
       "unit": "pour toujours",
       "cta": "Commencez à apprendre",
-      "f1": "Chaque leçon gratuite",
-      "f2": "L'examen de pratique",
-      "f3": "Questions et réponses de l'entrevue",
+      "f1": "Chaque leçon de vidéo gratuite",
+      "f2": "Un quiz après chaque leçon",
+      "f3": "Notes d'une page pour chaque section",
       "f4": "Progrès, stries et le classement"
     },
     "pro": {
       "name": "Pour",
-      "tagline": "Chaque leçon, ensemble de données et examen — sans publicité."
+      "tagline": "Toute la plateforme : chaque leçon, ensemble de données et téléchargement, sans publicité."
     },
     "monthly": {
       "name": "Pro Mensuel",
@@ -1862,7 +1909,7 @@
       "cta": "Début Pro mensuel",
       "f1": "Chaque leçon, gratuite et Pro",
       "f2": "Chaque ensemble de données: marketing, web, pistes, opportunités, contrats, CPQ",
-      "f3": "Examen complet des réponses à l'examen de pratique",
+      "f3": "Nouvelles leçons publiées",
       "f4": "Tableau de bord et recettes téléchargeables",
       "f5": "Pas de publicité nulle part"
     },
@@ -1874,7 +1921,7 @@
       "f1": "Tout en Pro Monthly",
       "f2": "Chaque leçon ajoutée plus tard, incluse",
       "f3": "Pas d'abonnement, pas de renouvellement",
-      "f4": "Pratique prête pour toujours",
+      "f4": "Un paiement, pour de bon",
       "f5": "Pas de publicité nulle part"
     },
     "teams": {
@@ -1896,7 +1943,7 @@
       "cta": "Démarrer Pro Annuals",
       "f1": "Tout en Pro Monthly",
       "f2": "Chaque jeu de données et tableau de bord téléchargeable",
-      "f3": "Examen complet des réponses à l'examen de pratique",
+      "f3": "Nouvelles leçons publiées",
       "f4": "Réactualiser chaque année — annuler à tout moment",
       "f5": "Pas de publicité nulle part"
     },
@@ -1941,7 +1988,24 @@
       "cancel": "Annuler à tout moment",
       "noAds": "Pas d'annonces sur Pro"
     },
-    "salesLead": "Dites-nous la taille et le moment de votre équipe. Nous répondons dans un délai d'un jour ouvrable avec un devis et un pilote gratuit."
+    "salesLead": "Dites-nous la taille et le moment de votre équipe. Nous répondons dans un délai d'un jour ouvrable avec un devis et un pilote gratuit.",
+    "calc": {
+      "eyebrow": "Équipes, entreprises et collèges",
+      "title": "Prix pour votre équipe",
+      "lead": "Pro pour chaque siège, facturé une fois par an. Déplacez le curseur pour voir le prix.",
+      "seats": "Sièges",
+      "perSeat": "par siège, par an",
+      "total": "Total estimatif par an",
+      "discount": "{pct}Réduction du volume en %",
+      "list": "Prix catalogue {price} un siège",
+      "custom": "Pour {n} sièges ou plus nous écrivons la citation avec vous.",
+      "customPrice": "Parlons",
+      "note": "Une estimation, pas une facture. Les collèges et les organismes sans but lucratif peuvent demander le prix de l'éducation.",
+      "cta": "Parlez aux ventes",
+      "formTitle": "Parlez aux ventes",
+      "formLead": "Envoyez les numéros ci-dessus et nous répondons avec un devis.",
+      "name": "Votre nom"
+    }
   },
   "studio": {
     "title": "Atelier de parrainage",

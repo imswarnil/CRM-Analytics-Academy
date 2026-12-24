@@ -122,9 +122,9 @@ const TOOLS = computed<Tool[]>(() => [
 </script>
 
 <template>
-  <section class="mb-6 rounded-[6px] border border-(--line) bg-(--card) p-5">
+  <section class="mb-6 rounded-lg border border-(--line) bg-(--card) p-5">
     <div class="flex flex-wrap items-center gap-3">
-      <span class="flex size-9 items-center justify-center rounded-[6px] bg-(--ice) text-(--signal)">
+      <span class="flex size-9 items-center justify-center rounded-lg bg-(--ice) text-(--signal)">
         <UIcon
           name="i-lucide-refresh-cw"
           class="size-5"
@@ -275,10 +275,10 @@ const TOOLS = computed<Tool[]>(() => [
     <article
       v-for="tool in TOOLS"
       :key="tool.name"
-      class="flex flex-col rounded-[6px] border border-(--line) bg-(--card) p-5"
+      class="flex flex-col rounded-lg border border-(--line) bg-(--card) p-5"
     >
       <div class="flex items-center gap-3">
-        <span class="flex size-9 items-center justify-center rounded-[6px] bg-(--ice) text-(--signal)">
+        <span class="flex size-9 items-center justify-center rounded-lg bg-(--ice) text-(--signal)">
           <UIcon
             :name="tool.icon"
             class="size-5"

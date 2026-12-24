@@ -550,7 +550,7 @@ onBeforeUnmount(() => {
       <!-- Prev / mark complete / next -->
       <div
         v-if="!page.comingSoon"
-        class="mb-8 grid items-stretch rounded-[6px] border border-(--line) bg-(--card)"
+        class="mb-8 grid items-stretch rounded-lg border border-(--line) bg-(--card)"
         style="grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)"
       >
         <NuxtLink
@@ -605,7 +605,7 @@ onBeforeUnmount(() => {
       <!-- The admin reading a draft: what learners see instead. -->
       <p
         v-if="isDraft && unlocked"
-        class="mb-6 flex items-center gap-2 rounded-[6px] border border-(--signal) bg-(--ice) px-4 py-3 text-sm text-(--ink)"
+        class="mb-6 flex items-center gap-2 rounded-lg border border-(--signal) bg-(--ice) px-4 py-3 text-sm text-(--ink)"
       >
         <UIcon
           name="i-lucide-eye-off"
@@ -664,7 +664,7 @@ onBeforeUnmount(() => {
 
       <CourseLessonComplete v-if="!page.comingSoon" />
 
-      <div class="my-10 flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-(--line) bg-(--ice) p-5">
+      <div class="my-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-(--line) bg-(--ice) p-5">
         <p class="font-bold text-(--ink)">
           {{ t('share.lessonPrompt') }}
         </p>

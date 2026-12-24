@@ -35,7 +35,7 @@ const label = (s: Slide) => s.kind === 'sheet' ? s.sheet.title : t(`notes.galler
     @keydown="onKey"
   >
     <!-- Main image -->
-    <div class="group relative aspect-[4/3] overflow-hidden rounded-[6px] border border-(--line) bg-(--paper2)">
+    <div class="group relative aspect-[4/3] overflow-hidden rounded-lg border border-(--line) bg-(--paper2)">
       <button
         type="button"
         class="absolute inset-0 cursor-zoom-in"
@@ -83,7 +83,7 @@ const label = (s: Slide) => s.kind === 'sheet' ? s.sheet.title : t(`notes.galler
         v-for="(s, k) in slides"
         :key="k"
         type="button"
-        class="relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-[4px] border-2 bg-(--paper2) transition-colors"
+        class="relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-md border-2 bg-(--paper2) transition-colors"
         :class="k === i ? 'border-(--signal)' : 'border-(--line) opacity-75 hover:opacity-100'"
         :aria-label="label(s)"
         :aria-current="k === i ? 'true' : undefined"

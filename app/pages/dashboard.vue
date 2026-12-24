@@ -149,12 +149,12 @@ interface Ranks {
 const { data: ranks } = useFetch<Ranks>('/api/leaderboard', { server: false })
 
 const tiles = computed(() => [
-  { key: 'done', label: t('dashboard.statCompleted'), value: String(done.value), hint: `${percent.value}%`, accent: true },
-  { key: 'remaining', label: t('dashboard.statRemaining'), value: String(remaining.value), hint: t('dashboard.lessons'), accent: false },
-  { key: 'streak', label: t('dashboard.statStreak'), value: String(data.value?.streak ?? 0), hint: t('dashboard.longest', { n: data.value?.longestStreak ?? 0 }), accent: true },
-  { key: 'points', label: t('dashboard.statPoints'), value: String(data.value?.points ?? 0), hint: data.value?.rank ? t('dashboard.rankOf', { rank: data.value.rank, n: data.value.ranked }) : t('dashboard.unranked'), accent: false },
-  { key: 'quiz', label: t('dashboard.statQuiz'), value: quizzes.value.length ? `${quizAvg.value}%` : '—', hint: t('dashboard.quizzesTaken', { n: quizzes.value.length }), accent: false },
-  { key: 'badges', label: t('dashboard.statBadges'), value: `${earned.value}/${achievements.value.length}`, hint: t('dashboard.activeDays', { n: activeDays.value }), accent: true }
+  { key: 'done', label: t('dashboard.statCompleted'), value: String(done.value), hint: `${percent.value}%`, icon: 'i-lucide-circle-check-big', tone: 'var(--leaf)' },
+  { key: 'remaining', label: t('dashboard.statRemaining'), value: String(remaining.value), hint: t('dashboard.lessons'), icon: 'i-lucide-list-video', tone: 'var(--signal)' },
+  { key: 'streak', label: t('dashboard.statStreak'), value: String(data.value?.streak ?? 0), hint: t('dashboard.longest', { n: data.value?.longestStreak ?? 0 }), icon: 'i-lucide-flame', tone: 'var(--pink)' },
+  { key: 'points', label: t('dashboard.statPoints'), value: String(data.value?.points ?? 0), hint: data.value?.rank ? t('dashboard.rankOf', { rank: data.value.rank, n: data.value.ranked }) : t('dashboard.unranked'), icon: 'i-lucide-star', tone: 'var(--sun)' },
+  { key: 'quiz', label: t('dashboard.statQuiz'), value: quizzes.value.length ? `${quizAvg.value}%` : '—', hint: t('dashboard.quizzesTaken', { n: quizzes.value.length }), icon: 'i-lucide-list-checks', tone: 'var(--violet)' },
+  { key: 'badges', label: t('dashboard.statBadges'), value: `${earned.value}/${achievements.value.length}`, hint: t('dashboard.activeDays', { n: activeDays.value }), icon: 'i-lucide-award', tone: 'var(--teal)' }
 ])
 </script>
 
@@ -183,7 +183,7 @@ const tiles = computed(() => [
 
     <div class="mx-auto max-w-(--ui-container) space-y-6 px-4 py-12 sm:px-6 lg:px-8">
       <!-- Plan: what this learner has, and the next step up -->
-      <div class="flex flex-wrap items-center gap-4 rounded-[6px] border border-(--line) bg-(--card) px-6 py-5">
+      <div class="flex flex-wrap items-center gap-4 rounded-lg border border-(--line) bg-(--card) px-6 py-5">
         <UIcon
           :name="access === 'pro' ? 'i-lucide-sparkles' : 'i-lucide-book-open'"
           class="size-6 text-(--signal)"
@@ -213,23 +213,27 @@ const tiles = computed(() => [
         </UButton>
       </div>
 
-      <!-- Stat tiles -->
-      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-(--line) bg-(--line) sm:grid-cols-3 lg:grid-cols-6">
+      <!-- Stat tiles: one colour each -->
+      <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <div
           v-for="tile in tiles"
           :key="tile.key"
-          class="flex flex-col-reverse bg-(--card) p-4"
+          class="flex flex-col rounded-2xl border border-(--line) bg-(--card) p-4 shadow-(--soft)"
+          :style="{ '--tone': tile.tone }"
         >
-          <dd>
-            <span
-              class="mt-2 block text-3xl font-bold tabular-nums tracking-tight"
-              :class="tile.accent ? 'text-(--signal)' : 'text-(--ink)'"
-            >{{ tile.value }}</span>
-            <span class="font-medium text-[11px] text-(--ink2)">{{ tile.hint }}</span>
-          </dd>
-          <dt class="truncate font-medium text-[11px] text-(--ink2)">
-            {{ tile.label }}
+          <dt class="flex items-center gap-2 text-xs font-semibold text-(--ink2)">
+            <span class="tone-fill flex size-8 shrink-0 items-center justify-center rounded-xl">
+              <UIcon
+                :name="tile.icon"
+                class="size-4"
+              />
+            </span>
+            <span class="truncate">{{ tile.label }}</span>
           </dt>
+          <dd class="mt-3">
+            <span class="block text-3xl font-extrabold tabular-nums tracking-tight text-(--ink)">{{ tile.value }}</span>
+            <span class="text-xs font-medium text-(--ink2)">{{ tile.hint }}</span>
+          </dd>
         </div>
       </dl>
 
@@ -244,7 +248,7 @@ const tiles = computed(() => [
           </header>
           <div class="p-5">
             <div
-              class="relative h-4 border border-(--line) bg-(--paper)"
+              class="relative h-3 overflow-hidden rounded-full bg-(--paper2)"
               role="progressbar"
               :aria-valuenow="percent"
               aria-valuemin="0"
@@ -252,14 +256,8 @@ const tiles = computed(() => [
               :aria-label="t('course.courseProgress')"
             >
               <div
-                class="hatch-signal h-full border-e border-(--line) transition-[width] duration-700"
+                class="h-full rounded-full bg-linear-to-r from-(--signal) to-(--sky) transition-[width] duration-700"
                 :style="{ width: `${percent}%` }"
-              />
-              <span
-                v-for="i in 9"
-                :key="i"
-                class="absolute inset-y-0 border-s border-(--line)"
-                :style="{ left: `${i * 10}%` }"
               />
             </div>
 
@@ -268,7 +266,7 @@ const tiles = computed(() => [
               :to="localePath(resume.path)"
               class="bp-card bp-card--hover group mt-5 flex items-center gap-4 p-5"
             >
-              <span class="flex size-12 flex-none items-center justify-center border border-(--line) bg-(--signal) text-white">
+              <span class="flex size-12 flex-none items-center justify-center rounded-2xl bg-(--signal) text-white">
                 <UIcon
                   :name="metaOf(resume.path).type === 'video' ? 'i-lucide-play' : 'i-lucide-book-open'"
                   class="size-6"
@@ -306,7 +304,7 @@ const tiles = computed(() => [
         </section>
 
         <!-- Weekly goal -->
-        <section class="graph-paper-navy flex flex-col border border-(--line) bg-(--navy) p-5 text-white">
+        <section class="graph-paper-navy flex flex-col rounded-2xl bg-(--navy) p-5 text-white">
           <p class="font-medium text-[11px] text-(--glow)">
             {{ t('dashboard.goal') }}
           </p>

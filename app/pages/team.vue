@@ -76,7 +76,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
     <!-- No seat yet: join with a code -->
     <section
       v-if="data && !data.org"
-      class="rounded-[6px] border border-(--line) bg-(--card) p-6"
+      class="rounded-lg border border-(--line) bg-(--card) p-6"
     >
       <p class="text-(--ink2)">
         {{ t('team.lead') }}
@@ -120,7 +120,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
 
     <!-- A member -->
     <template v-else-if="data?.org">
-      <section class="rounded-[6px] border border-(--line) bg-(--card) p-6">
+      <section class="rounded-lg border border-(--line) bg-(--card) p-6">
         <p class="flex items-center gap-2 font-semibold text-(--ink)">
           <UIcon
             :name="data.org.active ? 'i-lucide-badge-check' : 'i-lucide-circle-alert'"
@@ -136,7 +136,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
       <!-- Its admin -->
       <section
         v-if="data.org.joinCode"
-        class="rounded-[6px] border border-(--line) bg-(--card)"
+        class="rounded-lg border border-(--line) bg-(--card)"
       >
         <div class="flex flex-wrap items-center gap-3 border-b border-(--line) p-6">
           <div class="flex-1">

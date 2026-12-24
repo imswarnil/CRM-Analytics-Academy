@@ -194,7 +194,7 @@ const date = (d: string) => new Date(d).toLocaleString([], { day: 'numeric', mon
           <span v-if="l.firstLanding">first page {{ l.firstLanding }}</span>
           <span v-if="l.landing">asked on {{ l.landing }}</span>
           <span v-if="l.viewsBefore">{{ l.viewsBefore }} pages read</span>
-          <span :class="l.sfStatus === 'sent' ? 'text-(--signal)' : 'text-error'">SF: {{ l.sfStatus }}</span>
+          <span :class="l.sfStatus === 'sent' ? 'text-(--signal)' : l.sfStatus === 'unlinked' ? 'text-(--ink2)' : 'text-error'">SF: {{ l.sfStatus }}</span>
         </p>
         <AdminEnrichment
           :enrichment="l.enrichment"

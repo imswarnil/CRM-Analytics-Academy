@@ -40,6 +40,7 @@ const props = defineProps<{
 
 // Rounded to the nearest half minute: the sum of hand-estimated shot lengths
 // does not deserve second-level precision.
+const { t } = useI18n()
 const runtime = computed(() => {
   const total = props.shots.reduce((sum, s) => sum + (s.seconds ?? 0), 0)
   if (!total) return null
@@ -62,10 +63,10 @@ const runtime = computed(() => {
       </span>
       <span class="min-w-0 flex-1">
         <span class="eyebrow block">
-          {{ director ? 'Recording script' : 'Screen walkthrough' }}
+          {{ director ? 'Recording script' : t('lesson.transcript.title') }}
         </span>
         <span class="block text-xs text-(--ink2)">
-          {{ hasVideo ? 'The script behind the video above' : 'Follow along in your own org — the video for this lesson is not recorded yet' }}
+          {{ hasVideo ? t('lesson.transcript.lead') : t('lesson.transcript.noVideo') }}
         </span>
       </span>
       <span
@@ -89,7 +90,7 @@ const runtime = computed(() => {
           name="i-lucide-crosshair"
           class="mt-0.5 size-3.5 shrink-0 text-(--signal)"
         />
-        <span><span class="font-medium font-semibold text-(--ink)">Have open:</span> {{ org }}</span>
+        <span><span class="font-semibold text-(--ink)">{{ t('lesson.transcript.open') }}:</span> {{ org }}</span>
       </p>
 
       <ol class="space-y-6">
@@ -139,7 +140,7 @@ const runtime = computed(() => {
 
             <p
               v-if="director && s.edit"
-              class="mt-2 flex items-start gap-1.5 rounded-[4px] bg-(--glow) px-2 py-1.5 text-xs leading-relaxed text-(--ink)"
+              class="mt-2 flex items-start gap-1.5 rounded-md bg-(--glow) px-2 py-1.5 text-xs leading-relaxed text-(--ink)"
             >
               <UIcon
                 name="i-lucide-clapperboard"

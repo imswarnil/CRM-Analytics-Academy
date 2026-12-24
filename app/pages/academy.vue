@@ -150,7 +150,7 @@ async function send() {
         <li
           v-for="p in CAMPUS_PLANS"
           :key="p.id"
-          class="flex flex-col rounded-[10px] border bg-(--card) p-6"
+          class="flex flex-col rounded-2xl border bg-(--card) p-6"
           :class="p.featured ? 'border-(--signal) ring-1 ring-(--signal)' : 'border-(--line)'"
         >
           <div class="flex items-center justify-between gap-2">
@@ -222,7 +222,7 @@ async function send() {
             <li
               v-for="c in byRegion(r)"
               :key="c.id"
-              class="flex flex-col rounded-[10px] border border-(--line) bg-(--paper) p-5"
+              class="flex flex-col rounded-2xl border border-(--line) bg-(--paper) p-5"
             >
               <div class="flex items-start justify-between gap-2">
                 <div>
@@ -308,7 +308,7 @@ async function send() {
           class="grid gap-4"
           @submit.prevent="send"
         >
-          <div class="flex items-start gap-2 rounded-[6px] bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
+          <div class="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
             <UIcon
               name="i-lucide-triangle-alert"
               class="mt-0.5 size-4 shrink-0"

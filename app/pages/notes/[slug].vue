@@ -124,7 +124,7 @@ const print = () => window.print()
       <object
         :data="`${pdf.href}#view=FitH`"
         type="application/pdf"
-        class="block h-[calc(100dvh-12rem)] min-h-[36rem] w-full rounded-[6px] border border-(--line) bg-(--card)"
+        class="block h-[calc(100dvh-12rem)] min-h-[36rem] w-full rounded-lg border border-(--line) bg-(--card)"
         :aria-label="sheet!.title"
       >
         <div class="flex h-full flex-col items-center justify-center gap-3 p-8 text-center text-(--ink2)">

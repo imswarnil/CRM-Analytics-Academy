@@ -103,7 +103,7 @@ async function send() {
         </div>
 
         <!-- The card: who, where, track record -->
-        <div class="rounded-[10px] bg-(--card) p-6 text-(--ink) shadow-[0_24px_48px_-24px_rgb(0_0_0/.6)]">
+        <div class="rounded-2xl bg-(--card) p-6 text-(--ink) shadow-[0_24px_48px_-24px_rgb(0_0_0/.6)]">
           <div class="flex items-center gap-4">
             <span class="flex size-14 items-center justify-center rounded-full bg-(--signal) text-xl font-bold text-white">{{ AUTHOR.initials }}</span>
             <div>
@@ -146,9 +146,9 @@ async function send() {
         <li
           v-for="s in services"
           :key="s.title"
-          class="rounded-[8px] border border-(--line) bg-(--card) p-6"
+          class="rounded-xl border border-(--line) bg-(--card) p-6"
         >
-          <span class="flex size-11 items-center justify-center rounded-[8px] bg-(--ice) text-(--signal)">
+          <span class="flex size-11 items-center justify-center rounded-xl bg-(--ice) text-(--signal)">
             <UIcon
               :name="s.icon"
               class="size-6"
@@ -194,7 +194,7 @@ async function send() {
             <p class="mt-1 text-sm text-(--ink2)">
               {{ st.text }}
             </p>
-            <p class="mt-3 flex gap-1.5 rounded-[6px] bg-(--ice) p-2.5 text-xs text-(--ink)">
+            <p class="mt-3 flex gap-1.5 rounded-lg bg-(--ice) p-2.5 text-xs text-(--ink)">
               <UIcon
                 name="i-lucide-bot"
                 class="mt-0.5 size-3.5 shrink-0 text-(--signal)"

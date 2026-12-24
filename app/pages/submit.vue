@@ -314,12 +314,12 @@ const STATUS: Record<Mine['status'], string> = {
             v-for="ty in TYPES"
             :key="ty.value"
             type="button"
-            class="group flex flex-col items-start gap-3 rounded-[6px] border bg-(--card) p-5 text-start transition-colors"
+            class="group flex flex-col items-start gap-3 rounded-lg border bg-(--card) p-5 text-start transition-colors"
             :class="type === ty.value ? 'border-(--signal) bg-(--ice)' : 'border-(--line) hover:border-(--signal)'"
             :aria-pressed="type === ty.value"
             @click="choose(ty.value)"
           >
-            <span class="flex size-11 items-center justify-center rounded-[6px] bg-(--ice) text-(--signal) transition-colors group-hover:bg-(--signal) group-hover:text-white">
+            <span class="flex size-11 items-center justify-center rounded-lg bg-(--ice) text-(--signal) transition-colors group-hover:bg-(--signal) group-hover:text-white">
               <UIcon
                 :name="ty.icon"
                 class="size-5"
@@ -342,12 +342,12 @@ const STATUS: Record<Mine['status'], string> = {
       <!-- STEP 2 + 3 -->
       <form
         v-if="!sent && step > 1 && type"
-        class="mt-8 overflow-hidden rounded-[6px] border border-(--line) bg-(--card)"
+        class="mt-8 overflow-hidden rounded-lg border border-(--line) bg-(--card)"
         novalidate
         @submit.prevent="step === 2 ? next() : send()"
       >
         <header class="flex items-center gap-3 border-b border-(--line) px-6 py-4">
-          <span class="flex size-9 items-center justify-center rounded-[4px] bg-(--ice) text-(--signal)">
+          <span class="flex size-9 items-center justify-center rounded-md bg-(--ice) text-(--signal)">
             <UIcon
               :name="TYPES.find(x => x.value === type)!.icon"
               class="size-5"
@@ -553,13 +553,13 @@ const STATUS: Record<Mine['status'], string> = {
           <!-- How it will look on /resources once approved -->
           <div
             v-if="type === 'resource' && (form.title || host)"
-            class="rounded-[6px] border border-dashed border-(--line) bg-(--paper) p-4"
+            class="rounded-lg border border-dashed border-(--line) bg-(--paper) p-4"
           >
             <p class="mb-3 text-[10px] font-bold uppercase tracking-[.09em] text-(--label)">
               {{ t('contrib.preview') }}
             </p>
-            <div class="flex items-start gap-3 rounded-[6px] border border-(--line) bg-(--card) p-4">
-              <span class="flex size-10 shrink-0 items-center justify-center rounded-[4px] bg-(--ice) text-(--signal)">
+            <div class="flex items-start gap-3 rounded-lg border border-(--line) bg-(--card) p-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-(--ice) text-(--signal)">
                 <UIcon
                   :name="RES_TYPES.find(r => r.value === form.resType)!.icon"
                   class="size-5"
@@ -590,7 +590,7 @@ const STATUS: Record<Mine['status'], string> = {
           <p class="text-(--ink2)">
             {{ t('contrib.reviewLead') }}
           </p>
-          <dl class="divide-y divide-(--line) overflow-hidden rounded-[6px] border border-(--line)">
+          <dl class="divide-y divide-(--line) overflow-hidden rounded-lg border border-(--line)">
             <div
               v-for="row in summary"
               :key="row.label"
@@ -650,7 +650,7 @@ const STATUS: Record<Mine['status'], string> = {
       <!-- Sent -->
       <div
         v-if="sent"
-        class="mt-10 flex flex-col items-center rounded-[6px] border border-(--line) bg-(--card) p-10 text-center"
+        class="mt-10 flex flex-col items-center rounded-lg border border-(--line) bg-(--card) p-10 text-center"
       >
         <span class="flex size-14 items-center justify-center rounded-full bg-(--signal)/12">
           <UIcon
@@ -689,7 +689,7 @@ const STATUS: Record<Mine['status'], string> = {
         <h2 class="mono-label mb-3">
           {{ t('contrib.mine') }}
         </h2>
-        <ul class="divide-y divide-(--line) overflow-hidden rounded-[6px] border border-(--line) bg-(--card)">
+        <ul class="divide-y divide-(--line) overflow-hidden rounded-lg border border-(--line) bg-(--card)">
           <li
             v-for="sub in mine.submissions"
             :key="sub.id"

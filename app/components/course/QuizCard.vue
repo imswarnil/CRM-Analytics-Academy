@@ -75,9 +75,9 @@ function retry() {
 </script>
 
 <template>
-  <section class="not-prose my-12 overflow-hidden rounded-[6px] border border-(--line) bg-(--card)">
+  <section class="not-prose my-12 overflow-hidden rounded-lg border border-(--line) bg-(--card)">
     <header class="flex items-center gap-3 border-b border-(--line) px-6 py-4">
-      <span class="flex size-10 items-center justify-center rounded-[6px] bg-(--ice) text-(--signal)">
+      <span class="flex size-10 items-center justify-center rounded-lg bg-(--ice) text-(--signal)">
         <UIcon
           name="i-lucide-clipboard-check"
           class="size-5"
@@ -116,7 +116,7 @@ function retry() {
             role="radio"
             :aria-checked="selections[i] === oi"
             :disabled="submitted"
-            class="flex w-full items-center gap-3 rounded-[6px] border p-3.5 text-start text-base leading-relaxed transition-colors"
+            class="flex w-full items-center gap-3 rounded-lg border p-3.5 text-start text-base leading-relaxed transition-colors"
             :class="[
               submitted && oi === question.answer ? 'border-success bg-success/10'
               : submitted && selections[i] === oi ? 'border-error bg-error/10'

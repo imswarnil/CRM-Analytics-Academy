@@ -13,6 +13,14 @@ import type { EnrichmentSummary } from './enrich'
  * An unknown id is simply ignored by Salesforce, so an empty map is safe.
  */
 export const SF_ORG_ID = '00Dg500000KBfkHEAT'
+/**
+ * The one switch for everything this site sends to Salesforce (Web-to-Lead
+ * here, the hourly account sync in sf-sync.ts). Off since 2026-12-24: the org
+ * was emptied and is being rebuilt, so nothing leaves the site. Leads and
+ * events are still stored in our own database (app.lead, sf_status
+ * 'unlinked'); turn this on again when the org has its fields back.
+ */
+export const SALESFORCE_LINKED = false
 const ENDPOINT = 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8'
 
 /**
@@ -82,6 +90,7 @@ export interface LeadForSalesforce {
 
 /** Sends one lead. Resolves to 'sent' or 'failed:<reason>' — never throws. */
 export async function sendLeadToSalesforce(lead: LeadForSalesforce): Promise<string> {
+  if (!SALESFORCE_LINKED) return 'unlinked'
   const description = [
     lead.event === 'signup'
       ? 'Signed up on the site (self-serve).'
@@ -159,6 +168,7 @@ export function enrichmentLines(en: EnrichmentSummary | null | undefined): strin
  * or a purchase.
  */
 export async function sendAcademyEvent(event: 'signup' | 'subscribe' | 'team' | 'sponsor', user: { id: string, email: string, name?: string | null }, purchase?: { plan: string, usd: number, seats: number }, source?: string | null, enrichment?: EnrichmentSummary | null): Promise<string> {
+  if (!SALESFORCE_LINKED) return 'unlinked'
   try {
     const en = enrichment ?? await enrichUser(user.id, { event, source })
     const sql = useDb()

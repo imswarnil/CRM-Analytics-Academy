@@ -4,8 +4,9 @@
  *
  *   B2C  Free · Pro Monthly (subscription) · Pro Lifetime (one payment)
  *        → POST /api/billing/checkout { plan }
- *   B2B  Teams & institutions — seats for companies, colleges and teams
- *        → a short request (POST /api/leads → Salesforce), then an org in /admin
+ *   B2B  Seats for companies, colleges and teams — a price calculator
+ *        (seatQuote, an estimate) beside a talk-to-sales form
+ *        → POST /api/leads (kept in our own database), then an org in /admin
  *
  * Access is granted by the Stripe webhook (or a seat), never by this page.
  */
@@ -58,8 +59,11 @@ const token = ref('')
 const human = ref<{ reset: () => void } | null>(null)
 const sending = ref(false)
 const sent = ref(false)
-// The sales request opens in a dialog: the pricing page stays about prices.
-const salesOpen = ref(false)
+// The calculator and the form share one number of seats.
+const quote = computed(() => seatQuote(form.seats))
+function toTeams() {
+  document.getElementById('teams')?.scrollIntoView({ behavior: 'smooth' })
+}
 const formError = ref('')
 async function send() {
   formError.value = ''
@@ -72,7 +76,7 @@ async function send() {
     const source = (useNuxtApp().$firstTouch as (() => string) | undefined)?.() ?? ''
     await $fetch('/api/leads', {
       method: 'POST',
-      body: { product: 'seats', company: form.company, orgKind: form.orgKind, seats: form.seats, email: form.email, message: [`Start: ${form.when}`, form.message.trim()].filter(Boolean).join('\n'), website: form.website, token: token.value, locale: locale.value, source, landing: '/pro' }
+      body: { product: 'seats', company: form.company, orgKind: form.orgKind, seats: form.seats, email: form.email, message: [`Start: ${form.when}`, quote.value.custom ? 'Estimate: custom quote' : `Estimate shown: ${quote.value.perSeat} USD a seat, ${quote.value.total} USD a year (${quote.value.off}% off)`, form.message.trim()].filter(Boolean).join('\n'), website: form.website, token: token.value, locale: locale.value, source, landing: '/pro' }
     })
     sent.value = true
   } catch (e) {
@@ -175,7 +179,7 @@ usePageSchema(() => ({
 
         <div class="mx-auto mt-8 grid max-w-5xl items-stretch gap-4 lg:grid-cols-3">
           <!-- Free -->
-          <article class="flex flex-col rounded-[8px] border border-(--line) bg-(--card) p-7">
+          <article class="flex flex-col rounded-xl border border-(--line) bg-(--card) p-7">
             <h2 class="text-lg font-bold text-(--ink)">
               {{ t('plans.free.name') }}
             </h2>
@@ -212,7 +216,7 @@ usePageSchema(() => ({
           </article>
 
           <!-- Pro -->
-          <article class="relative flex flex-col rounded-[8px] border-2 border-(--signal) bg-(--card) p-7 shadow-[0_18px_40px_-24px_rgb(1_118_211/.55)] lg:-my-3 lg:py-10">
+          <article class="relative flex flex-col rounded-xl border-2 border-(--signal) bg-(--card) p-7 shadow-[0_18px_40px_-24px_rgb(1_118_211/.55)] lg:-my-3 lg:py-10">
             <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-(--signal) px-3 py-1 text-[10px] font-bold uppercase tracking-[.09em] whitespace-nowrap text-white">{{ t('plans.best') }}</span>
             <h2 class="flex items-center gap-2 text-lg font-bold text-(--ink)">
               {{ t(`plans.${billing}.name`) }}
@@ -236,7 +240,7 @@ usePageSchema(() => ({
             <ClientOnly>
               <p
                 v-if="pro"
-                class="mt-6 flex h-11 items-center justify-center gap-2 rounded-[4px] bg-(--paper) text-sm font-semibold text-(--ink2)"
+                class="mt-6 flex h-11 items-center justify-center gap-2 rounded-md bg-(--paper) text-sm font-semibold text-(--ink2)"
               >
                 <UIcon
                   name="i-lucide-check"
@@ -273,7 +277,7 @@ usePageSchema(() => ({
           </article>
 
           <!-- Teams -->
-          <article class="flex flex-col rounded-[8px] border border-(--line) bg-(--card) p-7">
+          <article class="flex flex-col rounded-xl border border-(--line) bg-(--card) p-7">
             <h2 class="text-lg font-bold text-(--ink)">
               {{ t('plans.teams.name') }}
             </h2>
@@ -292,9 +296,10 @@ usePageSchema(() => ({
               color="neutral"
               variant="outline"
               class="mt-6"
-              @click="salesOpen = true"
+              icon="i-lucide-calculator"
+              @click="toTeams"
             >
-              {{ t('plans.teams.cta') }}
+              {{ t('home.v2.teamsCta') }}
             </UButton>
             <ul class="mt-7 space-y-3 border-t border-(--line) pt-6">
               <li
@@ -332,23 +337,84 @@ usePageSchema(() => ({
         />
       </section>
 
-      <!-- For organisations -->
+      <!-- Seats: price it, then talk to sales -->
       <section
         id="teams"
-        class="scroll-mt-24 overflow-hidden rounded-[8px] bg-(--navy) text-white"
+        class="scroll-mt-24"
       >
-        <div class="grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-[.09em] text-white/70">
-              {{ t('plans.forOrgs') }}
-            </p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight">
-              {{ t('plans.teams.name') }}
-            </h2>
-            <p class="mt-2 text-white/75">
-              {{ t('plans.teams.tagline') }}
-            </p>
-            <ul class="mt-6 space-y-2.5">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow">
+            {{ t('plans.calc.eyebrow') }}
+          </p>
+          <h2 class="bp-h2 mt-3">
+            {{ t('plans.calc.title') }}
+          </h2>
+          <p class="mt-3 text-(--ink2)">
+            {{ t('plans.calc.lead') }}
+          </p>
+        </div>
+        <div class="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <!-- The calculator -->
+          <div class="calc flex flex-col rounded-3xl p-6 text-white sm:p-8">
+            <label
+              for="seat-range"
+              class="flex items-baseline justify-between gap-3 font-bold"
+            >
+              {{ form.orgKind === 'college' ? t('plans.f.students') : t('plans.calc.seats') }}
+              <span class="text-4xl font-extrabold tabular-nums">{{ quote.seats }}{{ quote.custom ? '+' : '' }}</span>
+            </label>
+            <input
+              id="seat-range"
+              v-model.number="form.seats"
+              type="range"
+              min="2"
+              :max="SEAT_CUSTOM_FROM"
+              step="1"
+              class="seat-range mt-4 w-full"
+            >
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button
+                v-for="n in [5, 10, 25, 50, 100, SEAT_CUSTOM_FROM]"
+                :key="n"
+                type="button"
+                class="rounded-full px-3 py-1 text-sm font-bold tabular-nums transition-colors"
+                :class="form.seats === n ? 'bg-white text-(--navy)' : 'bg-white/15 hover:bg-white/25'"
+                @click="form.seats = n"
+              >
+                {{ n }}{{ n === SEAT_CUSTOM_FROM ? '+' : '' }}
+              </button>
+            </div>
+
+            <div
+              class="mt-8 flex-1"
+              aria-live="polite"
+            >
+              <template v-if="quote.custom">
+                <p class="text-4xl font-extrabold">
+                  {{ t('plans.calc.customPrice') }}
+                </p>
+                <p class="mt-2 text-white/85">
+                  {{ t('plans.calc.custom', { n: SEAT_CUSTOM_FROM }) }}
+                </p>
+              </template>
+              <template v-else>
+                <p class="flex items-baseline gap-2">
+                  <span class="text-5xl font-extrabold tabular-nums">{{ usd(quote.perSeat) }}</span>
+                  <span class="text-sm text-white/80">{{ t('plans.calc.perSeat') }}</span>
+                </p>
+                <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-white/80">
+                  <span class="rounded-full bg-(--sun) px-2.5 py-0.5 font-bold text-(--navy)">{{ t('plans.calc.discount', { pct: quote.off }) }}</span>
+                  <span class="line-through">{{ t('plans.calc.list', { price: usd(quote.list) }) }}</span>
+                </p>
+                <p class="mt-6 border-t border-white/20 pt-4 text-sm text-white/80">
+                  {{ t('plans.calc.total') }}
+                </p>
+                <p class="text-3xl font-extrabold tabular-nums">
+                  {{ usd(quote.total) }}
+                </p>
+              </template>
+            </div>
+            <ul class="mt-6 space-y-2">
               <li
                 v-for="n in 5"
                 :key="n"
@@ -356,23 +422,173 @@ usePageSchema(() => ({
               >
                 <UIcon
                   name="i-lucide-check"
-                  class="mt-0.5 size-4 shrink-0 text-blueprint-300"
+                  class="mt-0.5 size-4 shrink-0 text-(--sun)"
                 />{{ t(`plans.teams.f${n}`) }}
               </li>
             </ul>
+            <p class="mt-5 text-xs text-white/70">
+              {{ t('plans.calc.note') }}
+            </p>
           </div>
 
-          <div class="flex flex-col items-start justify-center gap-4">
-            <p class="text-white/80">
-              {{ t('plans.salesLead') }}
+          <!-- Talk to sales -->
+          <div class="rounded-3xl border border-(--line) bg-(--card) p-6 shadow-(--soft) sm:p-8">
+            <h3 class="flex items-center gap-2 text-xl font-bold text-(--ink)">
+              <UIcon
+                name="i-lucide-message-square-plus"
+                class="size-5 text-(--signal)"
+              />{{ t('plans.calc.formTitle') }}
+            </h3>
+            <p class="mb-6 mt-1 text-sm text-(--ink2)">
+              {{ t('plans.calc.formLead') }}
             </p>
-            <UButton
-              size="xl"
-              icon="i-lucide-message-square-plus"
-              @click="salesOpen = true"
+            <div
+              v-if="sent"
+              class="flex flex-col items-center py-8 text-center"
             >
-              {{ t('plans.teams.cta') }}
-            </UButton>
+              <span class="flex size-14 items-center justify-center rounded-full bg-success/10">
+                <UIcon
+                  name="i-lucide-check"
+                  class="size-7 text-success"
+                />
+              </span>
+              <p class="mt-4 text-xl font-bold text-(--ink)">
+                {{ t('plans.sentTitle') }}
+              </p>
+              <p class="mt-2 max-w-sm text-(--ink2)">
+                {{ t('store.sentBody') }}
+              </p>
+              <ol class="mt-6 space-y-2 text-start text-sm text-(--ink)">
+                <li
+                  v-for="n in 3"
+                  :key="n"
+                  class="flex items-start gap-2.5"
+                >
+                  <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--ice) text-xs font-bold text-(--signal)">{{ n }}</span>{{ t(`plans.next.${n}`) }}
+                </li>
+              </ol>
+            </div>
+            <form
+              v-else
+              class="grid gap-5 sm:grid-cols-2"
+              @submit.prevent="send"
+            >
+              <input
+                v-model="form.website"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+                class="absolute -left-[9999px] size-px opacity-0"
+              >
+              <UFormField
+                :label="t('plans.f.kind')"
+                class="sm:col-span-2"
+              >
+                <div class="grid grid-cols-3 gap-2">
+                  <button
+                    v-for="k in ORG_KINDS"
+                    :key="k"
+                    type="button"
+                    class="flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-sm font-semibold transition-colors"
+                    :class="form.orgKind === k ? 'border-(--signal) bg-(--ice) text-(--signal)' : 'border-(--line) text-(--ink2) hover:border-(--signal)'"
+                    :aria-pressed="form.orgKind === k"
+                    @click="form.orgKind = k"
+                  >
+                    <UIcon
+                      :name="{ company: 'i-lucide-building-2', college: 'i-lucide-graduation-cap', team: 'i-lucide-users' }[k]"
+                      class="size-5"
+                    />{{ t(`plans.kind.${k}`) }}
+                  </button>
+                </div>
+              </UFormField>
+              <UFormField
+                :label="form.orgKind === 'college' ? t('plans.f.college') : t('plans.f.org')"
+                required
+              >
+                <UInput
+                  v-model="form.company"
+                  :placeholder="t('plans.orgName')"
+                  size="lg"
+                  class="w-full"
+                  autocomplete="organization"
+                  required
+                />
+              </UFormField>
+              <UFormField
+                :label="t('plans.f.when')"
+                class="sm:col-span-2"
+              >
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    v-for="w in (['now', 'quarter', 'exploring'] as const)"
+                    :key="w"
+                    type="button"
+                    class="rounded-full border px-3 py-1 text-sm font-medium transition-colors"
+                    :class="form.when === w ? 'border-(--signal) bg-(--ice) text-(--signal)' : 'border-(--line) text-(--ink2) hover:border-(--signal)'"
+                    @click="form.when = w"
+                  >
+                    {{ t(`plans.when.${w}`) }}
+                  </button>
+                </div>
+              </UFormField>
+              <UFormField
+                :label="t('plans.f.email')"
+                :help="form.orgKind === 'college' ? t('plans.f.emailCollege') : undefined"
+                required
+              >
+                <UInput
+                  v-model="form.email"
+                  type="email"
+                  :placeholder="t('store.f.email')"
+                  size="lg"
+                  class="w-full"
+                  autocomplete="email"
+                  required
+                />
+              </UFormField>
+              <UFormField
+                :label="t('plans.f.message')"
+                :hint="t('contrib.optional')"
+                class="sm:col-span-2"
+              >
+                <UTextarea
+                  v-model="form.message"
+                  :placeholder="t('plans.messagePlaceholder')"
+                  :rows="3"
+                  autoresize
+                  class="w-full"
+                />
+              </UFormField>
+              <HumanCheck
+                ref="human"
+                v-model="token"
+                class="sm:col-span-2"
+              />
+              <UAlert
+                v-if="formError"
+                color="error"
+                variant="subtle"
+                :description="formError"
+                class="sm:col-span-2"
+              />
+              <UButton
+                type="submit"
+                size="xl"
+                :loading="sending"
+                icon="i-lucide-send"
+                block
+                class="sm:col-span-2"
+              >
+                {{ t('plans.calc.cta') }}
+              </UButton>
+              <p class="flex items-center justify-center gap-1.5 text-xs text-(--ink2) sm:col-span-2">
+                <UIcon
+                  name="i-lucide-clock"
+                  class="size-3.5"
+                />{{ t('plans.f.reply') }}
+              </p>
+            </form>
           </div>
         </div>
       </section>
@@ -389,188 +605,14 @@ usePageSchema(() => ({
     >
       <HomeCompare />
     </div>
-    <UModal
-      v-model:open="salesOpen"
-      :title="t('plans.teams.name')"
-      :description="t('plans.teams.tagline')"
-      :ui="{ content: 'max-w-2xl' }"
-    >
-      <template #body>
-        <div class="text-(--ink)">
-          <div
-            v-if="sent"
-            class="flex flex-col items-center py-8 text-center"
-          >
-            <span class="flex size-14 items-center justify-center rounded-full bg-success/10">
-              <UIcon
-                name="i-lucide-check"
-                class="size-7 text-success"
-              />
-            </span>
-            <p class="mt-4 text-xl font-bold text-(--ink)">
-              {{ t('plans.sentTitle') }}
-            </p>
-            <p class="mt-2 max-w-sm text-(--ink2)">
-              {{ t('store.sentBody') }}
-            </p>
-            <ol class="mt-6 space-y-2 text-start text-sm text-(--ink)">
-              <li
-                v-for="n in 3"
-                :key="n"
-                class="flex items-start gap-2.5"
-              >
-                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--ice) text-xs font-bold text-(--signal)">{{ n }}</span>{{ t(`plans.next.${n}`) }}
-              </li>
-            </ol>
-          </div>
-          <form
-            v-else
-            class="grid gap-5 sm:grid-cols-2"
-            @submit.prevent="send"
-          >
-            <input
-              v-model="form.website"
-              name="website"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-              class="absolute -left-[9999px] size-px opacity-0"
-            >
-            <UFormField
-              :label="t('plans.f.kind')"
-              class="sm:col-span-2"
-            >
-              <div class="grid grid-cols-3 gap-2">
-                <button
-                  v-for="k in ORG_KINDS"
-                  :key="k"
-                  type="button"
-                  class="flex flex-col items-center gap-1.5 rounded-[6px] border px-2 py-3 text-sm font-semibold transition-colors"
-                  :class="form.orgKind === k ? 'border-(--signal) bg-(--ice) text-(--signal)' : 'border-(--line) text-(--ink2) hover:border-(--signal)'"
-                  :aria-pressed="form.orgKind === k"
-                  @click="form.orgKind = k"
-                >
-                  <UIcon
-                    :name="{ company: 'i-lucide-building-2', college: 'i-lucide-graduation-cap', team: 'i-lucide-users' }[k]"
-                    class="size-5"
-                  />{{ t(`plans.kind.${k}`) }}
-                </button>
-              </div>
-            </UFormField>
-            <UFormField
-              :label="form.orgKind === 'college' ? t('plans.f.college') : t('plans.f.org')"
-              required
-            >
-              <UInput
-                v-model="form.company"
-                :placeholder="t('plans.orgName')"
-                size="lg"
-                class="w-full"
-                autocomplete="organization"
-                required
-              />
-            </UFormField>
-            <UFormField
-              :label="form.orgKind === 'college' ? t('plans.f.students') : t('plans.f.seats')"
-              :help="t('plans.f.seatsHelp')"
-              class="sm:col-span-2"
-            >
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  v-for="n in [10, 25, 100, 250]"
-                  :key="n"
-                  type="button"
-                  class="rounded-full border px-3 py-1 text-sm font-semibold tabular-nums transition-colors"
-                  :class="form.seats === n ? 'border-(--signal) bg-(--ice) text-(--signal)' : 'border-(--line) text-(--ink2) hover:border-(--signal)'"
-                  @click="form.seats = n"
-                >
-                  {{ n }}{{ n === 250 ? '+' : '' }}
-                </button>
-                <UInput
-                  v-model.number="form.seats"
-                  type="number"
-                  min="2"
-                  class="w-24"
-                  :aria-label="t('plans.seats')"
-                />
-              </div>
-            </UFormField>
-            <UFormField
-              :label="t('plans.f.when')"
-              class="sm:col-span-2"
-            >
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="w in (['now', 'quarter', 'exploring'] as const)"
-                  :key="w"
-                  type="button"
-                  class="rounded-full border px-3 py-1 text-sm font-medium transition-colors"
-                  :class="form.when === w ? 'border-(--signal) bg-(--ice) text-(--signal)' : 'border-(--line) text-(--ink2) hover:border-(--signal)'"
-                  @click="form.when = w"
-                >
-                  {{ t(`plans.when.${w}`) }}
-                </button>
-              </div>
-            </UFormField>
-            <UFormField
-              :label="t('plans.f.email')"
-              :help="form.orgKind === 'college' ? t('plans.f.emailCollege') : undefined"
-              required
-            >
-              <UInput
-                v-model="form.email"
-                type="email"
-                :placeholder="t('store.f.email')"
-                size="lg"
-                class="w-full"
-                autocomplete="email"
-                required
-              />
-            </UFormField>
-            <UFormField
-              :label="t('plans.f.message')"
-              :hint="t('contrib.optional')"
-              class="sm:col-span-2"
-            >
-              <UTextarea
-                v-model="form.message"
-                :placeholder="t('plans.messagePlaceholder')"
-                :rows="3"
-                autoresize
-                class="w-full"
-              />
-            </UFormField>
-            <HumanCheck
-              ref="human"
-              v-model="token"
-              class="sm:col-span-2"
-            />
-            <UAlert
-              v-if="formError"
-              color="error"
-              variant="subtle"
-              :description="formError"
-              class="sm:col-span-2"
-            />
-            <UButton
-              type="submit"
-              size="xl"
-              :loading="sending"
-              icon="i-lucide-send"
-              block
-              class="sm:col-span-2"
-            >
-              {{ t('plans.teams.cta') }}
-            </UButton>
-            <p class="flex items-center justify-center gap-1.5 text-xs text-(--ink2) sm:col-span-2">
-              <UIcon
-                name="i-lucide-clock"
-                class="size-3.5"
-              />{{ t('plans.f.reply') }}
-            </p>
-          </form>
-        </div>
-      </template>
-    </UModal>
   </div>
 </template>
+
+<style scoped>
+.calc {
+  background:
+    radial-gradient(60% 80% at 90% 0%, rgb(144 80 233 / .55), transparent 60%),
+    linear-gradient(135deg, #0b5cab, #0176d3 60%, #1b96ff);
+}
+.seat-range { accent-color: #fcc003; height: 1.5rem; }
+</style>

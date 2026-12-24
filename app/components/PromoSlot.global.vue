@@ -94,7 +94,7 @@ const style = computed(() => {
   <aside
     v-if="allowed && !unfilled"
     class="promo-slot relative mx-auto w-full"
-    :class="bare ? '' : 'my-8 rounded-[6px] border border-(--line) bg-(--card) p-3'"
+    :class="bare ? '' : 'my-8 rounded-lg border border-(--line) bg-(--card) p-3'"
     :style="u.size && !bare ? { maxWidth: `${u.size[0] + 26}px` } : undefined"
     aria-label="Advertisement"
   >

@@ -17,7 +17,7 @@ const localePath = useLocalePath()
 
 <template>
   <section
-    class="not-prose my-6 overflow-hidden rounded-[8px] border border-(--line) bg-(--card)"
+    class="not-prose my-6 overflow-hidden rounded-xl border border-(--line) bg-(--card)"
     :aria-busy="props.loading"
   >
     <div class="flex items-center gap-2 bg-(--navy) px-6 py-3 text-[11px] font-bold uppercase tracking-[.09em] text-white/85">

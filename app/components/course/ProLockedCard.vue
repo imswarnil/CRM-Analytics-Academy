@@ -16,7 +16,7 @@ const proTo = computed(() => ({ path: localePath('/pro'), query: { from: route.p
 
 <template>
   <section
-    class="pro-locked relative my-10 overflow-hidden rounded-[6px] border border-(--line) bg-(--card)"
+    class="pro-locked relative my-10 overflow-hidden rounded-lg border border-(--line) bg-(--card)"
     :aria-busy="props.loading"
   >
     <div class="pointer-events-none absolute -top-24 inset-x-0 h-24 bg-gradient-to-b from-transparent to-(--paper)" />

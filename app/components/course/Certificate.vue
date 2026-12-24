@@ -25,7 +25,7 @@ const id = computed(() => props.credential || 'CRMA-PX1-2026-0001')
 
 <template>
   <figure
-    class="cert relative overflow-hidden rounded-[6px] bg-white text-[#032D60]"
+    class="cert relative overflow-hidden rounded-lg bg-white text-[#032D60]"
     :class="{ 'cert--animate': animate }"
     :aria-label="t('cert.paper.title')"
   >

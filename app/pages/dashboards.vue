@@ -47,7 +47,7 @@ usePageSchema(() => ({
           <span
             v-for="c in DASHBOARD_CATEGORIES"
             :key="c.key"
-            class="flex items-center gap-2 rounded-[6px] border border-white/15 bg-white/5 px-3 py-2"
+            class="flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-2"
           >
             <UIcon
               :name="c.icon"
@@ -66,7 +66,7 @@ usePageSchema(() => ({
       class="mx-auto max-w-(--ui-container) px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
       <div class="flex items-center gap-3">
-        <span class="flex size-10 items-center justify-center rounded-[8px] bg-(--ice) text-(--signal)">
+        <span class="flex size-10 items-center justify-center rounded-xl bg-(--ice) text-(--signal)">
           <UIcon
             :name="c.icon"
             class="size-5"
@@ -86,10 +86,10 @@ usePageSchema(() => ({
         <li
           v-for="d in byCat(c.key)"
           :key="d.id"
-          class="flex flex-col rounded-[10px] border border-(--line) bg-(--card) p-6"
+          class="flex flex-col rounded-2xl border border-(--line) bg-(--card) p-6"
         >
           <div class="flex items-start justify-between gap-3">
-            <span class="flex size-11 items-center justify-center rounded-[8px] bg-(--ice) text-(--signal)">
+            <span class="flex size-11 items-center justify-center rounded-xl bg-(--ice) text-(--signal)">
               <UIcon
                 :name="d.icon"
                 class="size-5"
@@ -129,7 +129,7 @@ usePageSchema(() => ({
             </li>
           </ol>
 
-          <p class="mt-4 flex items-start gap-2 rounded-[6px] bg-(--ice) px-3 py-2 text-sm text-(--ink)">
+          <p class="mt-4 flex items-start gap-2 rounded-lg bg-(--ice) px-3 py-2 text-sm text-(--ink)">
             <UIcon
               name="i-lucide-sparkles"
               class="mt-0.5 size-4 shrink-0 text-(--signal)"

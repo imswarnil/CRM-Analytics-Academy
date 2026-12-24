@@ -68,7 +68,7 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
             v-for="(p, i) in bizPoints"
             :key="p.key"
           >
-            <li class="flex items-center gap-2 rounded-[6px] border border-white/15 bg-white/5 px-3 py-2">
+            <li class="flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-2">
               <UIcon
                 :name="p.icon"
                 class="size-4 text-blueprint-200"
@@ -101,12 +101,12 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
         <div
           v-for="(l, i) in stack"
           :key="l.key"
-          class="flex flex-col gap-3 rounded-[8px] border border-(--line) bg-(--card) p-5 sm:flex-row sm:items-center sm:gap-5"
+          class="flex flex-col gap-3 rounded-xl border border-(--line) bg-(--card) p-5 sm:flex-row sm:items-center sm:gap-5"
           :style="{ marginInlineStart: `${i * 1.1}rem` }"
         >
           <div class="flex items-center gap-4">
             <span class="mono-label w-8 text-(--ink2)">0{{ i + 1 }}</span>
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-[8px] bg-(--navy) text-white">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-(--navy) text-white">
               <UIcon
                 :name="l.icon"
                 class="size-5"
@@ -118,7 +118,7 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
               <h3 class="font-bold text-(--ink)">
                 {{ t(`concept.stack.layers.${l.key}.t`) }}
               </h3>
-              <span class="rounded-[4px] bg-(--ice) px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-(--signal)">
+              <span class="rounded-md bg-(--ice) px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-(--signal)">
                 {{ t(`concept.stack.layers.${l.key}.tag`) }}
               </span>
             </div>
@@ -147,9 +147,9 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
         <li
           v-for="p in bizPoints"
           :key="p.key"
-          class="flex flex-col rounded-[8px] border border-(--line) bg-(--card) p-5"
+          class="flex flex-col rounded-xl border border-(--line) bg-(--card) p-5"
         >
-          <span class="flex size-11 items-center justify-center rounded-[8px] bg-(--ice) text-(--signal)">
+          <span class="flex size-11 items-center justify-center rounded-xl bg-(--ice) text-(--signal)">
             <UIcon
               :name="p.icon"
               class="size-5"
@@ -180,10 +180,10 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
           <li
             v-for="(s, i) in stages"
             :key="s.key"
-            class="relative rounded-[8px] border border-(--line) bg-(--paper) p-5"
+            class="relative rounded-xl border border-(--line) bg-(--paper) p-5"
           >
             <div class="flex items-center justify-between">
-              <span class="flex size-10 items-center justify-center rounded-[8px] bg-(--navy) text-white">
+              <span class="flex size-10 items-center justify-center rounded-xl bg-(--navy) text-white">
                 <UIcon
                   :name="s.icon"
                   class="size-5"
@@ -248,7 +248,7 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
           </h2>
         </div>
         <div class="mt-10 grid gap-4 lg:grid-cols-2">
-          <div class="rounded-[8px] border border-(--line) bg-(--paper) p-6">
+          <div class="rounded-xl border border-(--line) bg-(--paper) p-6">
             <p class="mono-label text-(--ink2)">
               {{ t('concept.vs.old.label') }}
             </p>
@@ -266,7 +266,7 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
               </li>
             </ul>
           </div>
-          <div class="rounded-[8px] border border-(--line) bg-(--ice) p-6">
+          <div class="rounded-xl border border-(--line) bg-(--ice) p-6">
             <p class="mono-label text-(--signal)">
               {{ t('concept.vs.new.label') }}
             </p>
@@ -302,7 +302,7 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
         <li
           v-for="a in answers"
           :key="a"
-          class="flex items-start gap-3 rounded-[8px] border border-(--line) bg-(--card) p-5"
+          class="flex items-start gap-3 rounded-xl border border-(--line) bg-(--card) p-5"
         >
           <UIcon
             name="i-lucide-help-circle"
@@ -362,7 +362,7 @@ const glossary = ['dataset', 'recipe', 'lens', 'dashboard', 'saql', 'binding', '
           <li
             v-for="r in roles"
             :key="r.key"
-            class="rounded-[8px] border border-(--line) bg-(--paper) p-5"
+            class="rounded-xl border border-(--line) bg-(--paper) p-5"
           >
             <span class="flex size-10 items-center justify-center rounded-full bg-(--ice) text-(--signal)">
               <UIcon

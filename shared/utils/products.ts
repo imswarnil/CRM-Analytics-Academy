@@ -57,6 +57,26 @@ export const PLANS: Plan[] = [
   { id: 'teams', icon: 'i-lucide-building-2', audience: 'b2b', features: 5 }
 ]
 
+/**
+ * Seats: Pro for every member, billed yearly. The list price is Pro Yearly;
+ * the discount grows with the count. /pro's calculator shows this as an
+ * estimate — the quote itself comes from the sales conversation. At
+ * SEAT_CUSTOM_FROM seats and above there is no public price.
+ */
+export const SEAT_TIERS = [
+  { from: 100, off: 40 },
+  { from: 25, off: 30 },
+  { from: 10, off: 20 },
+  { from: 2, off: 10 }
+] as const
+export const SEAT_CUSTOM_FROM = 250
+export function seatQuote(seats: number) {
+  const n = Math.max(2, Math.floor(seats) || 2)
+  const off = SEAT_TIERS.find(t => n >= t.from)?.off ?? 0
+  const perSeat = Math.round(PRICES.yearly.usd * (1 - off / 100))
+  return { seats: n, off, list: PRICES.yearly.usd, perSeat, total: perSeat * n, custom: n >= SEAT_CUSTOM_FROM }
+}
+
 /** Whether someone holding `has` may open a lesson marked `needs`. */
 export function canOpen(has: Access, needs: Access): boolean {
   return has === 'pro' || needs === 'free'

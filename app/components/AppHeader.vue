@@ -8,12 +8,14 @@ const { t, locale, locales, setLocale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 
-// Four plain links, the same for everyone: signed in or out, the bar never
+// Four plain links (watch the course, see what you build, the price, who is
+// behind it), the same for everyone: signed in or out, the bar never
 // changes shape. The account slot on the right has one fixed width in both
 // states, so the room left for the links (and whether titles fit) is too.
 const NAV = [
-  { key: 'course', icon: 'i-lucide-graduation-cap', to: '/course' },
-  { key: 'concept', icon: 'i-lucide-lightbulb', to: '/concept' },
+  { key: 'course', icon: 'i-lucide-circle-play', to: '/course' },
+  { key: 'dashboards', icon: 'i-lucide-layout-dashboard', to: '/dashboards' },
+  { key: 'pricing', icon: 'i-lucide-tag', to: '/pro' },
   { key: 'about', icon: 'i-lucide-badge-info', to: '/about' }
 ] as const
 // Exam mode (a running practice paper): the bar shrinks to the logo, the
@@ -52,6 +54,7 @@ function isActive(item: { to: string, exact?: boolean }) {
 
 // The rest of the site, for the mobile slideover only.
 const extraItems = computed(() => [
+  { label: t('nav.main.concept'), icon: 'i-lucide-lightbulb', to: localePath('/concept') },
   { label: t('nav.notes'), icon: 'i-lucide-notebook-pen', to: localePath('/notes') },
   { label: t('nav.datasets'), icon: 'i-lucide-database', to: localePath('/datasets') },
   { label: t('nav.about'), icon: 'i-lucide-badge-info', to: localePath('/about') },
@@ -106,7 +109,7 @@ const localeItems = computed(() =>
 <template>
   <UHeader
     :toggle="!examMode"
-    :ui="{ container: examRunning ? 'max-w-none' : 'max-w-(--ui-container)', center: 'hidden', left: examMode ? 'min-w-0 flex-1' : 'lg:min-w-0 lg:flex-1', right: examMode ? 'flex-none lg:flex-none' : 'lg:flex-none', body: 'flex flex-col h-full p-0 overflow-hidden', toggle: 'rounded-[4px] border border-(--line) size-9 flex items-center justify-center' }"
+    :ui="{ container: examRunning ? 'max-w-none' : 'max-w-(--ui-container)', center: 'hidden', left: examMode ? 'min-w-0 flex-1' : 'lg:min-w-0 lg:flex-1', right: examMode ? 'flex-none lg:flex-none' : 'lg:flex-none', body: 'flex flex-col h-full p-0 overflow-hidden', toggle: 'rounded-full border border-(--line) size-9 flex items-center justify-center' }"
     :to="localePath('/')"
   >
     <template #left>
@@ -167,7 +170,7 @@ const localeItems = computed(() =>
             :key="item.to"
             :to="item.to"
             :title="mode === 'icon' ? item.label : undefined"
-            class="group flex h-9 shrink-0 items-center gap-2 rounded-[4px] px-3.5 text-[14px] font-semibold whitespace-nowrap transition-colors duration-150"
+            class="group flex h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap transition-colors duration-150"
             :class="isActive(item) ? 'bg-(--ice) text-(--signal)' : 'text-(--ink) hover:bg-(--paper) hover:text-(--signal)'"
             :aria-current="isActive(item) ? 'page' : undefined"
           >
@@ -246,19 +249,6 @@ const localeItems = computed(() =>
               class="size-[1.125rem]"
             /></a>
           </UTooltip>
-          <ClientOnly>
-            <UButton
-              v-if="!pro"
-              :to="localePath('/pro')"
-              size="sm"
-              variant="ghost"
-              color="neutral"
-              icon="i-lucide-crown"
-              class="max-lg:hidden"
-            >
-              {{ t('pro.tag') }}
-            </UButton>
-          </ClientOnly>
           <UButton
             :to="localePath('/hire')"
             size="sm"
@@ -416,7 +406,7 @@ const localeItems = computed(() =>
             size="sm"
           />
         </UDropdownMenu>
-        <UColorModeButton class="rounded-[4px] border border-(--line)" />
+        <UColorModeButton class="rounded-md border border-(--line)" />
       </div>
     </template>
   </UHeader>

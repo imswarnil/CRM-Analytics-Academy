@@ -35,7 +35,7 @@ const date = (d: string) => new Date(d).toLocaleString([], { day: 'numeric', mon
 </script>
 
 <template>
-  <div class="mt-3 rounded-[6px] border border-(--line) bg-(--paper) p-3 text-xs">
+  <div class="mt-3 rounded-lg border border-(--line) bg-(--paper) p-3 text-xs">
     <p
       v-if="!enrichment"
       class="text-(--ink2)"
@@ -69,7 +69,7 @@ const date = (d: string) => new Date(d).toLocaleString([], { day: 'numeric', mon
           class="text-(--signal) hover:underline"
         >{{ enrichment.emailDomain }}</a>
         <span v-else-if="enrichment.emailDomain">{{ enrichment.emailDomain }}</span>
-        <span class="rounded-[4px] border border-(--line) px-1.5 text-(--ink2)">{{ enrichment.domainKind ?? 'unknown' }} email</span>
+        <span class="rounded-md border border-(--line) px-1.5 text-(--ink2)">{{ enrichment.domainKind ?? 'unknown' }} email</span>
         <a
           v-if="enrichment.linkedin"
           :href="enrichment.linkedin"

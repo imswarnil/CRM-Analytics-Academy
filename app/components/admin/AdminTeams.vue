@@ -56,7 +56,7 @@ const date = (d: string | null) => (d ? new Date(d).toLocaleDateString([], { day
 <template>
   <div class="space-y-6">
     <form
-      class="grid gap-3 rounded-[6px] border border-(--line) bg-(--card) p-5 sm:grid-cols-2 lg:grid-cols-6"
+      class="grid gap-3 rounded-lg border border-(--line) bg-(--card) p-5 sm:grid-cols-2 lg:grid-cols-6"
       @submit.prevent="create"
     >
       <p class="mono-label sm:col-span-2 lg:col-span-6">
@@ -130,7 +130,7 @@ const date = (d: string | null) => (d ? new Date(d).toLocaleDateString([], { day
       </p>
     </form>
 
-    <div class="overflow-x-auto rounded-[6px] border border-(--line) bg-(--card)">
+    <div class="overflow-x-auto rounded-lg border border-(--line) bg-(--card)">
       <table class="w-full text-sm">
         <thead class="bg-(--paper) text-start">
           <tr>

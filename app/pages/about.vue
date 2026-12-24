@@ -69,7 +69,7 @@ const links = AUTHOR.social.filter(s => ['linkedin', 'github', 'site'].includes(
             <li
               v-for="p in PILLARS"
               :key="p.key"
-              class="rounded-[6px] border border-(--line) bg-(--paper) p-4"
+              class="rounded-lg border border-(--line) bg-(--paper) p-4"
             >
               <UIcon
                 :name="p.icon"
@@ -83,7 +83,7 @@ const links = AUTHOR.social.filter(s => ['linkedin', 'github', 'site'].includes(
         </div>
 
         <!-- The instructor -->
-        <div class="rounded-[6px] border border-(--line) bg-(--card) p-6">
+        <div class="rounded-lg border border-(--line) bg-(--card) p-6">
           <div class="flex items-center gap-4">
             <img
               :src="AUTHOR.avatar"
@@ -99,7 +99,7 @@ const links = AUTHOR.social.filter(s => ['linkedin', 'github', 'site'].includes(
               </p>
             </div>
           </div>
-          <dl class="mt-6 grid grid-cols-3 divide-x divide-(--line) rounded-[6px] border border-(--line)">
+          <dl class="mt-6 grid grid-cols-3 divide-x divide-(--line) rounded-lg border border-(--line)">
             <div
               v-for="st in stats"
               :key="st.label"
@@ -140,7 +140,7 @@ const links = AUTHOR.social.filter(s => ['linkedin', 'github', 'site'].includes(
         <li
           v-for="r in AUTHOR.roles"
           :key="r.years"
-          class="rounded-[6px] border bg-(--card) p-5"
+          class="rounded-lg border bg-(--card) p-5"
           :class="r.current ? 'border-(--signal)' : 'border-(--line)'"
         >
           <p class="text-xs font-bold uppercase tracking-[.09em] text-(--label)">

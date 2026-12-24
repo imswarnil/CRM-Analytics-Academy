@@ -46,7 +46,7 @@ useSeoMeta({ title: () => t('account.title'), robots: 'noindex' })
       </p>
     </header>
 
-    <section class="rounded-[6px] border border-(--line) bg-(--card) p-6">
+    <section class="rounded-lg border border-(--line) bg-(--card) p-6">
       <p class="mono-label">
         {{ t('account.current') }}
       </p>

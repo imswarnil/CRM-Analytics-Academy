@@ -87,7 +87,7 @@ const when = (d: string) => new Date(d).toLocaleDateString(locale.value, { year:
   >
     <!-- Summary + form -->
     <div class="space-y-5">
-      <div class="rounded-[6px] border border-(--line) bg-(--card) p-5">
+      <div class="rounded-lg border border-(--line) bg-(--card) p-5">
         <p class="mono-label">
           {{ t('reviews.title') }}
         </p>
@@ -127,7 +127,7 @@ const when = (d: string) => new Date(d).toLocaleDateString(locale.value, { year:
         </p>
       </div>
 
-      <div class="rounded-[6px] border border-(--line) bg-(--card) p-5">
+      <div class="rounded-lg border border-(--line) bg-(--card) p-5">
         <p class="font-semibold text-(--ink)">
           {{ t('reviews.write') }}
         </p>
@@ -226,7 +226,7 @@ const when = (d: string) => new Date(d).toLocaleDateString(locale.value, { year:
       </div>
       <p
         v-else-if="!data.reviews.length"
-        class="rounded-[6px] border border-dashed border-(--line) p-8 text-center text-(--ink2)"
+        class="rounded-lg border border-dashed border-(--line) p-8 text-center text-(--ink2)"
       >
         {{ t('reviews.beFirst') }}
       </p>
@@ -237,7 +237,7 @@ const when = (d: string) => new Date(d).toLocaleDateString(locale.value, { year:
         <li
           v-for="(r, i) in data.reviews"
           :key="i"
-          class="rounded-[6px] border border-(--line) bg-(--card) p-5"
+          class="rounded-lg border border-(--line) bg-(--card) p-5"
         >
           <div class="flex items-center gap-3">
             <span class="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--signal) text-sm font-semibold text-white">

@@ -28,10 +28,11 @@
     "pro": "Pricing",
     "billing": "Access",
     "main": {
-      "course": "Start here",
+      "course": "Course",
       "concept": "Concepts",
       "about": "About",
-      "pricing": "Pricing"
+      "pricing": "Pricing",
+      "dashboards": "Dashboards"
     },
     "team": "Team",
     "forTeams": "For teams and colleges",
@@ -41,7 +42,13 @@
     "jobs": "Jobs",
     "examMode": "Practice exam in progress",
     "exitExam": "Exit exam",
-    "hire": "Hire me"
+    "hire": "Hire me",
+    "tab": {
+      "home": "Home",
+      "course": "Course",
+      "build": "Build",
+      "me": "Me"
+    }
   },
   "home": {
     "modules": {
@@ -73,13 +80,13 @@
       }
     ],
     "hero": {
-      "eyebrow": "GTM engineering + analytics",
-      "title": "Learn GTM engineering, end to end.",
-      "lead": "Build the whole go-to-market stack on real data: the Salesforce foundation, the analytics a business runs on, pipeline and revenue, and the AI that scores it. Built with AI, from the first dataset to the last dashboard.",
+      "eyebrow": "Video course for Salesforce CRM Analytics",
+      "title": "Watch a lesson. Build a dashboard.",
+      "lead": "Short video lessons in your language. Follow along in your own free Salesforce org: bring the data in, build recipes, write queries and ship the dashboards a revenue team opens every morning.",
       "start": "Start the course",
       "watch": "Watch on YouTube",
       "social": "Join learners building their first dashboard.",
-      "companies": "Companies that run on CRM Analytics",
+      "companies": "Real teams run on CRM Analytics",
       "curriculum": "Start here",
       "proof": {
         "free": "Free, no card",
@@ -175,29 +182,19 @@
       }
     },
     "story": {
-      "label": "What you will build, step by step",
-      "step": "What you will build",
-      "data": {
-        "title": "Bring in your data",
-        "body": "Salesforce objects and CSV files become one CRM Analytics dataset."
-      },
-      "recipe": {
-        "title": "Shape it with a recipe",
-        "body": "Join, filter and group it in Data Prep, with no code."
-      },
-      "saql": {
-        "title": "Ask it in SAQL",
-        "body": "Write the queries behind every chart, and know what each line does."
-      },
-      "dashboard": {
-        "title": "Build the dashboard",
-        "body": "Charts, numbers and filters your sales team will actually use."
-      },
-      "ai": {
-        "title": "Add AI",
-        "body": "Predict outcomes with Einstein and use AI assistants to write SAQL and explain results.",
-        "ask": "Which deals will close this quarter?",
-        "answer": "Three deals are likely to close. Acme’s renewal is the safest bet."
+      "model": "Model the data",
+      "prep": "Build the recipe",
+      "saql": "Query with SAQL",
+      "dashboard": "Design the dashboard",
+      "ai": "Score with Einstein",
+      "share": "Share what matters",
+      "cap": {
+        "model": "Objects, and the relationships between them.",
+        "prep": "Filter, join and shape the raw data.",
+        "saql": "Ask the dataset exactly what you need.",
+        "dashboard": "The numbers a team checks every day.",
+        "ai": "Predict what will close, and why.",
+        "share": "The right view for the right people."
       }
     },
     "approach": {
@@ -284,10 +281,11 @@
       "free": "to start, no card"
     },
     "how": {
-      "watch": "Watch the video",
-      "read": "Read the lesson",
-      "quiz": "Take the quiz",
-      "notes": "Keep the notes"
+      "eyebrow": "How it works",
+      "title": "Watch. Build. Check.",
+      "lead": "Every lesson is a short video first. The page under it is the same lesson to read, in your language.",
+      "langTitle": "In your language",
+      "langText": "Pick a language once. The video, its captions and the page all follow."
     },
     "close": {
       "title": "Build your first data model today.",
@@ -321,12 +319,12 @@
       "build": "Build",
       "buildText": "Do it in your own free org, on the Academy data.",
       "check": "Check",
-      "checkText": "A quiz and interview questions to lock it in.",
-      "priceTitle": "Free to start. Pro when you are serious.",
+      "checkText": "A quick quiz and a one-page note to lock it in.",
+      "priceTitle": "Free to start. Pro for the whole platform.",
       "free": "Free",
-      "freeText": "Most lessons, quizzes and the sample data.",
+      "freeText": "Most video lessons, quizzes and notes.",
       "pro": "Pro",
-      "proText": "Every lesson, the full exam review, no ads.",
+      "proText": "The whole platform: every lesson, dataset and download, no ads.",
       "perMonth": "per month",
       "orYear": "or {price} a year",
       "orLifetime": "or {price} once",
@@ -349,7 +347,11 @@
       "certCta": "Practice exams",
       "ivTitle": "Interview prep, company by company",
       "ivLead": "Real CRM Analytics interview questions with model answers, grouped by the company that asked them.",
-      "ivCta": "Interview questions"
+      "ivCta": "Interview questions",
+      "teams": "Teams",
+      "teamsText": "Pro for every seat, with a volume discount.",
+      "teamsCta": "Price it for your team",
+      "teamsFrom": "from {price} a seat"
     },
     "v3": {
       "buildEyebrow": "What you will build",
@@ -421,22 +423,6 @@
       "lead": "Pipeline, forecast, win-loss, retention — plus reusable patterns for any dataset. Each one built with an AI copilot beside you.",
       "cta": "See the dashboard catalogue"
     },
-    "story": {
-      "model": "Model the data",
-      "prep": "Build the recipe",
-      "saql": "Query with SAQL",
-      "dashboard": "Design the dashboard",
-      "ai": "Score with Einstein",
-      "share": "Share what matters",
-      "cap": {
-        "model": "Objects, and the relationships between them.",
-        "prep": "Filter, join and shape the raw data.",
-        "saql": "Ask the dataset exactly what you need.",
-        "dashboard": "The numbers a team checks every day.",
-        "ai": "Predict what will close, and why.",
-        "share": "The right view for the right people."
-      }
-    },
     "ai": {
       "eyebrow": "Built with AI",
       "title": "Build it with AI, not by hand.",
@@ -466,6 +452,35 @@
       "lead": "I design and build Salesforce GTM analytics for real companies — data models, CRM Analytics dashboards and the AI on top. Swarnil Singhai.",
       "cta": "Hire me",
       "linkedin": "Connect on LinkedIn"
+    },
+    "art": {
+      "alt": "A person at a laptop, with Salesforce data, a recipe, a query and a dashboard around them"
+    },
+    "companies": {
+      "eyebrow": "In the real world",
+      "title": "Real teams run on CRM Analytics",
+      "lead": "Every name opens a public source: a customer story, a conference talk or a job post.",
+      "uses": "They use it",
+      "hires": "They hire for it",
+      "partner": "They build it for clients"
+    },
+    "salary": {
+      "eyebrow": "Careers",
+      "title": "What the skill can pay",
+      "lead": "Median base pay for the two Salesforce roles closest to this course, by level and country.",
+      "roleLabel": "Role",
+      "role": {
+        "developer": "Developer",
+        "analyst": "Business analyst"
+      },
+      "level": {
+        "junior": "Junior",
+        "mid": "Intermediate",
+        "senior": "Senior"
+      },
+      "country": "Country",
+      "note": "Medians from the SF Ben Salesforce Salary Survey 2025-26 ({n} respondents). The levels are the survey's own, not years of experience, and a dash means it had too few answers. Pay also changes with the company and the city.",
+      "source": "Read the survey"
     }
   },
   "footer": {
@@ -477,7 +492,7 @@
   },
   "seo": {
     "homeTitle": "Learn Salesforce CRM Analytics — CRM Analytics Academy",
-    "homeDesc": "Learn Salesforce CRM Analytics on real sales data. Short video lessons, quizzes, a practice exam and notes. Build the dashboards your sales team uses. Free to start.",
+    "homeDesc": "Learn Salesforce CRM Analytics with short video lessons in 7 languages. Build recipes, SAQL queries and dashboards in your own free org. Free to start.",
     "aboutTitle": "About",
     "aboutDesc": "The story behind CRM Analytics Academy — an open-source curriculum for Salesforce CRM Analytics — and the person who builds it.",
     "resourcesTitle": "Resources",
@@ -511,10 +526,22 @@
       "title": "The go-to-market motion, start to finish",
       "lead": "Every stage leaves data behind, and that data is exactly what you learn to model, query and visualise.",
       "stages": {
-        "attract": { "t": "Attract", "d": "Marketing brings leads in and hands them over." },
-        "qualify": { "t": "Qualify", "d": "Sales works the pipeline, stage by stage." },
-        "close": { "t": "Close", "d": "Deals become revenue, and the forecast firms up." },
-        "retain": { "t": "Retain and grow", "d": "Success renews, upsells and keeps customers." }
+        "attract": {
+          "t": "Attract",
+          "d": "Marketing brings leads in and hands them over."
+        },
+        "qualify": {
+          "t": "Qualify",
+          "d": "Sales works the pipeline, stage by stage."
+        },
+        "close": {
+          "t": "Close",
+          "d": "Deals become revenue, and the forecast firms up."
+        },
+        "retain": {
+          "t": "Retain and grow",
+          "d": "Success renews, upsells and keeps customers."
+        }
       }
     },
     "answers": {
@@ -532,9 +559,18 @@
       "title": "The right view for the right person",
       "lead": "A rep sees their own pipeline, a manager sees the region, finance sees the costs. Same data, different lenses — enforced by sharing, not by hiding tabs.",
       "roles": {
-        "rep": { "t": "Rep", "d": "Their own accounts, deals and quota." },
-        "manager": { "t": "Manager", "d": "The whole team and their region." },
-        "exec": { "t": "Leadership", "d": "Company-wide, with forecast and trend." }
+        "rep": {
+          "t": "Rep",
+          "d": "Their own accounts, deals and quota."
+        },
+        "manager": {
+          "t": "Manager",
+          "d": "The whole team and their region."
+        },
+        "exec": {
+          "t": "Leadership",
+          "d": "Company-wide, with forecast and trend."
+        }
       }
     },
     "cta": "Start building it",
@@ -543,10 +579,26 @@
       "title": "Four layers, built foundation to activation",
       "lead": "Every layer sits on the one below it. Get the foundation right and the analytics on top of it tells the truth.",
       "layers": {
-        "foundation": { "t": "Foundation", "tag": "CRM data model", "d": "Salesforce objects, fields and relationships — the shape of the business." },
-        "prep": { "t": "Data prep", "tag": "Recipes and datasets", "d": "Recipes join, clean and shape raw CRM data into trusted datasets." },
-        "analytics": { "t": "Analytics", "tag": "Dashboards and SAQL", "d": "Lenses, dashboards and SAQL turn datasets into answers people act on." },
-        "activation": { "t": "Activation", "tag": "AI and sharing", "d": "Einstein predictions and sharing put the right number in the right hands." }
+        "foundation": {
+          "t": "Foundation",
+          "tag": "CRM data model",
+          "d": "Salesforce objects, fields and relationships — the shape of the business."
+        },
+        "prep": {
+          "t": "Data prep",
+          "tag": "Recipes and datasets",
+          "d": "Recipes join, clean and shape raw CRM data into trusted datasets."
+        },
+        "analytics": {
+          "t": "Analytics",
+          "tag": "Dashboards and SAQL",
+          "d": "Lenses, dashboards and SAQL turn datasets into answers people act on."
+        },
+        "activation": {
+          "t": "Activation",
+          "tag": "AI and sharing",
+          "d": "Einstein predictions and sharing put the right number in the right hands."
+        }
       }
     },
     "ai": {
@@ -554,10 +606,22 @@
       "title": "How the stack gets built, with AI in the loop",
       "lead": "AI is a teammate at every layer — it drafts, you decide.",
       "steps": {
-        "model": { "t": "Model the data", "d": "AI proposes the objects and fields, and you refine the schema to fit the business." },
-        "build": { "t": "Build the pipeline", "d": "Describe the join in plain language and let AI draft the recipe and the SAQL." },
-        "validate": { "t": "Validate the numbers", "d": "AI checks the logic and flags the edge cases before anyone trusts a chart." },
-        "ship": { "t": "Ship and explain", "d": "Dashboards go live, and Einstein explains what is driving the result." }
+        "model": {
+          "t": "Model the data",
+          "d": "AI proposes the objects and fields, and you refine the schema to fit the business."
+        },
+        "build": {
+          "t": "Build the pipeline",
+          "d": "Describe the join in plain language and let AI draft the recipe and the SAQL."
+        },
+        "validate": {
+          "t": "Validate the numbers",
+          "d": "AI checks the logic and flags the edge cases before anyone trusts a chart."
+        },
+        "ship": {
+          "t": "Ship and explain",
+          "d": "Dashboards go live, and Einstein explains what is driving the result."
+        }
       }
     },
     "vs": {
@@ -587,13 +651,34 @@
       "title": "Seven words you will use every day",
       "lead": "The core CRM Analytics vocabulary, one line each.",
       "terms": {
-        "dataset": { "t": "Dataset", "d": "An optimised, columnar copy of your data, built for fast queries." },
-        "recipe": { "t": "Recipe", "d": "A visual pipeline that joins, cleans and transforms data into a dataset." },
-        "lens": { "t": "Lens", "d": "A single saved exploration, one question asked of one dataset." },
-        "dashboard": { "t": "Dashboard", "d": "Linked charts and filters on a page people read and act on." },
-        "saql": { "t": "SAQL", "d": "The query language behind the charts, for logic the clicks cannot express." },
-        "binding": { "t": "Binding", "d": "The wiring that makes one widget react to another, live." },
-        "discovery": { "t": "Einstein Discovery", "d": "Machine learning that predicts an outcome and explains why." }
+        "dataset": {
+          "t": "Dataset",
+          "d": "An optimised, columnar copy of your data, built for fast queries."
+        },
+        "recipe": {
+          "t": "Recipe",
+          "d": "A visual pipeline that joins, cleans and transforms data into a dataset."
+        },
+        "lens": {
+          "t": "Lens",
+          "d": "A single saved exploration, one question asked of one dataset."
+        },
+        "dashboard": {
+          "t": "Dashboard",
+          "d": "Linked charts and filters on a page people read and act on."
+        },
+        "saql": {
+          "t": "SAQL",
+          "d": "The query language behind the charts, for logic the clicks cannot express."
+        },
+        "binding": {
+          "t": "Binding",
+          "d": "The wiring that makes one widget react to another, live."
+        },
+        "discovery": {
+          "t": "Einstein Discovery",
+          "d": "Machine learning that predicts an outcome and explains why."
+        }
       }
     },
     "close": {
@@ -1289,7 +1374,13 @@
     "positionTip": "Where this lesson sits in the course",
     "videoTip": "Video lesson length",
     "readTip": "Reading time",
-    "quizTip": "Quiz questions at the end"
+    "quizTip": "Quiz questions at the end",
+    "transcript": {
+      "title": "Video transcript",
+      "lead": "The script of the video above, to read or search.",
+      "noVideo": "Follow along in your own org. The video for this lesson is not recorded yet.",
+      "open": "Have open"
+    }
   },
   "credits": {
     "title": "Credits & sources",
@@ -1744,10 +1835,10 @@
   },
   "store": {
     "eyebrow": "Pricing",
-    "seoTitle": "CRM Analytics Academy pricing: Free, Pro Monthly, Pro Lifetime, Teams",
-    "seoDesc": "Learn Salesforce CRM Analytics free, or get Pro for every lesson, dataset and exam review with no ads — $19 a month, $119 a year or $249 once. Seats for companies and colleges.",
-    "title": "Start free. Go Pro when it pays off.",
-    "lead": "Free lessons stay free. Pro unlocks every lesson, dataset and answer review.",
+    "seoTitle": "CRM Analytics Academy pricing: Free, Pro and team seats",
+    "seoDesc": "Learn Salesforce CRM Analytics free, or get Pro for the whole platform with no ads. Price seats for a company, college or team with the calculator, then talk to sales.",
+    "title": "Start free. Go Pro for the whole platform.",
+    "lead": "Free lessons stay free. Pro opens every lesson, dataset and download.",
     "sentTitle": "Thanks — your request is in.",
     "sentBody": "Swarnil will reply by email within two working days with the next steps.",
     "f": {
@@ -1802,14 +1893,14 @@
       "tagline": "Start today. No card needed.",
       "unit": "forever",
       "cta": "Start learning",
-      "f1": "Every free lesson",
-      "f2": "The practice exam",
-      "f3": "Interview questions and answers",
+      "f1": "Every free video lesson",
+      "f2": "A quiz after each lesson",
+      "f3": "One-page notes for each section",
       "f4": "Progress, streaks and the leaderboard"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Every lesson, dataset and exam review — with no ads."
+      "tagline": "The whole platform: every lesson, dataset and download, with no ads."
     },
     "monthly": {
       "name": "Pro Monthly",
@@ -1818,7 +1909,7 @@
       "cta": "Start Pro Monthly",
       "f1": "Every lesson, free and Pro",
       "f2": "Every dataset: marketing, web, leads, opportunities, contracts, CPQ",
-      "f3": "Full answer review on the practice exam",
+      "f3": "New lessons as they are published",
       "f4": "Downloadable dashboards and recipes",
       "f5": "No ads anywhere"
     },
@@ -1830,7 +1921,7 @@
       "f1": "Everything in Pro Monthly",
       "f2": "Every lesson added later, included",
       "f3": "No subscription, no renewals",
-      "f4": "Certificate-ready practice, forever",
+      "f4": "One payment, yours for good",
       "f5": "No ads anywhere"
     },
     "teams": {
@@ -1852,7 +1943,7 @@
       "cta": "Start Pro Yearly",
       "f1": "Everything in Pro Monthly",
       "f2": "Every dataset and downloadable dashboard",
-      "f3": "Full answer review on the practice exam",
+      "f3": "New lessons as they are published",
       "f4": "Renews yearly — cancel any time",
       "f5": "No ads anywhere"
     },
@@ -1897,7 +1988,24 @@
       "cancel": "Cancel any time",
       "noAds": "No ads on Pro"
     },
-    "salesLead": "Tell us your team size and timing. We reply within one working day with a quote and a free pilot."
+    "salesLead": "Tell us your team size and timing. We reply within one working day with a quote and a free pilot.",
+    "calc": {
+      "eyebrow": "Teams, companies and colleges",
+      "title": "Price it for your team",
+      "lead": "Pro for every seat, billed once a year. Move the slider to see the price.",
+      "seats": "Seats",
+      "perSeat": "per seat, per year",
+      "total": "Estimated total per year",
+      "discount": "{pct}% volume discount",
+      "list": "List price {price} a seat",
+      "custom": "For {n} seats or more we write the quote with you.",
+      "customPrice": "Let us talk",
+      "note": "An estimate, not an invoice. Colleges and non-profits can ask for education pricing.",
+      "cta": "Talk to sales",
+      "formTitle": "Talk to sales",
+      "formLead": "Send the numbers above and we reply with a quote.",
+      "name": "Your name"
+    }
   },
   "studio": {
     "title": "Sponsor studio",

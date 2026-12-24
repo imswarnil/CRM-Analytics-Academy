@@ -76,7 +76,7 @@ usePageSchema(() => ({
             {{ t('notes.lead') }}
           </p>
 
-          <div class="mt-5 rounded-[6px] border border-(--line) p-4">
+          <div class="mt-5 rounded-lg border border-(--line) p-4">
             <div class="flex items-baseline justify-between gap-3">
               <p class="text-3xl font-bold text-(--ink)">
                 {{ t('notes.free') }}
@@ -153,11 +153,11 @@ usePageSchema(() => ({
           <component
             :is="r.sheet ? NuxtLink : 'div'"
             v-bind="r.sheet ? { to: `#${r.slug}` } : {}"
-            class="flex h-full items-center gap-3 rounded-[6px] border border-(--line) bg-(--card) p-4"
+            class="flex h-full items-center gap-3 rounded-lg border border-(--line) bg-(--card) p-4"
             :class="r.sheet ? 'transition-colors hover:border-(--signal)' : 'opacity-70'"
           >
             <span
-              class="flex size-10 shrink-0 items-center justify-center rounded-[4px]"
+              class="flex size-10 shrink-0 items-center justify-center rounded-md"
               :class="r.sheet ? 'bg-(--signal) text-white' : 'bg-(--paper2) text-(--ink2)'"
             >
               <UIcon

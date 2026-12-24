@@ -70,7 +70,7 @@ const JOURNEYS = [
     </div>
 
     <div class="grid gap-3 sm:grid-cols-3">
-      <div class="rounded-[6px] border border-(--line) bg-(--card) p-4">
+      <div class="rounded-lg border border-(--line) bg-(--card) p-4">
         <p class="mono-label">
           Due now
         </p>
@@ -78,7 +78,7 @@ const JOURNEYS = [
           {{ report?.due.length ?? '–' }}
         </p>
       </div>
-      <div class="rounded-[6px] border border-(--line) bg-(--card) p-4">
+      <div class="rounded-lg border border-(--line) bg-(--card) p-4">
         <p class="mono-label">
           Sent, 30 days
         </p>
@@ -86,7 +86,7 @@ const JOURNEYS = [
           {{ report?.sent30 ?? '–' }}
         </p>
       </div>
-      <div class="rounded-[6px] border border-(--line) bg-(--card) p-4">
+      <div class="rounded-lg border border-(--line) bg-(--card) p-4">
         <p class="mono-label">
           Unsubscribed
         </p>
@@ -100,7 +100,7 @@ const JOURNEYS = [
       <article
         v-for="j in JOURNEYS"
         :key="j.key"
-        class="rounded-[6px] border border-(--line) bg-(--card) p-4"
+        class="rounded-lg border border-(--line) bg-(--card) p-4"
       >
         <div class="flex items-center gap-2">
           <UIcon
@@ -123,7 +123,7 @@ const JOURNEYS = [
 
     <div
       v-if="report?.due.length"
-      class="overflow-x-auto rounded-[6px] border border-(--line) bg-(--card)"
+      class="overflow-x-auto rounded-lg border border-(--line) bg-(--card)"
     >
       <table class="w-full text-sm">
         <thead class="text-left text-(--ink2)">

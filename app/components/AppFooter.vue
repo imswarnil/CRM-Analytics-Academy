@@ -63,7 +63,7 @@ const social = [
             rel="noopener"
             :aria-label="s.label"
             :title="s.label"
-            class="flex size-9 items-center justify-center rounded-[4px] border border-white/25 text-white transition-colors hover:border-white/60 hover:bg-white/10"
+            class="flex size-9 items-center justify-center rounded-md border border-white/25 text-white transition-colors hover:border-white/60 hover:bg-white/10"
           >
             <UIcon
               :name="s.icon"

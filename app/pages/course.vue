@@ -166,7 +166,7 @@ usePageSchema(() => ({
           </div>
 
           <!-- The numbers -->
-          <dl class="mt-8 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-white/10 bg-white/10 sm:grid-cols-4">
+          <dl class="mt-8 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-4">
             <div
               v-for="stat in [
                 { n: sections.length, label: t('curriculumPage.stat.sections') },
@@ -191,7 +191,7 @@ usePageSchema(() => ({
         </div>
 
         <!-- Your place: progress and the next lesson -->
-        <div class="rounded-[8px] border border-white/10 bg-(--card) p-5 text-(--ink) shadow-[0_20px_40px_-24px_rgb(0_0_0/.6)]">
+        <div class="rounded-xl border border-white/10 bg-(--card) p-5 text-(--ink) shadow-[0_20px_40px_-24px_rgb(0_0_0/.6)]">
           <ClientOnly>
             <div
               v-if="started"
@@ -343,7 +343,7 @@ usePageSchema(() => ({
       <!-- Left: the sections, sticky -->
       <aside class="hidden lg:block">
         <nav
-          class="sticky top-24 rounded-[8px] border border-(--line) bg-(--card) p-3"
+          class="sticky top-24 rounded-xl border border-(--line) bg-(--card) p-3"
           :aria-label="t('curriculumPage.sidebar')"
         >
           <p class="mono-label mb-2 px-2 pt-1">
@@ -356,12 +356,12 @@ usePageSchema(() => ({
             >
               <a
                 :href="`#${s.key}`"
-                class="group flex items-center gap-3 rounded-[6px] px-2 py-2 transition-colors"
+                class="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors"
                 :class="active === s.key ? 'bg-(--ice)' : 'hover:bg-(--paper)'"
                 :aria-current="active === s.key ? 'step' : undefined"
               >
                 <span
-                  class="flex size-8 shrink-0 items-center justify-center rounded-[6px] text-sm font-bold tabular-nums transition-colors"
+                  class="flex size-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold tabular-nums transition-colors"
                   :class="active === s.key ? 'bg-(--signal) text-white' : s.live ? 'bg-(--ice) text-(--signal)' : 'bg-(--paper) text-(--x)'"
                 >{{ s.n }}</span>
                 <span class="min-w-0 flex-1">
@@ -451,7 +451,7 @@ usePageSchema(() => ({
               <!-- A published section: open, every lesson listed -->
               <section
                 v-if="s.live"
-                class="overflow-hidden rounded-[8px] border border-(--line) bg-(--card)"
+                class="overflow-hidden rounded-xl border border-(--line) bg-(--card)"
               >
                 <header class="flex items-start gap-5 border-b border-(--line) bg-gradient-to-r from-(--ice)/70 to-transparent px-5 py-5 sm:px-6">
                   <div class="min-w-0 flex-1">
@@ -542,7 +542,7 @@ usePageSchema(() => ({
                       </span>
                       <span
                         v-if="r.pro"
-                        class="rounded-[4px] bg-(--navy) px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.09em] text-white"
+                        class="rounded-md bg-(--navy) px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.09em] text-white"
                       >{{ t('pro.tag') }}</span>
                       <UIcon
                         name="i-lucide-arrow-right"
@@ -573,10 +573,10 @@ usePageSchema(() => ({
               <!-- A planned section: one line, the lessons folded -->
               <details
                 v-else
-                class="group/plan rounded-[8px] border border-(--line) bg-(--card)"
+                class="group/plan rounded-xl border border-(--line) bg-(--card)"
               >
                 <summary class="flex cursor-pointer list-none items-center gap-4 px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden">
-                  <span class="flex size-10 shrink-0 items-center justify-center rounded-[6px] bg-(--paper) text-(--ink2)">
+                  <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-(--paper) text-(--ink2)">
                     <UIcon
                       :name="s.icon"
                       class="size-5"

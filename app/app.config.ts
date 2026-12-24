@@ -1,9 +1,9 @@
 export default defineAppConfig({
   ui: {
-    // The Namaste Salesforce design system (2026-11-17): Salesforce blue as the
-    // only signal, 4px controls, 6px cards, hairline borders, near-flat
-    // elevation, uppercase tracked labels. Ramps live in main.css: blueprint
-    // (the brand ramp), glow (an alias of it) and ink (the warm neutral).
+    // Friendly web-app look (2026-12-24): Salesforce blue leads, the cloud
+    // colours accent; pill buttons, round cards, soft blue shadows.
+    // Ramps live in main.css: blueprint (the brand ramp), glow (an alias of
+    // it) and ink (the cool neutral).
     colors: {
       primary: 'blueprint',
       secondary: 'glow',
@@ -15,7 +15,7 @@ export default defineAppConfig({
     // ease-out colour changes. Hover always tints; press scales slightly.
     button: {
       slots: {
-        base: 'rounded-[4px] font-semibold transition-[background-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none'
+        base: 'rounded-full font-semibold transition-[background-color,color,box-shadow,transform] duration-150 ease-out active:scale-[.97] motion-reduce:transition-none motion-reduce:active:scale-100'
       },
       variants: {
         size: {
@@ -66,7 +66,7 @@ export default defineAppConfig({
     },
     card: {
       slots: {
-        root: 'rounded-[6px] border border-(--line) bg-(--card) ring-0 divide-y divide-(--line)',
+        root: 'rounded-lg border border-(--line) bg-(--card) ring-0 divide-y divide-(--line)',
         header: 'px-5 py-4',
         body: 'px-5 py-5',
         footer: 'px-5 py-4'
@@ -74,30 +74,30 @@ export default defineAppConfig({
     },
     input: {
       slots: {
-        base: 'rounded-[4px] bg-(--card) ring-1 ring-(--line) focus-visible:ring-2 focus-visible:ring-(--signal)'
+        base: 'rounded-md bg-(--card) ring-1 ring-(--line) focus-visible:ring-2 focus-visible:ring-(--signal)'
       }
     },
     textarea: {
       slots: {
-        base: 'rounded-[4px] bg-(--card) ring-1 ring-(--line) focus-visible:ring-2 focus-visible:ring-(--signal)'
+        base: 'rounded-md bg-(--card) ring-1 ring-(--line) focus-visible:ring-2 focus-visible:ring-(--signal)'
       }
     },
     select: {
       slots: {
-        base: 'rounded-[4px] bg-(--card) ring-1 ring-(--line)',
-        content: 'rounded-[6px] ring-1 ring-(--line) shadow-[0_4px_16px_-8px_rgb(0_0_0/.18)]'
+        base: 'rounded-md bg-(--card) ring-1 ring-(--line)',
+        content: 'rounded-lg ring-1 ring-(--line) shadow-(--soft)'
       }
     },
     selectMenu: {
       slots: {
-        base: 'rounded-[4px] bg-(--card) ring-1 ring-(--line)',
-        content: 'rounded-[6px] ring-1 ring-(--line) shadow-[0_4px_16px_-8px_rgb(0_0_0/.18)]'
+        base: 'rounded-md bg-(--card) ring-1 ring-(--line)',
+        content: 'rounded-lg ring-1 ring-(--line) shadow-(--soft)'
       }
     },
     dropdownMenu: {
       slots: {
-        content: 'rounded-[6px] p-1 ring-1 ring-(--line) bg-(--card) shadow-[0_4px_16px_-8px_rgb(0_0_0/.18)]',
-        item: 'rounded-[4px]',
+        content: 'rounded-lg p-1 ring-1 ring-(--line) bg-(--card) shadow-(--soft)',
+        item: 'rounded-md',
         label: 'text-[11px] font-bold uppercase tracking-[.09em] text-(--label)'
       }
     },
@@ -116,7 +116,7 @@ export default defineAppConfig({
     },
     modal: {
       slots: {
-        content: 'rounded-[8px] ring-1 ring-(--line) bg-(--card) shadow-[0_4px_16px_-8px_rgb(0_0_0/.18)]',
+        content: 'rounded-xl ring-1 ring-(--line) bg-(--card) shadow-(--soft)',
         header: 'border-b border-(--line)'
       }
     },
@@ -174,7 +174,7 @@ export default defineAppConfig({
     },
     navigationMenu: {
       slots: {
-        link: 'font-semibold rounded-[4px]'
+        link: 'font-semibold rounded-md'
       }
     },
 
