@@ -1,53 +1,37 @@
-# Full org reset
+# Org reset — done 2026-12-24
 
-This wipes the custom build out of the learning org so it can be rebuilt simply
-(Founder / Manager / Sales Rep). It is **destructive**. Run it yourself against
-the org — nothing here logs in for you.
+The learning org (`crma-learning`) was emptied so it can be rebuilt small.
+`destructiveChanges.xml` is the exact list that was deleted in one transaction
+(306 components, validated check-only first): every Apex class, trigger,
+Visualforce page and LWC, 17 custom objects with their records, 102 custom
+fields on standard objects, all custom tabs and apps, the Academy Lightning
+pages, permission sets, reports, report types, static resources and the Wave
+apps, dataflow, recipe and datasets. `package.xml` is the empty package the
+deploy needs beside it.
 
-`destructiveChanges.xml` lists the 248 components to delete (every custom object,
-field on a standard object, app, tab, flexipage, Apex class/trigger, LWC, flow,
-permission set, approval/workflow, report, and all 27 CRM Analytics sample
-dashboards + Wave apps/dataflows/lenses). `package.xml` is the required empty
-companion.
+This org rolls a deploy back when any one component fails (`--ignore-errors`
+has no effect here), so the list only contains what validates together.
+Records in the standard objects (leads, accounts, contacts, opportunities,
+cases, campaigns, contracts, tasks, events, products, price book entries) were
+deleted with anonymous Apex, one object per run.
 
-## What a metadata deploy CANNOT delete (do these by hand in the org)
-- **Standard objects** (Account, Contact, Lead, Opportunity, Case, Campaign,
-  Contract, Product2…) and **standard profiles** — they stay; only the custom
-  fields/list views/record types we added to them are removed.
-- **Users** — Salesforce never deletes users. Deactivate the extra ones in
-  Setup → Users (you cannot deactivate yourself).
-- **Data records** — not metadata. Mass-delete them (Setup → Mass Delete Records,
-  or Data Loader) if you also want the sample leads/accounts/opps/quotes gone.
-- **Standard sample data** (stock products, price book entries) — delete as data.
+## Left for Setup (Salesforce does not allow these through the API)
 
-## Before you deploy (these cause the deploy to fail if skipped)
-1. **Deactivate every flow** — an active flow cannot be deleted. Setup → Flows →
-   deactivate, or they drop out of this deploy.
-2. **Clear record-type defaults** on Opportunity/Lead/Case/Account — a default or
-   in-use record type blocks its own deletion.
-3. Expect it to take **1–2 passes**; re-run after the org reports what still
-   blocks a delete.
+1. **Theme**: Setup → Themes and Branding → activate "Lightning Lite", then
+   delete the "Academy" theme (its branding set goes with it).
+2. **Home pages**: Setup → Lightning App Builder → `Academy_Sales_Home` and
+   `Academy_GTM_Home` (both already emptied) → Activation → remove the
+   assignments, then delete the pages.
+3. **Record types**: Object Manager → Opportunity → Record Types → delete
+   New Business, Expansion, Renewal; then Lead → B2B, Self Serve; then the two
+   sales/lead processes they used.
+4. **Deleted objects**: Object Manager → Deleted Objects → Erase (they
+   otherwise sit there for 15 days), and empty the Recycle Bin for the records.
+5. **Trailhead Data Manager app**: a profile uses it as its default app;
+   change that default, then delete the app.
+6. **Users**: users cannot be deleted. The Trailhead sample users are already
+   inactive; Julie Chavez and Laura Garza are still active Standard Users.
 
-## Deploy
-```bash
-cd salesforce
-# 1) dry-run (validate only, nothing changes):
-sf project deploy start --manifest manifest/package.xml \
-  --post-destructive-changes manifest/destructiveChanges.xml \
-  --dry-run --target-org crma-learning --wait 30
-# 2) for real:
-sf project deploy start --manifest manifest/package.xml \
-  --post-destructive-changes manifest/destructiveChanges.xml \
-  --target-org crma-learning --wait 30
-```
-
-## Keep THIS org — don't spin up a fresh one
-The site's lead capture (`server/utils/salesforce.ts` Web-to-Lead and
-`sf-sync.ts`) is wired to **org `00Dg500000KBfkHEAT`**. A brand-new org has a
-different id and would break that integration until rewired. Clean this org
-rather than replacing it.
-
-## After the reset
-Rebuild minimally: three permission sets **Founder / Manager / Sales Rep**, the
-few objects the four apps actually need, and a coherent GTM dataset. The repo
-source has been emptied for this (git history keeps the old build).
+Stock Salesforce sample items that other stock items reference were left
+alone: four custom links, `Account.SLA__c`, `Opportunity.TrackingNumber__c`,
+the `colorTest` page with two static resources, and the sample reports.
