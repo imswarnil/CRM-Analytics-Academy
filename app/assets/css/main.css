@@ -375,7 +375,7 @@ button:hover > .bp-arrow {
 }
 @media (min-width: 1024px) {
   .bp-player {
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 380px;
     transition: grid-template-columns .3s var(--ease-out-im);
   }
   .bp-player--collapsed {

@@ -406,9 +406,29 @@ onBeforeUnmount(() => {
     >
       <!-- Same column as the lesson body below, so the title lines up with the
            text whether the course contents are open or collapsed. -->
+      <!-- Video first, edge to edge under the navbar, no crumbs above it.
+           An article lesson (no video) keeps its crumbs and column. -->
+      <YoutubeEmbed
+        v-if="lessonVideo?.id"
+        :id="lessonVideo.id"
+        :start="lessonVideo.start"
+        :end="lessonVideo.end"
+        :title="page.title"
+        :author="videoCredit?.author"
+        :author-url="videoCredit?.authorUrl ?? undefined"
+        :credit-title="videoCredit?.title ?? undefined"
+        :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
+        autoplay
+        flush
+      />
+
       <div class="relative mx-auto max-w-[54rem] px-4 pb-8 pt-6 sm:px-8">
-        <div class="relative flex items-center justify-between gap-3">
+        <div
+          class="relative items-center justify-between gap-3"
+          :class="lessonVideo?.id ? 'flex lg:hidden' : 'flex'"
+        >
           <nav
+            v-if="!lessonVideo?.id"
             aria-label="Breadcrumb"
             class="min-w-0 flex-1"
           >
@@ -427,7 +447,7 @@ onBeforeUnmount(() => {
             </ol>
           </nav>
           <UButton
-            class="shrink-0 lg:hidden"
+            class="ms-auto shrink-0 lg:hidden"
             icon="i-lucide-list"
             color="neutral"
             variant="outline"
@@ -437,22 +457,10 @@ onBeforeUnmount(() => {
           />
         </div>
 
-        <!-- Video first: the lesson is the video; the title sits under it -->
-        <YoutubeEmbed
-          v-if="lessonVideo?.id"
-          :id="lessonVideo.id"
-          :start="lessonVideo.start"
-          :end="lessonVideo.end"
-          :title="page.title"
-          :author="videoCredit?.author"
-          :author-url="videoCredit?.authorUrl ?? undefined"
-          :credit-title="videoCredit?.title ?? undefined"
-          :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
-          autoplay
-          class="mt-5"
-        />
-
-        <div class="relative mt-6 flex items-start gap-4">
+        <div
+          class="relative flex items-start gap-4"
+          :class="lessonVideo?.id ? 'mt-4 lg:mt-0' : 'mt-6'"
+        >
           <span class="tone-fill hidden size-14 shrink-0 items-center justify-center rounded-2xl sm:flex">
             <UIcon
               :name="courseIcon"

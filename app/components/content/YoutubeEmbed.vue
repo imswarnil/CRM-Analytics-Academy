@@ -36,6 +36,8 @@ const props = withDefaults(defineProps<{
   ids?: Record<string, string>
   /** Start playing on load. Browsers only allow that muted, so it starts muted. */
   autoplay?: boolean
+  /** Edge to edge: no frame, no rounded corners, capped to the viewport height. */
+  flush?: boolean
 }>(), {
   start: 0,
   end: undefined,
@@ -76,20 +78,30 @@ const src = computed(() => {
 </script>
 
 <template>
-  <figure class="not-prose m-0 overflow-hidden rounded-3xl border border-(--line) bg-(--card) shadow-(--soft)">
-    <div class="aspect-video w-full bg-black">
+  <figure
+    class="not-prose m-0 overflow-hidden bg-(--card)"
+    :class="flush ? 'border-b border-(--line)' : 'rounded-3xl border border-(--line) shadow-(--soft)'"
+  >
+    <div
+      class="w-full bg-black"
+      :class="flush ? 'yt-flush' : 'aspect-video'"
+    >
       <iframe
         :key="src"
         :src="src"
         :title="title || creditTitle"
-        class="size-full border-0"
+        class="border-0"
+        :class="flush ? 'mx-auto block aspect-video h-full max-w-full' : 'size-full'"
         :loading="autoplay ? 'eager' : 'lazy'"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen
       />
     </div>
-    <figcaption class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 text-sm text-(--ink2)">
+    <figcaption
+      class="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 text-sm text-(--ink2)"
+      :class="flush ? 'px-4 sm:px-8' : 'px-4'"
+    >
       <span class="flex items-center gap-1.5 rounded-full bg-(--ice) px-3 py-1 text-xs font-bold text-(--signal)">
         <UIcon
           name="i-lucide-languages"
@@ -143,3 +155,13 @@ const src = computed(() => {
     </figcaption>
   </figure>
 </template>
+
+<style scoped>
+/* Full width of the lesson column, 16:9, but never taller than the screen
+   under the navbar: past that the frame keeps its height and the picture is
+   centred on black. */
+.yt-flush {
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - var(--ui-header-height) - 4.5rem);
+}
+</style>
