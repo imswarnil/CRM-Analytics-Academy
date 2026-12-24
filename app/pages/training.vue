@@ -102,6 +102,8 @@ usePageSchema(() => ({
   }]
 }))
 const TONES = ['var(--signal)', 'var(--violet)', 'var(--teal)', 'var(--pink)', 'var(--sky)', 'var(--leaf)', 'var(--sun)']
+// Bar heights for each course card's little cover picture.
+const COVER_BARS = [[40, 65, 50, 85], [30, 55, 80, 60], [70, 45, 90, 55], [50, 75, 60, 95], [85, 50, 70, 40], [45, 60, 75, 90], [60, 90, 50, 80]]
 const LinkTag = resolveComponent('NuxtLink')
 // Opening /training#s03 unfolds that course.
 const open = ref('')
@@ -190,25 +192,29 @@ onMounted(() => {
       <h2 class="sr-only">
         {{ t('curriculumPage.courses') }}
       </h2>
-      <ol class="grid items-start gap-4 md:grid-cols-2">
+      <ol class="timeline mx-auto max-w-4xl">
         <li
           v-for="(s, i) in sections"
           :id="s.key"
           :key="s.key"
-          class="scroll-mt-24"
+          class="stop relative scroll-mt-24 pb-5 ps-16 last:pb-0 sm:ps-20"
           :style="{ '--tone': TONES[i % TONES.length] }"
         >
+          <!-- The rail: this course's icon, joined to the next one -->
+          <span
+            class="node absolute start-0 top-3 flex size-12 items-center justify-center rounded-2xl shadow-(--soft) sm:size-14"
+            :class="s.live ? 'tone-solid' : 'tone-fill'"
+          >
+            <UIcon
+              :name="s.icon"
+              class="size-6 sm:size-7"
+            />
+          </span>
           <details
             class="course group overflow-hidden rounded-2xl border border-(--line) bg-(--card) shadow-(--soft)"
             :open="open === s.key"
           >
             <summary class="flex cursor-pointer list-none items-start gap-4 p-5">
-              <span class="tone-fill flex size-12 shrink-0 items-center justify-center rounded-2xl">
-                <UIcon
-                  :name="s.icon"
-                  class="size-6"
-                />
-              </span>
               <span class="min-w-0 flex-1">
                 <span class="flex flex-wrap items-center gap-x-2 text-xs font-bold text-(--label)">
                   {{ t('curriculumPage.course', { n: s.n }) }}
@@ -245,6 +251,25 @@ onMounted(() => {
                     >{{ doneIn(s) }}/{{ s.live }}</span>
                   </ClientOnly>
                 </span>
+              </span>
+              <!-- A small picture of what the course builds -->
+              <span
+                class="cover relative hidden h-24 w-36 shrink-0 overflow-hidden rounded-2xl sm:block"
+                aria-hidden="true"
+              >
+                <span class="absolute inset-x-3 bottom-3 flex h-12 items-end gap-1.5">
+                  <span
+                    v-for="(h, k) in COVER_BARS[i % COVER_BARS.length]"
+                    :key="k"
+                    class="flex-1 rounded-t bg-white/45"
+                    :style="{ height: `${h}%` }"
+                  />
+                </span>
+                <UIcon
+                  :name="s.icon"
+                  class="absolute end-2 top-2 size-7 text-white/90"
+                />
+                <span class="absolute start-3 top-2.5 text-2xl font-extrabold leading-none text-white/90">{{ String(s.n).padStart(2, '0') }}</span>
               </span>
               <UIcon
                 name="i-lucide-chevron-down"
@@ -306,4 +331,20 @@ onMounted(() => {
 .course summary::-webkit-details-marker { display: none; }
 .course { transition: border-color .2s; }
 .course:hover, .course[open] { border-color: var(--tone); }
+.cover { background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, var(--navy))); }
+/* The line joining one course's icon to the next. */
+.stop:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1.5rem;
+  top: 3.75rem;
+  bottom: -.75rem;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: linear-gradient(var(--tone), var(--line));
+  border-radius: 2px;
+}
+@media (min-width: 40rem) {
+  .stop:not(:last-child)::before { inset-inline-start: 1.75rem; top: 4.25rem; }
+}
 </style>

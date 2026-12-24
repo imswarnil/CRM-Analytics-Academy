@@ -2820,7 +2820,12 @@
     "about.what.hands": "ac84e5d1eb02ed39",
     "about.built.title": "48e1ce3ac0a81c8c",
     "curriculumPage.courses": "dc28d0d30d15cb6b",
-    "curriculumPage.course": "ffcd4859bee2aafa"
+    "curriculumPage.course": "ffcd4859bee2aafa",
+    "curriculumPage.open": "4d3caa1a3e1737b3",
+    "curriculumPage.lessonsDone": "1df05863c938754c",
+    "lesson.previous": "a57b08a480b822a0",
+    "lesson.next": "1ff57a29d7c9d11b",
+    "lesson.contents": "437aea62a5bd6ad4"
   },
   "ui:de": {
     "language": "ba118bf7fc9c1aed",
@@ -5643,7 +5648,12 @@
     "about.what.hands": "ac84e5d1eb02ed39",
     "about.built.title": "48e1ce3ac0a81c8c",
     "curriculumPage.courses": "dc28d0d30d15cb6b",
-    "curriculumPage.course": "ffcd4859bee2aafa"
+    "curriculumPage.course": "ffcd4859bee2aafa",
+    "curriculumPage.open": "4d3caa1a3e1737b3",
+    "curriculumPage.lessonsDone": "1df05863c938754c",
+    "lesson.previous": "a57b08a480b822a0",
+    "lesson.next": "1ff57a29d7c9d11b",
+    "lesson.contents": "437aea62a5bd6ad4"
   },
   "ui:pt": {
     "language": "ba118bf7fc9c1aed",
@@ -8466,7 +8476,12 @@
     "about.what.hands": "ac84e5d1eb02ed39",
     "about.built.title": "48e1ce3ac0a81c8c",
     "curriculumPage.courses": "dc28d0d30d15cb6b",
-    "curriculumPage.course": "ffcd4859bee2aafa"
+    "curriculumPage.course": "ffcd4859bee2aafa",
+    "curriculumPage.open": "4d3caa1a3e1737b3",
+    "curriculumPage.lessonsDone": "1df05863c938754c",
+    "lesson.previous": "a57b08a480b822a0",
+    "lesson.next": "1ff57a29d7c9d11b",
+    "lesson.contents": "437aea62a5bd6ad4"
   },
   "ui:ja": {
     "language": "ba118bf7fc9c1aed",
@@ -11289,7 +11304,12 @@
     "about.what.hands": "ac84e5d1eb02ed39",
     "about.built.title": "48e1ce3ac0a81c8c",
     "curriculumPage.courses": "dc28d0d30d15cb6b",
-    "curriculumPage.course": "ffcd4859bee2aafa"
+    "curriculumPage.course": "ffcd4859bee2aafa",
+    "curriculumPage.open": "4d3caa1a3e1737b3",
+    "curriculumPage.lessonsDone": "1df05863c938754c",
+    "lesson.previous": "a57b08a480b822a0",
+    "lesson.next": "1ff57a29d7c9d11b",
+    "lesson.contents": "437aea62a5bd6ad4"
   },
   "es:training/01.foundations/.navigation.yml": "8bee96ad3568a06d",
   "es:training/01.foundations/01.index.md": "f80a078ef40919b4",
@@ -13184,7 +13204,12 @@
     "about.what.hands": "ac84e5d1eb02ed39",
     "about.built.title": "48e1ce3ac0a81c8c",
     "curriculumPage.courses": "dc28d0d30d15cb6b",
-    "curriculumPage.course": "ffcd4859bee2aafa"
+    "curriculumPage.course": "ffcd4859bee2aafa",
+    "curriculumPage.open": "4d3caa1a3e1737b3",
+    "curriculumPage.lessonsDone": "1df05863c938754c",
+    "lesson.previous": "a57b08a480b822a0",
+    "lesson.next": "1ff57a29d7c9d11b",
+    "lesson.contents": "437aea62a5bd6ad4"
   },
   "ui:hi": {
     "language": "ba118bf7fc9c1aed",
@@ -15063,7 +15088,12 @@
     "about.what.hands": "ac84e5d1eb02ed39",
     "about.built.title": "48e1ce3ac0a81c8c",
     "curriculumPage.courses": "dc28d0d30d15cb6b",
-    "curriculumPage.course": "ffcd4859bee2aafa"
+    "curriculumPage.course": "ffcd4859bee2aafa",
+    "curriculumPage.open": "4d3caa1a3e1737b3",
+    "curriculumPage.lessonsDone": "1df05863c938754c",
+    "lesson.previous": "a57b08a480b822a0",
+    "lesson.next": "1ff57a29d7c9d11b",
+    "lesson.contents": "437aea62a5bd6ad4"
   },
   "fr:training/01.foundations/.navigation.yml": "8bee96ad3568a06d",
   "fr:training/01.foundations/01.index.md": "f80a078ef40919b4",

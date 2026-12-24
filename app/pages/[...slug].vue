@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ROADMAP } from '~/data/roadmap'
 import type { ContentNavigationItem } from '@nuxt/content'
 import { findPageHeadline } from '@nuxt/content/utils'
 
@@ -324,6 +325,13 @@ useJsonLd(jsonLd)
 
 // Player chrome: position in the course, prev / next, completion.
 const { current, previous, next, position, total: courseTotal } = useCourse()
+// The course this lesson belongs to: its icon and colour, the same ones the
+// /training list gives it.
+const LESSON_TONES = ['var(--signal)', 'var(--violet)', 'var(--teal)', 'var(--pink)', 'var(--sky)', 'var(--leaf)', 'var(--sun)']
+const courseIndex = computed(() => Math.max(0, current.value?.moduleIndex ?? 0))
+const courseIcon = computed(() => ROADMAP[courseIndex.value]?.icon ?? 'i-lucide-circle-play')
+const courseTone = computed(() => LESSON_TONES[courseIndex.value % LESSON_TONES.length])
+const coursePct = computed(() => position.value && courseTotal.value ? Math.round((position.value / courseTotal.value) * 100) : 0)
 const { isDone, setDone, isSaved, setSaved } = useProgress()
 const { isSignedIn } = useAuth()
 const { of: metaOf } = useLessonMeta()
@@ -402,8 +410,11 @@ onBeforeUnmount(() => {
     v-if="page"
     class="min-w-0"
   >
-    <!-- Lesson header: crumbs, drawing number, title -->
-    <header class="border-b border-(--line) bg-(--card)">
+    <!-- Lesson header: crumbs, the course's icon, title, facts as chips -->
+    <header
+      class="lesson-head border-b border-(--line) bg-(--card)"
+      :style="{ '--tone': courseTone }"
+    >
       <!-- Same column as the lesson body below, so the title lines up with the
            text whether the course contents are open or collapsed. -->
       <div class="relative mx-auto max-w-[68rem] px-4 pb-8 pt-6 sm:px-8">
@@ -432,22 +443,28 @@ onBeforeUnmount(() => {
             color="neutral"
             variant="outline"
             size="sm"
-            label="Contents"
+            :label="t('lesson.contents')"
             @click="mobileContents = true"
           />
         </div>
 
-        <div class="relative mt-6">
-          <div class="min-w-0">
-            <p class="eyebrow">
+        <div class="relative mt-6 flex items-start gap-4">
+          <span class="tone-fill hidden size-14 shrink-0 items-center justify-center rounded-2xl sm:flex">
+            <UIcon
+              :name="courseIcon"
+              class="size-7"
+            />
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-(--tone)">
               <template v-if="page.comingSoon">
                 {{ t('course.comingSoon') }} — {{ page.navigation && typeof page.navigation === 'object' ? page.navigation.title : headline }}
               </template>
               <template v-else>
-                {{ t('curriculumPage.section', { n: (current?.moduleIndex ?? 0) + 1 }) }} · {{ current && current.indexInModule > 0 ? t('lesson.number', { n: current.indexInModule }) : t('lesson.overview') }}
+                {{ t('curriculumPage.course', { n: (current?.moduleIndex ?? 0) + 1 }) }} · {{ current && current.indexInModule > 0 ? t('lesson.number', { n: current.indexInModule }) : t('lesson.overview') }}
               </template>
             </p>
-            <h1 class="mt-3 max-w-3xl text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-(--ink) sm:text-4xl lg:text-[2.625rem]">
+            <h1 class="mt-1.5 max-w-3xl text-3xl font-extrabold leading-[1.12] tracking-[-0.02em] text-(--ink) sm:text-4xl">
               {{ page.title }}
             </h1>
             <p
@@ -456,7 +473,7 @@ onBeforeUnmount(() => {
             >
               {{ page.description }}
             </p>
-            <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-(--ink2)">
+            <div class="lesson-facts mt-5 flex flex-wrap items-center gap-2 text-sm text-(--ink2)">
               <span
                 v-if="!page.comingSoon"
                 class="flex items-center gap-1.5 font-semibold"
@@ -495,10 +512,6 @@ onBeforeUnmount(() => {
                   />{{ lesson.quiz.length }}
                 </span>
               </UTooltip>
-              <span
-                class="h-4 w-px bg-(--line)"
-                aria-hidden="true"
-              />
               <ClientOnly>
                 <UButton
                   :icon="saved ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
@@ -527,12 +540,9 @@ onBeforeUnmount(() => {
 
     <div class="mx-auto max-w-[68rem] px-4 py-8 sm:px-8">
       <!-- The media, framed as a figure -->
-      <BpFigure
+      <div
         v-if="hasMedia"
-        :caption="page.title"
-        :spec="`${meta.minutes} min`"
-        ruler
-        class="mb-8"
+        class="mb-6 overflow-hidden rounded-3xl border border-(--line) bg-black shadow-(--soft)"
       >
         <YoutubeEmbed
           v-if="lessonVideo?.id"
@@ -545,12 +555,26 @@ onBeforeUnmount(() => {
           :credit-title="videoCredit?.title ?? undefined"
           :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
         />
-      </BpFigure>
+      </div>
+
+      <!-- Where this lesson sits in the whole training -->
+      <div
+        v-if="position && !page.comingSoon"
+        class="mb-6 flex items-center gap-3 text-xs font-semibold text-(--ink2)"
+      >
+        <span class="tabular-nums">{{ position }} / {{ courseTotal }}</span>
+        <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-(--paper2)">
+          <span
+            class="block h-full rounded-full"
+            :style="{ width: `${coursePct}%`, background: courseTone }"
+          />
+        </span>
+      </div>
 
       <!-- Prev / mark complete / next -->
       <div
         v-if="!page.comingSoon"
-        class="mb-8 grid items-stretch rounded-lg border border-(--line) bg-(--card)"
+        class="mb-8 grid items-stretch overflow-hidden rounded-2xl border border-(--line) bg-(--card)"
         style="grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)"
       >
         <NuxtLink
@@ -563,7 +587,7 @@ onBeforeUnmount(() => {
             class="size-4 flex-none transition-transform group-hover:-translate-x-0.5"
           />
           <span class="min-w-0">
-            <span class="block font-medium text-[11px] text-(--ink2)">Previous</span>
+            <span class="block text-[11px] font-medium text-(--ink2)">{{ t('lesson.previous') }}</span>
             <span class="block truncate text-sm font-semibold">{{ previous.title }}</span>
           </span>
         </NuxtLink>
@@ -571,15 +595,15 @@ onBeforeUnmount(() => {
         <ClientOnly>
           <button
             type="button"
-            class="flex items-center gap-2 border-x border-(--line) px-4 font-medium text-[11px] font-semibold transition-colors"
-            :class="done ? 'bg-(--glow) text-(--ink)' : 'hover:bg-(--ice)'"
+            class="flex items-center gap-2 border-x border-(--line) px-4 text-xs font-bold transition-colors"
+            :class="done ? 'bg-(--leaf) text-white' : 'text-(--signal) hover:bg-(--ice)'"
             @click="toggleDone"
           >
             <UIcon
               :name="done ? 'i-lucide-check-check' : 'i-lucide-check'"
               class="size-4"
             />
-            <span class="hidden sm:inline">{{ done ? 'Completed' : 'Mark complete' }}</span>
+            <span class="hidden sm:inline">{{ done ? t('course.completed') : t('course.markComplete') }}</span>
           </button>
           <template #fallback>
             <span class="border-x border-(--line) px-4" />
@@ -591,7 +615,7 @@ onBeforeUnmount(() => {
           class="group flex min-w-0 items-center justify-end gap-2 px-3 py-2.5 text-end hover:bg-(--ice)"
         >
           <span class="min-w-0">
-            <span class="block font-medium text-[11px] text-(--ink2)">Next</span>
+            <span class="block text-[11px] font-medium text-(--ink2)">{{ t('lesson.next') }}</span>
             <span class="block truncate text-sm font-semibold">{{ next.title }}</span>
           </span>
           <UIcon
@@ -664,7 +688,7 @@ onBeforeUnmount(() => {
 
       <CourseLessonComplete v-if="!page.comingSoon" />
 
-      <div class="my-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-(--line) bg-(--ice) p-5">
+      <div class="my-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-(--line) bg-(--ice) p-5">
         <p class="font-bold text-(--ink)">
           {{ t('share.lessonPrompt') }}
         </p>
@@ -689,3 +713,19 @@ onBeforeUnmount(() => {
     </div>
   </article>
 </template>
+
+<style scoped>
+/* The lesson's facts read as chips: free or Pro, place, length, quiz. */
+.lesson-facts > span,
+.lesson-facts > :deep(span.flex) {
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: .3rem .7rem;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.lesson-head {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--tone) 7%, transparent), transparent 70%);
+}
+</style>

@@ -1362,7 +1362,9 @@
     "continue": "Continue",
     "allDone": "You finished every published lesson.",
     "courses": "All courses",
-    "course": "Course {n}"
+    "course": "Course {n}",
+    "open": "Open course",
+    "lessonsDone": "{done} of {total} done"
   },
   "lesson": {
     "authors": {
@@ -1398,7 +1400,10 @@
       "lead": "The script of the video above, to read or search.",
       "noVideo": "Follow along in your own org. The video for this lesson is not recorded yet.",
       "open": "Have open"
-    }
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "contents": "Contents"
   },
   "credits": {
     "title": "Credits & sources",

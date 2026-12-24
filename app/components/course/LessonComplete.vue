@@ -22,7 +22,7 @@ async function toggle() {
 
 <template>
   <div
-    class="mt-12 flex flex-wrap items-center justify-between gap-4 border border-(--line) p-4 transition-colors"
+    class="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-(--line) p-5 transition-colors"
     :class="done ? 'bg-(--ice)' : 'bg-(--card)'"
   >
     <ClientOnly>

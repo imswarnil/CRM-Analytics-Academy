@@ -1362,7 +1362,9 @@
     "continue": "Continuar",
     "allDone": "Terminaste cada lección publicada.",
     "courses": "Todos los cursos",
-    "course": "Curso {n}"
+    "course": "Curso {n}",
+    "open": "Curso abierto",
+    "lessonsDone": "{done} de {total} hecho"
   },
   "lesson": {
     "authors": {
@@ -1398,7 +1400,10 @@
       "lead": "El guión del vídeo anterior, para leer o buscar.",
       "noVideo": "Sigue en tu propia org. El video para esta lección no se registra todavía.",
       "open": "Abre"
-    }
+    },
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "contents": "Índice"
   },
   "credits": {
     "title": "Créditos & fuentes",
