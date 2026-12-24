@@ -12,9 +12,8 @@
     <tabs>standard-Case</tabs>
     <tabs>standard-Contact</tabs>
     <tabs>standard-Account</tabs>
-    <tabs>Seat_Assignment__c</tabs>
     <tabs>Academy_Subscription__c</tabs>
-    <tabs>Academy_Seat_Assignment__c</tabs>
+    <tabs>Seat_Assignment__c</tabs>
     <tabs>standard-report</tabs>
     <tabs>standard-Dashboard</tabs>
     <tabs>standard-WaveHomeLightning</tabs>
@@ -29,9 +28,6 @@
         </mappings>
         <mappings>
             <tab>Seat_Assignment__c</tab>
-        </mappings>
-        <mappings>
-            <tab>Academy_Seat_Assignment__c</tab>
         </mappings>
         <mappings>
             <tab>Academy_Subscription__c</tab>

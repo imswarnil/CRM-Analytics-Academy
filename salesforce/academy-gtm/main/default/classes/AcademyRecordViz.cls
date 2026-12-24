@@ -187,11 +187,12 @@ public with sharing class AcademyRecordViz {
     @AuraEnabled(cacheable=true)
     public static Viz subscription(Id recordId) {
         Viz v = new Viz();
-        Academy_Subscription__c s = [SELECT Account__r.Name, Status__c, Plan__c, MRR__c, Seats__c, Seats_Used__c,
+        Academy_Subscription__c s = [SELECT Account__r.Name, Status__c, Plan__c, MRR__c, Seats__c,
             Health_Score__c, Renewal_Date__c, Days_To_Renewal__c, Auto_Renew__c
             FROM Academy_Subscription__c WHERE Id = :recordId];
         Decimal seats = s.Seats__c != null ? s.Seats__c : 0;
-        Decimal used = s.Seats_Used__c != null ? s.Seats_Used__c : 0;
+        Decimal used = [SELECT COUNT() FROM Seat_Assignment__c
+            WHERE Subscription__c = :recordId AND Status__c = 'active'];
 
         v.tiles.add(new Tile('MRR', usd(s.MRR__c), s.Plan__c != null ? s.Plan__c + ' plan' : 'Recurring'));
         v.tiles.add(new Tile('Status', s.Status__c != null ? s.Status__c : '—', s.Auto_Renew__c ? 'Auto-renews' : 'Manual'));

@@ -44,10 +44,6 @@
                 <behavior>Edit</behavior>
                 <field>Seats__c</field>
             </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Seats_Used__c</field>
-            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
