@@ -80,9 +80,9 @@
       }
     ],
     "hero": {
-      "eyebrow": "Mira una lección. Construye un dashboard.",
-      "title": "Aprender Salesforce CRM Analytics desde cero.",
-      "lead": "Clases de vídeo cortas en tu idioma. Seguir adelante en su propio libre Salesforce org: traer los datos, construir recetas, escribir consultas y enviar los dashboards un equipo de ingresos se abre cada mañana.",
+      "eyebrow": "CRM Analytics Academia",
+      "title": "Aprender Salesforce CRM Analytics.",
+      "lead": "La academia libre para Salesforce CRM Analytics. Las lecciones cortas de vídeo le llevan del modelo de datos a las recetas, SAQL y dashboards, manos a mano en su propio Salesforce org.",
       "start": "Formación inicial",
       "companies": "Equipos reales corren CRM Analytics",
       "proof": {
@@ -93,7 +93,8 @@
       "pricing": "Ver planes",
       "stack": "Salesforce, recetas, datasets, dashboards y Einstein, en una empresa real.",
       "cta": "Empieza a aprender gratis",
-      "how": "Ver cómo funciona"
+      "how": "Ver cómo funciona",
+      "title2": "Construir un Salesforce carrera."
     },
     "author": {
       "eyebrow": "El autor",
@@ -455,6 +456,19 @@
       "uses": "Lo usan",
       "hires": "Contratan por ello",
       "partner": "Lo construyen para clientes"
+    },
+    "careers": {
+      "eyebrow": "Donde conduce",
+      "title": "De la primera lección a una Salesforce función",
+      "lead": "CRM Analytics es una habilidad Salesforce equipos de alquiler para. Estos son los papeles que usan lo que aprendes aquí.",
+      "analyst": "Salesforce Business Analyst",
+      "analystText": "Convierte las preguntas de negocios en paneles.",
+      "developer": "CRM Analytics Desarrollador",
+      "developerText": "Construye los conjuntos de datos, recetas y paneles.",
+      "consultant": "Analytics Consultant",
+      "consultantText": "Diseños analíticos para equipos cliente.",
+      "revops": "Análisis de las operaciones de ingresos",
+      "revopsText": "Ejecuta informes de oleoductos y pronósticos."
     }
   },
   "footer": {

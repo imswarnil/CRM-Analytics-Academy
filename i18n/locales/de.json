@@ -80,9 +80,9 @@
       }
     ],
     "hero": {
-      "eyebrow": "Sehen Sie sich eine Lektion an. Erstellen Sie ein Dashboard.",
-      "title": "Lernen Salesforce CRM Analytics von Grund auf neu.",
-      "lead": "Kurzer Videounterricht in Ihrer Sprache. Folgen Sie in Ihrem eigenen freien Salesforce org: Bringen Sie die Daten ein, erstellen Sie Rezepte, schreiben Sie Abfragen und versenden Sie die Dashboards, die jeden Morgen von einem Revenue-Team geöffnet werden.",
+      "eyebrow": "CRM Analytics Akademie",
+      "title": "Lernen Salesforce CRM Analytics.",
+      "lead": "Die freie Akademie für Salesforce CRM AnalyticsKurze Videostunden führen Sie vom Datenmodell zu Rezepten, SAQL und Dashboards, Hands-on in Ihrem eigenen Salesforce org.",
       "start": "Beginn der Schulung",
       "companies": "Echte Teams laufen auf CRM Analytics",
       "proof": {
@@ -93,7 +93,8 @@
       "pricing": "Siehe Pläne",
       "stack": "SalesforceRezepte, datensätze, dashboards und einstein, auf einer echten firma.",
       "cta": "Starten Sie das Lernen kostenlos",
-      "how": "Sehen Sie, wie es funktioniert"
+      "how": "Sehen Sie, wie es funktioniert",
+      "title2": "Bau A Salesforce Karriere."
     },
     "author": {
       "eyebrow": "Der Autor",
@@ -455,6 +456,19 @@
       "uses": "Sie verwenden es",
       "hires": "Sie mieten dafür",
       "partner": "Sie bauen es für Kunden"
+    },
+    "careers": {
+      "eyebrow": "Wohin es führt",
+      "title": "Von der ersten Lektion bis zu einem Salesforce Rolle",
+      "lead": "CRM Analytics ist eine Fertigkeit Salesforce Teams mieten für. Dies sind die Rollen, die das verwenden, was Sie hier lernen.",
+      "analyst": "Salesforce Business Analyst",
+      "analystText": "Verwandelt Geschäftsfragen in Dashboards.",
+      "developer": "CRM Analytics Entwickler",
+      "developerText": "Erstellt die Datasets, Rezepte und Dashboards.",
+      "consultant": "Analytics Berater",
+      "consultantText": "Designs Analytics für Kundenteams.",
+      "revops": "Revenue Operations Analyst",
+      "revopsText": "Läuft Pipeline- und Prognoseberichte aus."
     }
   },
   "footer": {

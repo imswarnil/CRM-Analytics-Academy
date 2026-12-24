@@ -80,9 +80,9 @@
       }
     ],
     "hero": {
-      "eyebrow": "Watch a lesson. Build a dashboard.",
-      "title": "Learn Salesforce CRM Analytics from scratch.",
-      "lead": "Short video lessons in your language. Follow along in your own free Salesforce org: bring the data in, build recipes, write queries and ship the dashboards a revenue team opens every morning.",
+      "eyebrow": "CRM Analytics Academy",
+      "title": "Learn Salesforce CRM Analytics.",
+      "lead": "The free academy for Salesforce CRM Analytics. Short video lessons take you from the data model to recipes, SAQL and dashboards, hands-on in your own Salesforce org.",
       "start": "Start training",
       "companies": "Real teams run on CRM Analytics",
       "proof": {
@@ -93,7 +93,8 @@
       "pricing": "See plans",
       "stack": "Salesforce, recipes, datasets, dashboards and Einstein, on one real company.",
       "cta": "Start learning free",
-      "how": "See how it works"
+      "how": "See how it works",
+      "title2": "Build a Salesforce career."
     },
     "author": {
       "eyebrow": "The author",
@@ -455,6 +456,19 @@
       "uses": "They use it",
       "hires": "They hire for it",
       "partner": "They build it for clients"
+    },
+    "careers": {
+      "eyebrow": "Where it leads",
+      "title": "From first lesson to a Salesforce role",
+      "lead": "CRM Analytics is a skill Salesforce teams hire for. These are the roles that use what you learn here.",
+      "analyst": "Salesforce Business Analyst",
+      "analystText": "Turns business questions into dashboards.",
+      "developer": "CRM Analytics Developer",
+      "developerText": "Builds the datasets, recipes and dashboards.",
+      "consultant": "Analytics Consultant",
+      "consultantText": "Designs analytics for client teams.",
+      "revops": "Revenue Operations Analyst",
+      "revopsText": "Runs pipeline and forecast reporting."
     }
   },
   "footer": {

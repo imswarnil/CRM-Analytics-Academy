@@ -80,9 +80,9 @@
       }
     ],
     "hero": {
-      "eyebrow": "レッスンを見る ダッシュボードを作成します。",
-      "title": "学びます Salesforce CRM Analytics スクラッチから。",
-      "lead": "あなたの言語で短いビデオレッスン。 自分の自由でフォローしてください Salesforce org: データを組み込み、レシピをビルドし、クエリを書いて、ダッシュボードに収益チームが午前中に開きます。",
+      "eyebrow": "CRM Analytics アカデミー",
+      "title": "学びます Salesforce CRM Analyticsお問い合わせ",
+      "lead": "自由アカデミーのための Salesforce CRM Analytics. ショートビデオレッスンは、データモデルからレシピまで、 SAQL ダッシュボード、自分で手作業 Salesforce お問い合わせ",
       "start": "トレーニングを開始",
       "companies": "実際のチームは、 CRM Analytics",
       "proof": {
@@ -93,7 +93,8 @@
       "pricing": "プランを見る",
       "stack": "Salesforce, レシピ, データセット, ダッシュボードとアインスタイン, 1 つの実際の会社.",
       "cta": "無料で学習を開始",
-      "how": "作品紹介"
+      "how": "作品紹介",
+      "title2": "ビルド Salesforce キャリア。"
     },
     "author": {
       "eyebrow": "著者名",
@@ -455,6 +456,19 @@
       "uses": "それを使う",
       "hires": "彼らはそれを雇う",
       "partner": "クライアントのために構築する"
+    },
+    "careers": {
+      "eyebrow": "それがリードする場所",
+      "title": "最初のレッスンから Salesforce ログイン",
+      "lead": "CRM Analytics スキルとは Salesforce チーム採用 これらは、ここで学んだことを使用する役割です。",
+      "analyst": "Salesforce ビジネスアナリスト",
+      "analystText": "ビジネスの質問をダッシュボードに変えます。",
+      "developer": "CRM Analytics デベロッパー",
+      "developerText": "データセット、レシピ、ダッシュボードを作成します。",
+      "consultant": "アナリティクスコンサルタント",
+      "consultantText": "クライアントチームのための分析を設計します。",
+      "revops": "収益事業アナリスト",
+      "revopsText": "パイプラインと予測レポートを実行します。"
     }
   },
   "footer": {

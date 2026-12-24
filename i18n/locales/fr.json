@@ -80,9 +80,9 @@
       }
     ],
     "hero": {
-      "eyebrow": "Regardez une leçon. Construire un tableau de bord.",
-      "title": "Apprendre Salesforce CRM Analytics De rien.",
-      "lead": "De courtes leçons vidéo dans votre langue. Suivez dans votre propre libre Salesforce org: apportez les données, créez des recettes, écrivez des requêtes et expédiez les tableaux de bord une équipe de recettes ouvre chaque matin.",
+      "eyebrow": "CRM Analytics Académie",
+      "title": "Apprendre Salesforce CRM Analytics.",
+      "lead": "L'académie libre pour Salesforce CRM Analytics. De courtes leçons vidéo vous emmènent du modèle de données aux recettes, SAQL et des tableaux de bord, main dans la main Salesforce Il n'y a pas de problème.",
       "start": "Début de la formation",
       "companies": "Les vraies équipes courent CRM Analytics",
       "proof": {
@@ -93,7 +93,8 @@
       "pricing": "Voir plans",
       "stack": "Salesforce, recettes, ensembles de données, tableaux de bord et Einstein, sur une entreprise réelle.",
       "cta": "Commencez à apprendre gratuitement",
-      "how": "Voyez comment ça marche"
+      "how": "Voyez comment ça marche",
+      "title2": "Construire une Salesforce carrière."
     },
     "author": {
       "eyebrow": "Auteur",
@@ -455,6 +456,19 @@
       "uses": "Ils l'utilisent",
       "hires": "Ils engagent pour ça",
       "partner": "Ils le construisent pour les clients"
+    },
+    "careers": {
+      "eyebrow": "Où ça mène",
+      "title": "De la première leçon à une Salesforce rôle",
+      "lead": "CRM Analytics est une compétence Salesforce les équipes engagent pour. Ce sont les rôles qui utilisent ce que vous apprenez ici.",
+      "analyst": "Salesforce Analyste des affaires",
+      "analystText": "Transforme les questions d'affaires en tableaux de bord.",
+      "developer": "CRM Analytics Développeur",
+      "developerText": "Constitue les ensembles de données, recettes et tableaux de bord.",
+      "consultant": "Consultant en analyse",
+      "consultantText": "Concevoir des analyses pour les équipes clientes.",
+      "revops": "Analyste des opérations de recettes",
+      "revopsText": "Exécute le pipeline et les prévisions."
     }
   },
   "footer": {

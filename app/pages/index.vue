@@ -176,12 +176,13 @@ const seatFrom = usd(seatQuote(100).perSeat)
           <div class="hero-in">
             <p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">
               <UIcon
-                name="i-lucide-circle-play"
+                name="i-lucide-graduation-cap"
                 class="size-4 text-(--sun)"
               />{{ t('home.hero.eyebrow') }}
             </p>
-            <h1 class="mt-5 max-w-xl text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]">
+            <h1 class="mt-5 max-w-xl text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.25rem]">
               {{ t('home.hero.title') }}
+              <span class="block text-(--sun)">{{ t('home.hero.title2') }}</span>
             </h1>
             <p class="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/85">
               {{ t('home.hero.lead') }}
@@ -300,6 +301,9 @@ const seatFrom = usd(seatQuote(100).perSeat)
         </ol>
       </section>
     </div>
+
+    <!-- WHERE IT LEADS: the Salesforce roles this skill is used in -->
+    <HomeCareers />
 
     <!-- REAL COMPANIES, each with its public source -->
     <HomeCompanies />

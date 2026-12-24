@@ -80,9 +80,9 @@
       }
     ],
     "hero": {
-      "eyebrow": "Vê uma lição. Construir um painel.",
-      "title": "Aprender Salesforce CRM Analytics Do zero.",
-      "lead": "Curtas aulas de vídeo no seu idioma. Siga em seu próprio livre Salesforce org: trazer os dados, construir receitas, escrever consultas e enviar os painéis uma equipe de receita abre todas as manhãs.",
+      "eyebrow": "CRM Analytics Academia",
+      "title": "Aprender Salesforce CRM Analytics.",
+      "lead": "A academia livre para Salesforce CRM Analytics. Breves lições de vídeo levá-lo do modelo de dados para receitas, SAQL e painéis, manuais em seu próprio Salesforce org.",
       "start": "Iniciar o treino",
       "companies": "Equipes reais continuam CRM Analytics",
       "proof": {
@@ -93,7 +93,8 @@
       "pricing": "Ver os planos",
       "stack": "Salesforce, receitas, conjuntos de dados, painéis e Einstein, em uma empresa real.",
       "cta": "Começar a aprender gratuitamente",
-      "how": "Veja como funciona"
+      "how": "Veja como funciona",
+      "title2": "Compilar uma Salesforce carreira."
     },
     "author": {
       "eyebrow": "O autor",
@@ -455,6 +456,19 @@
       "uses": "Eles usam-no",
       "hires": "Eles contratam para isso",
       "partner": "Eles constroem para os clientes"
+    },
+    "careers": {
+      "eyebrow": "Para onde leva",
+      "title": "Da primeira lição a um Salesforce função",
+      "lead": "CRM Analytics é uma habilidade Salesforce Equipas contratadas. Estes são os papéis que usam o que você aprende aqui.",
+      "analyst": "Salesforce Analista de Negócios",
+      "analystText": "Transforma as questões de negócios em painéis.",
+      "developer": "CRM Analytics Desenvolvimento",
+      "developerText": "Compila os conjuntos de dados, receitas e painéis.",
+      "consultant": "Consultor de Análise",
+      "consultantText": "Desenha análises para equipes de clientes.",
+      "revops": "Analista de Operações de Receitas",
+      "revopsText": "Corre o oleoduto e previsão de relatórios."
     }
   },
   "footer": {
