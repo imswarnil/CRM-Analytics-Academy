@@ -46,9 +46,12 @@ const props = withDefaults(defineProps<{
 })
 const { t, locale, locales } = useI18n()
 const languageName = computed(() => locales.value.find(l => l.code === locale.value)?.name || locale.value)
-// The video follows the site language: a dubbed upload when the lesson has one
-// for this language; otherwise the original with the player, its audio track
-// (when the upload has multi-language audio) and captions in this language.
+// The video follows the site language. Audio: a dubbed upload when the lesson
+// lists one for this language (`ids`), which is the only way to be certain of
+// the audio; otherwise the original with `hl` set to this language — YouTube
+// picks the matching audio track from that when the upload has multi-language
+// audio (an embed has no parameter that forces a track). Captions in this
+// language are switched on either way for a language other than English.
 const videoId = computed(() => props.ids?.[locale.value] || props.id)
 const watchUrl = computed(() => `https://www.youtube.com/watch?v=${videoId.value}${props.start ? `&t=${props.start}s` : ''}`)
 

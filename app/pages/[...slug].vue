@@ -399,7 +399,7 @@ onBeforeUnmount(() => {
     v-if="page"
     class="min-w-0"
   >
-    <!-- Lesson header: crumbs, the course's icon, title, facts as chips -->
+    <!-- Lesson header: crumbs, the video when there is one, then the course's icon, title and facts -->
     <header
       class="lesson-head border-b border-(--line) bg-(--card)"
       :style="{ '--tone': courseTone }"
@@ -436,6 +436,21 @@ onBeforeUnmount(() => {
             @click="mobileContents = true"
           />
         </div>
+
+        <!-- Video first: the lesson is the video; the title sits under it -->
+        <YoutubeEmbed
+          v-if="lessonVideo?.id"
+          :id="lessonVideo.id"
+          :start="lessonVideo.start"
+          :end="lessonVideo.end"
+          :title="page.title"
+          :author="videoCredit?.author"
+          :author-url="videoCredit?.authorUrl ?? undefined"
+          :credit-title="videoCredit?.title ?? undefined"
+          :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
+          autoplay
+          class="mt-5"
+        />
 
         <div class="relative mt-6 flex items-start gap-4">
           <span class="tone-fill hidden size-14 shrink-0 items-center justify-center rounded-2xl sm:flex">
@@ -506,20 +521,6 @@ onBeforeUnmount(() => {
 
     <div class="mx-auto max-w-[54rem] px-4 py-8 sm:px-8">
       <!-- The media, framed as a figure -->
-      <YoutubeEmbed
-        v-if="lessonVideo?.id"
-        :id="lessonVideo.id"
-        :start="lessonVideo.start"
-        :end="lessonVideo.end"
-        :title="page.title"
-        :author="videoCredit?.author"
-        :author-url="videoCredit?.authorUrl ?? undefined"
-        :credit-title="videoCredit?.title ?? undefined"
-        :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
-        autoplay
-        class="mb-6"
-      />
-
       <!-- The admin reading a draft: what learners see instead. -->
       <p
         v-if="isDraft && unlocked"
