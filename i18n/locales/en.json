@@ -29,7 +29,6 @@
     "billing": "Access",
     "main": {
       "course": "Training",
-      "concept": "Concepts",
       "about": "About",
       "pricing": "Pricing",
       "dashboards": "Dashboards",
@@ -501,194 +500,6 @@
     "resourcesDesc": "A curated list of the best Salesforce CRM Analytics resources — official docs, Trailhead, SAQL references, community, and tools.",
     "conceptTitle": "Concepts — how CRM Analytics and GTM fit together",
     "conceptDesc": "The big picture: CRM Analytics Academy runs like a real go-to-market company on Salesforce. See how the CRM, the analytics, the AI and sharing fit together before you build it."
-  },
-  "concept": {
-    "eyebrow": "The big picture",
-    "title": "One business, built and measured end to end.",
-    "lead": "CRM Analytics Academy is run like a real go-to-market company — on Salesforce. You learn every layer by building the business that sells the course you are taking.",
-    "layer": {
-      "crm": "Salesforce CRM",
-      "data": "CRM Analytics",
-      "ai": "Einstein AI",
-      "share": "Sharing"
-    },
-    "biz": {
-      "eyebrow": "The business",
-      "title": "A company that runs on Salesforce",
-      "lead": "Leads, deals, customers and renewals all live in one CRM. Everything downstream — the analytics, the AI, the forecast — reads from that single source of truth.",
-      "points": {
-        "crm": "Salesforce CRM holds every lead, account, opportunity and case.",
-        "data": "CRM Analytics turns that data into dashboards people act on.",
-        "ai": "Einstein scores what will close, and what will churn.",
-        "share": "Sharing rules decide who is allowed to see which numbers."
-      }
-    },
-    "gtm": {
-      "eyebrow": "The motion",
-      "title": "The go-to-market motion, start to finish",
-      "lead": "Every stage leaves data behind, and that data is exactly what you learn to model, query and visualise.",
-      "stages": {
-        "attract": {
-          "t": "Attract",
-          "d": "Marketing brings leads in and hands them over."
-        },
-        "qualify": {
-          "t": "Qualify",
-          "d": "Sales works the pipeline, stage by stage."
-        },
-        "close": {
-          "t": "Close",
-          "d": "Deals become revenue, and the forecast firms up."
-        },
-        "retain": {
-          "t": "Retain and grow",
-          "d": "Success renews, upsells and keeps customers."
-        }
-      }
-    },
-    "answers": {
-      "eyebrow": "What the analytics answers",
-      "title": "The questions a business actually asks",
-      "items": {
-        "win": "Which deals will we win, and which are slipping away?",
-        "pipe": "Is there enough pipeline to hit the number this quarter?",
-        "adopt": "Is the team actually using the CRM, or working around it?",
-        "churn": "Which customers are at risk of leaving us?"
-      }
-    },
-    "share": {
-      "eyebrow": "Sharing what matters",
-      "title": "The right view for the right person",
-      "lead": "A rep sees their own pipeline, a manager sees the region, finance sees the costs. Same data, different lenses — enforced by sharing, not by hiding tabs.",
-      "roles": {
-        "rep": {
-          "t": "Rep",
-          "d": "Their own accounts, deals and quota."
-        },
-        "manager": {
-          "t": "Manager",
-          "d": "The whole team and their region."
-        },
-        "exec": {
-          "t": "Leadership",
-          "d": "Company-wide, with forecast and trend."
-        }
-      }
-    },
-    "cta": "Start building it",
-    "stack": {
-      "eyebrow": "The stack",
-      "title": "Four layers, built foundation to activation",
-      "lead": "Every layer sits on the one below it. Get the foundation right and the analytics on top of it tells the truth.",
-      "layers": {
-        "foundation": {
-          "t": "Foundation",
-          "tag": "CRM data model",
-          "d": "Salesforce objects, fields and relationships — the shape of the business."
-        },
-        "prep": {
-          "t": "Data prep",
-          "tag": "Recipes and datasets",
-          "d": "Recipes join, clean and shape raw CRM data into trusted datasets."
-        },
-        "analytics": {
-          "t": "Analytics",
-          "tag": "Dashboards and SAQL",
-          "d": "Lenses, dashboards and SAQL turn datasets into answers people act on."
-        },
-        "activation": {
-          "t": "Activation",
-          "tag": "AI and sharing",
-          "d": "Einstein predictions and sharing put the right number in the right hands."
-        }
-      }
-    },
-    "ai": {
-      "eyebrow": "Built with AI",
-      "title": "How the stack gets built, with AI in the loop",
-      "lead": "AI is a teammate at every layer — it drafts, you decide.",
-      "steps": {
-        "model": {
-          "t": "Model the data",
-          "d": "AI proposes the objects and fields, and you refine the schema to fit the business."
-        },
-        "build": {
-          "t": "Build the pipeline",
-          "d": "Describe the join in plain language and let AI draft the recipe and the SAQL."
-        },
-        "validate": {
-          "t": "Validate the numbers",
-          "d": "AI checks the logic and flags the edge cases before anyone trusts a chart."
-        },
-        "ship": {
-          "t": "Ship and explain",
-          "d": "Dashboards go live, and Einstein explains what is driving the result."
-        }
-      }
-    },
-    "vs": {
-      "eyebrow": "Why this way",
-      "title": "Dashboards by hand, or a stack that compounds",
-      "old": {
-        "label": "The old way",
-        "items": {
-          "a": "Pull a CSV, chart it once, watch it go stale.",
-          "b": "Logic trapped in one analyst and one spreadsheet.",
-          "c": "Every new question starts another one-off report.",
-          "d": "No line from a number back to the record behind it."
-        }
-      },
-      "new": {
-        "label": "GTM engineering",
-        "items": {
-          "a": "Live datasets refresh themselves from the CRM.",
-          "b": "Logic lives in versioned recipes anyone can read.",
-          "c": "One model answers the next question too.",
-          "d": "Click a number and land on the record behind it."
-        }
-      }
-    },
-    "glossary": {
-      "eyebrow": "The building blocks",
-      "title": "Seven words you will use every day",
-      "lead": "The core CRM Analytics vocabulary, one line each.",
-      "terms": {
-        "dataset": {
-          "t": "Dataset",
-          "d": "An optimised, columnar copy of your data, built for fast queries."
-        },
-        "recipe": {
-          "t": "Recipe",
-          "d": "A visual pipeline that joins, cleans and transforms data into a dataset."
-        },
-        "lens": {
-          "t": "Lens",
-          "d": "A single saved exploration, one question asked of one dataset."
-        },
-        "dashboard": {
-          "t": "Dashboard",
-          "d": "Linked charts and filters on a page people read and act on."
-        },
-        "saql": {
-          "t": "SAQL",
-          "d": "The query language behind the charts, for logic the clicks cannot express."
-        },
-        "binding": {
-          "t": "Binding",
-          "d": "The wiring that makes one widget react to another, live."
-        },
-        "discovery": {
-          "t": "Einstein Discovery",
-          "d": "Machine learning that predicts an outcome and explains why."
-        }
-      }
-    },
-    "close": {
-      "eyebrow": "Training",
-      "title": "Build the whole stack, one lesson at a time",
-      "lead": "The course walks the same four layers you just read, on real data.",
-      "hire": "Hire me to build it"
-    }
   },
   "academyPage": {
     "demoTitle": "Educational demo.",
@@ -2424,32 +2235,41 @@
   },
   "startPage": {
     "seo": {
-      "title": "Start here: how CRM Analytics Academy works",
-      "description": "What CRM Analytics Academy is and how to begin: short video lessons, your own free Salesforce org, one sales dataset, and the first four steps to take."
+      "title": "Start here: set up and begin CRM Analytics training",
+      "description": "Four steps to start learning Salesforce CRM Analytics: create an Academy account, get a free Salesforce org, copy the Academy project and connect your org, then watch lesson one."
     },
-    "title": "New here? Start with this page.",
-    "lead": "CRM Analytics Academy teaches Salesforce CRM Analytics by building it: you watch a short lesson, then make the same thing in your own org.",
+    "title": "Set up once. Then watch and build.",
+    "lead": "Four small steps and you are ready for lesson one. It takes about fifteen minutes.",
+    "begin": "Begin with step 1",
     "toTraining": "Go to the training",
-    "lessons": "lessons",
-    "what": {
-      "title": "One lesson, three moves",
-      "lead": "Every lesson in the Academy goes the same way."
+    "concept": {
+      "eyebrow": "The concept",
+      "title": "You will build one thing, end to end",
+      "data": "Salesforce data",
+      "dataText": "Leads, accounts, deals",
+      "recipe": "Recipe",
+      "recipeText": "Clean it and join it",
+      "query": "Query",
+      "queryText": "Ask it with SAQL",
+      "dashboard": "Dashboard",
+      "dashboardText": "Show it to the team"
     },
     "steps": {
-      "title": "Your first four steps",
-      "concept": "Read the concept",
-      "conceptText": "What you will build by the end, and how the pieces fit.",
-      "account": "Create a free account",
-      "accountText": "So the site remembers every lesson and quiz you finish.",
-      "data": "Get the practice data",
-      "dataText": "Load the sales dataset every lesson uses into your org.",
-      "lesson": "Watch lesson one",
-      "lessonText": "Seven courses in order. Begin with Foundations."
-    },
-    "more": {
-      "about": "Who teaches this",
-      "pricing": "Free and Pro",
-      "concept": "The concept"
+      "title": "Four steps to lesson one",
+      "account": "Create your Academy account",
+      "accountText": "Free. It saves every lesson and quiz you finish.",
+      "accountDone": "You are signed in.",
+      "org": "Get your own Salesforce org",
+      "orgText": "A free Developer Edition org with CRM Analytics already switched on. It is yours alone, so nothing you try can break anything.",
+      "orgCta": "Get a free org",
+      "copy": "Copy the Academy to your computer and connect your org",
+      "copyText": "Run these in a terminal. You need Git and the Salesforce CLI installed.",
+      "copied": "Copied",
+      "copyNote": "You load the practice data into your org in the first course. It is in the folder",
+      "copyData": "See the practice data",
+      "watch": "Start watching",
+      "watchText": "Open course 1, Foundations, and follow along in your org.",
+      "copyBtn": "Copy"
     }
   }
 }

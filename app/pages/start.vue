@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { ROADMAP } from '~/data/roadmap'
-
 /**
- * /start — "Start here", first in the navbar. What the project is and how to
- * begin, for someone who has never seen it: how one lesson goes (HomeLoop:
- * watch, build, check), the first four steps as one numbered list (the
- * concept, an account, the practice data, lesson one), and three links to
- * read more. The courses themselves are listed on /training.
+ * /start — "Start here", first in the navbar. One page that gets a new
+ * learner from nothing to lesson one: the concept in a single strip (what
+ * you build: Salesforce data, a recipe, a query, a dashboard), then four
+ * setup steps down one line, each with the one thing to do — create an
+ * Academy account, get a free Salesforce org with CRM Analytics, copy the
+ * Academy's project to your computer and connect your org (commands, with a
+ * copy button), start watching. The courses themselves are on /training.
  */
-const { t, locales } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 const { isSignedIn } = useAuth()
 
@@ -16,138 +16,270 @@ const title = computed(() => t('startPage.seo.title'))
 const description = computed(() => t('startPage.seo.description'))
 useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
 defineOgImage('Docs', { title: t('startPage.title'), description: t('startPage.lead'), headline: t('nav.main.start') })
-usePageSchema(() => ({ name: title.value, description: description.value, type: 'WebPage' }))
+usePageSchema(() => ({
+  name: title.value,
+  description: description.value,
+  type: 'WebPage',
+  extra: [{
+    '@type': 'HowTo',
+    'name': t('startPage.title'),
+    'step': ['account', 'org', 'copy', 'watch'].map((k, i) => ({ '@type': 'HowToStep', 'position': i + 1, 'name': t(`startPage.steps.${k}`), 'text': t(`startPage.steps.${k}Text`) }))
+  }]
+}))
 
-const steps = computed(() => [
-  { key: 'concept', tone: 'var(--sun)', to: localePath('/concept') },
-  { key: 'account', tone: 'var(--violet)', to: localePath(isSignedIn.value ? '/dashboard' : '/sign-up') },
-  { key: 'data', tone: 'var(--teal)', to: localePath('/datasets') },
-  { key: 'lesson', tone: 'var(--signal)', to: localePath('/training') }
-])
-const more = computed(() => [
-  { key: 'concept', icon: 'i-lucide-lightbulb', to: localePath('/concept') },
-  { key: 'about', icon: 'i-lucide-user-round', to: localePath('/about') },
-  { key: 'pricing', icon: 'i-lucide-tag', to: localePath('/pro') }
-])
-const facts = computed(() => [
-  { n: ROADMAP.length, label: t('curriculumPage.stat.courses') },
-  { n: ROADMAP.reduce((n, s) => n + s.lessons, 0), label: t('startPage.lessons') },
-  { n: locales.value.length, label: t('curriculumPage.stat.languages') }
-])
+// The concept: what every course adds to, left to right.
+const CHAIN = [
+  { key: 'data', icon: 'i-lucide-database', tone: 'var(--signal)' },
+  { key: 'recipe', icon: 'i-lucide-workflow', tone: 'var(--violet)' },
+  { key: 'query', icon: 'i-lucide-code-xml', tone: 'var(--pink)' },
+  { key: 'dashboard', icon: 'i-lucide-layout-dashboard', tone: 'var(--teal)' }
+]
+
+// A Developer Edition org that already has CRM Analytics switched on.
+const ORG_SIGNUP = 'https://trailhead.salesforce.com/promo/orgs/analytics-de'
+const COMMANDS = [
+  `git clone ${SITE.github}.git`,
+  'cd CRM-Analytics-Academy/salesforce',
+  'sf org login web --alias my-org --set-default',
+  'sf org open'
+]
+const copied = ref(false)
+async function copyCommands() {
+  await navigator.clipboard.writeText(COMMANDS.join('\n'))
+  copied.value = true
+  setTimeout(() => {
+    copied.value = false
+  }, 2000)
+}
 </script>
 
 <template>
   <div>
-    <!-- What this is, in one screen -->
-    <section class="hero border-b border-(--line) bg-(--card)">
-      <div class="mx-auto grid max-w-(--ui-container) items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:px-8">
-        <div>
-          <p class="eyebrow">
-            {{ t('nav.main.start') }}
-          </p>
-          <h1 class="mt-2 text-4xl font-extrabold leading-[1.08] tracking-[-0.02em] text-(--ink) sm:text-5xl">
-            {{ t('startPage.title') }}
-          </h1>
-          <p class="mt-4 max-w-xl text-lg leading-relaxed text-(--ink2)">
-            {{ t('startPage.lead') }}
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <UButton
-              :to="localePath('/training')"
-              size="xl"
-              icon="i-lucide-circle-play"
-            >
-              {{ t('startPage.toTraining') }}
-            </UButton>
-            <ClientOnly>
-              <UButton
-                v-if="!isSignedIn"
-                :to="localePath('/sign-up')"
-                size="xl"
-                color="neutral"
-                variant="outline"
-                icon="i-lucide-user-plus"
-              >
-                {{ t('curriculumPage.start.account') }}
-              </UButton>
-            </ClientOnly>
-          </div>
-        </div>
-        <ul class="space-y-3 border-s-2 border-(--line) ps-5">
-          <li
-            v-for="f in facts"
-            :key="f.label"
-            class="flex items-baseline gap-3"
-          >
-            <span class="w-12 text-4xl font-extrabold tabular-nums text-(--signal)">{{ f.n }}</span>
-            <span class="font-semibold text-(--ink2)">{{ f.label }}</span>
-          </li>
-        </ul>
+    <!-- One sentence and one button -->
+    <section class="border-b border-(--line) bg-(--card)">
+      <div class="mx-auto max-w-3xl px-4 py-12 text-center sm:px-6 sm:py-16">
+        <p class="mx-auto flex w-fit items-center gap-2 rounded-full bg-(--ice) px-3 py-1 text-xs font-bold text-(--signal)">
+          <UIcon
+            name="i-lucide-flag"
+            class="size-4"
+          />{{ t('nav.main.start') }}
+        </p>
+        <h1 class="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.02em] text-(--ink) sm:text-5xl">
+          {{ t('startPage.title') }}
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-(--ink2)">
+          {{ t('startPage.lead') }}
+        </p>
+        <UButton
+          href="#setup"
+          size="xl"
+          class="mt-7"
+          trailing-icon="i-lucide-arrow-down"
+        >
+          {{ t('startPage.begin') }}
+        </UButton>
       </div>
     </section>
 
-    <!-- The project: one lesson, as a line to follow -->
+    <!-- The concept: one chain, left to right -->
     <section class="mx-auto max-w-(--ui-container) px-4 pt-14 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <h2 class="bp-h2">
-          {{ t('startPage.what.title') }}
-        </h2>
-        <p class="mt-3 text-(--ink2)">
-          {{ t('startPage.what.lead') }}
+        <p class="eyebrow">
+          {{ t('startPage.concept.eyebrow') }}
         </p>
+        <h2 class="bp-h2 mt-2">
+          {{ t('startPage.concept.title') }}
+        </h2>
       </div>
-      <HomeLoop class="mt-12" />
-    </section>
-
-    <!-- The first four steps: one list, top to bottom -->
-    <section class="mx-auto max-w-3xl px-4 pt-16 sm:px-6">
-      <h2 class="bp-h2 text-center">
-        {{ t('startPage.steps.title') }}
-      </h2>
-      <ol class="mt-8 overflow-hidden rounded-3xl border border-(--line) bg-(--card) shadow-(--soft)">
+      <ol class="chain mt-10 grid gap-3 md:grid-cols-4 md:gap-0">
         <li
-          v-for="(st, i) in steps"
-          :key="st.key"
-          class="border-b border-(--line) last:border-b-0"
+          v-for="(c, i) in CHAIN"
+          :key="c.key"
+          class="link tone-solid relative flex items-center gap-3 px-6 py-5 max-md:rounded-2xl md:flex-col md:items-start md:gap-2 md:py-7 md:ps-10"
+          :class="{ first: i === 0, last: i === CHAIN.length - 1 }"
+          :style="{ '--tone': c.tone }"
         >
-          <NuxtLink
-            :to="st.to"
-            class="group flex items-center gap-4 p-4 transition-colors hover:bg-(--paper) sm:gap-5 sm:p-5"
-            :style="{ '--tone': st.tone }"
-          >
-            <span class="w-8 shrink-0 text-center text-3xl font-extrabold tabular-nums text-(--tone)">{{ i + 1 }}</span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-lg font-bold text-(--ink)">{{ t(`startPage.steps.${st.key}`) }}</span>
-              <span class="block text-sm text-(--ink2)">{{ t(`startPage.steps.${st.key}Text`) }}</span>
-            </span>
-            <span class="tone-fill flex size-11 shrink-0 items-center justify-center rounded-full transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="size-5 rtl:rotate-180"
-              />
-            </span>
-          </NuxtLink>
+          <UIcon
+            :name="c.icon"
+            class="size-7 shrink-0"
+          />
+          <span>
+            <span class="block text-lg font-extrabold leading-tight">{{ t(`startPage.concept.${c.key}`) }}</span>
+            <span class="block text-sm text-white/85">{{ t(`startPage.concept.${c.key}Text`) }}</span>
+          </span>
         </li>
       </ol>
     </section>
 
-    <!-- Read more: three plain links -->
-    <nav class="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-8 gap-y-3 px-4 py-12 sm:px-6">
-      <NuxtLink
-        v-for="m in more"
-        :key="m.key"
-        :to="m.to"
-        class="flex items-center gap-2 font-semibold text-(--ink) hover:text-(--signal)"
-      >
-        <UIcon
-          :name="m.icon"
-          class="size-5 text-(--signal)"
-        />{{ t(`startPage.more.${m.key}`) }}
-      </NuxtLink>
-    </nav>
+    <!-- Setup: four steps down one line -->
+    <section
+      id="setup"
+      class="mx-auto max-w-3xl scroll-mt-24 px-4 py-16 sm:px-6"
+    >
+      <h2 class="bp-h2 text-center">
+        {{ t('startPage.steps.title') }}
+      </h2>
+      <ol class="mt-10">
+        <!-- 1. Academy account -->
+        <li class="step">
+          <span class="num">1</span>
+          <h3 class="step-title">
+            {{ t('startPage.steps.account') }}
+          </h3>
+          <p class="step-text">
+            {{ t('startPage.steps.accountText') }}
+          </p>
+          <ClientOnly>
+            <UButton
+              v-if="!isSignedIn"
+              :to="localePath('/sign-up')"
+              icon="i-lucide-user-plus"
+              class="mt-3"
+            >
+              {{ t('curriculumPage.start.account') }}
+            </UButton>
+            <p
+              v-else
+              class="mt-3 flex items-center gap-2 text-sm font-bold text-(--leaf)"
+            >
+              <UIcon
+                name="i-lucide-circle-check-big"
+                class="size-5"
+              />{{ t('startPage.steps.accountDone') }}
+            </p>
+          </ClientOnly>
+        </li>
+
+        <!-- 2. A Salesforce org of your own -->
+        <li class="step">
+          <span class="num">2</span>
+          <h3 class="step-title">
+            {{ t('startPage.steps.org') }}
+          </h3>
+          <p class="step-text">
+            {{ t('startPage.steps.orgText') }}
+          </p>
+          <UButton
+            :to="ORG_SIGNUP"
+            target="_blank"
+            rel="noopener"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-cloud"
+            trailing-icon="i-lucide-arrow-up-right"
+            class="mt-3"
+          >
+            {{ t('startPage.steps.orgCta') }}
+          </UButton>
+        </li>
+
+        <!-- 3. The Academy's project, and your org connected to it -->
+        <li class="step">
+          <span class="num">3</span>
+          <h3 class="step-title">
+            {{ t('startPage.steps.copy') }}
+          </h3>
+          <p class="step-text">
+            {{ t('startPage.steps.copyText') }}
+          </p>
+          <div class="mt-3 overflow-hidden rounded-2xl bg-[#06142a] text-start">
+            <div class="flex items-center justify-between border-b border-white/10 px-4 py-2">
+              <span class="flex items-center gap-2 text-xs font-semibold text-white/70">
+                <UIcon
+                  name="i-lucide-terminal"
+                  class="size-4"
+                />Terminal
+              </span>
+              <button
+                type="button"
+                class="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white hover:bg-white/20"
+                @click="copyCommands"
+              >
+                <UIcon
+                  :name="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+                  class="size-3.5"
+                />{{ copied ? t('startPage.steps.copied') : t('startPage.steps.copyBtn') }}
+              </button>
+            </div>
+            <pre
+              class="overflow-x-auto p-4 font-mono text-[13px] leading-7 text-white/90"
+              dir="ltr"
+            ><code><span
+              v-for="c in COMMANDS"
+              :key="c"
+              class="block"
+            ><span class="select-none text-[#7cbeff]">$ </span>{{ c }}</span></code></pre>
+          </div>
+          <p class="mt-3 text-sm text-(--ink2)">
+            {{ t('startPage.steps.copyNote') }} <code class="rounded bg-(--paper2) px-1.5 py-0.5 text-[13px]">public/sample-data/academy</code>.
+            <NuxtLink
+              :to="localePath('/datasets')"
+              class="font-semibold text-(--signal)"
+            >{{ t('startPage.steps.copyData') }}</NuxtLink>
+          </p>
+        </li>
+
+        <!-- 4. Watch -->
+        <li class="step">
+          <span class="num">4</span>
+          <h3 class="step-title">
+            {{ t('startPage.steps.watch') }}
+          </h3>
+          <p class="step-text">
+            {{ t('startPage.steps.watchText') }}
+          </p>
+          <UButton
+            :to="localePath('/training')"
+            size="lg"
+            icon="i-lucide-play"
+            class="mt-3"
+          >
+            {{ t('startPage.toTraining') }}
+          </UButton>
+        </li>
+      </ol>
+    </section>
   </div>
 </template>
 
 <style scoped>
-.hero { background-image: radial-gradient(60rem 20rem at 85% 0%, color-mix(in srgb, var(--signal) 10%, transparent), transparent); }
+/* The concept chain: four arrows pointing into each other on wide screens. */
+@media (min-width: 48rem) {
+  .link { clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 50%, calc(100% - 1.5rem) 100%, 0 100%, 1.5rem 50%); margin-inline-start: -1rem; }
+  .link.first { clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 50%, calc(100% - 1.5rem) 100%, 0 100%); margin-inline-start: 0; border-start-start-radius: 1rem; border-end-start-radius: 1rem; padding-inline-start: 1.5rem; }
+  .link.last { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 1.5rem 50%); border-start-end-radius: 1rem; border-end-end-radius: 1rem; }
+  [dir='rtl'] .link { transform: scaleX(-1); }
+  [dir='rtl'] .link > * { transform: scaleX(-1); }
+}
+
+/* The setup line: a number on a rail, the step beside it. */
+.step { position: relative; padding-inline-start: 4rem; padding-bottom: 2.5rem; }
+.step:last-child { padding-bottom: 0; }
+.step::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1.25rem;
+  top: 2.75rem;
+  bottom: .25rem;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--line);
+}
+.step:last-child::before { display: none; }
+.num {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--signal);
+  color: #fff;
+  font-weight: 800;
+}
+.step-title { font-size: 1.25rem; font-weight: 800; color: var(--ink); line-height: 2.5rem; }
+.step-text { color: var(--ink2); max-width: 36rem; }
 </style>

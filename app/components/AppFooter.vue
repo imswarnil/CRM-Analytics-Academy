@@ -14,7 +14,6 @@ const columns = computed(() => [
     children: [
       { label: t('nav.main.start'), to: localePath('/start') },
       { label: t('nav.main.course'), to: localePath('/training') },
-      { label: t('nav.main.concept'), to: localePath('/concept') },
       { label: t('nav.notes'), to: localePath('/notes') }
     ]
   },

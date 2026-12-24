@@ -29,7 +29,6 @@
     "billing": "Acesso",
     "main": {
       "course": "Comece aqui",
-      "concept": "Conceitos",
       "about": "Sobre",
       "pricing": "Preços",
       "dashboards": "Painéis",
@@ -501,194 +500,6 @@
     "resourcesDesc": "Uma lista dos melhores Salesforce CRM Analytics recursos — documentos oficiais, Trailhead, SAQL referências, comunidade e ferramentas.",
     "conceptTitle": "Conceitos — como CRM Analytics e GTM se encaixam",
     "conceptDesc": "O quadro geral: CRM Analytics A Academia funciona como uma verdadeira empresa de mercado. SalesforceVeja como o CRM, as análises, a IA e o compartilhamento se encaixam antes de construí-lo."
-  },
-  "concept": {
-    "eyebrow": "O quadro geral",
-    "title": "Um negócio, construído e medido ponta a ponta.",
-    "lead": "CRM Analytics A Academia funciona como uma verdadeira empresa de mercado — em SalesforceVocê aprende cada camada construindo o negócio que vende o curso que você está tomando.",
-    "layer": {
-      "crm": "Salesforce CRM",
-      "data": "CRM Analytics",
-      "ai": "Einstein AI",
-      "share": "Partilha"
-    },
-    "biz": {
-      "eyebrow": "O negócio",
-      "title": "Uma empresa que funciona Salesforce",
-      "lead": "Líderes, ofertas, clientes e renovações todos vivem em um CRM. Tudo a jusante — a análise, a IA, a previsão — lê a partir dessa única fonte de verdade.",
-      "points": {
-        "crm": "Salesforce O CRM detém cada vantagem, conta, oportunidade e caso.",
-        "data": "CRM Analytics transforma esses dados em painéis onde as pessoas agem.",
-        "ai": "Einstein marca o que vai fechar, e o que vai agitar.",
-        "share": "As regras de partilha decidem quem pode ver quais os números."
-      }
-    },
-    "gtm": {
-      "eyebrow": "A moção",
-      "title": "O movimento de ir ao mercado, começa ao fim",
-      "lead": "Cada etapa deixa dados para trás, e esses dados são exatamente o que você aprende a modelar, consultar e visualizar.",
-      "stages": {
-        "attract": {
-          "t": "Atrair",
-          "d": "Marketing traz pistas e as entrega."
-        },
-        "qualify": {
-          "t": "Qualificar",
-          "d": "Vendas trabalha o gasoduto, fase por fase."
-        },
-        "close": {
-          "t": "Fechar",
-          "d": "Os acordos tornam-se receitas e as empresas de previsão aumentam."
-        },
-        "retain": {
-          "t": "Manter e crescer",
-          "d": "O sucesso renova, atualiza e mantém os clientes."
-        }
-      }
-    },
-    "answers": {
-      "eyebrow": "O que a análise responde",
-      "title": "As perguntas que um negócio realmente faz",
-      "items": {
-        "win": "Que acordos vamos ganhar, e quais estão a fugir?",
-        "pipe": "Há o suficiente para acertar o número neste trimestre?",
-        "adopt": "A equipe está realmente usando o CRM, ou trabalhando em torno dele?",
-        "churn": "Que clientes correm o risco de nos deixar?"
-      }
-    },
-    "share": {
-      "eyebrow": "Partilhar o que importa",
-      "title": "A visão correta para a pessoa certa",
-      "lead": "Um representante vê seu próprio oleoduto, um gerente vê a região, finanças vê os custos. Os mesmos dados, lentes diferentes — forçados por compartilhar, não por esconder abas.",
-      "roles": {
-        "rep": {
-          "t": "Rep",
-          "d": "As suas próprias contas, acordos e quotas."
-        },
-        "manager": {
-          "t": "Gestor",
-          "d": "Toda a equipa e a sua região."
-        },
-        "exec": {
-          "t": "Liderança",
-          "d": "Toda a empresa, com previsão e tendência."
-        }
-      }
-    },
-    "cta": "Começa a construí-lo",
-    "stack": {
-      "eyebrow": "A pilha",
-      "title": "Quatro camadas, base construída para ativação",
-      "lead": "Todas as camadas se sentam na camada abaixo. Acerte a fundação e a análise diz a verdade.",
-      "layers": {
-        "foundation": {
-          "t": "Fundação",
-          "tag": "Modelo de dados de CRM",
-          "d": "Salesforce objectos, campos e relações — a forma do negócio."
-        },
-        "prep": {
-          "t": "Preparação dos dados",
-          "tag": "Receitas e conjuntos de dados",
-          "d": "Receitas juntam, limpam e moldam dados de CRM brutos em conjuntos de dados confiáveis."
-        },
-        "analytics": {
-          "t": "Análise",
-          "tag": "Painéis SAQL",
-          "d": "Lenses, painéis e SAQL transformar conjuntos de dados em respostas que as pessoas agem."
-        },
-        "activation": {
-          "t": "Activação",
-          "tag": "IA e partilha",
-          "d": "As previsões e partilhas de Einstein colocam o número certo nas mãos certas."
-        }
-      }
-    },
-    "ai": {
-      "eyebrow": "Construído com IA",
-      "title": "Como a pilha é construída, com IA no loop",
-      "lead": "A IA é uma companheira de equipe em cada camada — ela faz rascunhos, você decide.",
-      "steps": {
-        "model": {
-          "t": "Modelar os dados",
-          "d": "A IA propõe os objetos e campos, e você refinar o esquema para caber o negócio."
-        },
-        "build": {
-          "t": "Construir o gasoduto",
-          "d": "Descreva a associação em linguagem simples e deixe AI redigir a receita e o SAQL."
-        },
-        "validate": {
-          "t": "Validar os números",
-          "d": "A IA verifica a lógica e sinaliza os casos de borda antes que alguém confie em um gráfico."
-        },
-        "ship": {
-          "t": "Navegar e explicar",
-          "d": "Os painéis funcionam ao vivo, e Einstein explica o que está impulsionando o resultado."
-        }
-      }
-    },
-    "vs": {
-      "eyebrow": "Por que assim?",
-      "title": "Painéis à mão, ou uma pilha que compõe",
-      "old": {
-        "label": "À maneira antiga",
-        "items": {
-          "a": "Puxar a CSV, gráfico uma vez, vê-lo ficar velho.",
-          "b": "Lógica presa num analista e numa folha de cálculo.",
-          "c": "Cada nova pergunta começa outro relatório pontual.",
-          "d": "Nenhuma linha de um número de volta para o registro por trás dele."
-        }
-      },
-      "new": {
-        "label": "Engenharia GTM",
-        "items": {
-          "a": "Os conjuntos de dados ao vivo atualizam-se do CRM.",
-          "b": "A lógica vive em receitas versionadas que qualquer um pode ler.",
-          "c": "Um modelo também responde à próxima pergunta.",
-          "d": "Clique em um número e pousar no registro por trás dele."
-        }
-      }
-    },
-    "glossary": {
-      "eyebrow": "Os blocos de construção",
-      "title": "Sete palavras que usará todos os dias",
-      "lead": "O núcleo CRM Analytics vocabulário, uma linha cada.",
-      "terms": {
-        "dataset": {
-          "t": "Conjunto de dados",
-          "d": "Uma cópia colunar otimizada dos seus dados, construída para consultas rápidas."
-        },
-        "recipe": {
-          "t": "Receitas",
-          "d": "Um pipeline visual que junta, limpa e transforma dados em um conjunto de dados."
-        },
-        "lens": {
-          "t": "Lens",
-          "d": "Uma única exploração salva, uma pergunta feita de um conjunto de dados."
-        },
-        "dashboard": {
-          "t": "Painel",
-          "d": "Gráficos e filtros vinculados em uma página que as pessoas lêem e agem."
-        },
-        "saql": {
-          "t": "SAQL",
-          "d": "A linguagem de consulta por trás dos gráficos, para lógica os cliques não podem expressar."
-        },
-        "binding": {
-          "t": "Encadernação",
-          "d": "A fiação que faz um widget reagir a outro, ao vivo."
-        },
-        "discovery": {
-          "t": "Einstein Discovery",
-          "d": "Aprendizagem de máquina que prevê um resultado e explica por quê."
-        }
-      }
-    },
-    "close": {
-      "eyebrow": "Formação",
-      "title": "Construir a pilha inteira, uma lição de cada vez",
-      "lead": "O curso caminha as mesmas quatro camadas que você acabou de ler, em dados reais.",
-      "hire": "Contrata-me para o construir"
-    }
   },
   "academyPage": {
     "demoTitle": "Demo educacional.",
@@ -2424,32 +2235,41 @@
   },
   "startPage": {
     "seo": {
-      "title": "Comece aqui: como CRM Analytics Trabalhos da Academia",
-      "description": "O quê? CRM Analytics Academia é e como começar: breves aulas de vídeo, seu próprio livre Salesforce org, um conjunto de dados de vendas e os quatro primeiros passos a dar."
+      "title": "Iniciar aqui: configurar e iniciar CRM Analytics formação",
+      "description": "Quatro passos para começar a aprender Salesforce CRM Analytics: criar uma conta Academia, obter um livre Salesforce org, copie o projeto da Academia e conecte sua org, então assista a lição um."
     },
-    "title": "Nova aqui? Comece com esta página.",
-    "lead": "CRM Analytics Academia ensina Salesforce CRM Analytics Ao construí-lo: você assiste uma curta aula, e faz a mesma coisa em sua própria org.",
+    "title": "Preparem-se uma vez. Então observe e construa.",
+    "lead": "Quatro pequenos passos e você está pronto para a lição um. Demora cerca de quinze minutos.",
+    "begin": "Comece com o passo 1",
     "toTraining": "Ir para o treino",
-    "lessons": "lições",
-    "what": {
-      "title": "Uma lição, três jogadas",
-      "lead": "Todas as lições da Academia são iguais."
+    "concept": {
+      "eyebrow": "O conceito",
+      "title": "Você construirá uma coisa, do fim ao fim",
+      "data": "Salesforce dados",
+      "dataText": "Chumbo, contas, acordos",
+      "recipe": "Receitas",
+      "recipeText": "Limpa-o e junta-te a ele",
+      "query": "Consulta",
+      "queryText": "Pergunta com SAQL",
+      "dashboard": "Painel",
+      "dashboardText": "Mostra-o à equipa"
     },
     "steps": {
-      "title": "Os seus primeiros quatro passos",
-      "concept": "Leia o conceito",
-      "conceptText": "O que você vai construir até o fim, e como as peças se encaixam.",
-      "account": "Criar uma conta gratuita",
-      "accountText": "Assim, o site se lembra de cada lição e questionário que você terminar.",
-      "data": "Obter os dados de prática",
-      "dataText": "Carregue o conjunto de dados de vendas em todas as lições usadas na sua org.",
-      "lesson": "Assista à lição um",
-      "lessonText": "Sete pratos em ordem. Comece com Fundações."
-    },
-    "more": {
-      "about": "Quem ensina isto?",
-      "pricing": "Livre e Pro",
-      "concept": "O conceito"
+      "title": "Quatro passos para a lição um",
+      "account": "Crie sua conta na Academia",
+      "accountText": "Livre. Salva todas as lições e perguntas que você terminar.",
+      "accountDone": "Está inscrito.",
+      "org": "Arranja o teu. Salesforce org",
+      "orgText": "Uma org grátis Developer Edition com CRM Analytics Já está ligado. É só teu, por isso nada que tentes quebrar nada.",
+      "orgCta": "Obter uma org livre",
+      "copy": "Copie a Academia para o seu computador e conecte a sua org",
+      "copyText": "Põe isto num terminal. Você precisa Git e o Salesforce CLI instalado.",
+      "copied": "Copiado",
+      "copyNote": "Você carrega os dados da prática em sua org no primeiro curso. Está na pasta",
+      "copyData": "Veja os dados da prática",
+      "watch": "Começar a ver",
+      "watchText": "Abra o curso 1, Fundações, e siga em sua org.",
+      "copyBtn": "Copiar"
     }
   }
 }

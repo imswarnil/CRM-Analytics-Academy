@@ -94,7 +94,9 @@ const RETIRED: Record<string, string> = {
   '/wall-of-fame': '/training',
   '/resources': '/training',
   // 2026-12-24: the dashboard catalogue page was removed.
-  '/dashboards': '/training'
+  '/dashboards': '/training',
+  // 2026-12-24: the concept page was folded into Start here.
+  '/concept': '/start'
 }
 
 // 2026-11-23: lessons moved from /<section>/<lesson> to /course/<section>/<lesson>
