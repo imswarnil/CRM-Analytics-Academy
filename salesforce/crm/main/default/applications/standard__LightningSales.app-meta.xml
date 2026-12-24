@@ -23,12 +23,6 @@
     <tabs>Academy_Price_Book_Entry__c</tabs>
     <tabs>Academy_Quote__c</tabs>
     <tabs>Academy_Subscription__c</tabs>
-    <tabs>Academy_Cohort__c</tabs>
-    <tabs>Academy_Enrollment__c</tabs>
-    <tabs>Academy_Instructor__c</tabs>
-    <tabs>Academy_Attendance__c</tabs>
-    <tabs>Academy_Review__c</tabs>
-    <tabs>Academy_Placement__c</tabs>
     <tabs>standard-Campaign</tabs>
     <tabs>standard-Dashboard</tabs>
     <tabs>standard-report</tabs>
