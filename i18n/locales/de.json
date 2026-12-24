@@ -84,7 +84,6 @@
       "title": "Lernen Salesforce CRM Analytics von Grund auf neu.",
       "lead": "Kurzer Videounterricht in Ihrer Sprache. Folgen Sie in Ihrem eigenen freien Salesforce org: Bringen Sie die Daten ein, erstellen Sie Rezepte, schreiben Sie Abfragen und versenden Sie die Dashboards, die jeden Morgen von einem Revenue-Team geöffnet werden.",
       "start": "Beginn der Schulung",
-      "social": "Begleiten Sie die Lernenden beim Aufbau ihres ersten Dashboards.",
       "companies": "Echte Teams laufen auf CRM Analytics",
       "proof": {
         "free": "Frei, keine Karte",
@@ -447,7 +446,7 @@
       "linkedin": "Connect auf LinkedIn"
     },
     "art": {
-      "alt": "Ein Verkaufs-Dashboard mit dem Rezept, das es füttert, und der Abfrage dahinter"
+      "alt": "Salesforce Objekte, die in einen Datensatz und dann ein Dashboard fließen"
     },
     "companies": {
       "eyebrow": "In der realen Welt",

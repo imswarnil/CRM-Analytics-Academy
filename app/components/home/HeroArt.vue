@@ -1,213 +1,151 @@
 <script setup lang="ts">
-// The hero's picture: the work itself, drawn as product UI — one dashboard
-// window (numbers, a bar chart, a trend line) with the recipe that feeds it
-// and the query behind it as two smaller panels. HTML and SVG, no image
-// request, no characters. The bars and line draw once on load; on scroll the
-// two side panels ease away. Object names and the query are Salesforce's own
-// words and stay in English; the labels translate.
+// The hero's picture: the data model becoming a dashboard. Three Salesforce
+// objects with their fields and the Ids that relate them, flowing into one
+// dataset, flowing into a dashboard. HTML and SVG, no image request, no
+// characters. Object and field names are Salesforce's own words and stay in
+// English. The connecting lines flow; the bars grow once on load.
 const { t } = useI18n()
-const kpis = [
-  { label: 'Pipeline', value: '$4.2M', delta: '+12%', up: true },
-  { label: 'Win rate', value: '31%', delta: '+4 pts', up: true },
-  { label: 'Avg cycle', value: '38d', delta: '-5d', up: true }
+interface Field {
+  n: string
+  key?: boolean
+  link?: boolean
+}
+const OBJECTS: { name: string, icon: string, tone: string, fields: Field[] }[] = [
+  { name: 'Account', icon: 'i-lucide-building-2', tone: 'var(--signal)', fields: [{ n: 'Id', key: true }, { n: 'Industry' }] },
+  { name: 'Contact', icon: 'i-lucide-user-round', tone: 'var(--violet)', fields: [{ n: 'Id', key: true }, { n: 'AccountId', link: true }] },
+  { name: 'Opportunity', icon: 'i-lucide-circle-dollar-sign', tone: 'var(--teal)', fields: [{ n: 'AccountId', link: true }, { n: 'Amount' }] }
 ]
-const bars = [38, 52, 46, 68, 60, 82, 74, 92]
+const bars = [42, 58, 50, 74, 66, 92]
 </script>
 
 <template>
   <div
-    class="art relative mx-auto w-full max-w-[36rem]"
+    class="art relative mx-auto grid w-full max-w-[38rem] grid-cols-[minmax(0,1fr)_4.5rem_minmax(0,1.15fr)] items-center gap-x-5"
     role="img"
     :aria-label="t('home.art.alt')"
   >
-    <!-- The dashboard window -->
-    <div class="window overflow-hidden rounded-2xl bg-(--card) text-(--ink)">
-      <div class="flex items-center gap-3 border-b border-(--line) bg-(--paper) px-4 py-2.5">
-        <span class="flex gap-1.5">
-          <span class="size-2.5 rounded-full bg-(--line)" />
-          <span class="size-2.5 rounded-full bg-(--line)" />
-          <span class="size-2.5 rounded-full bg-(--line)" />
-        </span>
-        <span class="flex items-center gap-1.5 text-xs font-semibold text-(--ink2)">
-          <UIcon
-            name="i-lucide-layout-dashboard"
-            class="size-3.5 text-(--signal)"
-          />{{ t('home.story.dashboard') }}
-        </span>
-        <span class="ms-auto flex items-center gap-1 rounded-full bg-(--ice) px-2 py-0.5 text-[10px] font-bold text-(--signal)">
-          <UIcon
-            name="i-lucide-refresh-cw"
-            class="size-3"
-          />Salesforce
-        </span>
-      </div>
-
-      <div class="space-y-3 p-4">
-        <div class="grid grid-cols-3 gap-3">
-          <div
-            v-for="k in kpis"
-            :key="k.label"
-            class="rounded-xl border border-(--line) p-3"
-          >
-            <p class="truncate text-[10px] font-bold uppercase tracking-[.06em] text-(--label)">
-              {{ k.label }}
-            </p>
-            <p class="mt-1 text-xl font-extrabold tabular-nums leading-none sm:text-2xl">
-              {{ k.value }}
-            </p>
-            <p class="mt-1.5 text-[11px] font-bold text-(--leaf)">
-              {{ k.delta }}
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-5 gap-3">
-          <div class="col-span-3 rounded-xl border border-(--line) p-3">
-            <div class="flex h-28 items-end gap-1.5">
-              <span
-                v-for="(b, i) in bars"
-                :key="i"
-                class="bar flex-1 rounded-t-md"
-                :class="i === bars.length - 1 ? 'bg-(--signal)' : 'bg-(--frost)'"
-                :style="{ height: `${b}%`, animationDelay: `${i * 60 + 300}ms` }"
-              />
-            </div>
-          </div>
-          <div class="col-span-2 flex flex-col justify-between rounded-xl border border-(--line) p-3">
-            <svg
-              viewBox="0 0 120 60"
-              class="w-full"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 50 L22 40 L42 44 L62 26 L82 30 L118 8"
-                stroke="var(--violet)"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                pathLength="1"
-                class="line"
-              />
-            </svg>
-            <div class="mt-2 space-y-1.5">
-              <span class="block h-1.5 w-full rounded-full bg-(--paper2)" />
-              <span class="block h-1.5 w-2/3 rounded-full bg-(--paper2)" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- The recipe that feeds it -->
-    <div
-      class="panel panel-a"
-      style="--dx: -30px; --dy: 30px"
+    <!-- The lines: every object into the dataset, the dataset into the dashboard -->
+    <svg
+      class="pointer-events-none absolute inset-0 size-full"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
     >
-      <p class="panel-h">
-        <UIcon
-          name="i-lucide-workflow"
-          class="size-3.5 text-(--violet)"
-        />{{ t('home.story.prep') }}
-      </p>
-      <svg
-        viewBox="0 0 150 64"
-        class="mt-2 w-full"
-        fill="none"
-        aria-hidden="true"
+      <path
+        v-for="y in [17, 50, 83]"
+        :key="y"
+        :d="`M34 ${y} C42 ${y} 38 50 45 50`"
+        class="flow"
+      />
+      <path
+        d="M56 50 H62"
+        class="flow"
+      />
+    </svg>
+
+    <!-- The data model -->
+    <ul class="relative space-y-3">
+      <li
+        v-for="(o, i) in OBJECTS"
+        :key="o.name"
+        class="obj rounded-2xl bg-(--card) p-3 text-(--ink)"
+        :style="{ '--tone': o.tone, 'animationDelay': `${i * 90}ms` }"
       >
-        <path
-          d="M24 14 H52 C64 14 64 32 76 32 M24 50 H52 C64 50 64 32 76 32 M92 32 H122"
-          stroke="var(--line)"
-          stroke-width="2.5"
+        <p class="flex items-center gap-2 text-sm font-extrabold">
+          <span class="tone-solid flex size-7 shrink-0 items-center justify-center rounded-lg">
+            <UIcon
+              :name="o.icon"
+              class="size-4"
+            />
+          </span>{{ o.name }}
+        </p>
+        <ul class="mt-2 space-y-1">
+          <li
+            v-for="f in o.fields"
+            :key="f.n"
+            class="flex items-center gap-1.5 rounded-md bg-(--paper) px-2 py-1 font-mono text-[11px] text-(--ink2)"
+          >
+            <UIcon
+              :name="f.key ? 'i-lucide-key-round' : f.link ? 'i-lucide-link-2' : 'i-lucide-minus'"
+              class="size-3 shrink-0"
+              :class="f.key || f.link ? 'text-(--tone)' : 'text-(--line)'"
+            />{{ f.n }}
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- The dataset -->
+    <div class="relative flex flex-col items-center gap-2">
+      <span class="hub flex size-16 items-center justify-center rounded-full bg-white text-(--signal)">
+        <UIcon
+          name="i-lucide-database"
+          class="size-8"
         />
-        <rect
-          x="6"
-          y="4"
-          width="20"
-          height="20"
-          rx="6"
-          fill="var(--signal)"
-        />
-        <rect
-          x="6"
-          y="40"
-          width="20"
-          height="20"
-          rx="6"
-          fill="var(--sky)"
-        />
-        <circle
-          cx="84"
-          cy="32"
-          r="10"
-          fill="var(--violet)"
-        />
-        <rect
-          x="122"
-          y="22"
-          width="20"
-          height="20"
-          rx="6"
-          fill="var(--teal)"
-        />
-      </svg>
+      </span>
+      <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white">Dataset</span>
     </div>
 
-    <!-- The query behind it -->
-    <div
-      class="panel panel-b"
-      style="--dx: 30px; --dy: 30px"
-    >
-      <p class="panel-h">
+    <!-- The dashboard -->
+    <div class="dash relative overflow-hidden rounded-2xl bg-(--card) text-(--ink)">
+      <div class="flex items-center gap-2 border-b border-(--line) bg-(--paper) px-3 py-2">
         <UIcon
-          name="i-lucide-code-xml"
-          class="size-3.5 text-(--signal)"
-        />{{ t('home.story.saql') }}
-      </p>
-      <pre class="mt-2 overflow-hidden rounded-lg bg-[#06142a] p-2.5 font-mono text-[10px] leading-[1.6] text-white/85"><span class="text-[#7cbeff]">q</span> = <span class="text-[#b0d7ff]">load</span> "opportunities";
-<span class="text-[#7cbeff]">q</span> = <span class="text-[#b0d7ff]">group</span> q <span class="text-[#b0d7ff]">by</span> 'Stage';
-<span class="text-[#7cbeff]">q</span> = <span class="text-[#b0d7ff]">foreach</span> q <span class="text-[#b0d7ff]">generate</span>
-    sum('Amount');</pre>
+          name="i-lucide-layout-dashboard"
+          class="size-4 text-(--signal)"
+        />
+        <span class="h-2 w-20 rounded-full bg-(--line)" />
+      </div>
+      <div class="space-y-3 p-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-xl border border-(--line) p-2.5">
+            <p class="text-[10px] font-bold uppercase tracking-[.06em] text-(--label)">
+              Pipeline
+            </p>
+            <p class="mt-0.5 text-xl font-extrabold tabular-nums leading-none">
+              $4.2M
+            </p>
+          </div>
+          <div class="rounded-xl border border-(--line) p-2.5">
+            <p class="text-[10px] font-bold uppercase tracking-[.06em] text-(--label)">
+              Win rate
+            </p>
+            <p class="mt-0.5 text-xl font-extrabold tabular-nums leading-none">
+              31%
+            </p>
+          </div>
+        </div>
+        <div class="flex h-24 items-end gap-1.5 rounded-xl border border-(--line) p-2.5">
+          <span
+            v-for="(b, i) in bars"
+            :key="i"
+            class="bar flex-1 rounded-t-md"
+            :class="i === bars.length - 1 ? 'bg-(--signal)' : 'bg-(--frost)'"
+            :style="{ height: `${b}%`, animationDelay: `${i * 70 + 500}ms` }"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.art { padding-bottom: 4.5rem; }
-.window { box-shadow: 0 30px 60px -30px rgb(0 20 60 / .6), 0 0 0 1px rgb(255 255 255 / .2); }
-.panel {
-  position: absolute;
-  bottom: 0;
-  width: 44%;
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--ink);
-  padding: .75rem;
-  box-shadow: 0 20px 40px -20px rgb(0 20 60 / .6);
+.obj, .dash { box-shadow: 0 20px 40px -22px rgb(0 20 60 / .6); }
+.obj { animation: slide .6s cubic-bezier(.2, .8, .2, 1) both; }
+.hub { box-shadow: 0 0 0 8px rgb(255 255 255 / .18), 0 20px 40px -18px rgb(0 20 60 / .6); }
+.flow {
+  stroke: rgb(255 255 255 / .75);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  vector-effect: non-scaling-stroke;
+  animation: flow 1.2s linear infinite;
 }
-.panel-a { left: -3%; }
-.panel-b { right: -3%; width: 50%; }
-.panel-h { display: flex; align-items: center; gap: .4rem; font-size: 11px; font-weight: 700; }
-
 .bar { transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .8, .2, 1) both; }
-.line { stroke-dasharray: 1; animation: draw 1.2s .5s ease-out both; }
+@keyframes flow { to { stroke-dashoffset: -9; } }
 @keyframes grow { from { transform: scaleY(0); } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .panel {
-      animation: drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 70vh;
-    }
-  }
-}
-@keyframes drift {
-  to { transform: translate(var(--dx), var(--dy)); opacity: .2; }
-}
+@keyframes slide { from { opacity: 0; transform: translateX(-14px); } }
 @media (prefers-reduced-motion: reduce) {
-  .bar, .line { animation: none; }
+  .obj, .bar, .flow { animation: none; }
 }
 </style>

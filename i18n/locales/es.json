@@ -84,7 +84,6 @@
       "title": "Aprender Salesforce CRM Analytics desde cero.",
       "lead": "Clases de vídeo cortas en tu idioma. Seguir adelante en su propio libre Salesforce org: traer los datos, construir recetas, escribir consultas y enviar los dashboards un equipo de ingresos se abre cada mañana.",
       "start": "Formación inicial",
-      "social": "Únete a los estudiantes construyendo su primer dashboard.",
       "companies": "Equipos reales corren CRM Analytics",
       "proof": {
         "free": "Libre, sin tarjeta",
@@ -447,7 +446,7 @@
       "linkedin": "Conectarse en LinkedIn"
     },
     "art": {
-      "alt": "Un panel de ventas con la receta que lo alimenta y la consulta detrás de ella"
+      "alt": "Salesforce objetos que fluyen en un conjunto de datos y luego un panel"
     },
     "companies": {
       "eyebrow": "En el mundo real",

@@ -84,7 +84,6 @@
       "title": "Apprendre Salesforce CRM Analytics De rien.",
       "lead": "De courtes leçons vidéo dans votre langue. Suivez dans votre propre libre Salesforce org: apportez les données, créez des recettes, écrivez des requêtes et expédiez les tableaux de bord une équipe de recettes ouvre chaque matin.",
       "start": "Début de la formation",
-      "social": "Rejoignez les apprenants qui construisent leur premier tableau de bord.",
       "companies": "Les vraies équipes courent CRM Analytics",
       "proof": {
         "free": "Gratuit, pas de carte",
@@ -447,7 +446,7 @@
       "linkedin": "Connectez-vous sur LinkedIn"
     },
     "art": {
-      "alt": "Un tableau de bord de vente avec la recette qui la nourrit et la requête derrière elle"
+      "alt": "Salesforce objets entrant dans un jeu de données puis un tableau de bord"
     },
     "companies": {
       "eyebrow": "Dans le monde réel",

@@ -84,7 +84,6 @@
       "title": "Learn Salesforce CRM Analytics from scratch.",
       "lead": "Short video lessons in your language. Follow along in your own free Salesforce org: bring the data in, build recipes, write queries and ship the dashboards a revenue team opens every morning.",
       "start": "Start training",
-      "social": "Join learners building their first dashboard.",
       "companies": "Real teams run on CRM Analytics",
       "proof": {
         "free": "Free, no card",
@@ -447,7 +446,7 @@
       "linkedin": "Connect on LinkedIn"
     },
     "art": {
-      "alt": "A sales dashboard with the recipe that feeds it and the query behind it"
+      "alt": "Salesforce objects flowing into a dataset and then a dashboard"
     },
     "companies": {
       "eyebrow": "In the real world",

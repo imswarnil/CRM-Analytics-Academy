@@ -84,7 +84,6 @@
       "title": "Aprender Salesforce CRM Analytics Do zero.",
       "lead": "Curtas aulas de vídeo no seu idioma. Siga em seu próprio livre Salesforce org: trazer os dados, construir receitas, escrever consultas e enviar os painéis uma equipe de receita abre todas as manhãs.",
       "start": "Iniciar o treino",
-      "social": "Junte-se aos alunos construindo seu primeiro painel.",
       "companies": "Equipes reais continuam CRM Analytics",
       "proof": {
         "free": "Livre, sem cartão",
@@ -447,7 +446,7 @@
       "linkedin": "Conectar no LinkedIn"
     },
     "art": {
-      "alt": "Um painel de vendas com a receita que o alimenta e a consulta por trás dele"
+      "alt": "Salesforce objetos fluindo em um conjunto de dados e, em seguida, um painel"
     },
     "companies": {
       "eyebrow": "No mundo real",

@@ -5,11 +5,9 @@ import { AUTHOR } from '~/data/author'
 
 /**
  * The home page, video-first and one action: the hero (the promise, "Start
- * the course" → /training, a person doing the work drawn in HomeHeroArt), how a
- * lesson works and the seven sections (over HomeBackdrop, where the hero's
- * shapes become the background on scroll), what you build, real companies
- * with public sources, what the skill pays (a sourced survey), the free
- * library, the prices, the FAQ, a "hire me" band, one closing action.
+ * the course" → /training, the data model becoming a dashboard in
+ * HomeHeroArt), how a lesson works and the seven courses, real companies
+ * with public sources, the free library, the prices, the FAQ, a "hire me" band, one closing action.
  * Prerendered per locale; nothing here fetches at runtime.
  */
 const { t, tm, rt, locale, locales } = useI18n()
@@ -162,20 +160,18 @@ const linkedin = AUTHOR.social.find(s => s.key === 'linkedin')?.url || SITE.gith
 // One cloud colour per slot: sections, steps, cards and the avatar cluster.
 const TONES = ['var(--signal)', 'var(--violet)', 'var(--teal)', 'var(--pink)', 'var(--sky)', 'var(--leaf)', 'var(--sun)']
 const tone = (i: number) => TONES[i % TONES.length]
-// Icon avatars — a community cue, not real people.
-const avatars = ['i-lucide-smile', 'i-lucide-user-round', 'i-lucide-glasses', 'i-lucide-laugh', 'i-lucide-graduation-cap']
 const seatFrom = usd(seatQuote(100).perSeat)
 </script>
 
 <template>
   <div>
-    <!-- HERO: the promise, one action, a person doing the work -->
+    <!-- HERO: the promise, one action, the data model becoming a dashboard -->
     <section class="hero relative overflow-hidden text-white">
       <div
         class="hero-grid pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
-      <div class="relative mx-auto max-w-(--ui-container) px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
+      <div class="relative mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
           <div class="hero-in">
             <p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">
@@ -211,24 +207,6 @@ const seatFrom = usd(seatQuote(100).perSeat)
                 {{ t('home.hero.how') }}
               </UButton>
             </div>
-            <!-- An icon-avatar cluster and one honest line -->
-            <div class="mt-7 flex items-center gap-3">
-              <div class="flex">
-                <span
-                  v-for="(a, i) in avatars"
-                  :key="a"
-                  class="-ml-2 flex size-9 items-center justify-center rounded-full text-white ring-2 ring-white first:ml-0"
-                  :style="{ background: tone(i + 1) }"
-                  aria-hidden="true"
-                ><UIcon
-                  :name="a"
-                  class="size-5"
-                /></span>
-              </div>
-              <p class="text-sm text-white/85">
-                {{ t('home.hero.social') }}
-              </p>
-            </div>
             <ul class="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
               <li
                 v-for="f in heroFacts"
@@ -245,18 +223,9 @@ const seatFrom = usd(seatQuote(100).perSeat)
           <HomeHeroArt />
         </div>
       </div>
-      <svg
-        class="block w-full text-(--paper)"
-        viewBox="0 0 1440 60"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      ><path
-        fill="currentColor"
-        d="M0 60 V30 C240 0 480 0 720 26 C960 52 1200 52 1440 22 V60 Z"
-      /></svg>
     </section>
 
-    <HomeBackdrop>
+    <div>
       <!-- HOW IT WORKS: video first -->
       <section class="mx-auto max-w-(--ui-container) px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div class="reveal max-w-2xl">
@@ -330,7 +299,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
           </li>
         </ol>
       </section>
-    </HomeBackdrop>
+    </div>
 
     <!-- REAL COMPANIES, each with its public source -->
     <HomeCompanies />
