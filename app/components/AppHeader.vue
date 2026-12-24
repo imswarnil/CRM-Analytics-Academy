@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import type { ContentNavigationItem } from '@nuxt/content'
-
-const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
-
 const { header } = useAppConfig()
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 
-// Four plain links (watch the course, see what you build, the price, who is
-// behind it), the same for everyone: signed in or out, the bar never
-// changes shape.
+// A compact app bar: the logo, four plain links, search, the channel, and
+// one action. The same for everyone, signed in or out, so the bar never
+// changes shape. Everything else (datasets, GitHub, Hire me, the
+// theme) is in the footer and the phone menu.
 const NAV = [
   { key: 'start', icon: 'i-lucide-flag', to: '/start' },
   { key: 'course', icon: 'i-lucide-circle-play', to: '/training' },
@@ -26,35 +23,14 @@ const examMode = computed(() => Boolean(route.meta.focus) || focusState.value)
 const examRunning = useState('exam-running', () => false)
 
 const menuItems = computed(() => NAV.map(n => ({ label: t(`nav.main.${n.key}`), icon: n.icon, to: localePath(n.to) })))
-const phoneItems = menuItems
-// Icon + label, or icons alone — never a clipped label. Once mounted, a hidden
-// copy with labels is measured and the labels stay only if all of them fit.
-const navEl = ref<HTMLElement | null>(null)
-const rowProbe = ref<HTMLElement | null>(null)
-const mode = ref<'row' | 'icon'>('row')
-function fit() {
-  const nav = navEl.value
-  if (!nav || !nav.clientWidth || !rowProbe.value) return
-  mode.value = rowProbe.value.scrollWidth + 4 * menuItems.value.length <= nav.clientWidth ? 'row' : 'icon'
-}
-let navRo: ResizeObserver | undefined
-onMounted(() => {
-  navRo = new ResizeObserver(() => fit())
-  if (navEl.value) navRo.observe(navEl.value)
-  fit()
-})
-onBeforeUnmount(() => navRo?.disconnect())
 
-function isActive(item: { to: string, exact?: boolean }) {
-  if (item.exact) return route.path === item.to || route.path === `${item.to}/`
+function isActive(item: { to: string }) {
   return route.path === item.to || route.path.startsWith(`${item.to}/`)
 }
 
-// The rest of the site, for the mobile slideover only.
+// The rest of the site, for the phone menu only.
 const extraItems = computed(() => [
-  { label: t('nav.notes'), icon: 'i-lucide-notebook-pen', to: localePath('/notes') },
   { label: t('nav.datasets'), icon: 'i-lucide-database', to: localePath('/datasets') },
-  { label: t('nav.about'), icon: 'i-lucide-badge-info', to: localePath('/about') },
   { label: t('nav.hire'), icon: 'i-lucide-briefcase', to: localePath('/hire') },
   { label: t('nav.youtube'), icon: 'i-simple-icons-youtube', to: SITE.youtube, target: '_blank' },
   { label: t('nav.github'), icon: 'i-simple-icons-github', to: SITE.github, target: '_blank' }
@@ -92,7 +68,7 @@ const accountItems = computed(() => [
 <template>
   <UHeader
     :toggle="!examMode"
-    :ui="{ container: examRunning ? 'max-w-none' : 'max-w-(--ui-container)', center: 'hidden', left: examMode ? 'min-w-0 flex-1' : 'lg:min-w-0 lg:flex-1', right: examMode ? 'flex-none lg:flex-none' : 'lg:flex-none', body: 'flex flex-col h-full p-0 overflow-hidden', toggle: 'rounded-full border border-(--line) size-9 flex items-center justify-center' }"
+    :ui="{ container: examRunning ? 'max-w-none' : 'max-w-(--ui-container)', center: 'hidden', left: examMode ? 'min-w-0 flex-1' : 'lg:min-w-0 lg:flex-1', right: examMode ? 'flex-none lg:flex-none' : 'lg:flex-none', body: 'flex flex-col h-full p-0 overflow-hidden', toggle: 'rounded-md size-9 flex items-center justify-center' }"
     :to="localePath('/')"
   >
     <template #left>
@@ -107,9 +83,6 @@ const accountItems = computed(() => [
         />
       </NuxtLink>
 
-      <!-- Nav cells, full header height, hairline-separated. -->
-      <!-- The nav takes whatever width the buttons leave (a container), and
-           shows labels only when they fit in it. -->
       <div
         v-if="examMode"
         id="exam-bar"
@@ -127,44 +100,19 @@ const accountItems = computed(() => [
       </p>
       <nav
         v-show="!examMode"
-        ref="navEl"
-        class="relative ms-4 hidden h-16 min-w-0 flex-1 items-center overflow-hidden lg:flex"
+        class="ms-6 hidden min-w-0 items-center gap-0.5 lg:flex"
         aria-label="Main"
       >
-        <!-- A hidden labelled copy, measured by fit() -->
-        <div
-          class="pointer-events-none invisible absolute flex flex-col"
-          aria-hidden="true"
+        <NuxtLink
+          v-for="item in menuItems"
+          :key="item.to"
+          :to="item.to"
+          class="nav-link"
+          :class="isActive(item) ? 'nav-link--on' : ''"
+          :aria-current="isActive(item) ? 'page' : undefined"
         >
-          <div
-            ref="rowProbe"
-            class="flex w-max"
-          >
-            <span
-              v-for="item in menuItems"
-              :key="item.to"
-              class="flex items-center gap-2 px-3.5 text-[14px] font-medium whitespace-nowrap"
-            ><span class="size-4" />{{ item.label }}</span>
-          </div>
-        </div>
-        <div class="flex w-max items-center gap-1">
-          <NuxtLink
-            v-for="item in menuItems"
-            :key="item.to"
-            :to="item.to"
-            :title="mode === 'icon' ? item.label : undefined"
-            class="group flex h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap transition-colors duration-150"
-            :class="isActive(item) ? 'bg-(--ice) text-(--signal)' : 'text-(--ink) hover:bg-(--paper) hover:text-(--signal)'"
-            :aria-current="isActive(item) ? 'page' : undefined"
-          >
-            <UIcon
-              :name="item.icon"
-              class="size-4 shrink-0 transition-colors"
-              :class="isActive(item) ? 'text-(--signal)' : 'text-(--ink2) group-hover:text-(--signal)'"
-            />
-            <span :class="mode === 'icon' ? 'sr-only' : 'leading-none'">{{ item.label }}</span>
-          </NuxtLink>
-        </div>
+          {{ item.label }}
+        </NuxtLink>
       </nav>
     </template>
 
@@ -181,64 +129,39 @@ const accountItems = computed(() => [
       </UButton>
       <div
         v-else-if="!examMode"
-        class="ms-auto flex shrink-0 items-center gap-1"
+        class="ms-auto flex shrink-0 items-center gap-1.5"
       >
-        <!-- Quiet tools: borderless icons, one group. -->
-        <div class="flex items-center gap-0.5">
-          <UContentSearchButton
-            v-if="header?.search"
-            class="nav-icon"
-            variant="ghost"
-            color="neutral"
-          />
-          <UTooltip :text="t('nav.youtube')">
-            <a
-              :href="SITE.youtube"
-              target="_blank"
-              rel="noopener"
-              class="nav-icon max-md:hidden"
-              :aria-label="t('nav.youtube')"
-            ><UIcon
-              name="i-simple-icons-youtube"
-              class="size-[1.125rem]"
-            /></a>
-          </UTooltip>
-          <UTooltip :text="t('nav.github')">
-            <a
-              :href="SITE.github"
-              target="_blank"
-              rel="noopener"
-              class="nav-icon max-md:hidden"
-              :aria-label="t('nav.github')"
-            ><UIcon
-              name="i-simple-icons-github"
-              class="size-[1.125rem]"
-            /></a>
-          </UTooltip>
-          <UButton
-            :to="localePath('/hire')"
-            size="sm"
-            variant="soft"
-            icon="i-lucide-briefcase"
-            class="ms-1 max-sm:hidden"
-          >
-            {{ t('nav.hire') }}
-          </UButton>
-        </div>
+        <UContentSearchButton
+          v-if="header?.search"
+          class="nav-icon"
+          variant="ghost"
+          color="neutral"
+        />
+        <a
+          :href="SITE.youtube"
+          target="_blank"
+          rel="noopener"
+          class="nav-icon max-sm:hidden"
+          :aria-label="t('nav.youtube')"
+          :title="t('nav.youtube')"
+        ><UIcon
+          name="i-simple-icons-youtube"
+          class="size-[1.125rem]"
+        /></a>
 
-        <!-- Account: one fixed-width slot either way, so the bar keeps its
-             shape across sign-in. Dashboard and admin live in the menu. -->
-        <div class="flex shrink-0 items-center justify-end gap-2">
+        <!-- Account: one slot either way, so the bar keeps its shape across
+             sign-in. Dashboard and admin live in the menu. -->
+        <div class="ms-1 flex shrink-0 items-center justify-end">
           <ClientOnly>
             <UDropdownMenu
               v-if="isSignedIn"
               :items="accountItems"
               :content="{ align: 'end', sideOffset: 8 }"
-              :ui="{ content: 'w-72', item: 'py-2 text-[0.9375rem]', itemLeadingIcon: 'size-5' }"
+              :ui="{ content: 'w-64', item: 'py-2 text-sm', itemLeadingIcon: 'size-4' }"
             >
               <template #profile>
-                <div class="flex items-center gap-3 px-1 py-2">
-                  <span class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--signal) text-lg font-bold text-white">
+                <div class="flex items-center gap-3 px-1 py-1.5">
+                  <span class="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--signal) text-sm font-bold text-white">
                     <img
                       v-if="user?.image"
                       :src="user.image"
@@ -248,23 +171,23 @@ const accountItems = computed(() => [
                     <template v-else>{{ initials }}</template>
                   </span>
                   <span class="min-w-0">
-                    <span class="flex items-center gap-2 text-base font-bold normal-case tracking-normal text-(--ink)">
+                    <span class="flex items-center gap-2 text-sm font-bold normal-case tracking-normal text-(--ink)">
                       <span class="truncate">{{ user?.name || firstName }}</span>
                       <span
                         v-if="pro"
-                        class="shrink-0 rounded-full bg-(--navy) px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.09em] text-white"
+                        class="shrink-0 rounded-full bg-(--navy) px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[.08em] text-white"
                       >{{ t('pro.tag') }}</span>
                     </span>
-                    <span class="block truncate text-sm font-normal normal-case tracking-normal text-(--ink2)">{{ user?.email }}</span>
+                    <span class="block truncate text-xs font-normal normal-case tracking-normal text-(--ink2)">{{ user?.email }}</span>
                   </span>
                 </div>
               </template>
               <button
                 type="button"
-                class="flex h-9 max-w-full items-center gap-2 rounded-full ps-0.5 pe-2 text-sm font-semibold text-(--ink) hover:bg-(--paper2)"
+                class="flex h-9 max-w-full items-center gap-2 rounded-md ps-1 pe-2 text-sm font-semibold text-(--ink) hover:bg-(--paper2)"
                 :aria-label="user?.name || user?.email || t('nav.account')"
               >
-                <span class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--signal) text-sm font-semibold text-white">
+                <span class="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--signal) text-xs font-bold text-white">
                   <img
                     v-if="user?.image"
                     :src="user.image"
@@ -280,19 +203,16 @@ const accountItems = computed(() => [
                 />
               </button>
             </UDropdownMenu>
-            <template v-else>
-              <UButton
-                :to="signInTo"
-                size="md"
-                icon="i-lucide-log-in"
-                class="h-9 justify-center whitespace-nowrap px-4 max-sm:w-9 max-sm:px-0"
-                :aria-label="t('nav.signIn')"
-              >
-                <span class="max-sm:sr-only">{{ t('nav.signIn') }}</span>
-              </UButton>
-            </template>
+            <UButton
+              v-else
+              :to="signInTo"
+              size="md"
+              class="whitespace-nowrap"
+            >
+              {{ t('nav.signIn') }}
+            </UButton>
             <template #fallback>
-              <div class="h-9 w-24" />
+              <div class="h-9 w-20" />
             </template>
           </ClientOnly>
         </div>
@@ -300,71 +220,65 @@ const accountItems = computed(() => [
     </template>
 
     <template #body>
-      <div class="min-h-0 flex-1 overflow-y-auto">
-        <!-- Numbered rows, as in the spec's mobile menu. -->
-        <nav class="border-b border-(--line)">
-          <NuxtLink
-            v-for="(item, i) in [...phoneItems, ...extraItems.filter(x => !phoneItems.some(p => p.to === x.to))]"
-            :key="item.to"
-            :to="item.to"
-            class="bp-row flex items-center gap-4 border-b border-(--line) px-5 py-3.5 text-lg font-bold last:border-b-0"
-            :class="'exact' in item && isActive(item as { to: string, exact?: boolean }) ? 'text-(--signal)' : 'text-(--ink)'"
-          >
-            <span class="font-mono text-xs text-(--signal)">{{ String(i + 1).padStart(2, '0') }}</span>
-            <UIcon
-              :name="item.icon"
-              class="size-5 shrink-0 text-(--ink2)"
-            />
-            {{ item.label }}
-            <UIcon
-              name="i-lucide-arrow-right"
-              class="bp-arrow ms-auto size-4 text-(--ink2)"
-            />
-          </NuxtLink>
-        </nav>
-
-        <div
-          v-if="navigation?.length"
-          class="p-5"
+      <nav
+        class="min-h-0 flex-1 overflow-y-auto p-3"
+        aria-label="Menu"
+      >
+        <NuxtLink
+          v-for="item in [...menuItems, ...extraItems]"
+          :key="item.to"
+          :to="item.to"
+          :target="'target' in item ? item.target : undefined"
+          class="flex min-h-12 items-center gap-3 rounded-md px-3 text-base font-semibold"
+          :class="isActive(item) ? 'bg-(--ice) text-(--signal)' : 'text-(--ink) hover:bg-(--paper2)'"
         >
-          <p class="eyebrow mb-3">
-            Course contents
-          </p>
-          <UContentNavigation
-            highlight
-            type="single"
-            :navigation="navigation"
+          <UIcon
+            :name="item.icon"
+            class="size-5 shrink-0"
+            :class="isActive(item) ? 'text-(--signal)' : 'text-(--ink2)'"
           />
-        </div>
-      </div>
+          {{ item.label }}
+        </NuxtLink>
+      </nav>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-(--line) px-5 py-3">
+      <div class="flex items-center justify-between gap-2 border-t border-(--line) px-5 py-3">
         <ClientOnly>
           <UButton
             v-if="!isSignedIn"
             :to="signInTo"
-            icon="i-lucide-log-in"
-            color="neutral"
-            variant="outline"
             size="sm"
           >
             {{ t('nav.signIn') }}
           </UButton>
         </ClientOnly>
-        <UColorModeButton class="rounded-md border border-(--line)" />
+        <UColorModeButton class="ms-auto" />
       </div>
     </template>
   </UHeader>
 </template>
 
 <style scoped>
+.nav-link {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding-inline: .75rem;
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink2);
+  transition: background-color .15s, color .15s;
+}
+.nav-link:hover { background: var(--paper2); color: var(--ink); }
+.nav-link--on, .nav-link--on:hover { background: var(--ice); color: var(--signal); }
 .nav-icon {
   display: inline-flex;
   height: 2.25rem;
   min-width: 2.25rem;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   color: var(--ink2);
   transition: background-color .15s, color .15s;
 }

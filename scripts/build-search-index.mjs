@@ -315,12 +315,8 @@ async function buildSearch() {
  */
 async function buildOfflineList() {
   const lessons = (await walk(CONTENT)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => toRoute(f))
-  const notesDir = path.join(CONTENT, 'notes')
-  const notes = existsSync(notesDir) ? (await readdir(notesDir)).filter(f => f.endsWith('.md')).map(f => `/notes/${f.replace(/\.md$/, '')}`) : []
-  const pages = ['/', '/training', '/pro', '/notes', ...notes, ...lessons]
-  // The notes PDFs (scripts/notes-pdf.mjs, committed), when printed.
-  const pdfs = existsSync(path.join(ROOT, 'public', 'notes', 'en')) ? (await readdir(path.join(ROOT, 'public', 'notes', 'en'))).filter(f => f.endsWith('.pdf')).map(f => `/notes/en/${f}`) : []
-  const urls = [...pages.flatMap(p => [p, `${p === '/' ? '' : p}/_payload.json`]), ...pdfs, '/search/en.json']
+  const pages = ['/', '/training', '/pro', ...lessons]
+  const urls = [...pages.flatMap(p => [p, `${p === '/' ? '' : p}/_payload.json`]), '/search/en.json']
   await writeFile(path.join(ROOT, 'public', 'offline-pages.json'), JSON.stringify({ urls }), 'utf8')
   console.log(`[offline] ${pages.length} pages -> public/offline-pages.json`)
 }

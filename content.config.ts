@@ -10,17 +10,6 @@ const gatedFiles: string[] = existsSync('.gated-files.json')
 
 export default defineContentConfig({
   collections: {
-    // Section notes (handwritten style, downloadable): one file per finished
-    // section — content/en/notes/<section-slug>.md. The body is markdown with
-    // hand-drawn figures (::hand-chart).
-    notes: defineCollection({
-      type: 'page',
-      source: '*/notes/*.md',
-      schema: z.object({
-        section: z.string(),
-        lessons: z.number().int().optional()
-      })
-    }),
     // The people registry: instructors, the bloggers and creators whose work
     // lessons embed, and community contributors. One YAML file per person,
     // content/people/<slug>.yml; lessons name their authors by that slug
@@ -56,7 +45,7 @@ export default defineContentConfig({
       source: [
         {
           include: '**',
-          exclude: ['people/**', '*/notes/**', ...gatedFiles]
+          exclude: ['people/**', ...gatedFiles]
         },
         ...(gatedFiles.length ? [{ cwd: resolve('.gated-stubs'), include: '**' }] : [])
       ],
@@ -70,6 +59,10 @@ export default defineContentConfig({
         // `pro` = Pro members (monthly, lifetime or a team seat); see
         // scripts/gate-content.mjs.
         access: z.enum(['free', 'pro']).optional(),
+        // A member-only video: only YouTube channel members can play it.
+        // YouTube enforces that in the player; the site only labels the
+        // lesson and links to the channel's Join page.
+        members: z.boolean().optional(),
         links: z.array(z.object({
           label: z.string(),
           icon: z.string(),

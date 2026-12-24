@@ -117,7 +117,7 @@ const when = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day:
 <template>
   <section
     ref="root"
-    class="mt-12 border border-(--line) bg-(--card) rounded-2xl"
+    class="rounded-xl border border-(--line) bg-(--card)"
     aria-labelledby="lesson-comments-title"
   >
     <div class="flex items-center justify-between gap-3 border-b border-(--line) bg-(--ice) px-5 py-3">

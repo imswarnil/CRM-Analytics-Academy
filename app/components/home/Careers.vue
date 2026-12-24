@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// Where the Academy leads: the Salesforce roles this skill is used in, drawn
-// as a staircase — each step a role, a little higher than the last. Job
-// titles and one line on the work; no pay figures.
+// Where the Academy leads: the Salesforce roles this skill is used in. The
+// title on the left, the four roles as a plain list on the right, each under
+// a rule in its own colour. Job titles and one line on the work; no pay.
 const { t } = useI18n()
 const localePath = useLocalePath()
 const ROLES = [
@@ -14,55 +14,43 @@ const ROLES = [
 
 <template>
   <section class="border-y border-(--line) bg-(--card)">
-    <div class="mx-auto max-w-(--ui-container) px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="reveal flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-2xl">
-          <p class="eyebrow">
-            {{ t('home.careers.eyebrow') }}
-          </p>
-          <h2 class="bp-h2 mt-3">
-            {{ t('home.careers.title') }}
-          </h2>
-          <p class="mt-3 text-[1.0625rem] leading-relaxed text-(--ink2)">
-            {{ t('home.careers.lead') }}
-          </p>
-        </div>
+    <div class="mx-auto grid max-w-(--ui-container) gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 lg:px-8">
+      <div class="reveal">
+        <p class="eyebrow">
+          {{ t('home.careers.eyebrow') }}
+        </p>
+        <h2 class="bp-h2 mt-2">
+          {{ t('home.careers.title') }}
+        </h2>
+        <p class="bp-lead mt-3">
+          {{ t('home.careers.lead') }}
+        </p>
         <UButton
           :to="localePath('/start')"
-          size="lg"
+          class="mt-5"
           trailing-icon="i-lucide-arrow-right"
         >
           {{ t('nav.main.start') }}
         </UButton>
       </div>
 
-      <ol class="stairs reveal mt-12 grid gap-3 md:grid-cols-4 md:items-end md:gap-0">
+      <ol class="reveal grid content-start gap-x-8 gap-y-6 sm:grid-cols-2">
         <li
-          v-for="(r, i) in ROLES"
+          v-for="r in ROLES"
           :key="r.key"
-          class="step tone-solid flex flex-col justify-between gap-6 p-5 max-md:rounded-2xl"
-          :style="{ '--tone': r.tone, '--rise': i }"
+          class="flex gap-3 border-t-2 border-(--tone) pt-4"
+          :style="{ '--tone': r.tone }"
         >
           <UIcon
             :name="r.icon"
-            class="size-8"
+            class="mt-0.5 size-5 flex-none text-(--tone)"
           />
-          <span>
-            <span class="block text-lg font-extrabold leading-tight">{{ t(`home.careers.${r.key}`) }}</span>
-            <span class="mt-1 block text-sm text-white/85">{{ t(`home.careers.${r.key}Text`) }}</span>
+          <span class="min-w-0">
+            <span class="bp-h3 block">{{ t(`home.careers.${r.key}`) }}</span>
+            <span class="bp-small mt-1 block">{{ t(`home.careers.${r.key}Text`) }}</span>
           </span>
         </li>
       </ol>
     </div>
   </section>
 </template>
-
-<style scoped>
-/* Each step stands a little taller than the one before it. */
-@media (min-width: 48rem) {
-  .step { min-height: calc(11rem + var(--rise) * 2.75rem); }
-  .step:first-child { border-start-start-radius: 1rem; border-end-start-radius: 1rem; }
-  .step:last-child { border-start-end-radius: 1rem; border-end-end-radius: 1rem; }
-  .step + .step { border-start-start-radius: 1rem; }
-}
-</style>

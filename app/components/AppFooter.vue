@@ -1,38 +1,21 @@
 <script setup lang="ts">
 /**
- * The navy footer: the brand, three short columns, one bottom line. Everything
- * the header leaves out on purpose (notes, datasets, YouTube,
- * GitHub, the theme) lives here, so the header can stay focused.
+ * The footer, slim: one row of links and the two channels, then one line of
+ * copyright, legal links and the theme. It also carries what the header
+ * leaves out on purpose (datasets, Hire me, GitHub), which keeps those
+ * pages link-reachable from every page.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
 
-const columns = computed(() => [
-  {
-    label: t('footer.learn'),
-    children: [
-      { label: t('nav.main.start'), to: localePath('/start') },
-      { label: t('nav.main.course'), to: localePath('/training') },
-      { label: t('nav.notes'), to: localePath('/notes') }
-    ]
-  },
-  {
-    label: t('footer.community'),
-    children: [
-      { label: t('nav.submit'), to: localePath('/submit') }
-    ]
-  },
-  {
-    label: t('footer.project'),
-    children: [
-      { label: t('nav.pro'), to: localePath('/pro') },
-      { label: t('nav.academy'), to: localePath('/academy') },
-      { label: t('nav.forTeams'), to: `${localePath('/pro')}#teams` },
-      { label: t('nav.about'), to: localePath('/about') },
-      { label: t('nav.hire'), to: localePath('/hire') }
-    ]
-  }
+const links = computed(() => [
+  { label: t('nav.main.start'), to: localePath('/start') },
+  { label: t('nav.main.course'), to: localePath('/training') },
+  { label: t('nav.datasets'), to: localePath('/datasets') },
+  { label: t('nav.pro'), to: localePath('/pro') },
+  { label: t('nav.about'), to: localePath('/about') },
+  { label: t('nav.hire'), to: localePath('/hire') }
 ])
 const social = [
   { label: 'YouTube', icon: 'i-simple-icons-youtube', to: SITE.youtube },
@@ -41,19 +24,30 @@ const social = [
 </script>
 
 <template>
-  <footer class="bg-(--navy) text-white/80">
-    <div class="mx-auto grid max-w-(--ui-container) gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] lg:px-8">
-      <div>
+  <footer class="border-t border-(--line) bg-(--card) text-sm text-(--ink2)">
+    <div class="mx-auto max-w-(--ui-container) px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:gap-8">
         <NuxtLink
           :to="localePath('/')"
+          class="shrink-0"
           :aria-label="t('nav.homeAria')"
         >
-          <AppLogo inverted />
+          <AppLogo />
         </NuxtLink>
-        <p class="mt-4 max-w-xs text-sm text-white/65">
-          {{ t('footer.tagline') }}
-        </p>
-        <div class="mt-5 flex flex-wrap items-center gap-2">
+        <nav
+          class="flex flex-1 flex-wrap items-center gap-x-5 gap-y-1"
+          aria-label="Footer"
+        >
+          <NuxtLink
+            v-for="link in links"
+            :key="link.to"
+            :to="link.to"
+            class="flex min-h-8 items-center font-medium text-(--ink2) transition-colors hover:text-(--signal)"
+          >
+            {{ link.label }}
+          </NuxtLink>
+        </nav>
+        <div class="flex items-center gap-1">
           <a
             v-for="s in social"
             :key="s.label"
@@ -62,57 +56,31 @@ const social = [
             rel="noopener"
             :aria-label="s.label"
             :title="s.label"
-            class="flex size-9 items-center justify-center rounded-md border border-white/25 text-white transition-colors hover:border-white/60 hover:bg-white/10"
+            class="flex size-9 items-center justify-center rounded-md text-(--ink2) transition-colors hover:bg-(--paper2) hover:text-(--ink)"
           >
             <UIcon
               :name="s.icon"
-              class="size-4"
+              class="size-[1.125rem]"
             />
           </a>
-          <InstallApp class="[&_button]:border-white/25 [&_button]:bg-transparent [&_button]:text-white [&_button]:ring-white/25 [&_button:hover]:bg-white/10" />
         </div>
       </div>
 
-      <nav
-        v-for="col in columns"
-        :key="col.label"
-        :aria-label="col.label"
-      >
-        <p class="text-xs font-bold uppercase tracking-[.09em] text-blueprint-300">
-          {{ col.label }}
-        </p>
-        <ul class="mt-4 space-y-2.5">
-          <li
-            v-for="link in col.children"
-            :key="link.to"
-          >
-            <NuxtLink
-              :to="link.to"
-              class="text-sm text-white/75 hover:text-white"
-            >
-              {{ link.label }}
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="border-t border-white/15">
-      <div class="mx-auto flex max-w-(--ui-container) flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-white/60 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-(--line) py-4 text-xs">
         <span>© {{ new Date().getFullYear() }} CRM Analytics Academy · {{ t('footer.notAffiliated') }}</span>
         <span class="flex flex-wrap items-center gap-5">
           <NuxtLink
             :to="localePath('/terms')"
-            class="hover:text-white"
+            class="hover:text-(--ink)"
           >{{ t('nav.terms') }}</NuxtLink>
           <NuxtLink
             :to="localePath('/privacy')"
-            class="hover:text-white"
+            class="hover:text-(--ink)"
           >{{ t('nav.privacy') }}</NuxtLink>
           <ClientOnly>
             <button
               type="button"
-              class="flex items-center gap-1.5 hover:text-white"
+              class="flex items-center gap-1.5 hover:text-(--ink)"
               :aria-label="t('nav.theme')"
               @click="colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'"
             >

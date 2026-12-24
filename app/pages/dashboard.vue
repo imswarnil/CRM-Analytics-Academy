@@ -1,4 +1,13 @@
 <script setup lang="ts">
+import { PLAN, PLAN_SECTIONS } from '~/data/curriculum'
+
+/**
+ * /dashboard — the learner's home: where to continue, how far along the plan
+ * they are (overall and per part), the lessons they saved and their streak.
+ * Everything is read from the plan (app/data/curriculum.ts) and the one
+ * progress store (useProgress, loaded once in app.vue), so the numbers here
+ * and on /training cannot disagree.
+ */
 definePageMeta({
   // Auth-gated and personal: never prerendered, never cached, never indexed.
   // The real enforcement is server-side on every /api/progress call — this
@@ -8,591 +17,236 @@ definePageMeta({
 
 const { user } = useAuth()
 const localePath = useLocalePath()
-const { t } = useI18n()
-const { access } = useProgress()
+const { bookmarks, data, isDone, setSaved } = useProgress()
 
 useSeoMeta({
   title: 'Dashboard',
   robots: 'noindex, nofollow'
 })
 
-// The same store the rail and the course bar read (loaded once in app.vue),
-// so the numbers here and in the navbar can never disagree.
-const { completed, bookmarks, data, loaded, isDone, setSaved, normalise } = useProgress()
-const { lessons } = useCourse()
-const { of: metaOf } = useLessonMeta()
-
+const lessonPath = (section: string, lesson: string) => `/training/${section}/${lesson}`
+const total = PLAN_SECTIONS.reduce((n, s) => n + s.lessons.length, 0)
 const firstName = computed(() => user.value?.name?.split(' ')[0])
-const done = computed(() => completed.value.size)
-const total = computed(() => lessons.value.length)
-const remaining = computed(() => Math.max(0, total.value - done.value))
-const percent = computed(() => (total.value ? Math.round((done.value / total.value) * 100) : 0))
-const byPath = computed(() => new Map(lessons.value.map(l => [normalise(l.path), l])))
 
-// Where to pick up: the first unticked lesson in course order, then the two
-// after it — resuming, not restarting.
-const upNext = computed(() => lessons.value.filter(l => !isDone(l.path)).slice(0, 4))
-const resume = computed(() => upNext.value[0] ?? lessons.value[0])
-
-const recent = computed(() => [...completed.value]
-  .map(p => byPath.value.get(p))
-  .filter((l): l is NonNullable<typeof l> => Boolean(l))
-  .slice(0, 6))
-
-const saved = computed(() => [...bookmarks.value]
-  .map(p => byPath.value.get(p))
-  .filter((l): l is NonNullable<typeof l> => Boolean(l)))
-
-// Progress per section, in course order.
-const bySection = computed(() => {
-  const map = new Map<string, { title: string, path: string, total: number, done: number }>()
-  for (const l of lessons.value) {
-    const row = map.get(l.moduleTitle) ?? { title: l.moduleTitle, path: l.path, total: 0, done: 0 }
-    row.total += 1
-    if (isDone(l.path)) row.done += 1
-    map.set(l.moduleTitle, row)
-  }
-  return [...map.values()]
-})
-const sectionsDone = computed(() => bySection.value.filter(s => s.total && s.done === s.total).length)
-
-// --- Weekly goal ------------------------------------------------------------
-// The learner picks it; it lives in this browser only. Counted against
-// lessons completed since Monday.
-const goal = ref(3)
-onMounted(() => {
-  try {
-    goal.value = Number(localStorage.getItem('crma-goal')) || 3
-  } catch { /* storage blocked: default goal */ }
-})
-watch(goal, (g) => {
-  try {
-    localStorage.setItem('crma-goal', String(g))
-  } catch { /* ignore */ }
-})
-const monday = computed(() => {
-  const now = new Date()
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - ((now.getUTCDay() + 6) % 7))).toISOString().slice(0, 10)
-})
-const thisWeek = computed(() => Object.values(data.value?.completedAt ?? {}).filter(d => d.slice(0, 10) >= monday.value).length)
-const goalPct = computed(() => Math.min(100, Math.round((thisWeek.value / goal.value) * 100)))
-
-// --- Activity heatmap -------------------------------------------------------
-// 26 weeks × 7 days, Monday first, today in the last column.
-const heat = computed(() => {
-  const counts = new Map((data.value?.days ?? []).map(d => [d.day, d.count]))
-  const weeks: { day: string, n: number, future: boolean }[][] = []
-  const today = new Date().toISOString().slice(0, 10)
-  const start = Date.parse(monday.value) - 25 * 7 * 86_400_000
-  for (let w = 0; w < 26; w++) {
-    const col = []
-    for (let d = 0; d < 7; d++) {
-      const day = new Date(start + (w * 7 + d) * 86_400_000).toISOString().slice(0, 10)
-      col.push({ day, n: counts.get(day) ?? 0, future: day > today })
-    }
-    weeks.push(col)
-  }
-  return weeks
-})
-const heatTone = (n: number) => n === 0 ? 'bg-(--paper)' : n === 1 ? 'bg-(--frost)' : n === 2 ? 'bg-(--tide)' : 'bg-(--signal)'
-const activeDays = computed(() => (data.value?.days ?? []).length)
-
-// --- Achievements -----------------------------------------------------------
-const achievements = computed(() => {
-  const d = data.value
-  const streakBest = d?.longestStreak ?? 0
-  return [
-    { key: 'first', icon: 'i-lucide-flag', got: done.value >= 1 },
-    { key: 'ten', icon: 'i-lucide-layers', got: done.value >= 10 },
-    { key: 'section', icon: 'i-lucide-square-check-big', got: sectionsDone.value >= 1 },
-    { key: 'half', icon: 'i-lucide-gauge', got: percent.value >= 50 },
-    { key: 'all', icon: 'i-lucide-graduation-cap', got: total.value > 0 && done.value >= total.value },
-    { key: 'streak3', icon: 'i-lucide-flame', got: streakBest >= 3 },
-    { key: 'streak7', icon: 'i-lucide-zap', got: streakBest >= 7 },
-    { key: 'saver', icon: 'i-lucide-bookmark', got: bookmarks.value.size >= 1 },
-    { key: 'contributor', icon: 'i-lucide-git-pull-request', got: (d?.contributions ?? 0) >= 1 }
-  ]
-})
-const earned = computed(() => achievements.value.filter(a => a.got).length)
-
-// --- Share progress ----------------------------------------------------------------
-// A ready-to-post line built from the learner's real numbers: the most
-// shareable moment is a streak or a badge, so both are in it.
-const progressText = computed(() => t('share.progressText', {
-  done: done.value,
-  streak: data.value?.streak ?? 0,
-  badges: earned.value
+// Progress per part, in teaching order.
+const parts = computed(() => PLAN.map((p) => {
+  const lessons = p.sections.flatMap(s => s.lessons.map(l => lessonPath(s.slug, l.slug)))
+  const done = lessons.filter(path => isDone(path)).length
+  return { letter: p.letter, title: p.title, slug: p.slug, tone: p.tone, total: lessons.length, done, pct: lessons.length ? Math.round((done / lessons.length) * 100) : 0 }
 }))
-function shareProgress() {
-  const url = `${SITE.url}/?utm_source=share&utm_medium=linkedin-progress`
-  window.open(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${progressText.value}\n\n${url}`)}`, '_blank', 'noopener,noreferrer,width=640,height=640')
-  useNuxtApp().$track?.('share', 'linkedin-progress')
-}
+const done = computed(() => parts.value.reduce((n, p) => n + p.done, 0))
+const pct = computed(() => (total ? Math.round((done.value / total) * 100) : 0))
 
-// --- Leaderboard by scope ------------------------------------------------------
-interface Ranks {
-  scope: string
-  country: string | null
-  regionName: string | null
-  rows: { me: boolean, rank: number, name: string, image: string | null, country: string | null, points: number, lessons: number }[]
-}
-const { data: ranks } = useFetch<Ranks>('/api/leaderboard', { server: false })
+// Where to pick up: the first lesson in the plan that is not finished.
+const next = computed(() => {
+  for (const s of PLAN_SECTIONS) {
+    for (const l of s.lessons) {
+      const path = lessonPath(s.slug, l.slug)
+      if (!isDone(path)) return { path, title: l.title, section: s.title, kind: l.kind }
+    }
+  }
+  return null
+})
 
-const tiles = computed(() => [
-  { key: 'done', label: t('dashboard.statCompleted'), value: String(done.value), hint: `${percent.value}%`, icon: 'i-lucide-circle-check-big', tone: 'var(--leaf)' },
-  { key: 'remaining', label: t('dashboard.statRemaining'), value: String(remaining.value), hint: t('dashboard.lessons'), icon: 'i-lucide-list-video', tone: 'var(--signal)' },
-  { key: 'streak', label: t('dashboard.statStreak'), value: String(data.value?.streak ?? 0), hint: t('dashboard.longest', { n: data.value?.longestStreak ?? 0 }), icon: 'i-lucide-flame', tone: 'var(--pink)' },
-  { key: 'points', label: t('dashboard.statPoints'), value: String(data.value?.points ?? 0), hint: data.value?.rank ? t('dashboard.rankOf', { rank: data.value.rank, n: data.value.ranked }) : t('dashboard.unranked'), icon: 'i-lucide-star', tone: 'var(--sun)' },
-  { key: 'badges', label: t('dashboard.statBadges'), value: `${earned.value}/${achievements.value.length}`, hint: t('dashboard.activeDays', { n: activeDays.value }), icon: 'i-lucide-award', tone: 'var(--teal)' }
-])
+// Saved lessons, by the titles the plan gives them.
+const byPath = new Map(PLAN_SECTIONS.flatMap(s => s.lessons.map(l => [lessonPath(s.slug, l.slug), { title: l.title, section: s.title }] as const)))
+const saved = computed(() => [...bookmarks.value].flatMap((path) => {
+  const lesson = byPath.get(path)
+  return lesson ? [{ path, ...lesson }] : []
+}))
+
+const streak = computed(() => data.value?.streak ?? 0)
+const longest = computed(() => data.value?.longestStreak ?? 0)
 </script>
 
 <template>
-  <div>
-    <BpPageHeader
-      :sheet="t('dashboard.kicker')"
-      :title="firstName ? t('dashboard.welcomeNamed', { name: firstName }) : t('dashboard.welcome')"
-      :lead="data?.streak ? t('dashboard.streakLead', { n: data.streak }) : t('dashboard.lead')"
-    >
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <UButton
-          icon="i-simple-icons-linkedin"
-          @click="shareProgress"
-        >
-          {{ t('share.progress') }}
-        </UButton>
-        <ShareBar
-          :title="t('share.progressTitle')"
-          :text="progressText"
-          path="/"
-          compact
-        />
-      </div>
-    </BpPageHeader>
-
-    <div class="mx-auto max-w-(--ui-container) space-y-6 px-4 py-12 sm:px-6 lg:px-8">
-      <!-- Plan: what this learner has, and the next step up -->
-      <div class="flex flex-wrap items-center gap-4 rounded-lg border border-(--line) bg-(--card) px-6 py-5">
-        <UIcon
-          :name="access === 'pro' ? 'i-lucide-sparkles' : 'i-lucide-book-open'"
-          class="size-6 text-(--signal)"
-        />
-        <div class="min-w-0 flex-1">
-          <p class="font-semibold text-(--ink)">
-            {{ access === 'pro' ? t('plans.pro.name') : t('plans.free.name') }}
+  <div class="bg-(--paper)">
+    <header class="border-b border-(--line) bg-(--card)">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-4 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="min-w-0">
+          <p class="eyebrow">
+            Dashboard
           </p>
-          <p class="text-sm text-(--ink2)">
-            {{ access === 'pro' ? t('plans.pro.tagline') : t('plans.free.tagline') }}
-          </p>
+          <h1 class="mt-2 truncate text-2xl font-extrabold tracking-[-0.02em] text-(--ink) sm:text-3xl">
+            {{ firstName ? `Welcome back, ${firstName}` : 'Welcome back' }}
+          </h1>
         </div>
-        <UButton
-          v-if="access !== 'pro'"
-          :to="localePath('/pro')"
-          icon="i-lucide-sparkles"
-        >
-          {{ t('plans.goPro', { price: `$${PRICES.monthly.usd}` }) }}
-        </UButton>
-        <UButton
-          :to="localePath('/account')"
-          color="neutral"
-          variant="ghost"
-          icon="i-lucide-settings"
-        >
-          {{ t('nav.billing') }}
-        </UButton>
+        <div class="flex flex-wrap gap-2">
+          <UButton
+            :to="localePath('/training')"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-list"
+          >
+            All lessons
+          </UButton>
+          <UButton
+            :to="localePath('/account')"
+            color="neutral"
+            variant="ghost"
+            icon="i-lucide-settings"
+          >
+            Account
+          </UButton>
+        </div>
       </div>
+    </header>
 
-      <!-- Stat tiles: one colour each -->
-      <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <div
-          v-for="tile in tiles"
-          :key="tile.key"
-          class="flex flex-col rounded-2xl border border-(--line) bg-(--card) p-4 shadow-(--soft)"
-          :style="{ '--tone': tile.tone }"
-        >
-          <dt class="flex items-center gap-2 text-xs font-semibold text-(--ink2)">
-            <span class="tone-fill flex size-8 shrink-0 items-center justify-center rounded-xl">
-              <UIcon
-                :name="tile.icon"
-                class="size-4"
-              />
-            </span>
-            <span class="truncate">{{ tile.label }}</span>
-          </dt>
-          <dd class="mt-3">
-            <span class="block text-3xl font-extrabold tabular-nums tracking-tight text-(--ink)">{{ tile.value }}</span>
-            <span class="text-xs font-medium text-(--ink2)">{{ tile.hint }}</span>
-          </dd>
-        </div>
-      </dl>
-
-      <div class="grid gap-6 lg:grid-cols-3">
-        <!-- Continue + up next -->
-        <section class="border border-(--line) bg-(--card) lg:col-span-2 overflow-hidden rounded-2xl">
-          <header class="flex items-center justify-between border-b border-(--line) bg-(--ice) px-5 py-3">
-            <p class="eyebrow">
-              {{ t('dashboard.continue') }}
+    <div class="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:px-8">
+      <div class="min-w-0 space-y-6">
+        <!-- Continue: the next lesson and the whole plan's progress -->
+        <section class="rounded-2xl border border-(--line) bg-(--card) p-5 sm:p-6">
+          <p class="eyebrow">
+            {{ done ? 'Continue' : 'Start' }}
+          </p>
+          <template v-if="next">
+            <p class="mt-3 text-sm font-semibold text-(--ink2)">
+              {{ next.section }}
             </p>
-            <span class="font-mono text-xs font-semibold tabular-nums">{{ t('dashboard.lessonsDone', { done, total }) }}</span>
-          </header>
-          <div class="p-5">
-            <div
-              class="relative h-3 overflow-hidden rounded-full bg-(--paper2)"
-              role="progressbar"
-              :aria-valuenow="percent"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              :aria-label="t('course.courseProgress')"
+            <h2 class="mt-1 text-xl font-extrabold tracking-[-0.01em] text-(--ink) sm:text-2xl">
+              {{ next.title }}
+            </h2>
+            <UButton
+              :to="localePath(next.path)"
+              size="lg"
+              :icon="next.kind === 'video' ? 'i-lucide-play' : 'i-lucide-file-text'"
+              class="mt-4"
             >
-              <div
-                class="h-full rounded-full bg-linear-to-r from-(--signal) to-(--sky) transition-[width] duration-700"
-                :style="{ width: `${percent}%` }"
-              />
-            </div>
-
-            <NuxtLink
-              v-if="resume"
-              :to="localePath(resume.path)"
-              class="bp-card bp-card--hover group mt-5 flex items-center gap-4 p-5"
-            >
-              <span class="flex size-12 flex-none items-center justify-center rounded-2xl bg-(--signal) text-white">
-                <UIcon
-                  :name="metaOf(resume.path).type === 'video' ? 'i-lucide-play' : 'i-lucide-book-open'"
-                  class="size-6"
-                />
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="mono-label block">{{ resume.moduleTitle }} · {{ metaOf(resume.path).minutes }} min</span>
-                <span class="block truncate text-xl font-semibold tracking-[-0.02em] text-(--ink) group-hover:text-(--signal)">{{ resume.title }}</span>
-              </span>
-              <span class="hidden font-bold text-(--signal) sm:block">{{ done ? t('dashboard.continueCta') : t('dashboard.startFirst') }} →</span>
-            </NuxtLink>
-
-            <template v-if="upNext.length > 1">
-              <p class="mono-label mt-6">
-                {{ t('dashboard.upNext') }}
-              </p>
-              <ol class="mt-2 border-t border-dashed border-(--line)">
-                <li
-                  v-for="(l, i) in upNext.slice(1)"
-                  :key="l.path"
-                  class="border-b border-dashed border-(--line)"
-                >
-                  <NuxtLink
-                    :to="localePath(l.path)"
-                    class="flex items-center gap-3 px-1 py-2 text-sm hover:bg-(--ice)"
-                  >
-                    <span class="w-6 font-mono text-[11px] text-(--signal)">{{ String(i + 2).padStart(2, '0') }}</span>
-                    <span class="min-w-0 flex-1 truncate font-semibold text-(--ink)">{{ l.title }}</span>
-                    <span class="font-mono text-[10px] text-(--ink2)">{{ metaOf(l.path).minutes }}m</span>
-                  </NuxtLink>
-                </li>
-              </ol>
-            </template>
-          </div>
-        </section>
-
-        <!-- Weekly goal -->
-        <section class="flex flex-col rounded-2xl bg-linear-to-br from-(--signal) to-(--navy) p-5 text-white">
-          <p class="text-xs font-bold text-white/80">
-            {{ t('dashboard.goal') }}
-          </p>
-          <div class="mt-4 flex items-end gap-3">
-            <span class="text-5xl font-bold tabular-nums tracking-tight">{{ thisWeek }}</span>
-            <span class="pb-2 text-sm text-white/70">/ {{ goal }} {{ t('dashboard.lessons') }}</span>
-          </div>
-          <div class="mt-4 h-3 overflow-hidden rounded-full bg-white/20">
-            <div
-              class="h-full rounded-full bg-white transition-[width] duration-700"
-              :style="{ width: `${goalPct}%` }"
-            />
-          </div>
-          <p class="mt-3 text-sm text-white/75">
-            {{ goalPct >= 100 ? t('dashboard.goalDone') : t('dashboard.goalLeft', { n: Math.max(0, goal - thisWeek) }) }}
-          </p>
-          <div class="mt-4 flex items-center gap-2">
-            <span class="text-xs text-white/70">{{ t('dashboard.goalSet') }}</span>
-            <button
-              v-for="g in [2, 3, 5, 7, 10]"
-              :key="g"
-              type="button"
-              class="size-8 rounded-full text-xs font-bold"
-              :class="g === goal ? 'bg-white text-(--signal)' : 'bg-white/15 text-white hover:bg-white/25'"
-              @click="goal = g"
-            >
-              {{ g }}
-            </button>
-          </div>
-          <div class="mt-auto flex flex-wrap gap-2 pt-6">
+              {{ done ? 'Continue' : 'Start lesson 1' }}
+            </UButton>
+          </template>
+          <template v-else>
+            <h2 class="mt-3 text-xl font-extrabold tracking-[-0.01em] text-(--ink) sm:text-2xl">
+              You finished every lesson
+            </h2>
             <UButton
               :to="localePath('/training')"
-              icon="i-lucide-graduation-cap"
-              color="secondary"
-              size="sm"
-            >
-              {{ t('dashboard.browse') }}
-            </UButton>
-            <UButton
-              :to="localePath('/submit')"
-              :label="t('dashboard.contribute')"
-              icon="i-lucide-circle-plus"
+              size="lg"
               color="neutral"
               variant="outline"
-              size="sm"
-              class="border-white/60 bg-transparent text-white hover:bg-white/10"
-            />
-          </div>
-        </section>
-      </div>
-
-      <!-- Pro: status for members, the next step for everyone else -->
-      <NuxtLink
-        :to="localePath('/pro')"
-        class="flex flex-wrap items-center gap-4 rounded-2xl bg-(--navy) p-5 text-white transition-transform hover:-translate-y-0.5"
-      >
-        <UIcon
-          :name="data?.pro ? 'i-lucide-badge-check' : 'i-lucide-sparkles'"
-          class="size-8 text-(--glow)"
-        />
-        <span class="min-w-0 flex-1">
-          <span class="block text-lg font-semibold">{{ data?.pro ? t('dash.proActive') : t('dash.proTitle') }}</span>
-          <span class="block text-sm text-white/75">{{ data?.pro ? t('dash.proActiveBody') : t('dash.proBody') }}</span>
-        </span>
-        <span
-          v-if="!data?.pro"
-          class="border border-white bg-white px-4 py-2 font-bold text-(--navy)"
-        >{{ t('pro.getPro') }} →</span>
-      </NuxtLink>
-
-      <!-- Activity heatmap -->
-      <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
-        <header class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) px-5 py-3">
-          <p class="eyebrow">
-            {{ t('dashboard.activity') }}
-          </p>
-          <span class="font-medium text-xs text-(--ink2)">{{ t('dashboard.activeDays', { n: activeDays }) }} · {{ t('dashboard.longest', { n: data?.longestStreak ?? 0 }) }}</span>
-        </header>
-        <div class="overflow-x-auto p-5">
-          <div class="flex min-w-max gap-[3px]">
-            <div
-              v-for="(col, w) in heat"
-              :key="w"
-              class="flex flex-col gap-[3px]"
+              class="mt-4"
             >
-              <span
-                v-for="cell in col"
-                :key="cell.day"
-                class="size-3.5 border border-(--line)"
-                :class="cell.future ? 'opacity-0' : heatTone(cell.n)"
-                :title="`${cell.day} · ${cell.n}`"
+              Review the plan
+            </UButton>
+          </template>
+
+          <div class="mt-6 border-t border-(--line) pt-5">
+            <div class="flex items-baseline justify-between gap-3 text-sm font-semibold text-(--ink2)">
+              <span><span class="tabular-nums text-(--ink)">{{ done }}</span> of {{ total }} lessons done</span>
+              <span class="tabular-nums">{{ pct }}%</span>
+            </div>
+            <div
+              class="mt-2 h-2 overflow-hidden rounded-full bg-(--paper2)"
+              role="progressbar"
+              :aria-valuenow="pct"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="Overall progress"
+            >
+              <div
+                class="h-full rounded-full bg-(--signal) transition-[width] duration-500"
+                :style="{ width: `${pct}%` }"
               />
             </div>
           </div>
-          <div class="mt-3 flex items-center gap-2 font-medium text-[11px] text-(--ink2)">
-            {{ t('dashboard.less') }}
-            <span
-              v-for="n in [0, 1, 2, 3]"
-              :key="n"
-              class="size-3 border border-(--line)"
-              :class="heatTone(n)"
-            />
-            {{ t('dashboard.more') }}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <div class="grid gap-6 lg:grid-cols-2">
-        <!-- By section -->
-        <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
-          <header class="flex items-center justify-between border-b border-(--line) px-5 py-3">
-            <p class="eyebrow">
-              {{ t('dashboard.bySection') }}
-            </p>
-            <span class="font-mono text-xs text-(--ink2)">{{ sectionsDone }}/{{ bySection.length }}</span>
-          </header>
-          <ul class="max-h-96 overflow-y-auto">
+        <!-- Progress per part -->
+        <section class="overflow-hidden rounded-2xl border border-(--line) bg-(--card)">
+          <h2 class="eyebrow border-b border-(--line) px-5 py-3">
+            Progress by part
+          </h2>
+          <ul class="divide-y divide-(--line)">
             <li
-              v-for="(sec, n) in bySection"
-              :key="sec.title"
-              class="border-b border-dashed border-(--line) last:border-b-0"
+              v-for="p in parts"
+              :key="p.slug"
             >
               <NuxtLink
-                :to="localePath(sec.path)"
-                class="flex items-center gap-3 px-5 py-2.5 hover:bg-(--ice)"
+                :to="{ path: localePath('/training'), hash: `#${p.slug}` }"
+                class="flex items-center gap-3 px-5 py-3 hover:bg-(--paper)"
               >
-                <span class="w-6 font-mono text-[11px] font-semibold text-(--signal)">{{ String(n).padStart(2, '0') }}</span>
+                <span
+                  class="tone-fill flex size-6 flex-none items-center justify-center rounded-md text-[11px] font-extrabold"
+                  :style="{ '--tone': `var(--${p.tone})` }"
+                >{{ p.letter }}</span>
                 <span class="min-w-0 flex-1">
-                  <span class="block truncate text-sm font-semibold text-(--ink)">{{ sec.title }}</span>
-                  <span class="font-mono text-[10px] text-(--ink2)">{{ sec.done }}/{{ sec.total }}</span>
+                  <span class="flex items-baseline justify-between gap-3">
+                    <span class="truncate text-sm font-bold text-(--ink)">{{ p.title }}</span>
+                    <span class="flex-none text-xs font-semibold tabular-nums text-(--ink2)">{{ p.done }}/{{ p.total }}</span>
+                  </span>
+                  <span class="mt-1.5 block h-1 overflow-hidden rounded-full bg-(--paper2)">
+                    <span
+                      class="block h-full rounded-full bg-(--signal)"
+                      :style="{ width: `${p.pct}%` }"
+                    />
+                  </span>
                 </span>
-                <BpDonut
-                  :value="sec.total ? sec.done / sec.total : 0"
-                  :size="28"
-                />
               </NuxtLink>
             </li>
           </ul>
         </section>
+      </div>
 
-        <!-- Saved -->
-        <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
-          <header class="flex items-center justify-between border-b border-(--line) px-5 py-3">
-            <p class="eyebrow">
-              {{ t('dashboard.saved') }}
-            </p>
-            <span class="font-mono text-xs text-(--ink2)">{{ saved.length }}</span>
-          </header>
+      <aside class="min-w-0 space-y-6">
+        <!-- Streak -->
+        <section class="rounded-2xl border border-(--line) bg-(--card) p-5">
+          <h2 class="eyebrow">
+            Streak
+          </h2>
+          <p class="mt-3 flex items-baseline gap-2">
+            <span class="text-4xl font-extrabold tabular-nums tracking-tight text-(--ink)">{{ streak }}</span>
+            <span class="text-sm font-semibold text-(--ink2)">{{ streak === 1 ? 'day' : 'days' }} in a row</span>
+          </p>
+          <p class="mt-1 text-sm text-(--ink2)">
+            Longest: {{ longest }} {{ longest === 1 ? 'day' : 'days' }}
+          </p>
+        </section>
+
+        <!-- Saved lessons -->
+        <section class="overflow-hidden rounded-2xl border border-(--line) bg-(--card)">
+          <h2 class="eyebrow border-b border-(--line) px-5 py-3">
+            Saved lessons
+          </h2>
           <p
             v-if="!saved.length"
-            class="p-5 text-sm text-(--ink2)"
+            class="px-5 py-4 text-sm text-(--ink2)"
           >
-            {{ t('dashboard.savedEmpty') }}
+            Nothing saved yet. Use Save on a lesson to keep it here.
           </p>
           <ul
             v-else
-            class="max-h-96 overflow-y-auto"
+            class="max-h-96 divide-y divide-(--line) overflow-y-auto"
           >
             <li
               v-for="l in saved"
               :key="l.path"
-              class="flex items-center gap-2 border-b border-dashed border-(--line) px-5 py-2.5 last:border-b-0"
+              class="flex items-center gap-2 py-2 ps-5 pe-2"
             >
-              <UIcon
-                :name="isDone(l.path) ? 'i-lucide-circle-check' : 'i-lucide-bookmark'"
-                class="size-4 flex-none text-(--signal)"
-              />
               <NuxtLink
                 :to="localePath(l.path)"
-                class="min-w-0 flex-1 truncate text-sm font-semibold text-(--ink) hover:text-(--signal)"
+                class="min-w-0 flex-1"
               >
-                {{ l.title }}
+                <span class="block truncate text-sm font-bold text-(--ink) hover:text-(--signal)">{{ l.title }}</span>
+                <span class="block truncate text-xs text-(--ink2)">{{ l.section }}</span>
               </NuxtLink>
+              <UIcon
+                v-if="isDone(l.path)"
+                name="i-lucide-circle-check"
+                class="size-4 flex-none text-(--leaf)"
+              />
               <UButton
                 icon="i-lucide-x"
                 color="neutral"
                 variant="ghost"
                 size="xs"
                 square
-                :aria-label="t('dashboard.unsave')"
+                aria-label="Remove from saved"
                 @click="setSaved(l.path, false)"
               />
             </li>
           </ul>
         </section>
-      </div>
-
-      <!-- Achievements -->
-      <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
-        <header class="flex items-center justify-between border-b border-(--line) px-5 py-3">
-          <p class="eyebrow">
-            {{ t('dashboard.badges') }}
-          </p>
-          <span class="font-mono text-xs text-(--ink2)">{{ earned }}/{{ achievements.length }}</span>
-        </header>
-        <ul class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3 lg:grid-cols-6">
-          <li
-            v-for="a in achievements"
-            :key="a.key"
-            class="flex flex-col items-center gap-2 border p-4 text-center"
-            :class="a.got ? 'border-(--line) bg-(--ice)' : 'border-dashed border-(--line) opacity-60'"
-          >
-            <span
-              class="flex size-10 items-center justify-center border"
-              :class="a.got ? 'border-(--line) bg-(--signal) text-white' : 'border-(--line) text-(--ink2)'"
-            >
-              <UIcon
-                :name="a.got ? a.icon : 'i-lucide-lock'"
-                class="size-5"
-              />
-            </span>
-            <span class="text-sm font-bold text-(--ink)">{{ t(`dashboard.badge.${a.key}.title`) }}</span>
-            <span class="text-xs text-(--ink2)">{{ t(`dashboard.badge.${a.key}.desc`) }}</span>
-          </li>
-        </ul>
-      </section>
-
-      <div class="grid gap-6 lg:grid-cols-2">
-        <!-- Leaderboard -->
-        <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
-          <header class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) px-5 py-3">
-            <p class="eyebrow">
-              {{ t('dashboard.leaderboard') }}
-            </p>
-          </header>
-          <p
-            v-if="!ranks?.rows?.length"
-            class="p-5 text-sm text-(--ink2)"
-          >
-            {{ t('dashboard.leaderboardEmpty') }}
-          </p>
-          <ol v-else>
-            <li
-              v-for="p in ranks.rows"
-              :key="`${p.rank}-${p.name}-${p.me}`"
-              class="flex items-center gap-3 border-b border-dashed border-(--line) px-5 py-2.5 last:border-b-0"
-              :class="p.me ? 'bg-(--ice)' : ''"
-            >
-              <span class="w-7 font-mono text-[11px] font-semibold text-(--signal)">#{{ p.rank }}</span>
-              <span class="flex size-7 flex-none items-center justify-center overflow-hidden border border-(--line) bg-(--signal) text-xs font-bold text-white">
-                <img
-                  v-if="p.image"
-                  :src="p.image"
-                  alt=""
-                  class="size-full object-cover"
-                >
-                <template v-else>{{ p.name.slice(0, 1) }}</template>
-              </span>
-              <span class="min-w-0 flex-1 truncate text-sm font-semibold text-(--ink)">
-                {{ p.name }}<span
-                  v-if="p.me"
-                  class="ms-1 font-mono text-[10px] text-(--signal)"
-                >({{ t('dashboard.you') }})</span>
-              </span>
-              <span class="font-mono text-xs text-(--ink2)">{{ p.lessons }} · {{ p.points }} pts</span>
-            </li>
-          </ol>
-          <p class="border-t border-dashed border-(--line) px-5 py-3 text-xs text-(--ink2)">
-            {{ t('dashboard.pointsRule') }}
-          </p>
-        </section>
-
-        <!-- Recently completed -->
-        <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
-          <header class="border-b border-(--line) px-5 py-3">
-            <p class="eyebrow">
-              {{ t('dashboard.recentlyCompleted') }}
-            </p>
-          </header>
-          <p
-            v-if="loaded && !recent.length"
-            class="p-5 text-sm text-(--ink2)"
-          >
-            {{ t('dashboard.nothingYet') }}
-          </p>
-          <ul v-else>
-            <li
-              v-for="lesson in recent"
-              :key="lesson.path"
-              class="border-b border-dashed border-(--line) last:border-b-0"
-            >
-              <NuxtLink
-                :to="localePath(lesson.path)"
-                class="flex items-center gap-3 px-5 py-2.5 text-sm hover:bg-(--ice)"
-              >
-                <span class="flex size-6 flex-none items-center justify-center border border-(--line) bg-(--signal) text-white">
-                  <UIcon
-                    name="i-lucide-check"
-                    class="size-3.5"
-                  />
-                </span>
-                <span class="min-w-0 flex-1 truncate font-semibold text-(--ink)">{{ lesson.title }}</span>
-                <span class="hidden shrink-0 truncate font-medium text-[11px] text-(--ink2) sm:block">{{ lesson.moduleTitle }}</span>
-              </NuxtLink>
-            </li>
-          </ul>
-        </section>
-      </div>
+      </aside>
     </div>
-    <div class="mx-auto max-w-(--ui-container) px-4 sm:px-6 lg:px-8" />
   </div>
 </template>

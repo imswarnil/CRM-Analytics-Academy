@@ -278,7 +278,7 @@
     },
     "how": {
       "eyebrow": "How it works",
-      "title": "Watch. Build. Check.",
+      "title": "Watch. Build. Ship.",
       "lead": "Every lesson is a short video first. The page under it is the same lesson to read."
     },
     "close": {
@@ -2189,7 +2189,7 @@
       "copyNote": "The practice data is a separate download.",
       "copyData": "See the practice data",
       "watch": "Start watching",
-      "watchText": "Open course 1, Foundations, and follow along in your org.",
+      "watchText": "Open lesson one and follow along in your own org.",
       "copyBtn": "Copy"
     }
   }

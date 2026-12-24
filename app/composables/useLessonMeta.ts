@@ -5,6 +5,8 @@ export interface LessonMeta {
   type: 'video' | 'article'
   /** Members only (`access: pro` on the English lesson). */
   pro?: boolean
+  /** A member-only video (`members: true`): YouTube channel members can play it. */
+  members?: boolean
 }
 
 const table = meta as Record<string, LessonMeta>

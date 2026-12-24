@@ -1,16 +1,27 @@
 <script setup lang="ts">
 /**
- * The mark-complete control at the foot of a lesson, plus the jump to the next
- * one. Completing and continuing are the same gesture for most learners, so
- * the two sit together — and completing deliberately does not navigate by
- * itself, because someone who wants to re-read the summary should not be
- * thrown forward by ticking a box.
+ * The bar at the foot of a lesson: mark complete on the left, previous and
+ * next on the right. Completing deliberately does not navigate by itself —
+ * someone who wants to re-read should not be thrown forward by ticking a box.
+ *
+ * Previous and next are real links: the prerenderer reaches every lesson by
+ * following them, so they are rendered on the server and never client-only.
  */
+interface Step {
+  path: string
+  title: string
+}
+const props = withDefaults(defineProps<{
+  previous?: Step | null
+  next?: Step | null
+  /** A section overview is not a lesson: nothing to complete. */
+  completable?: boolean
+}>(), { previous: null, next: null, completable: true })
+
 const route = useRoute()
 const localePath = useLocalePath()
 const { isSignedIn } = useAuth()
 const { isDone, setDone } = useProgress()
-const { next } = useCourse()
 const { t } = useI18n()
 
 const done = computed(() => isDone(route.path))
@@ -21,11 +32,12 @@ async function toggle() {
 </script>
 
 <template>
-  <div
-    class="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-(--line) p-5 transition-colors"
-    :class="done ? 'bg-(--ice)' : 'bg-(--card)'"
+  <nav
+    aria-label="Lesson"
+    class="flex flex-wrap items-center gap-3 rounded-xl border border-(--line) px-4 py-3 transition-colors"
+    :class="done && props.completable ? 'bg-(--ice)' : 'bg-(--card)'"
   >
-    <ClientOnly>
+    <ClientOnly v-if="props.completable">
       <UButton
         v-if="isSignedIn"
         :icon="done ? 'i-lucide-check-check' : 'i-lucide-check'"
@@ -36,15 +48,12 @@ async function toggle() {
       />
       <p
         v-else
-        class="text-sm text-(--ink2)"
+        class="text-sm font-medium text-(--ink2)"
       >
         <ULink
-          :to="{ path: localePath('/sign-in'), query: { redirect: $route.fullPath } }"
+          :to="{ path: localePath('/sign-in'), query: { redirect: route.fullPath } }"
           class="font-semibold text-(--signal)"
-        >
-          {{ t('course.signIn') }}
-        </ULink>
-        {{ ' ' }}{{ t('course.signInToTrack') }}
+        >Sign in</ULink> to track your progress.
       </p>
 
       <!-- Reserves the control's height during SSR, so resolving the session
@@ -54,12 +63,25 @@ async function toggle() {
       </template>
     </ClientOnly>
 
-    <UButton
-      v-if="next"
-      :to="localePath(next.path)"
-      trailing-icon="i-lucide-arrow-right"
-      :label="t('course.nextLesson', { title: next.title })"
-      class="max-w-full"
-    />
-  </div>
+    <div class="ms-auto flex min-w-0 max-w-full items-center gap-2">
+      <UButton
+        v-if="props.previous"
+        :to="localePath(props.previous.path)"
+        icon="i-lucide-arrow-left"
+        color="neutral"
+        variant="ghost"
+        square
+        :aria-label="`Previous: ${props.previous.title}`"
+        :title="`Previous: ${props.previous.title}`"
+      />
+      <UButton
+        v-if="props.next"
+        :to="localePath(props.next.path)"
+        trailing-icon="i-lucide-arrow-right"
+        :label="t('course.nextLesson', { title: props.next.title })"
+        class="min-w-0 max-w-full"
+        :ui="{ label: 'truncate' }"
+      />
+    </div>
+  </nav>
 </template>

@@ -1,7 +1,8 @@
 export default defineAppConfig({
   ui: {
-    // Friendly web-app look (2026-12-24): Salesforce blue leads, the cloud
-    // colours accent; pill buttons, round cards, soft blue shadows.
+    // Calm web-app look (2026-12-24): Salesforce blue leads, the cloud
+    // colours accent. Controls 8px, cards 12px, panels 16px; hairline
+    // borders, flat surfaces. The type scale is documented in main.css.
     // Ramps live in main.css: blueprint (the brand ramp), glow (an alias of
     // it) and ink (the cool neutral).
     colors: {
@@ -11,19 +12,18 @@ export default defineAppConfig({
     },
 
     // ---- Primitives -------------------------------------------------------
-    // Apple-like: pill buttons, hairline borders, soft shadows, quick
-    // ease-out colour changes. Hover always tints; press scales slightly.
+    // 8px buttons, hairline borders, quick colour changes. Hover tints.
     button: {
       slots: {
-        base: 'rounded-full font-semibold transition-[background-color,color,box-shadow,transform] duration-150 ease-out active:scale-[.97] motion-reduce:transition-none motion-reduce:active:scale-100'
+        base: 'rounded-md font-semibold transition-[background-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none'
       },
       variants: {
         size: {
           xs: { base: 'h-7 px-2.5 text-xs' },
           sm: { base: 'h-8 px-3 text-sm' },
-          md: { base: 'h-10 px-4 text-sm' },
-          lg: { base: 'h-11 px-5 text-[15px]' },
-          xl: { base: 'h-12 px-6 text-base' }
+          md: { base: 'h-9 px-3.5 text-sm' },
+          lg: { base: 'h-10 px-4 text-sm' },
+          xl: { base: 'h-11 px-5 text-base' }
         }
       },
       compoundVariants: [
@@ -61,12 +61,12 @@ export default defineAppConfig({
     },
     badge: {
       slots: {
-        base: 'rounded-full font-bold uppercase tracking-[.09em] text-[10px]'
+        base: 'rounded-full font-bold uppercase tracking-[.08em] text-[0.6875rem]'
       }
     },
     card: {
       slots: {
-        root: 'rounded-lg border border-(--line) bg-(--card) ring-0 divide-y divide-(--line)',
+        root: 'rounded-xl border border-(--line) bg-(--card) ring-0 shadow-none divide-y divide-(--line)',
         header: 'px-5 py-4',
         body: 'px-5 py-5',
         footer: 'px-5 py-4'
@@ -98,7 +98,7 @@ export default defineAppConfig({
       slots: {
         content: 'rounded-lg p-1 ring-1 ring-(--line) bg-(--card) shadow-(--soft)',
         item: 'rounded-md',
-        label: 'text-[11px] font-bold uppercase tracking-[.09em] text-(--label)'
+        label: 'text-xs font-bold uppercase tracking-[.08em] text-(--label)'
       }
     },
     formField: {
@@ -109,14 +109,14 @@ export default defineAppConfig({
     },
     tabs: {
       slots: {
-        list: 'rounded-full bg-(--ice) p-1',
-        trigger: 'rounded-full font-medium data-[state=active]:bg-(--card) data-[state=active]:text-(--ink) data-[state=active]:shadow-sm',
+        list: 'rounded-lg bg-(--paper2) p-1',
+        trigger: 'rounded-md font-semibold data-[state=active]:bg-(--card) data-[state=active]:text-(--ink) data-[state=active]:shadow-xs',
         indicator: 'hidden'
       }
     },
     modal: {
       slots: {
-        content: 'rounded-xl ring-1 ring-(--line) bg-(--card) shadow-(--soft)',
+        content: 'rounded-2xl ring-1 ring-(--line) bg-(--card) shadow-(--soft)',
         header: 'border-b border-(--line)'
       }
     },
@@ -133,13 +133,13 @@ export default defineAppConfig({
     },
     progress: {
       slots: {
-        base: 'rounded-full h-2 bg-(--line)',
+        base: 'rounded-full h-1.5 bg-(--line)',
         indicator: 'rounded-full bg-(--signal)'
       }
     },
     alert: {
       slots: {
-        root: 'rounded-2xl'
+        root: 'rounded-xl'
       }
     },
     avatar: {
@@ -148,11 +148,11 @@ export default defineAppConfig({
       }
     },
     skeleton: {
-      base: 'rounded-xl bg-(--ice)'
+      base: 'rounded-md bg-(--paper2)'
     },
     tooltip: {
       slots: {
-        content: 'rounded-lg bg-(--ink) text-(--paper) text-xs ring-0'
+        content: 'rounded-md bg-(--ink) text-(--paper) text-xs font-medium ring-0'
       }
     },
     kbd: {
@@ -162,7 +162,7 @@ export default defineAppConfig({
     // ---- Chrome -----------------------------------------------------------
     header: {
       slots: {
-        root: 'h-16 bg-(--card)/95 backdrop-blur border-b border-(--line)',
+        root: 'h-(--ui-header-height) bg-(--card)/95 backdrop-blur border-b border-(--line)',
         container: 'max-w-(--ui-container)',
         content: 'bg-(--paper)'
       }
@@ -182,24 +182,24 @@ export default defineAppConfig({
     pageHeader: {
       slots: {
         root: 'border-b-0 pt-2 pb-6',
-        headline: 'mb-3 text-sm font-semibold text-(--signal)',
-        title: 'text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-(--ink)',
-        description: 'text-lg text-(--ink2)'
+        headline: 'mb-2 text-xs font-bold uppercase tracking-[.08em] text-(--signal)',
+        title: 'text-[2rem] sm:text-[2.75rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-(--ink)',
+        description: 'text-[1.0625rem] sm:text-lg leading-[1.6] text-(--ink2)'
       }
     },
     pageSection: {
       slots: {
-        headline: 'text-sm font-semibold text-(--signal)',
-        title: 'text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-(--ink)',
-        description: 'text-lg text-(--ink2)'
+        headline: 'text-xs font-bold uppercase tracking-[.08em] text-(--signal)',
+        title: 'text-2xl sm:text-[2rem] leading-[1.2] font-bold tracking-[-0.02em] text-(--ink)',
+        description: 'text-[1.0625rem] sm:text-lg leading-[1.6] text-(--ink2)'
       }
     },
     pageCard: {
       slots: {
-        root: 'rounded-2xl',
+        root: 'rounded-xl',
         leadingIcon: 'size-5 shrink-0 text-(--signal)',
-        title: 'text-base font-semibold text-(--ink)',
-        description: 'text-[15px] text-(--ink2)'
+        title: 'text-lg font-bold tracking-[-0.01em] text-(--ink)',
+        description: 'text-sm leading-normal text-(--ink2)'
       },
       variants: {
         variant: {
@@ -213,7 +213,7 @@ export default defineAppConfig({
     contentNavigation: {
       slots: {
         trigger: 'font-semibold text-(--ink)',
-        link: 'text-sm rounded-lg before:rounded-lg',
+        link: 'text-sm rounded-md before:rounded-md',
         listWithChildren: 'ms-4 border-s border-(--line)'
       },
       variants: {
@@ -232,27 +232,27 @@ export default defineAppConfig({
     },
     contentSurround: {
       slots: {
-        link: 'rounded-2xl border border-(--line) bg-(--card) hover:bg-(--card) hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgb(12_27_51/.28)] transition-[transform,box-shadow] duration-200 ease-out motion-reduce:transition-none px-5 py-6',
-        linkLeading: 'rounded-xl bg-(--ice) ring-0 group-hover:bg-(--signal)',
+        link: 'rounded-xl border border-(--line) bg-(--card) hover:bg-(--card) hover:border-(--signal)/50 transition-colors duration-150 motion-reduce:transition-none px-5 py-5',
+        linkLeading: 'rounded-md bg-(--ice) ring-0 group-hover:bg-(--signal)',
         linkLeadingIcon: 'text-(--signal) group-hover:text-white'
       }
     },
     contentSearch: {
       slots: {
-        modal: 'rounded-3xl ring-1 ring-(--line) shadow-2xl'
+        modal: 'rounded-2xl ring-1 ring-(--line) shadow-xl'
       }
     },
 
     // ---- Prose (lesson bodies) ---------------------------------------------
     prose: {
-      h1: { slots: { base: 'font-bold tracking-[-0.03em]' } },
-      h2: { slots: { base: 'font-semibold tracking-[-0.02em] mt-12' } },
-      h3: { slots: { base: 'font-semibold tracking-[-0.015em]' } },
-      // Reading size per Apple's HIG: 18px body, 19px from tablet up, with
-      // generous leading. Lists and table cells follow the paragraphs.
-      p: { base: 'text-[1.125rem] sm:text-[1.1875rem] leading-[1.75] text-(--ink)' },
-      li: { base: 'text-[1.125rem] sm:text-[1.1875rem] leading-[1.7]' },
-      td: { base: 'text-base border-(--line) first:border-s-0 last:border-e-0' },
+      h1: { slots: { base: 'font-extrabold tracking-[-0.025em]' } },
+      h2: { slots: { base: 'font-bold tracking-[-0.02em] mt-10' } },
+      h3: { slots: { base: 'font-bold tracking-[-0.01em]' } },
+      // Reading text: 16px on phones, 17px from tablet up, 1.65 leading.
+      // Lists and table cells follow the paragraphs.
+      p: { base: 'text-base sm:text-[1.0625rem] leading-[1.65] text-(--ink)' },
+      li: { base: 'text-base sm:text-[1.0625rem] leading-[1.65]' },
+      td: { base: 'text-[0.9375rem] border-(--line) first:border-s-0 last:border-e-0' },
       a: { base: 'border-(--signal)/30' },
       code: {
         variants: {
@@ -264,21 +264,21 @@ export default defineAppConfig({
       pre: {
         slots: {
           root: 'my-6',
-          base: 'rounded-2xl border border-(--line) bg-[#07122A] text-[#DDEBFA]',
-          header: 'rounded-t-2xl border border-b-0 border-(--line) bg-(--ice) font-mono text-xs'
+          base: 'rounded-xl border border-(--line) bg-[#07122A] text-[#DDEBFA]',
+          header: 'rounded-t-xl border border-b-0 border-(--line) bg-(--ice) font-mono text-xs'
         }
       },
       table: {
         slots: {
-          root: 'rounded-2xl border border-(--line)',
+          root: 'rounded-xl border border-(--line)',
           base: ''
         }
       },
-      th: { base: 'bg-(--ice) text-xs font-semibold text-(--ink) border-(--line) first:border-s-0 border-t-0 last:border-e-0' },
-      blockquote: { base: 'rounded-e-xl border-s-[3px] border-(--signal) bg-(--ice) not-italic ps-4 py-2 pe-3 text-(--ink)' },
+      th: { base: 'bg-(--paper) text-xs font-bold uppercase tracking-[.06em] text-(--ink) border-(--line) first:border-s-0 border-t-0 last:border-e-0' },
+      blockquote: { base: 'rounded-e-md border-s-2 border-(--signal) bg-(--ice) not-italic ps-4 py-2 pe-3 text-(--ink)' },
       callout: {
         slots: {
-          base: 'rounded-2xl border'
+          base: 'rounded-xl border'
         }
       }
     }

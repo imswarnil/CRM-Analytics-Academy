@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
 import { PLAN } from '~/data/curriculum'
-import { AUTHOR } from '~/data/author'
 
 /**
- * The home page, video-first and one action: the hero (the promise, "Start
- * the course" → /training, the data model becoming a dashboard in
- * HomeHeroArt), how a lesson works and the seven courses, real companies
- * with public sources, the free library, the prices, the FAQ, a "hire me" band, one closing action.
+ * The home page, six sections and one action: the hero (the promise and the
+ * dashboard in HomeHeroArt), how a lesson works (Watch, Build, Ship), the
+ * twelve parts as an index into /training, the roles it leads to, real
+ * companies with public sources, one closing action. Datasets and Hire me
+ * are linked from the footer on every page.
  * Prerendered; nothing here fetches at runtime.
  */
 const { t, tm, rt } = useI18n()
@@ -60,6 +60,10 @@ const path = PLAN.map(p => ({
   sections: p.sections.length,
   lessons: p.sections.reduce((n, sec) => n + sec.lessons.length, 0)
 }))
+const totals = {
+  sections: path.reduce((n, p) => n + p.sections, 0),
+  lessons: path.reduce((n, p) => n + p.lessons, 0)
+}
 
 const modules = computed(() =>
   (navigation.value ?? []).map((mod, i) => {
@@ -132,55 +136,27 @@ useJsonLd({
   }))
 })
 
-const faqs = computed(() =>
-  (tm('home.faqs') as { q: string, a: string }[]).map(f => ({ q: rt(f.q), a: rt(f.a) }))
-)
-
-const faqItems = computed(() =>
-  faqs.value.map(f => ({ label: f.q, content: f.a, icon: 'i-lucide-circle-help' }))
-)
-
-useJsonLd({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  'inLanguage': bcp47.value,
-  'mainEntity': faqs.value.map(f => ({
-    '@type': 'Question',
-    'name': f.q,
-    'acceptedAnswer': { '@type': 'Answer', 'text': f.a }
-  }))
-})
-const usd = (n: number) => `$${n}`
 const heroFacts = computed(() => [
   { icon: 'i-lucide-gift', label: t('home.v2.factFree') },
   { icon: 'i-lucide-cloud', label: t('home.v2.factOrg') }
 ])
-const linkedin = AUTHOR.social.find(s => s.key === 'linkedin')?.url || SITE.github
-const seatFrom = usd(seatQuote(100).perSeat)
 </script>
 
 <template>
   <div>
-    <!-- HERO: the promise, one action, the data model becoming a dashboard -->
+    <!-- HERO: the promise, one action, the dashboard you end up building -->
     <section class="hero relative overflow-hidden text-white">
-      <div
-        class="hero-grid pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      />
-      <div class="relative mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+      <div class="relative mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
           <div class="hero-in">
-            <p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">
-              <UIcon
-                name="i-lucide-graduation-cap"
-                class="size-4 text-white"
-              />{{ t('home.hero.eyebrow') }}
+            <p class="text-xs font-bold uppercase tracking-[.08em] text-white/75">
+              {{ t('home.hero.eyebrow') }}
             </p>
-            <h1 class="mt-5 max-w-xl text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.25rem]">
+            <h1 class="mt-3 max-w-xl text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-5xl lg:text-[3.25rem]">
               {{ t('home.hero.title') }}
               <span class="block text-white/75">{{ t('home.hero.title2') }}</span>
             </h1>
-            <p class="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/85">
+            <p class="mt-5 max-w-lg text-[1.0625rem] leading-[1.6] text-white/85 sm:text-lg">
               {{ t('home.hero.lead') }}
             </p>
             <div class="mt-7 flex flex-wrap items-center gap-3">
@@ -189,7 +165,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
                 size="xl"
                 color="neutral"
                 icon="i-lucide-play"
-                class="bg-white font-bold text-(--navy) shadow-xl shadow-blue-950/30 hover:bg-white/90"
+                class="bg-white font-bold text-(--navy) hover:bg-white/90"
               >
                 {{ t('home.hero.cta') }}
               </UButton>
@@ -204,15 +180,15 @@ const seatFrom = usd(seatQuote(100).perSeat)
                 {{ t('home.hero.how') }}
               </UButton>
             </div>
-            <ul class="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+            <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-white/85">
               <li
                 v-for="f in heroFacts"
                 :key="f.icon"
-                class="flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5"
+                class="flex items-center gap-1.5"
               >
                 <UIcon
                   :name="f.icon"
-                  class="size-4 text-white"
+                  class="size-4"
                 />{{ f.label }}
               </li>
             </ul>
@@ -222,68 +198,74 @@ const seatFrom = usd(seatQuote(100).perSeat)
       </div>
     </section>
 
-    <div>
-      <!-- HOW IT WORKS: video first -->
-      <section class="mx-auto max-w-(--ui-container) px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div class="reveal max-w-2xl">
+    <!-- HOW IT WORKS: the title beside one strip of three steps -->
+    <section class="mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-12">
+        <div class="reveal">
           <p class="eyebrow">
             {{ t('home.how.eyebrow') }}
           </p>
-          <h2 class="bp-h2 mt-3">
+          <h2 class="bp-h2 mt-2">
             {{ t('home.how.title') }}
           </h2>
-          <p class="mt-3 text-[1.0625rem] leading-relaxed text-(--ink2)">
+          <p class="bp-lead mt-3">
             {{ t('home.how.lead') }}
           </p>
         </div>
-        <HomeLoop class="reveal mt-12" />
-      </section>
+        <HomeLoop class="reveal" />
+      </div>
+    </section>
 
-      <!-- THE COURSE: seven icon tiles -->
-      <section class="mx-auto max-w-(--ui-container) px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
-        <div class="reveal flex flex-wrap items-end justify-between gap-4">
+    <!-- THE TRAINING: twelve parts as one index -->
+    <section class="mx-auto max-w-(--ui-container) px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4">
+        <div>
           <h2 class="bp-h2">
             {{ t('home.v2.learnTitle') }}
           </h2>
-          <UButton
-            :to="localePath('/training')"
-            size="lg"
-            color="neutral"
-            variant="outline"
-            trailing-icon="i-lucide-arrow-right"
-          >
-            {{ t('home.v3.seeCourse') }}
-          </UButton>
+          <p class="bp-small bp-num mt-1">
+            {{ totals.sections }} sections · {{ totals.lessons }} lessons
+          </p>
         </div>
-        <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <li
-            v-for="s in path"
-            :key="s.key"
-            class="reveal"
+        <UButton
+          :to="localePath('/training')"
+          color="neutral"
+          variant="outline"
+          trailing-icon="i-lucide-arrow-right"
+        >
+          {{ t('home.v3.seeCourse') }}
+        </UButton>
+      </div>
+      <ol class="reveal mt-6 grid gap-px overflow-hidden rounded-xl border border-(--line) bg-(--line) sm:grid-cols-2 lg:grid-cols-3">
+        <li
+          v-for="s in path"
+          :key="s.key"
+          class="bg-(--card)"
+        >
+          <NuxtLink
+            :to="localePath(`/training#${s.key}`)"
+            class="part group flex h-full items-center gap-3 px-4 py-3"
+            :style="{ '--tone': s.tone }"
           >
-            <NuxtLink
-              :to="localePath(`/training#${s.key}`)"
-              class="tile group flex h-full items-center gap-4 rounded-2xl border border-(--line) bg-(--card) p-4 shadow-(--soft)"
-              :style="{ '--tone': s.tone }"
-            >
-              <span class="tile-icon tone-fill flex size-12 flex-none items-center justify-center rounded-2xl">
-                <UIcon
-                  :name="s.icon"
-                  class="size-6"
-                />
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-xs font-bold tabular-nums text-(--label)">Part {{ s.letter }}</span>
-                <span class="block font-bold leading-snug text-(--ink) group-hover:text-(--signal)">{{ s.title }}</span>
-                <span class="mt-0.5 flex items-center gap-1.5 text-xs text-(--ink2)">
-                  {{ s.sections }} sections · {{ s.lessons }} lessons
-                </span>
-              </span>
-            </NuxtLink>
-          </li>
-        </ol>
-      </section>
-    </div>
+            <span class="tone-fill flex size-9 flex-none items-center justify-center rounded-md">
+              <UIcon
+                :name="s.icon"
+                class="size-[1.125rem]"
+              />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-[0.9375rem] font-semibold leading-snug text-(--ink) group-hover:text-(--signal)">{{ s.title }}</span>
+              <span class="bp-num block text-xs text-(--ink2)">Part {{ s.letter }} · {{ s.sections }} sections</span>
+            </span>
+            <span class="bp-num flex-none text-xs font-medium text-(--ink2)">{{ s.lessons }} lessons</span>
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 flex-none text-(--ink2) opacity-60 group-hover:text-(--signal) group-hover:opacity-100"
+            />
+          </NuxtLink>
+        </li>
+      </ol>
+    </section>
 
     <!-- WHERE IT LEADS: the Salesforce roles this skill is used in -->
     <HomeCareers />
@@ -291,169 +273,23 @@ const seatFrom = usd(seatQuote(100).perSeat)
     <!-- REAL COMPANIES, each with its public source -->
     <HomeCompanies />
 
-    <!-- LEARN IN PUBLIC: the free library and the YouTube channel -->
-    <HomeLearn />
-
-    <!-- PRICE: free, pro, teams -->
-    <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6">
-      <h2 class="reveal text-center text-3xl font-bold tracking-tight text-(--ink)">
-        {{ t('home.v2.priceTitle') }}
-      </h2>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
-        <div class="reveal flex flex-col rounded-3xl border border-(--line) bg-(--card) p-6 shadow-(--soft)">
-          <p class="flex items-center gap-2 font-bold text-(--ink)">
-            <UIcon
-              name="i-lucide-gift"
-              class="size-5 text-(--leaf)"
-            />{{ t('home.v2.free') }}
-          </p>
-          <p class="mt-4 text-4xl font-bold text-(--ink)">
-            $0
-          </p>
-          <p class="mt-2 flex-1 text-(--ink2)">
-            {{ t('home.v2.freeText') }}
-          </p>
-          <UButton
-            :to="localePath('/training')"
-            block
-            size="lg"
-            color="neutral"
-            variant="outline"
-            class="mt-6"
-          >
-            {{ t('home.hero.start') }}
-          </UButton>
-        </div>
-        <div class="hero reveal relative flex flex-col overflow-hidden rounded-3xl p-6 text-white shadow-xl shadow-blue-900/30">
-          <p class="flex items-center gap-2 font-bold">
-            <UIcon
-              name="i-lucide-crown"
-              class="size-5 text-(--sun)"
-            />{{ t('home.v2.pro') }}
-          </p>
-          <p class="mt-4 text-4xl font-bold">
-            {{ usd(PRICES.monthly.usd) }}<span class="text-base font-medium text-white/70"> {{ t('home.v2.perMonth') }}</span>
-          </p>
-          <p class="mt-1 text-sm text-white/70">
-            {{ t('home.v2.orYear', { price: usd(PRICES.yearly.usd) }) }} · {{ t('home.v2.orLifetime', { price: usd(PRICES.lifetime.usd) }) }}
-          </p>
-          <p class="mt-2 flex-1 text-white/90">
-            {{ t('home.v2.proText') }}
-          </p>
-          <UButton
-            :to="localePath('/pro')"
-            block
-            size="lg"
-            color="neutral"
-            class="mt-6 bg-white font-bold text-(--navy) hover:bg-white/90"
-            trailing-icon="i-lucide-arrow-right"
-          >
-            {{ t('home.v2.compare') }}
-          </UButton>
-        </div>
-        <div class="reveal flex flex-col rounded-3xl border border-(--line) bg-(--card) p-6 shadow-(--soft)">
-          <p class="flex items-center gap-2 font-bold text-(--ink)">
-            <UIcon
-              name="i-lucide-users"
-              class="size-5 text-(--violet)"
-            />{{ t('home.v2.teams') }}
-          </p>
-          <p class="mt-4 text-2xl font-bold leading-10 text-(--ink)">
-            {{ t('home.v2.teamsFrom', { price: seatFrom }) }}
-          </p>
-          <p class="mt-2 flex-1 text-(--ink2)">
-            {{ t('home.v2.teamsText') }}
-          </p>
-          <UButton
-            :to="`${localePath('/pro')}#teams`"
-            block
-            size="lg"
-            color="neutral"
-            variant="outline"
-            class="mt-6"
-            icon="i-lucide-calculator"
-          >
-            {{ t('home.v2.teamsCta') }}
-          </UButton>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section
-      v-if="faqItems.length"
-      class="mx-auto max-w-3xl px-4 pb-20 sm:px-6"
-    >
-      <h2 class="mb-4 text-xl font-semibold text-(--ink)">
-        {{ t('home.faqTitle') }}
-      </h2>
-      <div class="rounded-2xl border border-(--line) bg-(--card)">
-        <UAccordion
-          :items="faqItems"
-          :ui="{ root: 'px-5' }"
-        />
-      </div>
-    </section>
-
-    <!-- HIRE ME: the person behind the project, and how to work with him -->
-    <section class="mx-auto max-w-(--ui-container) px-4 pb-20 sm:px-6 lg:px-8">
-      <div class="reveal grid items-center gap-6 rounded-3xl border border-(--line) bg-(--card) p-6 text-center shadow-(--soft) sm:p-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-8 md:text-left">
-        <img
-          :src="AUTHOR.avatar"
-          :alt="AUTHOR.name"
-          width="80"
-          height="80"
-          class="mx-auto size-20 rounded-full bg-(--ice) object-cover ring-1 ring-(--line)"
-        >
+    <!-- CLOSE: one action -->
+    <section class="mx-auto max-w-(--ui-container) px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+      <div class="reveal flex flex-col gap-6 rounded-2xl bg-(--navy) p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between">
         <div class="min-w-0">
-          <p class="eyebrow">
-            {{ t('home.hire.eyebrow') }}
-          </p>
-          <h2 class="bp-h3 mt-2">
-            {{ t('home.hire.title') }}
+          <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] sm:text-[1.75rem]">
+            {{ t('home.v2.closeTitle') }}
           </h2>
-          <p class="mt-2 text-(--ink2)">
-            {{ t('home.hire.lead') }}
+          <p class="mt-2 text-white/75">
+            {{ t('home.v2.closeLead') }}
           </p>
         </div>
-        <div class="flex flex-wrap justify-center gap-3 md:justify-end">
-          <UButton
-            :to="localePath('/hire')"
-            size="lg"
-            icon="i-lucide-briefcase"
-          >
-            {{ t('home.hire.cta') }}
-          </UButton>
-          <UButton
-            :to="linkedin"
-            target="_blank"
-            size="lg"
-            color="neutral"
-            variant="outline"
-            icon="i-simple-icons-linkedin"
-          >
-            {{ t('home.hire.linkedin') }}
-          </UButton>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLOSE -->
-    <section class="hero relative overflow-hidden text-white">
-      <div
-        class="hero-grid pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      />
-      <div class="relative mx-auto flex max-w-(--ui-container) flex-col items-center px-4 py-16 text-center sm:px-6 lg:px-8">
-        <h2 class="max-w-2xl text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-          {{ t('home.v2.closeTitle') }}
-        </h2>
         <UButton
           :to="localePath('/training')"
           size="xl"
           color="neutral"
           trailing-icon="i-lucide-arrow-right"
-          class="mt-8 bg-white font-bold text-(--navy) hover:bg-white/90"
+          class="shrink-0 self-start bg-white font-bold text-(--navy) hover:bg-white/90 md:self-auto"
         >
           {{ t('home.hero.start') }}
         </UButton>
@@ -463,30 +299,22 @@ const seatFrom = usd(seatQuote(100).perSeat)
 </template>
 
 <style scoped>
+/* One flat band of Salesforce blue with a little violet in the far corner. */
 .hero {
   background:
-    radial-gradient(60% 80% at 85% 10%, rgb(144 80 233 / .55), transparent 60%),
-    radial-gradient(50% 70% at 10% 90%, rgb(0 161 224 / .6), transparent 60%),
-    linear-gradient(135deg, #0b5cab, #0176d3 55%, #1b96ff);
+    radial-gradient(55% 75% at 90% 0%, color-mix(in oklab, var(--violet) 45%, transparent), transparent 62%),
+    linear-gradient(135deg, var(--color-blueprint-600), var(--color-blueprint-500) 60%, var(--color-blueprint-400));
 }
-.hero-grid {
-  background-image: radial-gradient(rgb(255 255 255 / .16) 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
-}
-.hero-in > * { animation: up .7s cubic-bezier(.2, .8, .2, 1) both }
-.hero-in > *:nth-child(2) { animation-delay: .08s }
-.hero-in > *:nth-child(3) { animation-delay: .16s }
-.hero-in > *:nth-child(4) { animation-delay: .24s }
-.hero-in > *:nth-child(5) { animation-delay: .32s }
-.hero-in > *:nth-child(6) { animation-delay: .4s }
-.tile { transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s, border-color .25s }
-.tile:hover { transform: translateY(-3px); border-color: var(--tone, var(--signal)) }
-.tile-icon { transition: transform .3s cubic-bezier(.3, 1.5, .5, 1) }
-.tile:hover .tile-icon { transform: rotate(-8deg) scale(1.1) }
-@keyframes up { from { opacity: 0; transform: translateY(14px) } }
+.hero-in > * { animation: up .5s var(--ease-out-im) both }
+.hero-in > *:nth-child(2) { animation-delay: .05s }
+.hero-in > *:nth-child(3) { animation-delay: .1s }
+.hero-in > *:nth-child(4) { animation-delay: .15s }
+.hero-in > *:nth-child(5) { animation-delay: .2s }
+.part { transition: background-color .15s }
+.part:hover { background: color-mix(in oklab, var(--ice) 50%, var(--card)) }
+@keyframes up { from { opacity: 0; transform: translateY(10px) } }
 @media (prefers-reduced-motion: reduce) {
   .hero-in > * { animation: none }
-  .tile, .tile-icon { transition: none }
+  .part { transition: none }
 }
 </style>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
- * /account — your plan and how you hold it: Pro Monthly (manage in the
- * Stripe portal), Pro Lifetime, a team seat, or Free with the ways up.
+ * /account — who you are signed in as and the access you hold: an older site
+ * subscription (managed in the Stripe portal), a lifetime grant, a team seat,
+ * or Free. New memberships are bought on YouTube (see /pro), not here.
  */
 definePageMeta({ middleware: 'auth' })
 
@@ -33,71 +34,84 @@ useSeoMeta({ title: () => t('account.title'), robots: 'noindex' })
 </script>
 
 <template>
-  <div class="mx-auto max-w-2xl space-y-5 px-4 py-14">
-    <header>
-      <p class="eyebrow">
-        {{ t('nav.billing') }}
-      </p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-(--ink)">
-        {{ t('account.title') }}
-      </h1>
-      <p class="mt-1 text-(--ink2)">
-        {{ user?.email }}
-      </p>
-    </header>
-
-    <section class="rounded-lg border border-(--line) bg-(--card) p-6">
-      <p class="mono-label">
-        {{ t('account.current') }}
-      </p>
-      <p class="mt-2 flex items-center gap-2 text-2xl font-bold text-(--ink)">
-        <UIcon
-          :name="billing?.access === 'pro' ? 'i-lucide-sparkles' : 'i-lucide-book-open'"
-          class="size-6 text-(--signal)"
-        />{{ billing?.access === 'pro' ? t('plans.pro.name') : t('plans.free.name') }}
-      </p>
-
-      <!-- How Pro is held -->
-      <div class="mt-4 space-y-2 text-sm text-(--ink2)">
-        <p v-if="billing?.subscription">
-          {{ t(`plans.${billing.subscription.plan}.name`) }} ·
-          {{ billing.subscription.cancelAtPeriodEnd ? t('account.endsOn', { date: date(billing.subscription.periodEnd) }) : t('account.renewsOn', { date: date(billing.subscription.periodEnd) }) }}
+  <div class="bg-(--paper)">
+    <div class="mx-auto max-w-xl space-y-5 px-4 py-10 sm:px-6">
+      <header>
+        <p class="eyebrow">
+          Account
         </p>
-        <p v-if="billing?.lifetime">
-          {{ billing.lifetime.product === 'lifetime' ? t('account.boughtOn', { date: date(billing.lifetime.at) }) : t('account.granted') }}
+        <h1 class="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-(--ink) sm:text-3xl">
+          {{ user?.name || t('account.title') }}
+        </h1>
+        <p class="mt-1 truncate text-(--ink2)">
+          {{ user?.email }}
         </p>
-        <p v-if="billing?.org">
-          {{ t('account.seat', { org: billing.org.name }) }}
-        </p>
-      </div>
+      </header>
 
-      <div class="mt-5 flex flex-wrap gap-3">
-        <UButton
-          v-if="billing?.subscription"
-          color="neutral"
-          variant="outline"
-          icon="i-lucide-credit-card"
-          :loading="opening"
-          @click="portal"
-        >
-          {{ t('account.manage') }}
-        </UButton>
-        <UButton
-          v-if="billing && billing.access !== 'pro'"
-          :to="localePath('/pro')"
-          icon="i-lucide-sparkles"
-        >
-          {{ t('plans.goPro', { price: `$${PRICES.monthly.usd}` }) }}
-        </UButton>
-        <UButton
-          :to="localePath('/team')"
-          color="neutral"
-          variant="ghost"
-          icon="i-lucide-building-2"
-        >
-          {{ billing?.org ? t('account.yourTeam') : t('account.haveCode') }}
-        </UButton>
-      </div>
-    </section>
+      <section class="rounded-2xl border border-(--line) bg-(--card) p-5 sm:p-6">
+        <h2 class="eyebrow">
+          {{ t('account.current') }}
+        </h2>
+        <p class="mt-3 text-xl font-extrabold text-(--ink)">
+          {{ billing?.access === 'pro' ? 'Full access' : 'Free' }}
+        </p>
+
+        <!-- How full access is held -->
+        <div class="mt-2 space-y-1 text-sm text-(--ink2)">
+          <p v-if="billing?.subscription">
+            {{ t(`plans.${billing.subscription.plan}.name`) }} ·
+            {{ billing.subscription.cancelAtPeriodEnd ? t('account.endsOn', { date: date(billing.subscription.periodEnd) }) : t('account.renewsOn', { date: date(billing.subscription.periodEnd) }) }}
+          </p>
+          <p v-if="billing?.lifetime">
+            {{ billing.lifetime.product === 'lifetime' ? t('account.boughtOn', { date: date(billing.lifetime.at) }) : t('account.granted') }}
+          </p>
+          <p v-if="billing?.org">
+            {{ t('account.seat', { org: billing.org.name }) }}
+          </p>
+          <p v-if="billing && billing.access !== 'pro'">
+            Member-only videos come with a YouTube channel membership, paid and managed on YouTube.
+          </p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <UButton
+            v-if="billing?.subscription"
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-credit-card"
+            :loading="opening"
+            @click="portal"
+          >
+            {{ t('account.manage') }}
+          </UButton>
+          <UButton
+            v-if="billing && billing.access !== 'pro'"
+            :to="localePath('/pro')"
+            color="neutral"
+            variant="outline"
+          >
+            See membership
+          </UButton>
+          <UButton
+            :to="localePath('/team')"
+            color="neutral"
+            variant="ghost"
+            icon="i-lucide-building-2"
+          >
+            {{ billing?.org ? t('account.yourTeam') : t('account.haveCode') }}
+          </UButton>
+        </div>
+      </section>
+
+      <UButton
+        :to="localePath('/dashboard')"
+        color="neutral"
+        variant="link"
+        icon="i-lucide-arrow-left"
+        class="px-0"
+      >
+        Back to dashboard
+      </UButton>
+    </div>
   </div>
 </template>

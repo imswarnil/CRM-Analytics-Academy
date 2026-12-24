@@ -34,12 +34,6 @@ const isSignUp = computed(() => props.mode === 'sign-up')
  */
 const passQuery = computed(() => (route.query.redirect ? { redirect: String(route.query.redirect) } : {}))
 
-const benefits = computed(() => [
-  { icon: 'i-lucide-chart-no-axes-column-increasing', text: t('auth.benefitProgress') },
-  { icon: 'i-lucide-messages-square', text: t('auth.benefitDiscuss') },
-  { icon: 'i-lucide-badge-check', text: t('auth.benefitFree') }
-])
-
 const redirectTo = computed(() => {
   const raw = String(route.query.redirect ?? '')
   return raw.startsWith('/') && !raw.startsWith('//') ? raw : localePath('/dashboard')
@@ -82,61 +76,16 @@ async function submit() {
 </script>
 
 <template>
-  <!-- One card on a soft page: what an account gets you on the left, the
-       form on the right. -->
-  <div class="flex min-h-[calc(100vh-var(--ui-header-height))] items-center justify-center bg-linear-to-b from-(--ice) to-(--paper) p-4 sm:p-10">
-    <div class="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-(--line) bg-(--card) shadow-(--soft) md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <aside class="hidden flex-col justify-between gap-8 bg-linear-to-br from-(--signal) to-(--navy) p-8 text-white md:flex">
+  <!-- One centred card: what this screen is, then the form. -->
+  <div class="flex min-h-[calc(100vh-var(--ui-header-height))] items-center justify-center bg-(--paper) px-4 py-10">
+    <div class="w-full max-w-md">
+      <div class="space-y-6 rounded-2xl border border-(--line) bg-(--card) p-6 sm:p-8">
         <div>
-          <NuxtLink
-            :to="localePath('/')"
-            class="mb-8 block"
-          >
-            <AppLogo inverted />
-          </NuxtLink>
-          <p class="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
-            {{ t('auth.asideMeta') }}
-          </p>
-          <h2 class="mt-3 text-2xl font-semibold tracking-[-0.02em]">
-            {{ t('auth.asideTitle') }}
-          </h2>
-          <p class="mt-3 text-sm leading-relaxed text-white/75">
-            {{ t('auth.asideText') }}
-          </p>
-        </div>
-        <ul class="space-y-3">
-          <li
-            v-for="b in benefits"
-            :key="b.icon"
-            class="flex items-center gap-3 text-sm text-white/90"
-          >
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white/15">
-              <UIcon
-                :name="b.icon"
-                class="size-4"
-              />
-            </span>
-            {{ b.text }}
-          </li>
-        </ul>
-      </aside>
-
-      <div class="space-y-6 p-6 sm:p-8">
-        <div>
-          <NuxtLink
-            :to="localePath('/')"
-            class="mb-6 block md:hidden"
-          >
-            <AppLogo />
-          </NuxtLink>
-          <p class="eyebrow">
-            {{ isSignUp ? t('auth.eyebrowSignUp') : t('auth.eyebrowSignIn') }}
-          </p>
-          <h1 class="bp-h3 mt-2 text-(--ink)">
-            {{ isSignUp ? t('auth.signUpTitle') : t('auth.signInTitle') }}
+          <h1 class="text-2xl font-extrabold tracking-[-0.02em] text-(--ink)">
+            {{ isSignUp ? 'Create your account' : t('auth.signInTitle') }}
           </h1>
-          <p class="mt-2 text-sm text-(--ink2)">
-            {{ isSignUp ? t('auth.signUpDesc') : t('auth.signInDesc') }}
+          <p class="mt-2 text-sm leading-relaxed text-(--ink2)">
+            {{ isSignUp ? 'Free. It saves the lessons you finish and the ones you save for later.' : t('auth.signInDesc') }}
           </p>
         </div>
 

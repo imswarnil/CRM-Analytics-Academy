@@ -1465,7 +1465,8 @@
  },
  "/training/joins/lookup-multiple-values": {
   "minutes": 3,
-  "type": "video"
+  "type": "video",
+  "members": true
  },
  "/training/joins/left-join": {
   "minutes": 3,

@@ -125,31 +125,26 @@ usePageSchema(() => ({
       </div>
     </BpPageHeader>
 
-    <div class="mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div class="space-y-14">
+    <div class="mx-auto max-w-(--ui-container) px-4 py-10 sm:px-6 lg:px-8">
+      <div class="space-y-10">
         <section
-          v-for="(g, gi) in groups"
+          v-for="g in groups"
           :key="g.id"
         >
-          <p class="eyebrow">
-            {{ t('datasets.table', { n: `0${gi + 1}` }) }}
-          </p>
-          <h2 class="mt-2 flex items-center gap-3 text-2xl font-semibold tracking-[-0.02em] text-(--ink)">
-            <span class="bp-iconbox size-9!">
-              <UIcon
-                :name="g.icon"
-                class="size-4"
-              />
-            </span>
+          <h2 class="flex items-center gap-2.5 text-lg font-extrabold tracking-[-0.01em] text-(--ink)">
+            <UIcon
+              :name="g.icon"
+              class="size-5 text-(--signal)"
+            />
             {{ t(`datasets.groups.${g.id}`) }}
           </h2>
-          <div class="mt-5 border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
+          <div class="mt-3 divide-y divide-(--line) overflow-hidden rounded-2xl border border-(--line) bg-(--card)">
             <div
               v-for="f in g.files"
               :key="f"
-              class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-dashed border-(--line) px-5 py-4 last:border-b-0 hover:bg-(--ice)/50"
+              class="flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3.5"
             >
-              <div class="min-w-0 flex-1 basis-72">
+              <div class="min-w-0 flex-1 basis-64">
                 <p class="font-mono text-sm font-semibold text-(--ink)">
                   {{ f }}
                 </p>
@@ -157,7 +152,7 @@ usePageSchema(() => ({
                   {{ t(`${fileKey(f)}.desc`) }}
                 </p>
               </div>
-              <div class="w-44 shrink-0">
+              <div class="w-40 shrink-0 max-sm:hidden">
                 <p class="font-medium text-[11px] text-(--ink2)">
                   {{ t('datasets.rowPer') }}
                 </p>
@@ -165,7 +160,7 @@ usePageSchema(() => ({
                   {{ t(`${fileKey(f)}.grain`) }}
                 </p>
               </div>
-              <p class="w-28 shrink-0 font-mono text-sm text-(--ink)">
+              <p class="w-24 shrink-0 text-sm tabular-nums text-(--ink2)">
                 {{ t('datasets.rows', { count: fmt(files[f]?.rows ?? 0) }) }}
               </p>
               <UButton
@@ -184,18 +179,18 @@ usePageSchema(() => ({
         </section>
       </div>
 
-      <div class="mt-14 border border-(--line) bg-(--navy) p-6 text-white">
-        <p class="font-medium text-[11px] text-(--glow)">
+      <div class="mt-10 rounded-2xl border border-(--line) bg-(--card) p-5 sm:p-6">
+        <p class="eyebrow">
           {{ t('datasets.procedure.title') }}
         </p>
-        <ol class="mt-4 list-inside list-decimal space-y-2 text-sm text-white/80">
+        <ol class="mt-3 list-inside list-decimal space-y-2 text-sm text-(--ink2)">
           <i18n-t
             keypath="datasets.procedure.step1"
             tag="li"
             scope="global"
           >
             <template #app>
-              <strong class="text-white">Academy Analytics</strong>
+              <strong class="text-(--ink)">Academy Analytics</strong>
             </template>
           </i18n-t>
           <i18n-t
@@ -204,7 +199,7 @@ usePageSchema(() => ({
             scope="global"
           >
             <template #path>
-              <strong class="text-white">{{ t('datasets.procedure.pathDataManager') }} → {{ t('datasets.procedure.pathCreateDataset') }} → {{ t('datasets.procedure.pathCsvFile') }}</strong>
+              <strong class="text-(--ink)">{{ t('datasets.procedure.pathDataManager') }} → {{ t('datasets.procedure.pathCreateDataset') }} → {{ t('datasets.procedure.pathCsvFile') }}</strong>
             </template>
           </i18n-t>
           <li>{{ t('datasets.procedure.step3') }}</li>

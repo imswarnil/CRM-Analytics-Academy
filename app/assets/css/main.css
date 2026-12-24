@@ -11,13 +11,24 @@
 @source "../../components/**/*.vue";
 
 /* ===========================================================================
-   CRM Analytics Academy — a friendly web app in Salesforce colours (2026-12-24)
+   CRM Analytics Academy — a calm web app in Salesforce colours (2026-12-24)
 
-   Salesforce blue #0176D3 leads; the cloud colours (sky, violet, teal, pink,
-   sun, green) are accents, one per topic, never on body text. White cards on
-   an airy blue-white page, soft blue-tinted borders and shadows, round
-   corners (pill buttons, 14-22px cards), Figtree for everything. Dark mode is
-   the navy console.
+   Salesforce blue leads; the cloud colours (sky, violet, teal, pink, leaf)
+   are accents, one per topic, never on body text and never yellow. Flat
+   white surfaces on a blue-white page, hairline borders, almost no shadow.
+
+   Radius: controls 8px (rounded-md), cards 12px (rounded-xl), panels 16px
+   (rounded-2xl); pills only for tags and avatars.
+
+   Type (Figtree), one scale:
+     page title     bp-h1     800  2rem → 2.75rem   1.1   -0.025em
+     section title  bp-h2     700  1.5rem → 2rem    1.2   -0.02em
+     card title     bp-h3     700  1.125rem         1.35  -0.01em
+     lead           bp-lead   400  1.0625 → 1.125rem 1.6  --ink2
+     body                     400  1rem (16px)      1.6   --ink
+     small          bp-small  400  .875rem          1.5   --ink2
+     label          eyebrow   700  .75rem uppercase .08em
+   UI labels and buttons are 500-600. Counts use tabular numerals (bp-num).
 
    The --paper/--card/--ink/--signal… names are this site's semantic API and
    are kept so every component reads the new values without edits.
@@ -69,17 +80,17 @@
   --color-ink-900: #0b1f3a;
   --color-ink-950: #06142a;
 
-  /* Round and friendly: controls 10px or pills, cards 14-22px. */
+  /* Controls 8px, cards 12px, panels 16px. */
   --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-2xl: 22px;
-  --radius-3xl: 28px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
 
   --tracking-tight: -0.02em;
-  --tracking-tighter: -0.04em;
+  --tracking-tighter: -0.025em;
 
   --ease-bounce: cubic-bezier(.3, 1.5, .5, 1);
   --ease-out-im: cubic-bezier(.2, .8, .2, 1);
@@ -91,21 +102,21 @@
    2. Semantic tokens
 --------------------------------------------------------------------------- */
 :root {
-  --paper: #f3f8fe;   /* page */
-  --paper2: #e6eef8;
+  --paper: #f6f9fc;   /* page */
+  --paper2: #ebf1f8;
   --card: #ffffff;    /* surface / raised */
   --ink: #0b1f3a;
   --ink2: #4a5d78;    /* muted reading ink, 6.6:1 on white */
   --label: #45566b;   /* uppercase structural labels */
-  --line: #d5e1f0;    /* soft border */
+  --line: #dbe4ef;    /* hairline border */
   /* The cloud colours: accents for icons, charts and fills — never body text. */
   --sky: #00a1e0;
   --violet: #9050e9;
   --teal: #06a59a;
   --pink: #ff538a;
-  --sun: #fcc003;
+  --sun: #5867e8;     /* no yellow in the UI: the old name now holds indigo */
   --leaf: #41b658;
-  --soft: 0 10px 30px -18px rgb(1 68 134 / .35);
+  --soft: 0 1px 2px rgb(11 31 58 / .05), 0 4px 12px -8px rgb(11 31 58 / .12);
   --navy: #032d60;    /* brand-800 */
   --signal: #0176d3;  /* brand-500, the only signal colour */
   --tide: #1b96ff;
@@ -115,13 +126,13 @@
   --on: #fff;
   --rmin: rgba(3, 45, 96, .03);
   --rmaj: rgba(3, 45, 96, .055);
-  --x: #a8a6a3;
+  --x: #6f8099;       /* dimmed text and placeholders, 4:1 on white */
 
   --ui-primary: var(--signal);
   --ui-secondary: var(--glow);
   --ui-radius: 0.5rem;
   --ui-container: var(--container-8xl);
-  --ui-header-height: 4rem;
+  --ui-header-height: 3.5rem;
 
   --ui-bg: var(--paper);
   --ui-bg-muted: var(--paper2);
@@ -148,11 +159,11 @@
   --paper2: #051222;
   --card: #081a30;
   --ink: #eaf2fb;
-  --ink2: #7fa0c2;
+  --ink2: #93b0cf;
   --label: #8fb3d9;
   --line: rgba(124, 190, 255, .16);
   --navy: #001a3e;
-  --soft: 0 10px 30px -18px rgb(0 0 0 / .6);
+  --soft: 0 1px 2px rgb(0 0 0 / .3), 0 4px 12px -8px rgb(0 0 0 / .5);
   --signal: #1b96ff;
   --tide: #7cbeff;
   --frost: #03386b;
@@ -161,25 +172,28 @@
   --on: #ffffff;
   --rmin: rgba(168, 204, 242, .035);
   --rmaj: rgba(168, 204, 242, .075);
-  --x: #4F6A96;
+  --x: #6c8ab5;
 }
 
-/* Readable by default: everything sized in rem grows with the root —
-   16.5px on phones, 17px from tablets up (Tailwind's text-sm becomes ~15px). */
+/* 16px root, 1.6 body. Everything else is sized in rem from here. */
 html {
-  font-size: 16.5px;
+  font-size: 16px;
   scroll-behavior: smooth;
   /* An anchor jump (the lesson headings in the course contents) lands below
      the sticky header, not under it. */
-  scroll-padding-top: calc(var(--ui-header-height, 64px) + 1.25rem);
+  scroll-padding-top: calc(var(--ui-header-height, 56px) + 1.25rem);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  transition: background-color .3s, color .3s;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: 'kern', 'liga', 'calt';
+  transition: background-color .2s, color .2s;
 }
 
 ::selection {
@@ -190,131 +204,115 @@ body {
 h1, h2, h3, h4 {
   text-wrap: balance;
 }
-
-@media (min-width: 768px) {
-  html { font-size: 17px; }
+p {
+  text-wrap: pretty;
+}
+/* Counts, prices and times line up. */
+table, time, [data-num] {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------------------------------------------------------------------------
-   3. Signature utilities
+   3. Utilities
 --------------------------------------------------------------------------- */
 
-/* Graph paper: 80px major lines over a 16px minor grid. */
-@utility graph-paper {
-  /* Namaste: plain surfaces, no texture. */
-  background-color: var(--paper);
-}
+/* Retired textures: the names stay as plain surfaces for the pages that use them. */
 @utility graph-paper-fine {
   background-image: none;
 }
 @utility graph-paper-navy {
-  /* Navy bands keep the one texture the system allows: a hairline grid. */
   background-color: var(--navy);
-  background-image:
-    linear-gradient(rgb(124 190 255 / .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(124 190 255 / .07) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-@utility ink-border {
-  border: 1px solid var(--line);
-}
-@utility hard-shadow {
-  box-shadow: var(--soft);
 }
 /* One accent per topic: set --tone on an element, these read it. */
 @utility tone-fill {
-  background: color-mix(in oklab, var(--tone, var(--signal)) 14%, var(--card));
+  background: color-mix(in oklab, var(--tone, var(--signal)) 12%, var(--card));
   color: var(--tone, var(--signal));
 }
 @utility tone-solid {
   background: var(--tone, var(--signal));
   color: #fff;
 }
+/* The uppercase label: signal above a title, --label inside the interface. */
 @utility eyebrow {
-  font-size: 12px;
+  font-size: .75rem;
+  line-height: 1.35;
   font-weight: 700;
-  letter-spacing: .09em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--signal);
 }
 @utility mono-label {
-  font-size: 12px;
+  font-size: .75rem;
+  line-height: 1.35;
   font-weight: 700;
-  letter-spacing: .09em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--label);
 }
-/* Diagonal hatching: Pro lessons in charts, progress fills. */
-@utility hatch {
-  background-color: color-mix(in oklab, var(--x) 35%, transparent);
+@utility bp-small {
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--ink2);
 }
-@utility hatch-signal {
-  background-color: var(--signal);
+@utility bp-num {
+  font-variant-numeric: tabular-nums;
+}
+/* Muted fill: locked or upcoming items in charts and progress. */
+@utility hatch {
+  background-color: color-mix(in oklab, var(--x) 30%, transparent);
 }
 
-/* Crop marks are retired (2026-11-17); the classes stay as harmless hooks. */
+/* Crop marks are retired (2026-11-17); the class stays as a harmless hook. */
 .crosshair {
   position: relative;
 }
 
-/* Ruler strip: small ticks every 8px, tall ticks every 40px. */
-@utility ruler {
-  /* Retired decoration. */
-  display: none;
-}
-
-/* Type scale from the spec. */
+/* The type scale (see the table at the top of this file). */
 .bp-h1 {
-  font-weight: 700;
-  font-size: clamp(2.5rem, 1.55rem + 2.6vw, 3.75rem);
-  line-height: 1.08;
+  font-weight: 800;
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  line-height: 1.1;
   letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
 .bp-h2 {
   font-weight: 700;
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
 }
 .bp-h3 {
   font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.3;
+  font-size: 1.125rem;
+  line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 .bp-lead {
-  font-size: clamp(18px, 1.5vw, 21px);
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.125rem);
   line-height: 1.6;
   color: var(--ink2);
 }
 
 /* ---------------------------------------------------------------------------
-   4. Motion — the hover language: small, quick, ease-out
+   4. Surfaces and motion: flat, hairline, quick
 --------------------------------------------------------------------------- */
 
-/* Cards: hairline border, continuous corners; on hover they lift two
-   pixels onto a soft shadow. Transform and shadow only, so nothing shifts. */
+/* Cards: a hairline border on a flat surface; hover changes the border and
+   tints the fill. Nothing moves. */
 .bp-card {
   position: relative;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  transition:
-    transform .2s var(--ease-out-im),
-    box-shadow .2s var(--ease-out-im),
-    border-color .2s;
+  border-radius: var(--radius-xl);
+  transition: border-color .15s, background-color .15s;
 }
 .bp-card--hover:hover {
-  border-color: var(--signal);
+  border-color: color-mix(in oklab, var(--signal) 55%, var(--line));
   background-color: color-mix(in oklab, var(--ice) 45%, var(--card));
-}
-.bp-card--hover:active {
-  transform: none;
 }
 
 /* The icon tile in a card's corner: tinted, fills on hover. */
@@ -322,38 +320,36 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   flex: none;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--ice);
   color: var(--signal);
-  transition: background-color .2s, color .2s, transform .2s var(--ease-out-im);
+  transition: background-color .15s, color .15s;
 }
-.bp-card--hover:hover .bp-iconbox,
-.bp-iconbox--active {
+.bp-card--hover:hover .bp-iconbox {
   background: var(--signal);
   color: var(--on);
-  transform: scale(1.04);
 }
 
-/* Rows and links that slide right, with an arrow that follows. */
+/* Rows with an arrow that follows the pointer. */
 .bp-row {
-  transition: padding-left .25s var(--ease-bounce), background-color .15s;
+  transition: background-color .15s;
 }
 .bp-row:hover {
-  padding-left: 8px;
+  background-color: color-mix(in oklab, var(--ice) 60%, transparent);
 }
 .bp-arrow {
-  transition: transform .25s var(--ease-bounce);
+  transition: transform .2s var(--ease-out-im);
 }
 .bp-row:hover .bp-arrow,
 a:hover > .bp-arrow,
 button:hover > .bp-arrow {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
-/* Focus: a signal outline, offset, square. */
+/* Focus: a signal outline, offset. */
 :where(a, button, summary, [role="button"], input, select, textarea):focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 2px;
@@ -361,7 +357,6 @@ button:hover > .bp-arrow {
 
 @media (prefers-reduced-motion: reduce) {
   .bp-card, .bp-iconbox, .bp-row, .bp-arrow { transition: none; }
-  .bp-card--hover:hover, .bp-card--hover:active { transform: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -413,160 +408,47 @@ button:hover > .bp-arrow {
 .bp-prose h2::before {
   content: "§" counter(bp-sec) " ";
   font-family: var(--font-mono);
-  font-weight: 500;
+  font-weight: 600;
   font-size: .55em;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
   color: var(--signal);
   vertical-align: middle;
   margin-right: .5em;
 }
 
 /* ---------------------------------------------------------------------------
-   6. Compatibility — class names existing markup uses, in Blueprint terms
+   6. Small hooks other files rely on
 --------------------------------------------------------------------------- */
-.im-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.im-figure {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.im-card-hover {
-  transition: border-color .2s, background-color .2s;
-}
-.im-card-hover:hover {
-  border-color: var(--signal);
-}
-.text-gradient {
-  color: var(--signal);
-}
-.bg-grid,
-.bg-brand-wash,
-.bg-dots {
-  background-image:
-    linear-gradient(var(--rmaj) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rmaj) 1px, transparent 1px),
-    linear-gradient(var(--rmin) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rmin) 1px, transparent 1px);
-  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
-}
-.bg-brand-panel {
-  background-color: var(--navy);
-  background-image:
-    linear-gradient(rgba(168, 204, 242, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 204, 242, .07) 1px, transparent 1px);
-  background-size: 80px 80px;
-  color: #fff;
-}
-.bg-wall {
-  background-color: var(--paper2);
-}
 .lesson-walkthrough-say {
   border-inline-start: 2px solid var(--signal);
 }
-.animate-float,
-.animate-grid-pan {
-  animation: none;
-}
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .6s var(--ease-out-im), transform .6s var(--ease-out-im);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
 
-/* ---------------------------------------------------------------------------
-   Drafting sketch (BpDrawing) — draws itself once on load
-   Paths are normalised to pathLength="1", so one dash rule draws any of them.
---------------------------------------------------------------------------- */
-.bp-sketch-line {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  animation: bp-sketch-draw 1.4s var(--ease-out-im) forwards;
-  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
-}
-/* Dashed construction lines keep their dash and fade in instead. */
-.bp-sketch-line--dash {
-  stroke-dasharray: .012 .012;
-  stroke-dashoffset: 0;
-  opacity: 0;
-  animation: bp-sketch-fade .8s ease-out forwards;
-  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
-}
-.bp-sketch-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .1em;
-  fill: var(--ink2);
-  opacity: 0;
-  animation: bp-sketch-fade .6s ease-out forwards;
-  animation-delay: calc(var(--i, 0) * 70ms + 400ms);
-}
-@keyframes bp-sketch-draw {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes bp-sketch-fade {
-  to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bp-sketch-line,
-  .bp-sketch-line--dash,
-  .bp-sketch-label {
-    animation: none;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-/* ---- Motion: sections rise in as they scroll into view (CSS only, no JS).
-   Browsers without scroll-driven animations just show the content. */
+/* Sections fade up a few pixels as they scroll into view (CSS only). Where
+   scroll-driven animations are not supported the content is simply there. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
       animation: reveal-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry 0% entry 30%;
     }
   }
 }
 @keyframes reveal-rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-stack { animation: stack-pop .5s cubic-bezier(.3, 1.4, .5, 1) both; }
-}
-@keyframes stack-pop {
-  from { opacity: 0; transform: translateY(8px) scale(.8); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 
-/* Saving the practice certificate prints only the certificate, landscape. */
 @media print {
-  body.printing-cert * { visibility: hidden; }
-  body.printing-cert .cert-print, body.printing-cert .cert-print * { visibility: visible; }
-  body.printing-cert .cert-print { position: absolute; inset: 0; margin: 0 auto; max-width: 720px; }
-  body.printing-cert .no-print { display: none !important; }
+  .no-print { display: none !important; }
 }
 
-/* ---- Web-app feel: pages cross-fade with a small rise; the phone tab bar
-   keeps clear of the home indicator. */
-.page-enter-active, .page-leave-active { transition: opacity .18s ease, transform .22s var(--ease-out-im); }
-.page-enter-from { opacity: 0; transform: translateY(8px); }
-.page-leave-to { opacity: 0; }
+/* Pages cross-fade; the phone tab bar keeps clear of the home indicator. */
+.page-enter-active, .page-leave-active { transition: opacity .15s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .page-enter-active, .page-leave-active { transition: none; }
 }
 @media (max-width: 1023px) {
-  body.has-tabbar { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  body.has-tabbar { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
 }

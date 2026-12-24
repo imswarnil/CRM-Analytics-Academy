@@ -23,7 +23,7 @@ useHead({ bodyAttrs: { class: 'has-tabbar' } })
 
 <template>
   <nav
-    class="tabbar fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--card)/92 backdrop-blur-lg lg:hidden"
+    class="tabbar fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--card)/95 backdrop-blur lg:hidden"
     aria-label="App"
   >
     <ul class="mx-auto grid max-w-md grid-cols-4">
@@ -33,19 +33,14 @@ useHead({ bodyAttrs: { class: 'has-tabbar' } })
       >
         <NuxtLink
           :to="tab.to"
-          class="flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold transition-colors"
+          class="flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold transition-colors"
           :class="active(tab) ? 'text-(--signal)' : 'text-(--ink2)'"
           :aria-current="active(tab) ? 'page' : undefined"
         >
-          <span
-            class="flex h-7 w-14 items-center justify-center rounded-full transition-colors"
-            :class="active(tab) ? 'bg-(--ice)' : ''"
-          >
-            <UIcon
-              :name="tab.icon"
-              class="size-5"
-            />
-          </span>
+          <UIcon
+            :name="tab.icon"
+            class="size-5"
+          />
           {{ t(`nav.tab.${tab.key}`) }}
         </NuxtLink>
       </li>

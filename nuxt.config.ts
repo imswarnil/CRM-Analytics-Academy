@@ -28,8 +28,11 @@ const RETIRED: Record<string, string> = {
   // 2026-12-22: certification retired — old exam permalinks fold into the course.
   '/certification/paper-1': '/training',
   '/leaderboard': '/dashboard',
-  // 2026-11-23: the notes sheet is named after its section's new slug.
-  '/notes/salesforce-foundations': '/notes/foundations',
+  // 2026-12-24: the handwritten notes sheets and the fictional campuses demo
+  // retired; the training plan is the one place to learn from.
+  '/notes': '/training',
+  '/notes/**': '/training',
+  '/academy': '/training',
   '/ask': '/training',
   '/sales': '/about',
   '/contact': '/about',

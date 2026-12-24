@@ -15,7 +15,8 @@
  * `loading="lazy"` keeps a video in a lesson body from pulling YouTube's
  * player until it is scrolled to. The lesson's own video at the top passes
  * `autoplay`: it loads at once and asks to play with sound (browsers may refuse autoplay
- * with sound). Under the frame a strip links to YouTube.
+ * with sound). Under the frame a strip links to YouTube; a flush video with
+ * no credit to print has no strip, so the title sits right under the picture.
  *
  * When the video is someone else's, `author` (and `authorUrl`, `creditTitle`)
  * print a credit line under the frame — "Video by <author> — <title> ↗" —
@@ -78,6 +79,7 @@ const src = computed(() => {
       />
     </div>
     <figcaption
+      v-if="!flush || author"
       class="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 text-sm text-(--ink2)"
       :class="flush ? 'px-4 sm:px-8' : 'px-4'"
     >
@@ -105,7 +107,7 @@ const src = computed(() => {
         class="ms-auto flex items-center gap-1.5 text-xs font-semibold text-(--ink) hover:text-(--signal)"
       ><UIcon
         name="i-simple-icons-youtube"
-        class="size-4 text-[#ff0000]"
+        class="size-4 text-(--ink2)"
       />{{ creditTitle || t('credits.onYoutube') }}</a>
     </figcaption>
   </figure>
@@ -117,6 +119,6 @@ const src = computed(() => {
    centred on black. */
 .yt-flush {
   aspect-ratio: 16 / 9;
-  max-height: calc(100vh - var(--ui-header-height) - 4.5rem);
+  max-height: calc(100vh - var(--ui-header-height) - 7rem);
 }
 </style>

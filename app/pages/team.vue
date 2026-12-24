@@ -63,12 +63,12 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
 </script>
 
 <template>
-  <div class="mx-auto max-w-3xl space-y-5 px-4 py-14">
+  <div class="mx-auto max-w-3xl space-y-5 px-4 py-10 sm:px-6">
     <header>
       <p class="eyebrow">
         {{ t('plans.teams.name') }}
       </p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-(--ink)">
+      <h1 class="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-(--ink) sm:text-3xl">
         {{ data?.org ? data.org.name : t('team.title') }}
       </h1>
     </header>
@@ -76,7 +76,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
     <!-- No seat yet: join with a code -->
     <section
       v-if="data && !data.org"
-      class="rounded-lg border border-(--line) bg-(--card) p-6"
+      class="rounded-2xl border border-(--line) bg-(--card) p-5 sm:p-6"
     >
       <p class="text-(--ink2)">
         {{ t('team.lead') }}
@@ -89,7 +89,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
           v-model="code"
           :placeholder="t('team.codePlaceholder')"
           size="lg"
-          class="w-56 font-mono uppercase"
+          class="w-full font-mono uppercase sm:w-56"
           maxlength="8"
           required
         />
@@ -120,7 +120,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
 
     <!-- A member -->
     <template v-else-if="data?.org">
-      <section class="rounded-lg border border-(--line) bg-(--card) p-6">
+      <section class="rounded-2xl border border-(--line) bg-(--card) p-5 sm:p-6">
         <p class="flex items-center gap-2 font-semibold text-(--ink)">
           <UIcon
             :name="data.org.active ? 'i-lucide-badge-check' : 'i-lucide-circle-alert'"
@@ -136,11 +136,11 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
       <!-- Its admin -->
       <section
         v-if="data.org.joinCode"
-        class="rounded-lg border border-(--line) bg-(--card)"
+        class="overflow-hidden rounded-2xl border border-(--line) bg-(--card)"
       >
         <div class="flex flex-wrap items-center gap-3 border-b border-(--line) p-6">
           <div class="flex-1">
-            <p class="mono-label">
+            <p class="eyebrow">
               {{ t('team.codeLabel') }}
             </p>
             <p class="mt-1 font-mono text-2xl font-bold tracking-[.12em] text-(--ink)">
@@ -166,7 +166,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
           class="space-y-2 border-b border-(--line) p-6"
           @submit.prevent="invite"
         >
-          <p class="mono-label">
+          <p class="eyebrow">
             {{ t('team.assign') }}
           </p>
           <p class="text-sm text-(--ink2)">
@@ -233,7 +233,7 @@ useSeoMeta({ title: () => t('team.title'), robots: 'noindex' })
             </div>
             <span
               v-if="m.role === 'admin'"
-              class="mono-label"
+              class="eyebrow"
             >{{ t('team.admin') }}</span>
             <UButton
               v-else

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The lesson player shell: the lesson on the left, the course contents in a
- * sticky 360px column on the right that collapses to a 60px rail of donuts.
+ * sticky 380px column on the right that collapses to a 60px rail of donuts.
  * Below 1024px the column becomes a slideover opened from the lesson header.
  *
  * The collapsed state is a per-reader convenience, remembered in a cookie so
