@@ -104,6 +104,12 @@ const droppedRules = Object.fromEntries(DROPPED_LOCALES.flatMap(c => [
   [`/${c}/**`, { redirect: { to: '/**', statusCode: 301 } }]
 ]))
 
+// The seven courses that were replaced by the 79-section plan (2026-12-24):
+// their section and lesson URLs go to the training index.
+const replacedSectionRules = Object.fromEntries(Object.values(LEGACY_SECTIONS).flatMap(slug => [
+  [`/training/${slug}`, { redirect: { to: '/training', statusCode: 301 as const } }],
+  [`/training/${slug}/**`, { redirect: { to: '/training', statusCode: 301 as const } }]
+]))
 const redirectRules = Object.fromEntries(Object.entries(RETIRED).map(([from, to]) =>
   [from, { redirect: { to, statusCode: 301 } }]))
 
@@ -242,6 +248,7 @@ export default defineNuxtConfig({
     ...redirectRules,
     ...legacyCourseRules,
     ...courseEraRules,
+    ...replacedSectionRules,
     ...droppedRules,
     '/**': { headers: SECURITY_HEADERS }
   },
@@ -306,7 +313,7 @@ export default defineNuxtConfig({
         // Redirect sources are answered by the Worker (routeRules above), and
         // must never be crawled: the lesson catch-all would render each one
         // as a page of its own.
-        ...Object.keys({ ...redirectRules, ...legacyCourseRules, ...courseEraRules }).filter(path => !path.endsWith('/**')).map(path => new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$|\\?)`)),
+        ...Object.keys({ ...redirectRules, ...legacyCourseRules, ...courseEraRules, ...replacedSectionRules }).filter(path => !path.endsWith('/**')).map(path => new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$|\\?)`)),
         new RegExp(`^/(${DROPPED_LOCALES.join('|')})(/|$)`),
         // The editor is a signed-in surface too; a prerendered copy would be
         // a logged-out shell.

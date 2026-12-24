@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
   if (!user) return { ok: true }
   // Every milestone of a signed-in person refreshes their enrichment after the
   // response (enrich.ts): geo + network now, product signals, score. Sign-ups,
-  // checkouts and exams always; lessons and sign-ins at most every few hours.
+  // and checkouts always; lessons and sign-ins at most every few hours.
   const touch = touchFrom(event)
   if (name === 'sign_up') {
     const [row] = await sql`select count(*)::int as n from app.event where user_id = ${user.id} and name = 'sign_up'`

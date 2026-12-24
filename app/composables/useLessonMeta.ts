@@ -3,13 +3,12 @@ import meta from '~/data/lesson-meta.json'
 export interface LessonMeta {
   minutes: number
   type: 'video' | 'article'
-  quiz: boolean
   /** Members only (`access: pro` on the English lesson). */
   pro?: boolean
 }
 
 const table = meta as Record<string, LessonMeta>
-const FALLBACK: LessonMeta = { minutes: 8, type: 'article', quiz: false }
+const FALLBACK: LessonMeta = { minutes: 8, type: 'article' }
 
 /**
  * Length and kind for any lesson route. Generated from the lessons by

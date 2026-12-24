@@ -13,13 +13,11 @@
 -- short-lived rows (rate_hit, used_challenge) are pruned by the code that
 -- writes them. Retired objects are dropped by dated cleanup-*.sql files.
 --
---   learner   progress · quiz_attempt · bookmark · exam_attempt   (+ view user_points)
+--   learner   progress · bookmark   (+ view user_points)
 --   access    entitlement (lifetime / grants) · subscription (monthly) · org + org_member (seats) · stripe_event
---   community comment · submission · interview_question · interview_upvote
+--   community comment · submission · review
 --   business  lead · event (milestones) · enrichment · company_domain · sf_sync · sf_sync_run
---   outbound  prospect_company · prospect · prospect_list(+_member) · prospect_sequence · prospect_step
---             prospect_enrollment · prospect_message · prospect_activity · prospect_suppression
---             prospect_cache · provider_call · prospect_setting · prospect_inbound
+--   email     email_sent · email_optout
 --   security  rate_hit · used_challenge · demo_account
 
 create schema if not exists app;
@@ -33,18 +31,6 @@ create table if not exists app.progress (
   primary key (user_id, lesson_path)
 );
 create index if not exists progress_time_idx on app.progress (completed_at desc);
-
--- Every graded quiz attempt; the best score per lesson counts.
-create table if not exists app.quiz_attempt (
-  id          bigint generated always as identity primary key,
-  user_id     text        not null,
-  lesson_path text        not null,
-  score       smallint    not null check (score >= 0),
-  total       smallint    not null check (total > 0),
-  created_at  timestamptz not null default now(),
-  constraint quiz_score_within_total check (score <= total)
-);
-create index if not exists quiz_attempt_user_idx on app.quiz_attempt (user_id, lesson_path);
 
 -- Lessons a learner saved for later (the dashboard's reading list).
 create table if not exists app.bookmark (
@@ -106,7 +92,7 @@ create table if not exists app.demo_account (
 );
 
 -- Milestones only (server/api/collect.post.ts): sign_up, sign_in,
--- lesson_complete, exam_finish, checkout. No page views.
+-- lesson_complete, checkout. No page views.
 create table if not exists app.event (
   id         bigint generated always as identity primary key,
   visitor    text        not null,
@@ -120,72 +106,14 @@ create index if not exists event_time_idx on app.event (created_at desc, name);
 -- "Is this the account's first sign_up?" (collect.post.ts)
 create index if not exists event_user_name_idx on app.event (user_id, name) where user_id is not null;
 
--- Community interview questions awaiting review. The published bank is
--- content/en/interview-questions/*.md; approved rows here are written there
--- by scripts/pull-interview.mjs (source 'academy' rows are the old seed)
--- and community submissions (source 'community', pending until approved in
--- /admin). The answer is markdown.
-create table if not exists app.interview_question (
-  id          bigint generated always as identity primary key,
-  slug        text        not null unique check (slug ~ '^[a-z0-9-]{3,100}$'),
-  question    text        not null check (length(btrim(question)) between 10 and 300),
-  answer_md   text        not null check (length(btrim(answer_md)) between 30 and 12000),
-  type        text        not null default 'conceptual'
-                check (type in ('conceptual', 'technical', 'scenario', 'behavioral', 'saql')),
-  topic       text        not null default 'foundations',
-  level       text        not null default 'mid' check (level in ('junior', 'mid', 'senior')),
-  company     text        check (company is null or length(btrim(company)) between 2 and 80),
-  role        text        check (role is null or length(btrim(role)) between 2 and 80),
-  source      text        not null default 'community' check (source in ('academy', 'community')),
-  status      text        not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
-  user_id     text,
-  review_note text,
-  upvotes     integer     not null default 0,
-  created_at  timestamptz not null default now(),
-  updated_at  timestamptz not null default now()
-);
-create index if not exists interview_status_idx on app.interview_question (status, created_at desc);
-create index if not exists interview_topic_idx on app.interview_question (topic, type);
-
--- Upvotes on interview questions, keyed by the question's slug (questions
--- live in content files; community ones also have a row above).
-drop table if exists app.interview_vote;
-create table if not exists app.interview_upvote (
-  user_id    text not null,
-  slug       text not null check (slug ~ '^[a-z0-9-]{3,100}$'),
-  created_at timestamptz not null default now(),
-  primary key (user_id, slug)
-);
-create index if not exists interview_upvote_slug_idx on app.interview_upvote (slug);
-
--- Certification practice: one row per finished practice paper.
-create table if not exists app.exam_attempt (
-  id          bigint generated always as identity primary key,
-  user_id     text        not null,
-  paper       text        not null,
-  score       smallint    not null check (score >= 0),
-  total       smallint    not null check (total > 0),
-  seconds     integer     not null check (seconds >= 0),
-  domains     jsonb       not null default '{}'::jsonb,
-  created_at  timestamptz not null default now()
-);
-create index if not exists exam_attempt_user_idx on app.exam_attempt (user_id, paper, created_at desc);
-
--- Points and rank for the dashboard: 10 per lesson, 2 per best quiz point,
--- 25 per approved submission (50 for a showcase dashboard).
+-- Points and rank for the dashboard: 10 per lesson, 25 per approved
+-- submission (50 for a showcase dashboard). The output columns and their types
+-- are the same as before quizzes were retired (2026-12-24), so `create or
+-- replace` updates an existing database in place.
 create or replace view app.user_points as
 with lesson_points as (
   select user_id, count(*) * 10 as pts, count(*)::int as lessons_done
   from app.progress
-  group by user_id
-),
-quiz_points as (
-  select user_id, sum(best) * 2 as pts
-  from (
-    select user_id, lesson_path, max(score) as best
-    from app.quiz_attempt
-    group by user_id, lesson_path
-  ) b
   group by user_id
 ),
 contrib_points as (
@@ -202,10 +130,9 @@ select
   u.image,
   coalesce(l.lessons_done, 0)                 as lessons_done,
   coalesce(c.contributions, 0)                as contributions,
-  coalesce(l.pts, 0) + coalesce(q.pts, 0) + coalesce(c.pts, 0) as points
+  coalesce(l.pts, 0) + coalesce(c.pts, 0)     as points
 from neon_auth."user" u
 left join lesson_points  l on l.user_id = u.id::text
-left join quiz_points    q on q.user_id = u.id::text
 left join contrib_points c on c.user_id = u.id::text;
 
 -- Rate limiting for public write endpoints (server/utils/guard.ts). The key is
@@ -336,8 +263,7 @@ create table if not exists app.review (
 create index if not exists review_product_idx on app.review (product, status, created_at desc);
 
 -- Email journeys (2026-11-22). Every email sent is one row, so nobody gets the
--- same step twice; `ref` tells repeatable steps apart (an exam attempt id, a
--- lesson path). Opt-outs are per account and stop every marketing email.
+-- same step twice; `ref` tells repeatable steps apart (a lesson path). Opt-outs are per account and stop every marketing email.
 create table if not exists app.email_sent (
   user_id  text        not null,
   journey  text        not null check (journey ~ '^[a-z_]{2,30}$'),
@@ -435,188 +361,3 @@ create table if not exists app.sf_sync_run (
   started_at  timestamptz not null default now(),
   finished_at timestamptz
 );
-
--- Prospecting (2026-11-23, migrate-2026-11-23-prospecting.sql): /admin → Prospecting,
--- B2B outreach by SMTP (Hostinger) or n8n with source + lawful basis per prospect;
--- replies and bounces arrive from n8n (2026-11-24, migrate-2026-11-24-prospecting-smtp.sql).
-
--- Saved companies (from a provider search or by hand). Enrichment comes from
--- app.company_domain (the GTM cache) by domain.
-create table if not exists app.prospect_company (
-  id              bigint generated always as identity primary key,
-  domain          text        unique check (domain is null or domain ~ '^[a-z0-9.-]+\.[a-z]{2,}$'),
-  name            text        not null,
-  industry        text,
-  size            integer,
-  country         text,
-  city            text,
-  website         text,
-  linkedin        text,
-  uses_salesforce boolean,
-  provider        text,
-  provider_id     text,
-  notes           text,
-  created_at      timestamptz not null default now()
-);
-
-create table if not exists app.prospect (
-  id              bigint generated always as identity primary key,
-  company_id      bigint      references app.prospect_company(id) on delete set null,
-  first_name      text,
-  last_name       text,
-  title           text,
-  seniority       text,
-  email           text        check (email is null or email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
-  email_status    text        check (email_status in ('valid', 'risky', 'invalid', 'unknown')),
-  email_detail    text,
-  email_checked_at timestamptz,
-  linkedin        text,
-  country         text,
-  city            text,
-  timezone        text,
-  -- GDPR: where the data came from and why we may process it.
-  source          text        not null,
-  lawful_basis    text        not null default 'legitimate_interest' check (lawful_basis in ('legitimate_interest', 'consent')),
-  status          text        not null default 'new'
-                  check (status in ('new', 'active', 'replied', 'bounced', 'unsubscribed', 'converted', 'do_not_contact')),
-  lead_id         bigint,
-  provider        text,
-  provider_id     text,
-  created_at      timestamptz not null default now(),
-  updated_at      timestamptz not null default now()
-);
-create unique index if not exists prospect_email_idx on app.prospect (lower(email)) where email is not null;
-create index if not exists prospect_company_idx on app.prospect (company_id);
-
-create table if not exists app.prospect_list (
-  id         bigint generated always as identity primary key,
-  name       text        not null unique check (length(btrim(name)) between 1 and 80),
-  created_at timestamptz not null default now()
-);
-create table if not exists app.prospect_list_member (
-  list_id     bigint      not null references app.prospect_list(id) on delete cascade,
-  prospect_id bigint      not null references app.prospect(id) on delete cascade,
-  added_at    timestamptz not null default now(),
-  primary key (list_id, prospect_id)
-);
-
--- Sequences: draft → reviewed (previewed by the owner) → running ⇄ paused.
-create table if not exists app.prospect_sequence (
-  id          bigint generated always as identity primary key,
-  name        text        not null check (length(btrim(name)) between 1 and 80),
-  status      text        not null default 'draft' check (status in ('draft', 'reviewed', 'running', 'paused')),
-  reviewed_at timestamptz,
-  started_at  timestamptz,
-  created_at  timestamptz not null default now()
-);
--- Step n waits delay_days after step n-1 (step 0: after enrollment).
-create table if not exists app.prospect_step (
-  sequence_id bigint   not null references app.prospect_sequence(id) on delete cascade,
-  position    smallint not null check (position between 0 and 9),
-  delay_days  smallint not null default 0 check (delay_days between 0 and 60),
-  subject     text     not null check (length(subject) between 1 and 200),
-  body        text     not null check (length(body) between 1 and 5000),
-  primary key (sequence_id, position)
-);
-create table if not exists app.prospect_enrollment (
-  id              bigint generated always as identity primary key,
-  sequence_id     bigint      not null references app.prospect_sequence(id) on delete cascade,
-  prospect_id     bigint      not null references app.prospect(id) on delete cascade,
-  status          text        not null default 'active' check (status in ('active', 'finished', 'replied', 'bounced', 'unsubscribed', 'stopped')),
-  step            smallint    not null default 0,
-  next_at         timestamptz not null default now(),
-  rfc_message_id  text,
-  created_at      timestamptz not null default now(),
-  unique (sequence_id, prospect_id)
-);
-create index if not exists prospect_enrollment_due_idx on app.prospect_enrollment (next_at) where status = 'active';
-
-create table if not exists app.prospect_message (
-  id            bigint generated always as identity primary key,
-  enrollment_id bigint      not null references app.prospect_enrollment(id) on delete cascade,
-  prospect_id   bigint      not null references app.prospect(id) on delete cascade,
-  step          smallint    not null,
-  message_id    text,
-  transport     text,
-  subject       text        not null,
-  sent_at       timestamptz not null default now()
-);
-create index if not exists prospect_message_time_idx on app.prospect_message (sent_at desc);
-
--- The timeline: found, verified, enrolled, sent, replied, bounced, unsubscribed, converted, note…
-create table if not exists app.prospect_activity (
-  id          bigint generated always as identity primary key,
-  prospect_id bigint      not null references app.prospect(id) on delete cascade,
-  kind        text        not null check (kind ~ '^[a-z_]{2,30}$'),
-  detail      text,
-  at          timestamptz not null default now()
-);
-create index if not exists prospect_activity_idx on app.prospect_activity (prospect_id, at desc);
-
--- Never contact: an address, or a whole domain written as '@acme.com'.
-create table if not exists app.prospect_suppression (
-  value      text        primary key check (value ~ '^([^@\s]+)?@[^@\s]+\.[^@\s]+$'),
-  reason     text        not null check (reason in ('unsubscribed', 'bounced', 'manual', 'deleted')),
-  note       text,
-  created_at timestamptz not null default now()
-);
-
--- Provider answers, so the same lookup is never paid for twice; and the call
--- log behind rate limits and the usage numbers in the admin.
-create table if not exists app.prospect_cache (
-  provider   text        not null,
-  op         text        not null,
-  key        text        not null,
-  response   jsonb       not null,
-  created_at timestamptz not null default now(),
-  primary key (provider, op, key)
-);
-create table if not exists app.provider_call (
-  id       bigint generated always as identity primary key,
-  provider text        not null,
-  op       text        not null,
-  status   integer     not null,
-  cached   boolean     not null default false,
-  at       timestamptz not null default now()
-);
-create index if not exists provider_call_idx on app.provider_call (provider, at desc);
-
--- Settings: daily_cap, ramp_start, ramp_step, window_start, window_end,
--- default_tz, sender_name, footer, suppress_learners.
-create table if not exists app.prospect_setting (
-  key   text  primary key check (key ~ '^[a-z_]{2,30}$'),
-  value jsonb not null
-);
-
--- Prospecting off Gmail (2026-11-24). The tables above already have the final
--- shape; these statements bring a database created by the 2026-11-23 file up to it.
-
--- The Gmail OAuth token store is gone (no OAuth, no sealed refresh token).
-drop table if exists app.mail_account;
-
--- Messages are matched by our own Message-ID now, not by a Gmail id/thread.
-alter table app.prospect_message add column if not exists message_id text;
-alter table app.prospect_message add column if not exists transport text;
-alter table app.prospect_message drop column if exists gmail_id;
-alter table app.prospect_message drop column if exists thread_id;
-create unique index if not exists prospect_message_mid_idx on app.prospect_message (message_id) where message_id is not null;
-
--- No thread polling: the enrollment keeps the first Message-ID (rfc_message_id) for threading.
-alter table app.prospect_enrollment drop column if exists thread_id;
-alter table app.prospect_enrollment drop column if exists last_checked_at;
-
--- Every signed event n8n posts (reply, bounce, unsubscribe, auto_reply).
--- `signature` is unique, so a replayed request is refused.
-create table if not exists app.prospect_inbound (
-  id          bigint generated always as identity primary key,
-  signature   text        not null unique,
-  type        text        not null check (type in ('reply', 'bounce', 'unsubscribe', 'auto_reply')),
-  from_addr   text,
-  message_id  text,
-  in_reply_to text,
-  prospect_id bigint      references app.prospect(id) on delete cascade,
-  matched_by  text,
-  received_at timestamptz,
-  at          timestamptz not null default now()
-);
-create index if not exists prospect_inbound_at_idx on app.prospect_inbound (at desc);

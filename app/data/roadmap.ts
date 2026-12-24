@@ -1,27 +1,24 @@
+import { PLAN_SECTIONS } from '~/data/curriculum'
+
 /**
- * The course plan, section by section (mirrors CURRICULUM.md). /training renders
- * it: a lesson that exists in content/ links to its page; the rest show as
- * "coming". Wording lives in i18n (`roadmap.<key>.title|blurb|l1…lN`) so it
- * is translated with everything else; this file only holds structure.
- *
- * `slug` is the content folder without its number (content/en/training/
- * 01.foundations → foundations), i.e. the section's URL /training/<slug>; a
- * planned section has one already so its URLs are stable from the day it is
- * published.
+ * The sections of the training as a flat list, for the places that only need
+ * a section's name, icon and size. The plan itself is app/data/curriculum.ts.
+ * `key` and `slug` are both the section's URL slug (/training/<slug>).
  */
 export interface RoadmapSection {
   key: string
   slug: string
   icon: string
+  title: string
   lessons: number
 }
 
-export const ROADMAP: RoadmapSection[] = [
-  { key: 's01', slug: 'foundations', icon: 'i-lucide-database', lessons: 3 },
-  { key: 's02', slug: 'data-prep', icon: 'i-lucide-workflow', lessons: 8 },
-  { key: 's03', slug: 'visualization', icon: 'i-lucide-chart-column', lessons: 5 },
-  { key: 's04', slug: 'saql', icon: 'i-lucide-code-xml', lessons: 6 },
-  { key: 's05', slug: 'bindings', icon: 'i-lucide-link-2', lessons: 5 },
-  { key: 's06', slug: 'sharing', icon: 'i-lucide-share-2', lessons: 4 },
-  { key: 's07', slug: 'einstein-discovery', icon: 'i-lucide-sparkles', lessons: 3 }
-]
+export const ROADMAP: RoadmapSection[] = PLAN_SECTIONS.map(s => ({
+  key: s.slug,
+  slug: s.slug,
+  icon: s.icon,
+  title: s.title,
+  lessons: s.lessons.length
+}))
+
+export const sectionTitle = (key: string) => ROADMAP.find(s => s.key === key)?.title ?? key

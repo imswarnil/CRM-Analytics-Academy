@@ -244,7 +244,7 @@ async function buildLlms() {
     '',
     '- The sections are numbered and build on each other; take them in order: Salesforce Foundations → Data Prep → Visualization → SAQL → Interactions and Bindings → Sharing and Embedding → Einstein Discovery. Every lesson is at ' + SITE + '/training/<section>/<lesson>. The course is published lesson by lesson; ' + SITE + '/training shows the whole plan and what is live.',
     '- Free lessons are open to everyone. Pro (monthly, or one lifetime payment) unlocks every lesson and every dataset with no ads. Companies, colleges and teams buy seats for their people.',
-    '- Every lesson opens with what it teaches, ends with a quiz, and embeds its YouTube video.',
+    '- Every lesson opens with what it teaches and embeds its YouTube video.',
     '- Practise in a free Salesforce Developer Edition org; the datasets are at ' + SITE + '/datasets.',
     '- Each lesson link below is the raw markdown of that lesson. The rendered page is the same path without /raw and .md.',
     `- MCP: ${SITE}/mcp (list_curriculum, search_lessons, get_lesson).`,

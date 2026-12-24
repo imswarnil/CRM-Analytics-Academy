@@ -56,13 +56,6 @@ const bySection = computed(() => {
 })
 const sectionsDone = computed(() => bySection.value.filter(s => s.total && s.done === s.total).length)
 
-// Quiz scores, worst first among the ones worth retaking.
-const quizzes = computed(() => (data.value?.quizzes ?? [])
-  .map(q => ({ ...q, pct: Math.round((q.best / q.total) * 100), lesson: byPath.value.get(q.path) }))
-  .filter(q => q.lesson))
-const quizAvg = computed(() => quizzes.value.length ? Math.round(quizzes.value.reduce((s, q) => s + q.pct, 0) / quizzes.value.length) : 0)
-const perfectQuizzes = computed(() => quizzes.value.filter(q => q.pct === 100).length)
-
 // --- Weekly goal ------------------------------------------------------------
 // The learner picks it; it lives in this browser only. Counted against
 // lessons completed since Monday.
@@ -116,9 +109,6 @@ const achievements = computed(() => {
     { key: 'all', icon: 'i-lucide-graduation-cap', got: total.value > 0 && done.value >= total.value },
     { key: 'streak3', icon: 'i-lucide-flame', got: streakBest >= 3 },
     { key: 'streak7', icon: 'i-lucide-zap', got: streakBest >= 7 },
-    { key: 'quiz', icon: 'i-lucide-list-checks', got: quizzes.value.length >= 1 },
-    { key: 'perfect', icon: 'i-lucide-target', got: perfectQuizzes.value >= 1 },
-    { key: 'quiz10', icon: 'i-lucide-brain', got: quizzes.value.length >= 10 },
     { key: 'saver', icon: 'i-lucide-bookmark', got: bookmarks.value.size >= 1 },
     { key: 'contributor', icon: 'i-lucide-git-pull-request', got: (d?.contributions ?? 0) >= 1 }
   ]
@@ -153,7 +143,6 @@ const tiles = computed(() => [
   { key: 'remaining', label: t('dashboard.statRemaining'), value: String(remaining.value), hint: t('dashboard.lessons'), icon: 'i-lucide-list-video', tone: 'var(--signal)' },
   { key: 'streak', label: t('dashboard.statStreak'), value: String(data.value?.streak ?? 0), hint: t('dashboard.longest', { n: data.value?.longestStreak ?? 0 }), icon: 'i-lucide-flame', tone: 'var(--pink)' },
   { key: 'points', label: t('dashboard.statPoints'), value: String(data.value?.points ?? 0), hint: data.value?.rank ? t('dashboard.rankOf', { rank: data.value.rank, n: data.value.ranked }) : t('dashboard.unranked'), icon: 'i-lucide-star', tone: 'var(--sun)' },
-  { key: 'quiz', label: t('dashboard.statQuiz'), value: quizzes.value.length ? `${quizAvg.value}%` : '—', hint: t('dashboard.quizzesTaken', { n: quizzes.value.length }), icon: 'i-lucide-list-checks', tone: 'var(--violet)' },
   { key: 'badges', label: t('dashboard.statBadges'), value: `${earned.value}/${achievements.value.length}`, hint: t('dashboard.activeDays', { n: activeDays.value }), icon: 'i-lucide-award', tone: 'var(--teal)' }
 ])
 </script>
@@ -214,7 +203,7 @@ const tiles = computed(() => [
       </div>
 
       <!-- Stat tiles: one colour each -->
-      <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <div
           v-for="tile in tiles"
           :key="tile.key"
@@ -412,7 +401,7 @@ const tiles = computed(() => [
         </div>
       </section>
 
-      <div class="grid gap-6 lg:grid-cols-3">
+      <div class="grid gap-6 lg:grid-cols-2">
         <!-- By section -->
         <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
           <header class="flex items-center justify-between border-b border-(--line) px-5 py-3">
@@ -487,46 +476,6 @@ const tiles = computed(() => [
                 :aria-label="t('dashboard.unsave')"
                 @click="setSaved(l.path, false)"
               />
-            </li>
-          </ul>
-        </section>
-
-        <!-- Quizzes -->
-        <section class="border border-(--line) bg-(--card) overflow-hidden rounded-2xl">
-          <header class="flex items-center justify-between border-b border-(--line) px-5 py-3">
-            <p class="eyebrow">
-              {{ t('dashboard.quizzes') }}
-            </p>
-            <span class="font-mono text-xs text-(--ink2)">{{ quizzes.length ? `${quizAvg}%` : '' }}</span>
-          </header>
-          <p
-            v-if="!quizzes.length"
-            class="p-5 text-sm text-(--ink2)"
-          >
-            {{ t('dashboard.quizzesEmpty') }}
-          </p>
-          <ul
-            v-else
-            class="max-h-96 overflow-y-auto"
-          >
-            <li
-              v-for="q in quizzes"
-              :key="q.path"
-              class="border-b border-dashed border-(--line) last:border-b-0"
-            >
-              <NuxtLink
-                :to="localePath(q.lesson!.path)"
-                class="flex items-center gap-3 px-5 py-2.5 hover:bg-(--ice)"
-              >
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate text-sm font-semibold text-(--ink)">{{ q.lesson!.title }}</span>
-                  <span class="font-mono text-[10px] text-(--ink2)">{{ q.best }}/{{ q.total }} · {{ t('dashboard.attempts', { n: q.attempts }) }}</span>
-                </span>
-                <span
-                  class="border px-1.5 py-0.5 font-mono text-[10px] font-semibold"
-                  :class="q.pct >= 70 ? 'border-(--signal) text-(--signal)' : 'border-(--line) bg-(--ink) text-(--paper)'"
-                >{{ q.pct >= 70 ? `${q.pct}%` : t('dashboard.retake') }}</span>
-              </NuxtLink>
             </li>
           </ul>
         </section>

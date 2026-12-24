@@ -64,7 +64,7 @@ async function findDue(): Promise<Due[]> {
       due.push({ ...base, step: 1, mail: n => done === 0
         ? {
             subject: 'Your first lesson takes five minutes',
-            lines: [`Hi ${n},`, 'Most people who finish this course started with one lesson on a quiet evening. The first one is how Salesforce objects, fields and relationships become the data you analyse.', 'Five minutes, one quiz, and you are on the board.'],
+            lines: [`Hi ${n},`, 'Most people who finish this course started with one lesson on a quiet evening. The first one is how Salesforce objects, fields and relationships become the data you analyse.', 'Five minutes, and you are on the board.'],
             cta: { label: 'Open lesson one', url: `${SITE}/training/foundations/objects-fields-and-relationships` }
           }
         : {
@@ -105,7 +105,7 @@ async function findDue(): Promise<Due[]> {
     if (await hasPro(c.id as string)) continue
     due.push({ userId: c.id as string, email: c.email as string, name: c.name as string | null, journey: 'checkout', step: 0, ref: '', mail: n => ({
       subject: 'Your Pro checkout is still open',
-      lines: [`Hi ${n},`, 'You started upgrading to Pro but did not finish. If something went wrong at the payment step, reply to this email and I will sort it out.', 'Pro opens every lesson, removes ads and includes all exam sets.'],
+      lines: [`Hi ${n},`, 'You started upgrading to Pro but did not finish. If something went wrong at the payment step, reply to this email and I will sort it out.', 'Pro opens every lesson and removes ads.'],
       cta: { label: 'See Pro plans', url: `${SITE}/pro` }
     }) })
   }

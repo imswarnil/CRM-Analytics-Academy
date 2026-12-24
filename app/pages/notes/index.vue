@@ -18,7 +18,7 @@ const { data: sheets } = await useAsyncData('notes-all', () =>
   queryCollection('notes').where('path', 'LIKE', `/${DEFAULT_LOCALE}/notes/%`).all())
 const rows = computed(() => ROADMAP.map((s, i) => {
   const sheet = (sheets.value ?? []).find(n => n.section === s.slug)
-  return { n: i + 1, slug: s.slug, icon: s.icon, title: sheet?.title ?? t(`roadmap.${s.key}.title`), sheet }
+  return { n: i + 1, slug: s.slug, icon: s.icon, title: sheet?.title ?? s.title, sheet }
 }))
 const ready = computed(() => rows.value.filter(r => r.sheet))
 // The printed PDF of a sheet (scripts/notes-pdf.mjs), when there is one.

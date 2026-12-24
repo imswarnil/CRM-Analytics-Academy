@@ -143,7 +143,7 @@
     "join": {
       "eyebrow": "Free account",
       "title": "Track your progress as every section goes live",
-      "lead": "Most lessons are free. With a free account you read without ads, keep your place, build a daily streak, save lessons for later, score your quizzes and earn badges on your dashboard.",
+      "lead": "Most lessons are free. With a free account you read without ads, keep your place, build a daily streak, save lessons for later and earn badges on your dashboard.",
       "browse": "Browse the curriculum"
     },
     "wall": {
@@ -163,7 +163,7 @@
     "inside": {
       "lessons": {
         "title": "Short lessons, step by step",
-        "body": "Video and text, with a quiz after each."
+        "body": "Video and text, one idea at a time."
       },
       "visualisers": {
         "title": "See it run",
@@ -304,7 +304,7 @@
     },
     "v2": {
       "learnEyebrow": "The course",
-      "learnTitle": "Seven courses. One path.",
+      "learnTitle": "Twelve parts. One path.",
       "learnLead": "From your first dataset to predictions on Salesforce records.",
       "lessons": "{n} lessons",
       "howTitle": "How every lesson works",
@@ -313,10 +313,10 @@
       "build": "Build",
       "buildText": "Do it in your own free org, on the Academy data.",
       "check": "Check",
-      "checkText": "A quick quiz and a one-page note to lock it in.",
+      "checkText": "A one-page note to lock it in.",
       "priceTitle": "Free to start. Pro for the whole platform.",
       "free": "Free",
-      "freeText": "Most video lessons, quizzes and notes.",
+      "freeText": "Most video lessons and notes.",
       "pro": "Pro",
       "proText": "The whole platform: every lesson, dataset and download, no ads.",
       "perMonth": "per month",
@@ -542,13 +542,11 @@
     "statRemaining": "Remaining",
     "statStreak": "Day streak",
     "statPoints": "Points",
-    "statQuiz": "Quiz average",
     "statBadges": "Badges",
     "lessons": "lessons",
     "longest": "Longest {n} days",
     "rankOf": "Rank {rank} of {n}",
     "unranked": "Unranked",
-    "quizzesTaken": "{n} quizzes",
     "activeDays": "{n} active days",
     "continue": "Continue learning",
     "lessonsDone": "{done} of {total} lessons",
@@ -568,10 +566,6 @@
     "saved": "Saved for later",
     "savedEmpty": "Save a lesson with the bookmark button under its title and it will wait for you here.",
     "unsave": "Remove from saved",
-    "quizzes": "Quiz scores",
-    "quizzesEmpty": "Lessons that end with a quiz will show your best score here.",
-    "attempts": "{n} attempts",
-    "retake": "Retake",
     "badges": "Badges",
     "badge": {
       "first": {
@@ -602,18 +596,6 @@
         "title": "Week streak",
         "desc": "Learn 7 days in a row"
       },
-      "quiz": {
-        "title": "Tested",
-        "desc": "Take your first quiz"
-      },
-      "perfect": {
-        "title": "Full marks",
-        "desc": "Score 100% on a quiz"
-      },
-      "quiz10": {
-        "title": "Quiz regular",
-        "desc": "Take 10 different quizzes"
-      },
       "saver": {
         "title": "Planner",
         "desc": "Save a lesson for later"
@@ -626,7 +608,7 @@
     "leaderboard": "Leaderboard",
     "leaderboardEmpty": "Nobody has earned points yet — be the first.",
     "you": "you",
-    "pointsRule": "10 points per lesson, 2 per quiz point, 25 per approved submission (50 for a dashboard).",
+    "pointsRule": "10 points per lesson, 25 per approved submission (50 for a dashboard).",
     "recentlyCompleted": "Recently completed",
     "nothingYet": "You have not completed a lesson yet.",
     "practice": "Practice tools"
@@ -635,7 +617,7 @@
     "signInTitle": "Welcome back",
     "signInDesc": "Pick up exactly where you left off.",
     "signUpTitle": "Enroll free",
-    "signUpDesc": "One free account: your progress, quiz scores and questions follow you to every device.",
+    "signUpDesc": "One free account: your progress, saved lessons and questions follow you to every device.",
     "name": "Name",
     "email": "Email",
     "password": "Password",
@@ -650,7 +632,7 @@
     "noAccount": "New here?",
     "signUpLink": "Create an account",
     "asideTitle": "Learn CRM Analytics the way it is used at work.",
-    "asideText": "Short video lessons, one sales dataset and a quiz after each. Signed in, the site remembers your place.",
+    "asideText": "Short video lessons on one sales dataset. Signed in, the site remembers your place.",
     "asideMeta": "Free · no card",
     "eyebrowSignIn": "Sign in",
     "eyebrowSignUp": "Enroll",
@@ -658,24 +640,11 @@
     "pageSignUp": "Enroll free",
     "benefitProgress": "Progress saved across devices, lesson by lesson",
     "benefitDiscuss": "Ask questions and answer them under every lesson",
-    "benefitQuizzes": "Section quizzes with your scores kept",
     "benefitFree": "No ads while you are signed in",
     "verifyTitle": "Check your inbox",
     "verifyDesc": "We sent a confirmation link to {email}. Open it, then sign in.",
     "testRide": "Test ride",
     "testRideHint": "Just looking? Take a test ride — no account needed."
-  },
-  "quiz": {
-    "title": "Check your knowledge",
-    "question": "Question {n} of {total}",
-    "submit": "Submit answers",
-    "score": "You scored {score} of {total}",
-    "passed": "Passed - nice work!",
-    "failed": "Not yet - review the lessons and try again.",
-    "retry": "Try again",
-    "signInToSave": "Sign in to save your score and earn points.",
-    "saved": "Score saved - it counts toward your points.",
-    "answered": "{n} of {total} answered"
   },
   "resources": {
     "submitTitle": "Know a resource that belongs here?",
@@ -983,7 +952,7 @@
       },
       {
         "title": "Accounts",
-        "body": "If you create an account we store your name, email address and password hash (through Neon Auth), and what you do here: lessons completed, quiz scores, saved lessons, comments and submissions. That is what powers your dashboard, streak and badges."
+        "body": "If you create an account we store your name, email address and password hash (through Neon Auth), and what you do here: lessons completed, saved lessons, comments and submissions. That is what powers your dashboard, streak and badges."
       },
       {
         "title": "How we understand who signs up",
@@ -1090,7 +1059,7 @@
     "how": {
       "1": "Watch a short video",
       "2": "Follow a worked example",
-      "3": "Check yourself with a quiz",
+      "3": "Build it in your own org",
       "4": "Keep the one-page notes",
       "title": "How each lesson works"
     },
@@ -1112,7 +1081,6 @@
       "video": "Video",
       "article": "Reading"
     },
-    "quiz": "Quiz",
     "minutes": "{n} min",
     "nextUp": "Next up",
     "firstUp": "Start with",
@@ -1130,7 +1098,7 @@
       "title": "Train yourself to ace CRM Analytics",
       "video": "Short video lessons",
       "org": "Hands-on in your own free org",
-      "quiz": "A quiz after every lesson",
+      "quiz": "A worked example in every lesson",
       "notes": "One-page notes per course",
       "languages": "Sample data to practise on",
       "proTitle": "Unlock every lesson with Pro"
@@ -1600,7 +1568,7 @@
     "examTitle": "Certification readiness",
     "examSummary": "{taken} papers taken · best {best}% · pass mark {pass}%",
     "proTitle": "Unlock the Pro lessons",
-    "proBody": "Full walkthroughs, quizzes and exam reviews — and help when you are stuck.",
+    "proBody": "Every lesson and its full walkthrough, with no ads.",
     "proActive": "You are a Pro member",
     "proActiveBody": "Every Pro lesson is open to you. Thank you for supporting the Academy."
   },
@@ -1608,7 +1576,7 @@
     "eyebrow": "Pro lesson",
     "tag": "Pro",
     "lockedTitle": "This lesson is part of Pro",
-    "lockedBody": "You have read the opening of “{title}”. The rest — the full walkthrough, the quiz and the interview questions — is in Pro.",
+    "lockedBody": "You have read the opening of “{title}”. The rest of the lesson, with the full walkthrough, is in Pro.",
     "getPro": "Get Pro · {monthly}/mo or {lifetime} once",
     "freeTag": "Free",
     "freeLesson": "Free lesson",
@@ -1675,7 +1643,7 @@
       "unit": "forever",
       "cta": "Start learning",
       "f1": "Every free video lesson",
-      "f2": "A quiz after each lesson",
+      "f2": "Sample data to practise on",
       "f3": "One-page notes for each section",
       "f4": "Progress, streaks and the leaderboard"
     },
@@ -2147,7 +2115,7 @@
   "soon": {
     "eyebrow": "Coming soon",
     "title": "This lesson is being recorded.",
-    "body": "{title} is written and on its way. It lands on YouTube first, then here with the full lesson, the quiz and the notes.",
+    "body": "{title} is written and on its way. It lands on YouTube first, then here with the full lesson and the notes.",
     "youtube": "Get notified on YouTube",
     "start": "See the whole course"
   },
@@ -2210,7 +2178,7 @@
     "steps": {
       "title": "Four steps to lesson one",
       "account": "Create your Academy account",
-      "accountText": "Free. It saves every lesson and quiz you finish.",
+      "accountText": "Free. It saves every lesson you finish.",
       "accountDone": "You are signed in.",
       "org": "Get your own Salesforce org",
       "orgText": "A free Developer Edition org with CRM Analytics already switched on. It is yours alone, so nothing you try can break anything.",

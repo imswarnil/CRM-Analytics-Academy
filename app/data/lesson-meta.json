@@ -1,223 +1,4102 @@
 {
- "/training/foundations": {
+ "/training/start": {
   "minutes": 3,
-  "type": "article",
-  "quiz": false
+  "type": "article"
  },
- "/training/foundations/objects-fields-and-relationships": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true
- },
- "/training/foundations/your-org-and-a-small-app": {
-  "minutes": 12,
-  "type": "video",
-  "quiz": true
- },
- "/training/foundations/getting-data-in": {
-  "minutes": 8,
-  "type": "video",
-  "quiz": true
- },
- "/training/data-prep": {
+ "/training/start/what-crm-analytics-is": {
   "minutes": 3,
-  "type": "article",
-  "quiz": false
+  "type": "video"
  },
- "/training/data-prep/the-data-layer": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true
- },
- "/training/data-prep/your-first-recipe": {
-  "minutes": 7,
-  "type": "video",
-  "quiz": true
- },
- "/training/data-prep/joins-in-depth": {
-  "minutes": 11,
-  "type": "video",
-  "quiz": true
- },
- "/training/data-prep/append-and-aggregate": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/data-prep/formulas-buckets-and-dates": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true
- },
- "/training/data-prep/transpose-flatten-and-split": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/data-prep/snapshots-and-history": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/data-prep/security-in-the-data": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true
- },
- "/training/visualization": {
+ "/training/start/reports-vs-crm-analytics": {
   "minutes": 3,
-  "type": "article",
-  "quiz": false
+  "type": "video"
  },
- "/training/visualization/lenses-and-your-first-dashboard": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true
- },
- "/training/visualization/choosing-the-right-chart": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true
- },
- "/training/visualization/numbers-tables-and-compare-tables": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/visualization/layout-and-design": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true
- },
- "/training/visualization/dashboard-patterns": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/saql": {
+ "/training/start/how-this-training-works": {
   "minutes": 3,
-  "type": "article",
-  "quiz": false
+  "type": "video"
  },
- "/training/saql/the-saql-you-need": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true
- },
- "/training/saql/saql-functions": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true
- },
- "/training/saql/projection-with-foreach": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/saql/cogroup": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/saql/windowing": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/saql/time-series-and-fill": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/bindings": {
+ "/training/start/get-your-free-org": {
   "minutes": 3,
-  "type": "article",
-  "quiz": false
+  "type": "video"
  },
- "/training/bindings/faceting-and-filters": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true
- },
- "/training/bindings/selection-bindings": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true
- },
- "/training/bindings/results-bindings": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/bindings/serialization-functions": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/bindings/dashboard-json": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/sharing": {
+ "/training/start/turn-on-crm-analytics": {
   "minutes": 3,
-  "type": "article",
-  "quiz": false
+  "type": "video"
  },
- "/training/sharing/apps-sharing-and-licences": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true
- },
- "/training/sharing/embedding": {
-  "minutes": 4,
-  "type": "video",
-  "quiz": true
- },
- "/training/sharing/subscriptions-notifications-and-actions": {
-  "minutes": 4,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/sharing/packaging-deployment-and-performance": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
- },
- "/training/einstein-discovery": {
+ "/training/start/permission-sets-and-licences": {
   "minutes": 3,
-  "type": "article",
-  "quiz": false
+  "type": "video"
  },
- "/training/einstein-discovery/your-first-story": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true
+ "/training/start/load-the-academy-data": {
+  "minutes": 3,
+  "type": "video"
  },
- "/training/einstein-discovery/reading-a-model-honestly": {
-  "minutes": 6,
-  "type": "video",
-  "quiz": true,
-  "pro": true
+ "/training/start/tour-of-analytics-studio": {
+  "minutes": 3,
+  "type": "video"
  },
- "/training/einstein-discovery/predictions-in-salesforce": {
-  "minutes": 5,
-  "type": "video",
-  "quiz": true,
-  "pro": true
+ "/training/start/your-first-dashboard-in-ten-minutes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/business-terms/customer-prospect-lead": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/account-and-contact": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/deal-and-opportunity": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/pipeline": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/funnel": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/stage": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/forecast": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/quota-and-target": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/attainment": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/bookings-billings-revenue": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/arr-and-mrr": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/acv-and-tcv": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/churn-and-retention": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/expansion-and-contraction": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/win-rate": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/conversion-rate": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/sales-cycle-length": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/average-deal-size": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/sales-velocity": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/cac-and-ltv": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/territory-and-segment": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/ideal-customer-profile": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/sla": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/metric-vs-kpi": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/leading-vs-lagging": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/cohort": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/business-terms/snapshot-vs-trend": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-sales-cycle/the-cycle-on-one-page": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-sales-cycle/prospecting": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/inbound-and-outbound": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/qualifying": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/qualification-frameworks": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/discovery": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/demo-and-proposal": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/quote-and-pricing": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/negotiation": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/closed-won-closed-lost": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/handoff-to-success": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/renewal": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/upsell-and-cross-sell": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/sales-stages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/stage-exit-criteria": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/forecast-categories": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/commit-best-case-pipeline": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/sales-motions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/sdr-ae-am": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/managers-and-sales-ops": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/pipeline-review": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-cycle/what-each-role-asks": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-marketing-cycle/campaigns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/channels": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/mql-and-sql": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/lead-scoring": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/lead-routing": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/marketing-to-sales-handoff": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/attribution": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/marketing-metrics": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-marketing-cycle/what-marketing-asks": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-service-cycle/support-on-one-page": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-service-cycle/cases": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/channels": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/queues-and-assignment": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/priority-and-severity": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/case-status": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/escalation": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/slas-and-entitlements": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/first-response": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/resolution-time": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/reopens": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/backlog": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/csat-and-nps": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/knowledge-and-deflection": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/service-roles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/service-metrics": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-cycle/what-service-leaders-ask": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/revenue-operations/what-revops-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/the-revenue-team-s-data": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/annual-planning": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/quotas": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/territories": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/capacity": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/the-forecast-call": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/quarterly-business-review": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/compensation": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/data-quality": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-operations/where-analytics-fits": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-platform/clouds": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/orgs-and-editions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/production-and-sandboxes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/setup": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/apps-and-tabs": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/record-pages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/list-views": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/search": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/metadata-vs-data": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/labels-and-api-names": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/custom-suffixes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-platform/platform-limits": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-data-model/objects-records-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/standard-and-custom-objects": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/field-types": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/text-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/number-and-currency-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/date-and-date-time-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/checkbox-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/picklists": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/multi-select-picklists": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/ids": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/external-ids": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/system-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/lookup-relationships": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/master-detail-relationships": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/many-to-many-and-junction-objects": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/hierarchies": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/polymorphic-lookups": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/record-types": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/formula-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/roll-up-summaries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/multi-currency": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/person-accounts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/schema-builder": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-data-model/reading-an-object-model": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-sales-org/the-company-we-model": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/leads": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/lead-status-and-source": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/lead-conversion": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/accounts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/account-hierarchy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/contacts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/opportunities": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/stages-and-probability": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/forecast-category": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/opportunity-contact-roles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/opportunity-teams-and-splits": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/products-and-price-books": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/opportunity-products": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/quotes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/contracts-and-orders": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/campaigns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/campaign-members": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/tasks-and-events": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/users": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/roles-and-the-hierarchy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/territories": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/forecasts-and-quotas": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/opportunity-history": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/field-history": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-sales-org/the-whole-model-on-one-page": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-service-org": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-service-org/cases": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/case-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/case-origin": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/case-status-and-closure": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/case-owner-and-queues": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/case-teams": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/case-comments-and-emails": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/entitlements": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/milestones": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/knowledge-articles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/case-history": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/assets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-service-org/the-service-model-on-one-page": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/users-and-sharing": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/users-and-sharing/users": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/profiles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/permission-sets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/permission-set-groups": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/object-permissions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/field-level-security": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/org-wide-defaults": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/the-role-hierarchy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/sharing-rules": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/manual-sharing": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/teams": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/territory-sharing": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/public-groups": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/queues": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/view-all-and-modify-all": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/users-and-sharing/who-can-see-this-record": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/automation-and-data/validation-rules": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/required-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/default-values": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/flows": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/triggers": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/stored-vs-calculated": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/assignment-rules": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/duplicate-rules": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/automation-and-data/why-records-and-dashboards-disagree": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/data-quality-and-loading/data-import-wizard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/data-loader": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/insert-update-upsert": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/dedupe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/picklist-hygiene": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/blank-vs-null": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/deleted-and-archived-records": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/data-volumes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-quality-and-loading/a-data-dictionary": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/reports-and-dashboards": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/reports-and-dashboards/report-types": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/tabular-summary-matrix": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/joined-reports": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/filters-and-cross-filters": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/bucket-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/row-level-formulas": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/summary-formulas": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/historical-trending": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/reporting-snapshots": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/dynamic-dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reports-and-dashboards/where-reports-stop": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/sales-data-questions/grain-what-one-row-means": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/measures-dimensions-dates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/funnel-questions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/pipeline-questions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/forecast-questions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/activity-questions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/customer-questions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/service-questions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-data-questions/from-question-to-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/query-salesforce/soql-basics": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/where-to-run-a-query": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/filters": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/sort-and-limit": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/relationship-names": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/parent-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/child-subqueries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/semi-joins-and-anti-joins": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/aggregates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/group-by-and-having": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/date-literals": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/null-and-empty": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/polymorphic-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/many-to-many-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/deleted-rows": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/what-soql-cannot-do": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/query-salesforce/where-crm-analytics-takes-over": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/from-salesforce-to-crm-analytics/object-to-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/record-to-row": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/field-to-column": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/text-and-picklist-to-dimension": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/number-and-currency-to-measure": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/date-to-date-parts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/relationship-to-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/report-type-to-recipe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/formula-field-to-recipe-formula": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/roll-up-to-aggregate": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/record-type-to-filter": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/sharing-to-row-security": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/role-hierarchy-to-flatten": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/history-to-snapshot": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/report-to-lens": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/dashboard-to-dashboard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/from-salesforce-to-crm-analytics/the-vocabulary-on-one-page": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-pieces": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/the-pieces/apps": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/lenses": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/recipes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/connections": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/how-the-pieces-fit": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/data-manager-tour": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/the-pieces/limits-to-know-early": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/data-sync/why-data-is-copied": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/the-local-salesforce-connection": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/pick-objects-and-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/full-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/incremental-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/periodic-full-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/sync-filters": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/the-integration-user": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/field-access-and-missing-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/schedule-and-run-order": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/monitor-a-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-sync/fix-a-failed-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/sync-the-sales-org/plan-what-to-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-account": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-contact": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-lead": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-opportunity": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-opportunity-products": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-contact-roles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-campaign-and-members": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-task-and-event": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-case": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-user-and-userrole": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-history-objects": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/sync-quotas-and-forecasts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/formula-fields-in-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/multi-currency-in-sync": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sync-the-sales-org/check-row-counts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/external-data/upload-a-csv": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/the-csv-schema-file": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/replace-and-append": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/connectors-overview": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/a-second-salesforce-org": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/warehouse-connectors": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/cloud-storage-connectors": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/output-connectors": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/the-external-data-api": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/external-data/live-datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/datasets/inside-a-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/dimensions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/measures": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/dates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/multi-value-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/nulls": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/grain-and-uniqueness": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/wide-vs-tall": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/dataset-versions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/edit-a-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/datasets/dataset-usage-and-lineage": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/dataset-metadata/what-xmd-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/labels": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/number-formats": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/value-colours": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/default-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/derived-dimensions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/derived-measures": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/record-actions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataset-metadata/date-and-fiscal-settings": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/recipe-basics/what-a-recipe-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/the-canvas": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/input-node": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/preview-and-column-profile": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/filter-node": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/transform-node": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/output-node": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/run-a-recipe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/read-the-run-log": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/recipe-basics/name-and-document-nodes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/joins/why-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/keys": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/lookup": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/lookup-no-match": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/lookup-many-matches": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/lookup-multiple-values": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/left-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/right-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/inner-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/outer-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/cross-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/multiple-keys": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/row-multiplication": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/fan-out-and-double-counting": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/join-many-to-many": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/self-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/join-order": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/joins/pick-the-right-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/append-and-aggregate/append": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/map-columns-in-an-append": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/disallowed-and-missing-columns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/aggregate-node": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/group-columns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/sum-average-count": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/unique-count": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/min-max-first-last": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/hierarchical-aggregates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/append-and-aggregate/aggregate-then-join-back": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/formulas/the-formula-editor": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/output-type": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/operators": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/case": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/nested-case": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/null-handling": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/coalesce": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/compare-columns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/boolean-logic": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/multi-row-formulas": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/row-offsets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/formulas/debug-a-formula": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/number-functions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/round": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/floor-and-ceiling": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/truncate": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/absolute-value": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/power-and-square-root": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/modulo": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/log-and-exponent": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/greatest-and-least": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/number-to-text": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/text-to-number": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/precision-and-scale": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/number-functions/divide-by-zero": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/concat": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/length": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/upper-lower-initcap": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/trim": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/substring": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/left-and-right": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/position-of-text": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/replace": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/split": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/pad": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/starts-with-ends-with-contains": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/regular-expressions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/clean-messy-text": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/text-functions/build-keys-from-text": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/dates": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/dates/how-dates-are-stored": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/date-vs-date-time": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/date-formats": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/text-to-date": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/date-to-text": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/date-parts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/today-and-now": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/date-difference": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/add-days": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/add-months": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/first-and-last-day": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/day-of-week": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/week-numbers": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/quarters": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/fiscal-years": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/custom-fiscal-calendars": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/time-zones": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/epoch-seconds": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/age-and-duration": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/business-days": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/relative-date-flags": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/period-over-period": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dates/a-date-table": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/buckets-and-flags": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/buckets-and-flags/bucket-a-dimension": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/buckets-and-flags/bucket-a-measure": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/buckets-and-flags/bucket-a-date": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/buckets-and-flags/flags": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/buckets-and-flags/tiers-and-bands": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/buckets-and-flags/other-and-unknown": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/window-functions/what-a-window-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/partition": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/order": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/row-number": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/rank": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/dense-rank": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/running-total": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/moving-average": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/lag": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/lead": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/first-and-last-value": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/percent-of-total": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/window-functions/deduplicate-with-a-window": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/reshape/flatten-a-hierarchy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/flatten-for-the-role-hierarchy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/split": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/extract": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/transpose-columns-to-rows": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/pivot-rows-to-columns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/drop-and-keep-columns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/rename-and-relabel": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/edit-attributes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/dimension-to-measure": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/reshape/measure-to-dimension": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/smart-transforms": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/smart-transforms/predict-missing-values": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/smart-transforms/detect-sentiment": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/smart-transforms/cluster": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/smart-transforms/time-series-forecast": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/smart-transforms/discovery-predict": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/smart-transforms/fuzzy-match": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/outputs-and-runs/output-to-a-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/output-to-csv": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/output-to-salesforce-objects": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/output-to-a-connection": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/schedule-a-recipe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/event-based-schedules": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/run-order": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/notifications": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/staged-data": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/outputs-and-runs/version-and-restore": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataflows": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/dataflows/what-a-dataflow-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataflows/dataflow-vs-recipe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataflows/read-a-dataflow": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataflows/common-dataflow-nodes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataflows/convert-to-a-recipe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dataflows/when-you-still-meet-them": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/data-architecture/one-dataset-or-many": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/choose-the-grain": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/the-sales-model-as-datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/opportunity-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/opportunity-product-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/activity-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/lead-and-funnel-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/account-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/quota-and-target-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/user-and-role-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/snapshots": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/trend-datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/history-datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/shared-dimensions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/naming-rules": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/data-architecture/recipe-layers": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/limits-and-row-counts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/data-architecture/document-the-architecture": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/complex-cases/many-to-many-contact-roles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/many-to-many-campaign-influence": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/line-items-without-double-counting": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/splits-and-teams": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/account-hierarchy-roll-up": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/polymorphic-activities": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/activities-to-opportunities": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/multi-currency-amounts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/dated-exchange-rates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/quota-vs-actual": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/open-and-closed-in-one-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/stage-history-to-durations": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/pipeline-snapshots": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/slowly-changing-owners": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/late-arriving-data": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/complex-cases/two-orgs-one-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/lenses/open-a-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/measures": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/group": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/filter": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/sort-and-limit": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/table-mode": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/chart-mode": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/compare-mode": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/date-groupings": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/save-and-clip": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/lens-to-dashboard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/lenses/explore-with-natural-language": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/charts/choose-a-chart": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/bar-and-column": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/stacked-bar": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/line": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/timeline": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/area": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/combo": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/donut": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/funnel": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/waterfall": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/scatter": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/bubble": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/heat-map": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/treemap": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/gauge": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/rating-and-bullet": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/sankey": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/origami-and-pyramid": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/maps": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/custom-maps": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/chart-properties": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/axes-and-scales": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/reference-lines": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/conditional-formatting": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/charts/small-multiples": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/tables/values-table": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/pivot-table": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/compare-table": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/column-formulas": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/running-total-column": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/change-from-previous": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/percent-of-total": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/rank-column": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/sliding-window": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/totals-and-subtotals": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/table-formatting": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/conditional-formatting-in-tables": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/tables/wide-tables-and-export": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/dashboard-basics/the-dashboard-designer": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/grid-and-layout": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/add-a-query": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/number-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/chart-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/table-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/text-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/image-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/container-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/link-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/navigation-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/preview-and-save": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-basics/versions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/dashboard-filters/global-filters": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/list-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/date-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/range-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/toggle-widget": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/filter-panel": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/initial-selections": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/single-vs-multi-select": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/required-selections": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/filters-across-datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-filters/saved-views": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/layout/pages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/page-navigation": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/mobile-layouts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/device-selectors": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/container-tricks": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/show-and-hide-with-pages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/tooltips": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/dashboard-components": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/layout/reuse-a-component": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/design/one-question-per-screen": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/reading-order": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/numbers-first": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/colour-with-meaning": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/themes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/text-and-labels": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/white-space": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/dark-dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/accessibility": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/design/design-review-checklist": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-basics": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-basics/why-saql": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/where-to-write-it": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/load": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/streams": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/foreach": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/projection-and-aliases": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/filter": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/order": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/limit-and-offset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/read-a-generated-query": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/query-modes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-basics/error-messages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/group-and-aggregate/group-by": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/group-by-several-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/group-by-all": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/sum-avg-min-max": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/count": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/unique": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/median-and-percentiles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/first-and-last": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/standard-deviation": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/filter-before-grouping": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/filter-after-grouping": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/rollup": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/grouping-flags": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/group-and-aggregate/grand-totals": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-logic/case": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic/nested-case": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic/in-and-not-in": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic/null-checks": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic/coalesce": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic/boolean-logic": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic/matches": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-logic/like": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-numbers": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/round": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/floor-and-ceil": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/trunc": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/abs": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/power-and-sqrt": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/log-and-exp": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/mod": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/number-to-string": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/string-to-number": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-numbers/safe-division": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/concat": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/len": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/lower-and-upper": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/trim": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/substr": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/replace": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/index-of": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/starts-with-and-ends-with": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/multi-value-functions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-strings/build-labels": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-dates": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/saql-dates/date-fields-in-a-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/date-parts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/todate": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/tostring": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/now": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/daysbetween": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/epoch-fields": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/relative-date-ranges": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/fiscal-dates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/date-diff": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/date-add": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/first-and-last-day": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/week-logic": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/year-to-date": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/quarter-to-date": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/same-period-last-year": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/rolling-periods": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/saql-dates/time-zones": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/cogroup/two-streams": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/inner-cogroup": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/left-cogroup": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/right-cogroup": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/full-cogroup": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/cogroup-on-several-keys": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/cogroup-vs-recipe-join": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/actual-vs-target": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/different-grains": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/cogroup/three-streams": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/union-and-combine": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/union-and-combine/union": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/union-and-combine/align-columns": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/union-and-combine/totals-row-with-union": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/union-and-combine/top-n-and-the-rest": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/union-and-combine/sample": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/union-and-combine/subqueries-by-stream": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/windowing/the-over-clause": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/partition": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/window-ranges": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/running-total": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/moving-average": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/rank": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/dense-rank": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/row-number": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/percent-of-group": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/lag-and-lead": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/first-and-last-in-group": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/reset-by-group": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/windowing/pareto": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/time-series-and-sql/fill-missing-dates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/fill-with-partitions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/timeseries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/seasonality": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/prediction-intervals": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/sql-in-crm-analytics": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/sql-select-and-where": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/sql-group-by": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/sql-joins": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/sql-window-functions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/time-series-and-sql/saql-or-sql": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/queries/what-a-query-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/query-types": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/aggregate-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/values-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/static-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/soql-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/apex-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/query-properties": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/queries/query-on-load": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/faceting": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/faceting/what-faceting-does": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/faceting/same-dataset": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/faceting/connected-data-sources": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/faceting/turn-faceting-off": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/faceting/include-and-exclude": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/faceting/broadcast-vs-bind": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/faceting/debug-faceting": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/selection-bindings/what-a-binding-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/binding-syntax": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/cell": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/column": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/row": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/selection-vs-result": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/bind-a-filter": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/bind-a-grouping": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/bind-a-measure": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/bind-sort-and-limit": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/bind-a-date-range": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/selection-bindings/empty-selections": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/results-bindings": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/results-bindings/when-results-bindings-fit": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/results-bindings/one-query-feeds-another": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/results-bindings/bind-a-number": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/results-bindings/bind-a-list": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/results-bindings/bind-a-threshold": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/results-bindings/chained-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/results-bindings/loops-to-avoid": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-functions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asstring": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asobject": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asequality": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asrange": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asdaterange": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asgrouping": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asprojection": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/asorder": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/assaql": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/toarray": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/valueat": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/join": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/concat": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/slice": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/flatten": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/coalesce": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-functions/pluck": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-patterns": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/binding-patterns/switch-the-measure": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/switch-the-grouping": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/switch-the-chart": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/top-n-picker": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/dynamic-titles": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/dynamic-reference-lines": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/dynamic-colours": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/compare-two-periods": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/compare-two-segments": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/cross-dataset-filter": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/what-if-sliders": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/show-and-hide-widgets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/drill-down-a-hierarchy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/search-box": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/binding-patterns/static-steps-as-menus": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/dashboard-json/open-the-json": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/the-top-level-shape": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/steps": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/widgets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/layouts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/grid-layouts-and-pages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/edit-a-step-by-hand": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/edit-a-widget-by-hand": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/bindings-in-json": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/copy-between-dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/dashboard-json/repair-a-broken-dashboard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/analytics-access/licences": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access/permission-sets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access/app-sharing": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access/viewer-editor-manager": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access/private-and-shared-apps": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access/asset-visibility": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access/the-security-user": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/analytics-access/field-level-access": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/row-level-security/why-row-security": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/security-predicates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/predicate-syntax": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/owner-based-access": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/role-hierarchy-access": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/team-based-access": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/territory-based-access": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/account-based-access": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/multi-value-predicates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/sharing-inheritance": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/inheritance-limits": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/row-level-security/test-as-another-user": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/security-design": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/security-design/security-in-the-recipe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/security-design/flatten-for-security": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/security-design/one-dataset-many-audiences": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/security-design/manager-and-executive-views": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/security-design/partner-and-community-users": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/security-design/audit-who-sees-what": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/sales-dashboards/pipeline-overview": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/pipeline-by-stage": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/pipeline-changes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/pipeline-coverage": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/forecast-vs-quota": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/forecast-accuracy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/win-and-loss": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/sales-cycle": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/stage-conversion": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/deal-slippage": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/rep-performance": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/team-leaderboard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/activity-and-effort": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/open-deal-inspection": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/whitespace-and-cross-sell": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/sales-dashboards/renewals": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/funnel-and-marketing/lead-funnel": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing/lead-source": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing/speed-to-lead": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing/lead-to-opportunity": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing/campaign-performance": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing/campaign-influence": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing/attribution-models": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/funnel-and-marketing/cohorts": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/customers-and-service/account-360": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service/revenue-by-customer": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service/retention-and-churn": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service/expansion": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service/customer-health": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service/case-volume": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service/resolution-time": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/customers-and-service/backlog-and-sla": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-and-leadership": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/revenue-and-leadership/bookings": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-and-leadership/recurring-revenue": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-and-leadership/quarter-in-review": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-and-leadership/year-over-year": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-and-leadership/targets-and-attainment": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-and-leadership/executive-summary": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/revenue-and-leadership/board-view": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/build-an-app/plan-the-app": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/folder-and-naming": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/datasets-it-needs": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/home-dashboard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/detail-dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/navigation-between-dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/shared-filters": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/mobile-version": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/security-pass": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/review-and-release": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/embedding/where-dashboards-can-live": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/lightning-record-pages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/filter-by-the-record": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/home-and-app-pages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/lightning-tabs": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/experience-cloud": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/dashboard-component-attributes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/pass-state-in-a-url": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/embed-in-a-web-page": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/embedding/embed-in-slack": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/actions": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/actions/record-actions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/actions/open-a-record": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/actions/quick-actions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/actions/mass-actions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/actions/links-between-dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/actions/links-with-filters": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/actions/flows-from-a-dashboard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/subscriptions-and-alerts": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/subscriptions-and-alerts/email-subscriptions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/subscriptions-and-alerts/notifications": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/subscriptions-and-alerts/thresholds": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/subscriptions-and-alerts/watchlists": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/subscriptions-and-alerts/download-and-export": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/subscriptions-and-alerts/presentations": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/ship-and-maintain/dev-test-production": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/change-sets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/metadata-and-source-control": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/packages": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/templates": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/template-wizards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/migrate-datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/release-checklist": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/ship-and-maintain/asset-clean-up": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/ship-and-maintain/adoption-analytics": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/performance-and-apis/why-a-dashboard-is-slow": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/the-query-inspector": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/fewer-better-queries": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/dataset-size-and-shape": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/recipe-run-time": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/platform-limits": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/the-rest-api": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/query-api": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/dataset-api": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/performance-and-apis/dashboards-from-apex-and-lwc": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/stories/what-einstein-discovery-does": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/pick-an-outcome": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/prepare-the-data": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/create-a-story": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/insights": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/what-happened": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/why-it-happened": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/what-could-happen": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/stories/improve-the-outcome": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/models/what-a-model-is": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models/model-metrics": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models/thresholds": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models/bias-and-fairness": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models/leakage": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models/overfitting": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models/compare-models": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/models/refresh-a-model": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/predictions-in-use": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/predictions-in-use/deploy-a-model": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/predictions-in-use/predictions-on-a-record": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/predictions-in-use/predictions-in-a-recipe": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/predictions-in-use/predictions-in-a-dashboard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/predictions-in-use/top-factors-and-improvements": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/predictions-in-use/monitor-accuracy": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/predictions-in-use/win-probability-project": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone": {
+  "minutes": 3,
+  "type": "article"
+ },
+ "/training/capstone/the-brief": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/model-the-data": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/build-the-recipes": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/build-the-datasets": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/build-the-dashboards": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/add-interactions": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/secure-it": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/embed-it": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/present-it": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/capstone/publish-your-work": {
+  "minutes": 3,
+  "type": "video"
  }
 }

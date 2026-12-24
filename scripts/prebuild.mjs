@@ -8,7 +8,7 @@
  *                   with SKIP_NOTES_PDF=1 — the committed PDFs are the source.
  *   2. gating      — Pro and draft lesson bodies out of everything public
  *                   (scripts/gate-content.mjs)
- *   3. lesson meta — minutes / kind / quiz per lesson (app/data/lesson-meta.json)
+ *   3. lesson meta — minutes / kind per lesson (app/data/lesson-meta.json)
  *   4. indexes     — the search index, public/ask-index.json for the MCP
  *                   server, llms.txt and the /raw/*.md files
  *

@@ -1,6 +1,6 @@
 /**
  * Everything the signed-in learner's dashboard and the lesson player need,
- * in one round trip: completed lessons, bookmarks, best quiz scores, points,
+ * in one round trip: completed lessons, bookmarks, points,
  * rank, a day-by-day activity record (for the streak and the heatmap), and the
  * top of the leaderboard.
  *
@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
   await claimSeat(user).catch(() => false)
   const sql = useDb()
 
-  const [completed, points, days, quizzes, bookmarks, leaders, demo] = await Promise.all([
+  const [completed, points, days, bookmarks, leaders, demo] = await Promise.all([
     sql`select lesson_path, completed_at from app.progress where user_id = ${user.id} order by completed_at desc`,
     // Rank is a position in an ordering, so it is computed, never stored.
     sql`
@@ -25,21 +25,12 @@ export default defineEventHandler(async (event) => {
       from app.user_points p
       where p.user_id = ${user.id}
     `,
-    // Every day with any learning activity in the last year: lessons
-    // completed and quizzes taken. Drives the streak and the heatmap.
+    // Every day with a completed lesson in the last year. Drives the streak
+    // and the heatmap.
     sql`
-      select day::text as day, sum(n)::int as n from (
-        select completed_at::date as day, count(*) as n from app.progress
-          where user_id = ${user.id} and completed_at > now() - interval '366 days' group by 1
-        union all
-        select created_at::date, count(*) from app.quiz_attempt
-          where user_id = ${user.id} and created_at > now() - interval '366 days' group by 1
-      ) a group by 1 order by 1
-    `,
-    sql`
-      select lesson_path, max(score)::int as best, max(total)::int as total, count(*)::int as attempts, max(created_at) as last_at
-      from app.quiz_attempt where user_id = ${user.id}
-      group by 1 order by last_at desc
+      select completed_at::date::text as day, count(*)::int as n from app.progress
+      where user_id = ${user.id} and completed_at > now() - interval '366 days'
+      group by 1 order by 1
     `,
     sql`select lesson_path, created_at from app.bookmark where user_id = ${user.id} order by created_at desc`,
     sql`
@@ -75,7 +66,7 @@ export default defineEventHandler(async (event) => {
 
   // Paths stored before lessons moved under /course read as their new URLs
   // (a no-op once server/db/migrate-2026-11-23-course-urls.sql has run).
-  for (const rows of [completed, quizzes, bookmarks]) {
+  for (const rows of [completed, bookmarks]) {
     for (const r of rows) r.lesson_path = currentLessonPath(String(r.lesson_path))
   }
 
@@ -88,7 +79,6 @@ export default defineEventHandler(async (event) => {
     completed: completed.map(r => r.lesson_path as string),
     completedAt: Object.fromEntries(completed.map(r => [r.lesson_path as string, String(r.completed_at)])),
     bookmarks: bookmarks.map(r => r.lesson_path as string),
-    quizzes: quizzes.map(r => ({ path: r.lesson_path as string, best: Number(r.best), total: Number(r.total), attempts: Number(r.attempts) })),
     days: days.map(r => ({ day: String(r.day), count: Number(r.n) })),
     streak,
     longestStreak: longest,

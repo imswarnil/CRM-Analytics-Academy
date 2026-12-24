@@ -15,7 +15,9 @@ import type { DomainKind, NetworkKind, ScoreReason, ScoreResult } from './score'
  *      and cached per domain in app.company_domain (title, description, site
  *      name, logo, LinkedIn page).
  *   3. Product signals from our own tables: lessons, streak, active days,
- *      quizzes, exams and best score, checkout intent, Pro plan, team seat.
+ *      checkout intent, Pro plan, team seat. (Quizzes and practice exams are
+ *      retired: those counts stay in the shape, always 0, for the Salesforce
+ *      fields mapped to them.)
  *   4. The score and grade from score.ts, with every reason.
  *
  * One row per person in app.enrichment (user_id) or per "talk to us" request
@@ -77,13 +79,10 @@ export async function loadSignals(userIds: string[]): Promise<Map<string, Signal
     with ids as (select distinct unnest(${userIds}::text[]) as id),
     act as (
       select user_id, completed_at as at from app.progress where user_id = any(${userIds}::text[]) and completed_at > now() - interval '60 days'
-      union all select user_id, created_at from app.quiz_attempt where user_id = any(${userIds}::text[]) and created_at > now() - interval '60 days'
-      union all select user_id, created_at from app.exam_attempt where user_id = any(${userIds}::text[]) and created_at > now() - interval '60 days'
       union all select user_id, created_at from app.event where user_id = any(${userIds}::text[]) and created_at > now() - interval '60 days'
     )
     select i.id as user_id, u.email, u.name, u."createdAt" as signed_up,
            coalesce(pt.lessons_done, 0)::int as lessons, coalesce(pt.points, 0)::int as points,
-           coalesce(q.n, 0)::int as quizzes, coalesce(x.n, 0)::int as exams, coalesce(x.best, 0)::int as best_exam,
            coalesce(c.n, 0)::int as checkouts,
            a.last_at, coalesce(a.days30, 0)::int as active_days_30, coalesce(a.days, '{}') as days,
            s.plan as sub_plan, s.status as sub_status, en.product as ent_product, en.expires_at as ent_expires,
@@ -92,9 +91,6 @@ export async function loadSignals(userIds: string[]): Promise<Map<string, Signal
       from ids i
       join neon_auth."user" u on u.id::text = i.id
       left join app.user_points pt on pt.user_id = i.id
-      left join (select user_id, count(*) as n from app.quiz_attempt where user_id = any(${userIds}::text[]) group by 1) q on q.user_id = i.id
-      left join (select user_id, count(*) as n, max(round(score * 100.0 / total)) as best
-                   from app.exam_attempt where user_id = any(${userIds}::text[]) group by 1) x on x.user_id = i.id
       left join (select user_id, count(*) as n from app.event where name = 'checkout' and user_id = any(${userIds}::text[]) group by 1) c on c.user_id = i.id
       left join (select user_id, max(at) as last_at,
                         count(distinct (at at time zone 'UTC')::date) filter (where at > now() - interval '30 days') as days30,
@@ -118,9 +114,9 @@ export async function loadSignals(userIds: string[]): Promise<Map<string, Signal
       signedUp: r.signed_up ? new Date(r.signed_up as string).toISOString() : null,
       lessons: Number(r.lessons),
       points: Number(r.points),
-      quizzes: Number(r.quizzes),
-      exams: Number(r.exams),
-      bestExamPct: Number(r.best_exam),
+      quizzes: 0,
+      exams: 0,
+      bestExamPct: 0,
       checkouts: Number(r.checkouts),
       lastActive,
       daysSinceActive: lastActive ? Math.floor((now - new Date(lastActive).getTime()) / 86400000) : null,

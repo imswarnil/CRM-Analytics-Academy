@@ -20,7 +20,6 @@ export default defineEventHandler(async (event) => {
     approvedSubmissions: 0,
     rejectedSubmissions: 0,
     lessonsCompleted: 0,
-    quizAttempts: 0,
     comments: 0,
     views7d: 0,
     visitors7d: 0,
@@ -101,13 +100,6 @@ export default defineEventHandler(async (event) => {
     // Leave zero.
   }
 
-  try {
-    const rows = await sql`select count(*)::int as n from app.quiz_attempt`
-    totals.quizAttempts = Number(rows[0]?.n ?? 0)
-  } catch {
-    // Leave zero.
-  }
-
   // Dense 14-day windows: every day present, zero when nothing happened, so
   // the client draws a fixed-width chart instead of doing calendar math.
   const days: string[] = []
@@ -176,19 +168,6 @@ export default defineEventHandler(async (event) => {
     // Leave empty.
   }
 
-  const quiz = { attempts: 0, avgScorePct: 0 }
-  try {
-    const rows = await sql`
-      select count(*)::int as attempts,
-             coalesce(round(avg(score::numeric / total) * 100), 0)::int as avg_pct
-      from app.quiz_attempt
-    `
-    quiz.attempts = Number(rows[0]?.attempts ?? 0)
-    quiz.avgScorePct = Number(rows[0]?.avg_pct ?? 0)
-  } catch {
-    // Leave zero.
-  }
-
   setResponseHeader(event, 'cache-control', 'private, no-store')
 
   return {
@@ -198,7 +177,6 @@ export default defineEventHandler(async (event) => {
       progress: dense(progressRows),
       signups
     },
-    topLessons,
-    quiz
+    topLessons
   }
 })

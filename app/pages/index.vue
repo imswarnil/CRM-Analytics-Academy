@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
-import { ROADMAP } from '~/data/roadmap'
+import { PLAN } from '~/data/curriculum'
 import { AUTHOR } from '~/data/author'
 
 /**
@@ -50,12 +50,15 @@ function slugOf(path: string) {
 }
 
 const { of: lessonMeta } = useLessonMeta()
-// Every planned section (app/data/roadmap.ts); `live` counts its published
-// lessons, not counting the section's own overview page.
-const path = computed(() => ROADMAP.map((sec) => {
-  const mod = (navigation.value ?? []).find(m => slugOf(String(m.path ?? '')) === sec.slug)
-  const kids = (mod?.children ?? []) as { comingSoon?: boolean, path?: string }[]
-  return { ...sec, live: kids.filter(l => !l.comingSoon && l.path !== mod?.path).length }
+// The twelve parts of the plan (app/data/curriculum.ts).
+const path = PLAN.map(p => ({
+  key: p.slug,
+  icon: p.icon,
+  title: p.title,
+  letter: p.letter,
+  tone: `var(--${p.tone})`,
+  sections: p.sections.length,
+  lessons: p.sections.reduce((n, sec) => n + sec.lessons.length, 0)
 }))
 
 const modules = computed(() =>
@@ -153,9 +156,6 @@ const heroFacts = computed(() => [
   { icon: 'i-lucide-cloud', label: t('home.v2.factOrg') }
 ])
 const linkedin = AUTHOR.social.find(s => s.key === 'linkedin')?.url || SITE.github
-// One cloud colour per slot: sections, steps, cards and the avatar cluster.
-const TONES = ['var(--signal)', 'var(--violet)', 'var(--teal)', 'var(--pink)', 'var(--sky)', 'var(--leaf)', 'var(--sun)']
-const tone = (i: number) => TONES[i % TONES.length]
 const seatFrom = usd(seatQuote(100).perSeat)
 </script>
 
@@ -255,18 +255,16 @@ const seatFrom = usd(seatQuote(100).perSeat)
             {{ t('home.v3.seeCourse') }}
           </UButton>
         </div>
-        <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <li
-            v-for="(s, i) in path"
+            v-for="s in path"
             :key="s.key"
             class="reveal"
-            :class="i === 0 ? 'lg:col-span-2' : ''"
           >
             <NuxtLink
               :to="localePath(`/training#${s.key}`)"
-              :title="t(`roadmap.${s.key}.blurb`)"
               class="tile group flex h-full items-center gap-4 rounded-2xl border border-(--line) bg-(--card) p-4 shadow-(--soft)"
-              :style="{ '--tone': tone(i) }"
+              :style="{ '--tone': s.tone }"
             >
               <span class="tile-icon tone-fill flex size-12 flex-none items-center justify-center rounded-2xl">
                 <UIcon
@@ -275,15 +273,10 @@ const seatFrom = usd(seatQuote(100).perSeat)
                 />
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-xs font-bold tabular-nums text-(--label)">{{ String(i + 1).padStart(2, '0') }}</span>
-                <span class="block font-bold leading-snug text-(--ink) group-hover:text-(--signal)">{{ t(`roadmap.${s.key}.title`) }}</span>
+                <span class="block text-xs font-bold tabular-nums text-(--label)">Part {{ s.letter }}</span>
+                <span class="block font-bold leading-snug text-(--ink) group-hover:text-(--signal)">{{ s.title }}</span>
                 <span class="mt-0.5 flex items-center gap-1.5 text-xs text-(--ink2)">
-                  {{ t('home.v2.lessons', { n: s.lessons }) }}
-                  <span
-                    v-if="s.live"
-                    class="size-1.5 rounded-full bg-success"
-                    :title="t('home.v2.live', { n: s.live })"
-                  />
+                  {{ s.sections }} sections · {{ s.lessons }} lessons
                 </span>
               </span>
             </NuxtLink>

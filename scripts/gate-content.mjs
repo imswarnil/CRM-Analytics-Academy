@@ -6,8 +6,8 @@
  * lesson (content lives under content/en/, and the `en` segment is kept in
  * the output paths):
  *
- *   server/assets/gated/en/<route>.json         the full markdown + the quiz,
- *                                               interview and walkthrough —
+ *   server/assets/gated/en/<route>.json         the full markdown + the interview
+ *                                               and walkthrough —
  *                                               bundled into the Worker only
  *   .gated-stubs/en/training/<NN.section>/<NN.lesson>.md
  *                                               a public stub: title, navigation,
@@ -39,7 +39,7 @@ const LIST = path.join(ROOT, '.gated-files.json')
 const LOCALE = 'en'
 const NON_LESSON = new Set(['interview-questions', 'exam', 'notes'])
 // Fields only members get; the stub never carries them.
-const PRIVATE_FIELDS = ['quiz', 'interview', 'walkthrough', 'video']
+const PRIVATE_FIELDS = ['interview', 'walkthrough', 'video']
 
 async function walk(dir, out = []) {
   for (const e of await readdir(dir, { withFileTypes: true })) {

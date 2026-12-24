@@ -2,7 +2,6 @@ export interface ProgressData {
   completed: string[]
   completedAt: Record<string, string>
   bookmarks: string[]
-  quizzes: { path: string, best: number, total: number, attempts: number }[]
   days: { day: string, count: number }[]
   streak: number
   longestStreak: number

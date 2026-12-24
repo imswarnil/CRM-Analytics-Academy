@@ -7,7 +7,7 @@
  * scripts/gate-content.mjs moves Pro bodies into server/assets/gated/ (bundled
  * into the Worker, never into .output/public); this is the only way to read
  * one, and it checks access first. Returns the markdown (rendered with <MDC>) and
- * the quiz, interview, walkthrough and video the public stub leaves out.
+ * the interview, walkthrough and video the public stub leaves out.
  * A coming-soon lesson (`draft`) is served to the admin only.
  */
 interface GatedLesson {

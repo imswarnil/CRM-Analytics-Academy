@@ -33,7 +33,6 @@ onMounted(() => run(true))
 const JOURNEYS = [
   { key: 'welcome', icon: 'i-lucide-hand', title: 'Welcome', when: 'Sign-up: after 10 min, day 2, day 5', what: 'Start the course · first lesson or "continue" · try a drill' },
   { key: 'stalled', icon: 'i-lucide-pause', title: 'Stalled', when: 'No lesson for 7 days', what: 'Pick up where you left off (once per lesson)' },
-  { key: 'exam', icon: 'i-lucide-badge-check', title: 'Exam follow-up', when: '15 min after a paper', what: 'Score + the weakest domain\'s drill' },
   { key: 'checkout', icon: 'i-lucide-shopping-cart', title: 'Checkout', when: 'Checkout started, no Pro after 24 h', what: 'One reminder, no discount' },
   { key: 'capstone', icon: 'i-lucide-award', title: 'Capstone', when: 'Capstone approved', what: 'Certificate link (transactional)' }
 ]

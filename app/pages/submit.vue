@@ -13,7 +13,7 @@
  * form.
  */
 import { isHttpUrl } from '~/utils/urlMeta'
-import { ROADMAP } from '~/data/roadmap'
+import { ROADMAP, sectionTitle } from '~/data/roadmap'
 
 definePageMeta({ middleware: 'auth' })
 
@@ -58,7 +58,7 @@ const RES_TYPES: { value: ResType, icon: string }[] = [
   { value: 'docs', icon: 'i-lucide-book-open' },
   { value: 'dataset', icon: 'i-lucide-database' }
 ]
-const sectionItems = computed(() => [{ label: t('contrib.anySection'), value: '' }, ...ROADMAP.map(r => ({ label: t(`roadmap.${r.key}.title`), value: r.key }))])
+const sectionItems = computed(() => [{ label: t('contrib.anySection'), value: '' }, ...ROADMAP.map(r => ({ label: r.title, value: r.key }))])
 // The link's host, for the preview and a title guess.
 const host = computed(() => {
   try {
@@ -182,7 +182,7 @@ const summary = computed(() => {
   if (p.url) rows.push({ label: t('contrib.sum.link'), value: p.url })
   if (type.value === 'resource') {
     rows.push({ label: t('contrib.f.resType'), value: t(`contrib.resTypes.${form.resType}`) })
-    if (form.section) rows.push({ label: t('contrib.f.section'), value: t(`roadmap.${form.section}.title`) })
+    if (form.section) rows.push({ label: t('contrib.f.section'), value: sectionTitle(form.section) })
   }
   if (p.description) rows.push({ label: t('contrib.sum.details'), value: p.description })
   return rows
@@ -521,7 +521,7 @@ const STATUS: Record<Mine['status'], string> = {
                 </p>
                 <p class="mt-2 text-xs font-medium text-(--signal)">
                   {{ host || 'example.com' }}<template v-if="form.section">
-                    · {{ t(`roadmap.${form.section}.title`) }}
+                    · {{ sectionTitle(form.section) }}
                   </template>
                 </p>
               </div>

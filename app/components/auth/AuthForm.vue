@@ -37,7 +37,6 @@ const passQuery = computed(() => (route.query.redirect ? { redirect: String(rout
 const benefits = computed(() => [
   { icon: 'i-lucide-chart-no-axes-column-increasing', text: t('auth.benefitProgress') },
   { icon: 'i-lucide-messages-square', text: t('auth.benefitDiscuss') },
-  { icon: 'i-lucide-list-checks', text: t('auth.benefitQuizzes') },
   { icon: 'i-lucide-badge-check', text: t('auth.benefitFree') }
 ])
 

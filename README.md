@@ -36,8 +36,8 @@
 | **6 · Sharing and Embedding** | Share securely, embed in Lightning, Experience Cloud and Slack, deploy and keep it fast |
 | **7 · Einstein Discovery** | Predict outcomes, read a model honestly, and put predictions on Salesforce records |
 
-Every lesson is the same four steps: **watch** a short video, **follow** a worked example, **check** yourself
-with a quiz, **keep** the one-page notes. The course is published section by section; `/course` ("Start here")
+Every lesson is the same three steps: **watch** a short video, **follow** a worked example, **keep** the
+one-page notes. The course is published section by section; `/course` ("Start here")
 shows what is live and what is coming, and every lesson is at `/course/<section>/<lesson>`.
 
 ## What is on the site
@@ -112,7 +112,7 @@ pnpm dev                    # http://localhost:3000
 | Command | Does |
 | --- | --- |
 | `pnpm new-lesson` | Scaffold a lesson with full frontmatter |
-| `pnpm lesson:check` | Numbering, frontmatter, quiz answers, internal links |
+| `pnpm lesson:check` | Numbering, frontmatter, internal links |
 | `pnpm gtm:check` | Score, enrichment parsing, Web-to-Lead and the Salesforce sync against fixtures (no network) |
 | `pnpm lint` · `pnpm typecheck` | The checks to run before every commit |
 | `pnpm build` | Build the search and LLM indexes, prerender, verify gating |

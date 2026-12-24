@@ -4,12 +4,11 @@
  *
  *   pnpm new-lesson                                   # asks for everything
  *   pnpm new-lesson --section 07 --title "Streams: load, filter, foreach" \
- *     --access pro --kind video --quiz 3 --publish
+ *     --access pro --kind video --publish
  *
  * --section  the two-digit section number (or its folder name)
  * --access   free (default) | pro
  * --kind     article (default) | video — video adds a walkthrough script to record
- * --quiz     how many quiz questions to stub (default 3)
  * --publish  drop `comingSoon` from the section index, publishing the section
  *
  * Prints the route
@@ -55,7 +54,6 @@ if (!title || title === true) {
 }
 const access = (flag('access') ?? await ask('Access: free or pro', 'free')) === 'pro' ? 'pro' : 'free'
 const kind = (flag('kind') ?? await ask('Kind: article or video', 'article')) === 'video' ? 'video' : 'article'
-const quizN = Number(flag('quiz') ?? await ask('Quiz questions', '3')) || 0
 const description = flag('description') ?? await ask('One-sentence description (shown in search results)', `${title}.`)
 rl.close()
 
@@ -78,9 +76,6 @@ const fm = [
   ...(access === 'pro' ? ['access: pro'] : []),
   ...(kind === 'video'
     ? ['walkthrough:', '  org: "The Academy org, Analytics Studio open"', '  shots:', '    - shot: "Intro"', '      say: "What this lesson builds, in one sentence."', '      seconds: 20', '    - shot: "Build"', '      screen: "Analytics Studio -> Create -> Recipe"', '      say: "The step, and why."', '      seconds: 90']
-    : []),
-  ...(quizN
-    ? ['quiz:', ...Array.from({ length: quizN }, (_, i) => [`  - q: ${q(`Question ${i + 1}?`)}`, '    options:', '      - "Right answer"', '      - "Plausible wrong answer"', '      - "Another wrong answer"', '    answer: 0']).flat()]
     : []),
   '---',
   '',

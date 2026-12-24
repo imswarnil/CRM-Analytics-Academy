@@ -29,9 +29,8 @@ delete from app.bookmark o
 update app.bookmark set lesson_path = pg_temp.training_url(lesson_path)
  where pg_temp.training_url(lesson_path) <> lesson_path;
 
--- quiz attempts and comments: no uniqueness on the path.
-update app.quiz_attempt set lesson_path = pg_temp.training_url(lesson_path)
- where pg_temp.training_url(lesson_path) <> lesson_path;
+-- comments: no uniqueness on the path. (Quiz attempts are retired: the table is
+-- dropped by cleanup-2026-12-24.sql, so it is not rewritten here.)
 update app.comment set lesson_path = pg_temp.training_url(lesson_path)
  where pg_temp.training_url(lesson_path) <> lesson_path;
 

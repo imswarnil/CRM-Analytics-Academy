@@ -282,10 +282,9 @@ async function toggleSaved() {
 }
 
 // Pro lessons: the prerendered page is a teaser stub (scripts/gate-content.mjs).
-// Members fetch the real body, quiz, walkthrough and video.
+// Members fetch the real body, walkthrough and video.
 interface ProLesson {
   markdown: string
-  quiz?: NonNullable<NonNullable<typeof page.value>['quiz']>
   walkthrough?: NonNullable<typeof page.value>['walkthrough']
   video?: { id: string, start?: number, end?: number }
 }
@@ -300,7 +299,7 @@ const { data: proLesson, status: proStatus } = useLazyAsyncData(`pro-${route.pat
   fetchBody.value ? $fetch<ProLesson>(`/api/lesson${page.value!.path}`).catch(() => null) : Promise.resolve(null), { server: false, watch: [fetchBody] })
 const unlocked = computed(() => Boolean(proLesson.value?.markdown))
 const lesson = computed(() => unlocked.value
-  ? { ...page.value!, quiz: proLesson.value!.quiz ?? page.value!.quiz, walkthrough: proLesson.value!.walkthrough }
+  ? { ...page.value!, walkthrough: proLesson.value!.walkthrough }
   : page.value!)
 
 const lessonVideo = computed(() => (unlocked.value ? proLesson.value?.video : null) ?? page.value?.video)
@@ -434,15 +433,6 @@ onBeforeUnmount(() => {
                   class="size-4"
                 />{{ t('curriculumPage.minutes', { n: meta.minutes }) }}
               </span>
-              <span
-                v-if="lesson.quiz?.length"
-                class="flex items-center gap-1.5"
-              >
-                <UIcon
-                  name="i-lucide-list-checks"
-                  class="size-4"
-                />{{ t('curriculumPage.quiz') }}
-              </span>
               <ClientOnly>
                 <UButton
                   :icon="saved ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
@@ -508,11 +498,6 @@ onBeforeUnmount(() => {
           />
         </template>
       </div>
-
-      <CourseQuizCard
-        v-if="lesson.quiz?.length"
-        :questions="lesson.quiz"
-      />
 
       <CourseLessonComplete v-if="!page.comingSoon" />
 

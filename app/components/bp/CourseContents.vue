@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
-import { ROADMAP } from '~/data/roadmap'
+import { PLAN } from '~/data/curriculum'
 
 /**
  * The player's course contents: every section with its number, lesson count,
@@ -25,7 +25,7 @@ const { t } = useI18n()
 
 const here = computed(() => normalise(route.path))
 
-const sections = computed(() =>
+const allSections = computed(() =>
   (navigation.value ?? []).map((mod, index) => {
     const lessons = ((mod.children ?? []) as ContentNavigationItem[])
       .filter(l => l.path)
@@ -45,15 +45,18 @@ const sections = computed(() =>
   })
 )
 
-// The planned sections not published yet, from the course plan, so the
-// sidebar always shows the whole path. Their lessons are titles, not links.
+// The sidebar lists one part at a time: the part the open lesson is in.
 const slugOf = (p: string) => p.replace(/\/+$/, '').split('/').pop() ?? ''
-const upcoming = computed(() => {
-  const live = new Set(sections.value.map(s => slugOf(s.path)))
-  return ROADMAP.map((r, i) => ({ ...r, n: String(i + 1).padStart(2, '0') }))
-    .filter(r => !live.has(r.slug))
-    .map(r => ({ ...r, title: t(`roadmap.${r.key}.title`), lessonTitles: Array.from({ length: r.lessons }, (_, k) => t(`roadmap.${r.key}.l${k + 1}`)) }))
+const part = computed(() => {
+  const active = allSections.value.find(s => s.active)
+  const slug = active ? slugOf(active.path) : ''
+  return PLAN.find(p => p.sections.some(sec => sec.slug === slug)) ?? PLAN[0]!
 })
+const sections = computed(() => {
+  const slugs = new Set(part.value.sections.map(s => s.slug))
+  return allSections.value.filter(s => slugs.has(slugOf(s.path)))
+})
+const upcoming = computed<{ key: string, n: string, title: string, icon: string, lessonTitles: string[] }[]>(() => [])
 const openSoon = ref<string | null>(null)
 
 // Sections the reader opened by hand, on top of the one they are in.
@@ -66,7 +69,7 @@ function toggleSection(path: string) {
   open.value = next
 }
 
-const doneAll = computed(() => sections.value.reduce((n, s) => n + s.done, 0))
+const doneAll = computed(() => allSections.value.reduce((n, s) => n + s.done, 0))
 const pct = computed(() => (total.value ? Math.round((doneAll.value / total.value) * 100) : 0))
 
 const isHere = (p: string) => normalise(p) === here.value

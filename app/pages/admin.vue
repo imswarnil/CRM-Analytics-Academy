@@ -38,10 +38,9 @@ const isAdmin = computed(() => Boolean(me.value?.admin))
 
 /* --- Overview --------------------------------------------------------------- */
 interface Stats {
-  totals: { users: number, pendingSubmissions: number, approvedSubmissions: number, lessonsCompleted: number, quizAttempts: number, comments: number, views7d: number, visitors7d: number, signups7d: number, proMembers: number, newLeads: number, leads30d: number, wonLeads: number, waitlist: number }
+  totals: { users: number, pendingSubmissions: number, approvedSubmissions: number, lessonsCompleted: number, comments: number, views7d: number, visitors7d: number, signups7d: number, proMembers: number, newLeads: number, leads30d: number, wonLeads: number, waitlist: number }
   series: { progress: { day: string, count: number }[], signups: { day: string, count: number }[] }
   topLessons: { path: string, count: number }[]
-  quiz: { attempts: number, avgScorePct: number }
 }
 const { data: stats } = await useLazyAsyncData('admin-stats', () => $fetch<Stats>('/api/admin/stats'), { server: false, immediate: false })
 watch(isAdmin, ok => ok && refreshNuxtData('admin-stats'), { immediate: true })
@@ -53,7 +52,6 @@ const overviewTiles = computed(() => {
     { label: 'Users', value: t.users, to: 'users' as Tab },
     { label: 'New users · 7 days', value: t.signups7d, to: 'users' as Tab },
     { label: 'Lessons completed', value: t.lessonsCompleted, to: null },
-    { label: 'Quiz attempts', value: t.quizAttempts, to: null },
     { label: 'Pro members', value: t.proMembers, to: 'users' as Tab },
     { label: 'New leads', value: t.newLeads, to: 'leads' as Tab },
     { label: 'Leads · 30 days', value: t.leads30d, to: 'leads' as Tab },
@@ -86,7 +84,6 @@ interface AdminUser {
   signupFrom: string | null
   viewsBefore: number | null
   lessonsDone: number
-  quizzes: number
   comments: number
   lastLessonAt: string | null
   isDemo: boolean
@@ -426,7 +423,6 @@ const date = (d: string | null) => d ? new Date(d).toLocaleDateString([], { day:
                   <p class="eyebrow">
                     Most completed lessons
                   </p>
-                  <span class="font-mono text-xs text-(--ink2)">quiz avg {{ stats?.quiz.avgScorePct ?? 0 }}%</span>
                 </header>
                 <p
                   v-if="!stats?.topLessons.length"
@@ -533,9 +529,6 @@ const date = (d: string | null) => d ? new Date(d).toLocaleDateString([], { day:
                       Lessons
                     </th>
                     <th class="px-3 py-2 text-end">
-                      Quizzes
-                    </th>
-                    <th class="px-3 py-2 text-end">
                       Comments
                     </th>
                     <th class="px-3 py-2 text-end">
@@ -599,9 +592,6 @@ const date = (d: string | null) => d ? new Date(d).toLocaleDateString([], { day:
                     </td>
                     <td class="px-3 py-2 text-end tabular-nums">
                       {{ u.lessonsDone }}
-                    </td>
-                    <td class="px-3 py-2 text-end tabular-nums">
-                      {{ u.quizzes }}
                     </td>
                     <td class="px-3 py-2 text-end tabular-nums">
                       {{ u.comments }}
