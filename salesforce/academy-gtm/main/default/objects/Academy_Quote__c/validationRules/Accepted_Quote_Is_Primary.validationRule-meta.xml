@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Accepted_Quote_Is_Primary</fullName>
-    <active>true</active>
-    <description>An accepted quote must be marked primary, so the deal has one source of truth.</description>
-    <errorConditionFormula>AND(ISPICKVAL(Status__c, &quot;Accepted&quot;), NOT(Primary__c))</errorConditionFormula>
-    <errorDisplayField>Primary__c</errorDisplayField>
-    <errorMessage>Mark the quote primary before setting it to Accepted.</errorMessage>
-</ValidationRule>

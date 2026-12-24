@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Discount_Within_Policy</fullName>
-    <active>true</active>
-    <description>Policy cap: a single line discount may not exceed 50%. (Percent fields are fractions in formulas, so 0.5 = 50%, consistent with Quantity_And_Discount_Valid which uses 1 = 100%.)</description>
-    <errorConditionFormula>Discount_Percent__c &gt; 0.5</errorConditionFormula>
-    <errorDisplayField>Discount_Percent__c</errorDisplayField>
-    <errorMessage>Line discount can't exceed 50%. A deeper discount needs a special pricing exception.</errorMessage>
-</ValidationRule>

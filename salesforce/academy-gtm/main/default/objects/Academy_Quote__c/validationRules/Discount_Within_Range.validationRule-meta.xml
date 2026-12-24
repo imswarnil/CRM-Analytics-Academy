@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Discount_Within_Range</fullName>
-    <active>true</active>
-    <description>The header discount must be between 0 and 100 percent.</description>
-    <errorConditionFormula>OR(Discount_Percent__c &lt; 0, Discount_Percent__c &gt; 100)</errorConditionFormula>
-    <errorDisplayField>Discount_Percent__c</errorDisplayField>
-    <errorMessage>Discount must be between 0 and 100 percent.</errorMessage>
-</ValidationRule>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<LightningExperienceTheme xmlns="http://soap.sforce.com/2006/04/metadata">
-    <defaultBrandingSet>Academy_Branding</defaultBrandingSet>
-    <description>CRM Analytics Academy theme — deep-navy navigation with a Salesforce-blue accent.</description>
-    <masterLabel>CRM Analytics Academy</masterLabel>
-    <shouldOverrideLoadingImage>false</shouldOverrideLoadingImage>
-</LightningExperienceTheme>

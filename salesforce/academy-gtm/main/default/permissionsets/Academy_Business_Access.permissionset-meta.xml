@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Full access to the Academy education-business model: instructors, cohorts, enrollments, attendance, reviews and placements, their tabs and fields. Education-only.</description>
-    <hasActivationRequired>false</hasActivationRequired>
-    <label>Academy Business Access</label>
-</PermissionSet>

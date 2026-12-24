@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Self_Serve</fullName>
-    <active>true</active>
-    <businessProcess>Academy_Lead_Process</businessProcess>
-    <label>Self-Serve</label>
-</RecordType>

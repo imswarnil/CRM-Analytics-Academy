@@ -3,15 +3,6 @@
     {
       "path": "force-app",
       "default": true
-    },
-    {
-      "path": "academy"
-    },
-    {
-      "path": "crm"
-    },
-    {
-      "path": "academy-gtm"
     }
   ],
   "name": "salesforce",
