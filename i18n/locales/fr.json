@@ -456,32 +456,6 @@
       "uses": "Ils l'utilisent",
       "hires": "Ils engagent pour ça",
       "partner": "Ils le construisent pour les clients"
-    },
-    "salary": {
-      "eyebrow": "Carrières",
-      "title": "Ce que la compétence peut payer",
-      "lead": "La base médiane paie pour les deux Salesforce les rôles les plus proches de ce cours, par niveau et par pays.",
-      "roleLabel": "Rôle",
-      "role": {
-        "developer": "Développeur",
-        "analyst": "Analyste des entreprises"
-      },
-      "level": {
-        "junior": "Junior",
-        "mid": "Intermédiaire",
-        "senior": "Personnes âgées"
-      },
-      "country": "Pays",
-      "note": "Médians du SF Ben Salesforce Enquête sur les salaires 2025-26 ({n} les répondants). Les niveaux sont la propre enquête, et non des années d'expérience, et un tiret signifie qu'il avait trop peu de réponses. Payez également les changements avec l'entreprise et la ville.",
-      "source": "Lire l'enquête",
-      "currency": "Monnaie",
-      "local": "Monnaie locale",
-      "periodLabel": "Période",
-      "period": {
-        "annual": "Par an",
-        "monthly": "Par mois"
-      },
-      "rateNote": "Les autres monnaies sont converties aux taux de référence de la Banque centrale européenne {date}. Cela montre la taille du nombre, pas ce que l'emploi paie dans votre pays."
     }
   },
   "footer": {
@@ -1207,7 +1181,8 @@
     "previous": "Précédent",
     "next": "Suivant",
     "contents": "Sommaire",
-    "videoMuted": "Commence à être muet. Allumez le son dans le lecteur."
+    "videoMuted": "Commence à être muet. Allumez le son dans le lecteur.",
+    "videoAudio": "Pour l'audio dans votre langue : paramètres du lecteur, puis piste audio."
   },
   "credits": {
     "title": "Crédits & sources",

@@ -456,32 +456,6 @@
       "uses": "Sie verwenden es",
       "hires": "Sie mieten dafür",
       "partner": "Sie bauen es für Kunden"
-    },
-    "salary": {
-      "eyebrow": "Karriere",
-      "title": "Was die Fertigkeit bezahlen kann",
-      "lead": "Median Basislohn für die beiden Salesforce Rollen, die diesem Kurs am nächsten sind, nach Ebene und Land.",
-      "roleLabel": "Rolle",
-      "role": {
-        "developer": "Entwickler",
-        "analyst": "Business Analyst"
-      },
-      "level": {
-        "junior": "Junior",
-        "mid": "Zwischenprodukt",
-        "senior": "Senior"
-      },
-      "country": "Land",
-      "note": "Mediane aus dem SF Ben Salesforce Gehaltserhebung 2025-26 (){n} Befragte. Die Ebenen sind die Umfrage eigene, nicht jahrelange Erfahrung, und ein Strich bedeutet, dass es zu wenige Antworten hatte. Die Bezahlung ändert sich auch mit dem Unternehmen und der Stadt.",
-      "source": "Lesen Sie die Umfrage",
-      "currency": "Währung",
-      "local": "Lokale Währung",
-      "periodLabel": "Zeitraum",
-      "period": {
-        "annual": "pro Jahr",
-        "monthly": "pro Monat"
-      },
-      "rateNote": "Andere Währungen werden zu den Referenzkursen der Europäischen Zentralbank umgerechnet. {date}Das zeigt die Größe der Zahl, nicht was der Job in Ihrem Land bezahlt."
     }
   },
   "footer": {
@@ -1207,7 +1181,8 @@
     "previous": "Früher",
     "next": "Nächster Artikel",
     "contents": "Inhalt",
-    "videoMuted": "Startet stumm. Schalten Sie den Sound im Player ein."
+    "videoMuted": "Startet stumm. Schalten Sie den Sound im Player ein.",
+    "videoAudio": "Für Audio in Ihrer Sprache: Player-Einstellungen, dann Audio-Track."
   },
   "credits": {
     "title": "Kredite & Quellen",

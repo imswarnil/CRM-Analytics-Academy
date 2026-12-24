@@ -2909,7 +2909,8 @@
     "startPage.steps.copyData": "ac4f10e1c48cfe27",
     "startPage.steps.watch": "89562c6a46cdc3a7",
     "startPage.steps.watchText": "86901a6f594ea229",
-    "startPage.steps.copyBtn": "e21f935f11d7e966"
+    "startPage.steps.copyBtn": "e21f935f11d7e966",
+    "lesson.videoAudio": "471f40261c2e23ce"
   },
   "ui:de": {
     "language": "ba118bf7fc9c1aed",
@@ -5821,7 +5822,8 @@
     "startPage.steps.copyData": "ac4f10e1c48cfe27",
     "startPage.steps.watch": "89562c6a46cdc3a7",
     "startPage.steps.watchText": "86901a6f594ea229",
-    "startPage.steps.copyBtn": "e21f935f11d7e966"
+    "startPage.steps.copyBtn": "e21f935f11d7e966",
+    "lesson.videoAudio": "471f40261c2e23ce"
   },
   "ui:pt": {
     "language": "ba118bf7fc9c1aed",
@@ -8733,7 +8735,8 @@
     "startPage.steps.copyData": "ac4f10e1c48cfe27",
     "startPage.steps.watch": "89562c6a46cdc3a7",
     "startPage.steps.watchText": "86901a6f594ea229",
-    "startPage.steps.copyBtn": "e21f935f11d7e966"
+    "startPage.steps.copyBtn": "e21f935f11d7e966",
+    "lesson.videoAudio": "471f40261c2e23ce"
   },
   "ui:ja": {
     "language": "ba118bf7fc9c1aed",
@@ -11645,7 +11648,8 @@
     "startPage.steps.copyData": "ac4f10e1c48cfe27",
     "startPage.steps.watch": "89562c6a46cdc3a7",
     "startPage.steps.watchText": "86901a6f594ea229",
-    "startPage.steps.copyBtn": "e21f935f11d7e966"
+    "startPage.steps.copyBtn": "e21f935f11d7e966",
+    "lesson.videoAudio": "471f40261c2e23ce"
   },
   "es:training/01.foundations/.navigation.yml": "8bee96ad3568a06d",
   "es:training/01.foundations/01.index.md": "f80a078ef40919b4",
@@ -13629,7 +13633,8 @@
     "startPage.steps.copyData": "ac4f10e1c48cfe27",
     "startPage.steps.watch": "89562c6a46cdc3a7",
     "startPage.steps.watchText": "86901a6f594ea229",
-    "startPage.steps.copyBtn": "e21f935f11d7e966"
+    "startPage.steps.copyBtn": "e21f935f11d7e966",
+    "lesson.videoAudio": "471f40261c2e23ce"
   },
   "ui:hi": {
     "language": "ba118bf7fc9c1aed",
@@ -15597,7 +15602,8 @@
     "startPage.steps.copyData": "ac4f10e1c48cfe27",
     "startPage.steps.watch": "89562c6a46cdc3a7",
     "startPage.steps.watchText": "86901a6f594ea229",
-    "startPage.steps.copyBtn": "e21f935f11d7e966"
+    "startPage.steps.copyBtn": "e21f935f11d7e966",
+    "lesson.videoAudio": "471f40261c2e23ce"
   },
   "fr:training/01.foundations/.navigation.yml": "8bee96ad3568a06d",
   "fr:training/01.foundations/01.index.md": "f80a078ef40919b4",

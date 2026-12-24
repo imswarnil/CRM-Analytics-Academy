@@ -456,32 +456,6 @@
       "uses": "Eles usam-no",
       "hires": "Eles contratam para isso",
       "partner": "Eles constroem para os clientes"
-    },
-    "salary": {
-      "eyebrow": "Carreiras",
-      "title": "O que a habilidade pode pagar",
-      "lead": "Mediana de pagamento base para os dois Salesforce papéis mais próximos deste curso, por nível e país.",
-      "roleLabel": "Papel",
-      "role": {
-        "developer": "Desenvolvimento",
-        "analyst": "Analista de negócios"
-      },
-      "level": {
-        "junior": "Júnior",
-        "mid": "Intermediário",
-        "senior": "Senior"
-      },
-      "country": "País",
-      "note": "Medianas do SF Ben Salesforce Inquérito salarial 2025-26 ({n} respondentes). Os níveis são os próprios da pesquisa, não anos de experiência, e um traço significa que tinha poucas respostas. O pagamento também muda com a empresa e a cidade.",
-      "source": "Leia a pesquisa",
-      "currency": "Moeda",
-      "local": "Moeda local",
-      "periodLabel": "Período",
-      "period": {
-        "annual": "Por ano",
-        "monthly": "Por mês"
-      },
-      "rateNote": "Outras moedas são convertidas às taxas de referência do Banco Central Europeu {date}Isso mostra o tamanho do número, não o que o trabalho paga no seu país."
     }
   },
   "footer": {
@@ -1207,7 +1181,8 @@
     "previous": "Anterior",
     "next": "Próxima",
     "contents": "Índice",
-    "videoMuted": "Começa mudo. Liga o som no jogador."
+    "videoMuted": "Começa mudo. Liga o som no jogador.",
+    "videoAudio": "Para áudio em seu idioma: configurações do player, em seguida, faixa de áudio."
   },
   "credits": {
     "title": "Créditos & fontes",

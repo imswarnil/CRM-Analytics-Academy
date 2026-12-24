@@ -335,9 +335,6 @@ const seatFrom = usd(seatQuote(100).perSeat)
     <!-- REAL COMPANIES, each with its public source -->
     <HomeCompanies />
 
-    <!-- WHAT THE SKILL PAYS: a sourced survey -->
-    <HomeSalary />
-
     <!-- LEARN IN PUBLIC: the free library and the YouTube channel -->
     <HomeLearn />
 

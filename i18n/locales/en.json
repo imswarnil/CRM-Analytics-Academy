@@ -456,32 +456,6 @@
       "uses": "They use it",
       "hires": "They hire for it",
       "partner": "They build it for clients"
-    },
-    "salary": {
-      "eyebrow": "Careers",
-      "title": "What the skill can pay",
-      "lead": "Median base pay for the two Salesforce roles closest to this course, by level and country.",
-      "roleLabel": "Role",
-      "role": {
-        "developer": "Developer",
-        "analyst": "Business analyst"
-      },
-      "level": {
-        "junior": "Junior",
-        "mid": "Intermediate",
-        "senior": "Senior"
-      },
-      "country": "Country",
-      "note": "Medians from the SF Ben Salesforce Salary Survey 2025-26 ({n} respondents). The levels are the survey's own, not years of experience, and a dash means it had too few answers. Pay also changes with the company and the city.",
-      "source": "Read the survey",
-      "currency": "Currency",
-      "local": "Local currency",
-      "periodLabel": "Period",
-      "period": {
-        "annual": "Per year",
-        "monthly": "Per month"
-      },
-      "rateNote": "Other currencies are converted at the European Central Bank reference rates of {date}. That shows the size of the number, not what the job pays in your country."
     }
   },
   "footer": {
@@ -1207,7 +1181,8 @@
     "previous": "Previous",
     "next": "Next",
     "contents": "Contents",
-    "videoMuted": "Starts muted. Turn the sound on in the player."
+    "videoMuted": "Starts muted. Turn the sound on in the player.",
+    "videoAudio": "For audio in your language: player settings, then Audio track."
   },
   "credits": {
     "title": "Credits & sources",

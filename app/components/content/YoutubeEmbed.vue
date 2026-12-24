@@ -48,11 +48,15 @@ const { t, locale, locales } = useI18n()
 const languageName = computed(() => locales.value.find(l => l.code === locale.value)?.name || locale.value)
 // The video follows the site language. Audio: a dubbed upload when the lesson
 // lists one for this language (`ids`), which is the only way to be certain of
-// the audio; otherwise the original with `hl` set to this language — YouTube
-// picks the matching audio track from that when the upload has multi-language
-// audio (an embed has no parameter that forces a track). Captions in this
-// language are switched on either way for a language other than English.
+// the audio; otherwise the original with `hl` set to this language, which
+// only changes the player's own interface: tested 2026-12-24, an embed neither
+// follows `hl` for audio nor exposes audio tracks to the page. Captions in
+// this language are switched on for a language other than English.
 const videoId = computed(() => props.ids?.[locale.value] || props.id)
+// An embed cannot choose the audio track (the player offers captions only to
+// the page), so in another language without a dubbed upload we say where the
+// viewer switches it.
+const audioHint = computed(() => locale.value !== 'en' && !props.ids?.[locale.value])
 const watchUrl = computed(() => `https://www.youtube.com/watch?v=${videoId.value}${props.start ? `&t=${props.start}s` : ''}`)
 
 const src = computed(() => {
@@ -100,6 +104,15 @@ const src = computed(() => {
           name="i-lucide-volume-x"
           class="size-4"
         />{{ t('lesson.videoMuted') }}
+      </span>
+      <span
+        v-if="audioHint"
+        class="flex items-center gap-1.5 text-xs"
+      >
+        <UIcon
+          name="i-lucide-settings"
+          class="size-4"
+        />{{ t('lesson.videoAudio') }}
       </span>
       <span
         v-if="author"
