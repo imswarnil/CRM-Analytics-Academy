@@ -1319,7 +1319,7 @@
     "hero": {
       "eyebrow": "Capacitación",
       "title": "CRM Analytics Capacitación",
-      "lead": "Siete cursos, en orden. Cada uno es un puñado de lecciones de video cortas.",
+      "lead": "Siete cursos de video lecciones cortas, en el orden que los aprendería en el trabajo.",
       "first": "Comience la lección 1",
       "pricing": "Ver planes"
     },
@@ -1346,7 +1346,8 @@
       "minutes": "minutos en vivo",
       "languages": "idiomas",
       "free": "para siempre",
-      "freeValue": "Gratis"
+      "freeValue": "Gratis",
+      "courses": "cursos"
     },
     "crumb": "Capacitación",
     "path": "El camino",
@@ -1364,7 +1365,25 @@
     "courses": "Todos los cursos",
     "course": "Curso {n}",
     "open": "Curso abierto",
-    "lessonsDone": "{done} de {total} hecho"
+    "lessonsDone": "{done} de {total} hecho",
+    "start": {
+      "title": "Empieza aquí",
+      "lead": "Cuatro pequeñas cosas antes del curso 1.",
+      "concept": "El concepto",
+      "conceptText": "Lo que construirás, y por qué",
+      "plan": "El plan",
+      "planText": "Siete cursos, uno tras otro",
+      "account": "Crear una cuenta gratuita",
+      "accountText": "Así que tu progreso se salva",
+      "data": "Datos de práctica",
+      "dataText": "El conjunto de datos de ventas cada lección utiliza"
+    },
+    "side": {
+      "accountTitle": "Guarda tu lugar",
+      "accountText": "Una cuenta gratuita recuerda cada lección que acabas, en cualquier dispositivo.",
+      "proTitle": "Desbloquear cada lección",
+      "proText": "Vea los planes"
+    }
   },
   "lesson": {
     "authors": {

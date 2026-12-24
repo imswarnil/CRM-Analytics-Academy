@@ -1319,7 +1319,7 @@
     "hero": {
       "eyebrow": "Training",
       "title": "CRM Analytics training",
-      "lead": "Seven courses, in order. Each one is a handful of short video lessons.",
+      "lead": "Seven courses of short video lessons, in the order you would learn them on the job.",
       "first": "Start lesson 1",
       "pricing": "See plans"
     },
@@ -1346,7 +1346,8 @@
       "minutes": "minutes live",
       "languages": "languages",
       "free": "forever",
-      "freeValue": "Free"
+      "freeValue": "Free",
+      "courses": "courses"
     },
     "crumb": "Training",
     "path": "The path",
@@ -1364,7 +1365,25 @@
     "courses": "All courses",
     "course": "Course {n}",
     "open": "Open course",
-    "lessonsDone": "{done} of {total} done"
+    "lessonsDone": "{done} of {total} done",
+    "start": {
+      "title": "Start here",
+      "lead": "Four small things before course 1.",
+      "concept": "The concept",
+      "conceptText": "What you will build, and why",
+      "plan": "The plan",
+      "planText": "Seven courses, one after another",
+      "account": "Create a free account",
+      "accountText": "So your progress is saved",
+      "data": "Practice data",
+      "dataText": "The sales dataset every lesson uses"
+    },
+    "side": {
+      "accountTitle": "Save your place",
+      "accountText": "A free account remembers every lesson you finish, on any device.",
+      "proTitle": "Unlock every lesson",
+      "proText": "See the plans"
+    }
   },
   "lesson": {
     "authors": {

@@ -1319,7 +1319,7 @@
     "hero": {
       "eyebrow": "Formation",
       "title": "CRM Analytics formation",
-      "lead": "Sept cours, en ordre. Chacun est une poignée de courtes leçons vidéo.",
+      "lead": "Sept cours de courtes leçons vidéo, dans l'ordre vous les apprendriez sur le travail.",
       "first": "Début de la leçon 1",
       "pricing": "Voir plans"
     },
@@ -1346,7 +1346,8 @@
       "minutes": "minutes en direct",
       "languages": "langues",
       "free": "pour toujours",
-      "freeValue": "Gratuit"
+      "freeValue": "Gratuit",
+      "courses": "cours"
     },
     "crumb": "Formation",
     "path": "Le chemin",
@@ -1364,7 +1365,25 @@
     "courses": "Tous les cours",
     "course": "Cours {n}",
     "open": "Cours ouvert",
-    "lessonsDone": "{done} des {total} Fait"
+    "lessonsDone": "{done} des {total} Fait",
+    "start": {
+      "title": "Commencez ici",
+      "lead": "Quatre petites choses avant le cours 1.",
+      "concept": "Le concept",
+      "conceptText": "Ce que vous allez construire, et pourquoi",
+      "plan": "Le plan",
+      "planText": "Sept cours, l'un après l'autre",
+      "account": "Créer un compte gratuit",
+      "accountText": "Vos progrès sont donc sauvés",
+      "data": "Données pratiques",
+      "dataText": "L'ensemble de données de vente chaque leçon utilise"
+    },
+    "side": {
+      "accountTitle": "Sauve ta place",
+      "accountText": "Un compte gratuit se souvient de chaque leçon que vous avez terminée, sur n'importe quel appareil.",
+      "proTitle": "Débloquer chaque leçon",
+      "proText": "Voir les plans"
+    }
   },
   "lesson": {
     "authors": {

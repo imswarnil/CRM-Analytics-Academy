@@ -3,10 +3,12 @@ import type { ContentNavigationItem } from '@nuxt/content'
 import { ROADMAP } from '~/data/roadmap'
 
 /**
- * /training — every CRM Analytics course on one screen. A short header with
- * one next action (lesson 1, or where a signed-in learner left off), then the
- * seven courses as cards in order: icon, what it teaches, lessons, progress,
- * and its lesson list folded inside (a <details>, so it works before
+ * /training — every CRM Analytics course on one screen. A hero (breadcrumb,
+ * one next action, your place), then a timeline: a "Start here" stop (the
+ * concept, the plan, an account, the practice data) and the seven courses in
+ * order, each with its own cover drawing (CourseCover), what it teaches,
+ * lessons, progress and its lesson list folded inside; beside it an account
+ * card, the plans link and one promo unit (a <details>, so it works before
  * hydration). Lessons live under it at /training/<course>/<lesson>; /course,
  * /start and /curriculum 301 here.
  *
@@ -102,8 +104,18 @@ usePageSchema(() => ({
   }]
 }))
 const TONES = ['var(--signal)', 'var(--violet)', 'var(--teal)', 'var(--pink)', 'var(--sky)', 'var(--leaf)', 'var(--sun)']
-// Bar heights for each course card's little cover picture.
-const COVER_BARS = [[40, 65, 50, 85], [30, 55, 80, 60], [70, 45, 90, 55], [50, 75, 60, 95], [85, 50, 70, 40], [45, 60, 75, 90], [60, 90, 50, 80]]
+const facts = computed(() => [
+  { icon: 'i-lucide-layers', label: `${sections.value.length} ${t('curriculumPage.stat.courses')}` },
+  { icon: 'i-lucide-list-video', label: t('curriculumPage.lessons', { n: sections.value.reduce((n, sec) => n + sec.rows.length, 0) }) },
+  { icon: 'i-lucide-languages', label: `${locales.value.length} ${t('curriculumPage.stat.languages')}` }
+])
+// "Start here": the four things to do before course 1.
+const startSteps = computed(() => [
+  { key: 'concept', icon: 'i-lucide-lightbulb', tone: 'var(--sun)', to: localePath('/concept') },
+  { key: 'plan', icon: 'i-lucide-map', tone: 'var(--signal)', to: { path: localePath('/training'), hash: '#s01' } },
+  { key: 'account', icon: 'i-lucide-user-plus', tone: 'var(--violet)', to: localePath(isSignedIn.value ? '/dashboard' : '/sign-up') },
+  { key: 'data', icon: 'i-lucide-database', tone: 'var(--teal)', to: localePath('/datasets') }
+])
 const LinkTag = resolveComponent('NuxtLink')
 // Opening /training#s03 unfolds that course.
 const open = ref('')
@@ -114,85 +126,197 @@ onMounted(() => {
 
 <template>
   <div>
-    <!-- Header: what this is, your place, one next action -->
-    <section class="border-b border-(--line) bg-(--card)">
-      <div class="mx-auto flex max-w-(--ui-container) flex-wrap items-end justify-between gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="eyebrow">
-            {{ t('curriculumPage.hero.eyebrow') }}
-          </p>
-          <h1 class="bp-h2 mt-2">
-            {{ t('curriculumPage.hero.title') }}
-          </h1>
-          <p class="mt-2 text-[1.0625rem] text-(--ink2)">
-            {{ t('curriculumPage.hero.lead') }}
-          </p>
-        </div>
-        <div class="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[20rem]">
-          <ClientOnly>
-            <div
-              v-if="started"
-              class="flex items-center gap-3"
+    <!-- Hero: where you are, what this is, one action -->
+    <section class="hero border-b border-(--line) bg-(--card)">
+      <div class="mx-auto max-w-(--ui-container) px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 text-sm text-(--ink2)">
+            <li>
+              <NuxtLink
+                :to="localePath('/')"
+                class="flex items-center gap-1.5 hover:text-(--signal)"
+              ><UIcon
+                name="i-lucide-house"
+                class="size-4"
+              />{{ t('nav.tab.home') }}</NuxtLink>
+            </li>
+            <li aria-hidden="true">
+              /
+            </li>
+            <li
+              class="font-semibold text-(--ink)"
+              aria-current="page"
             >
-              <span class="h-2.5 flex-1 overflow-hidden rounded-full bg-(--paper2)">
-                <span
-                  class="block h-full rounded-full bg-linear-to-r from-(--signal) to-(--sky) transition-[width] duration-700"
-                  :style="{ width: `${pct}%` }"
-                />
-              </span>
-              <span class="text-sm font-bold tabular-nums text-(--ink)">{{ doneTotal }}/{{ liveCount }}</span>
-            </div>
-            <p
-              v-else-if="!isSignedIn"
-              class="text-sm text-(--ink2)"
-            >
-              {{ t('curriculumPage.progressNone') }}
+              {{ t('curriculumPage.crumb') }}
+            </li>
+          </ol>
+        </nav>
+
+        <div class="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div>
+            <h1 class="text-4xl font-extrabold leading-[1.08] tracking-[-0.02em] text-(--ink) sm:text-5xl">
+              {{ t('curriculumPage.hero.title') }}
+            </h1>
+            <p class="mt-3 max-w-xl text-lg leading-relaxed text-(--ink2)">
+              {{ t('curriculumPage.hero.lead') }}
             </p>
-          </ClientOnly>
-          <NuxtLink
-            v-if="nextUp"
-            :to="localePath(nextUp.path!)"
-            class="group flex items-center gap-3 rounded-2xl bg-(--signal) p-3 pe-4 text-white shadow-(--soft) transition-transform hover:-translate-y-0.5"
-          >
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/20">
-              <UIcon
-                name="i-lucide-play"
-                class="size-5"
-              />
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-xs font-semibold text-white/80">
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <UButton
+                v-if="nextUp"
+                :to="localePath(nextUp.path!)"
+                size="xl"
+                icon="i-lucide-play"
+              >
                 <ClientOnly>
-                  {{ started ? t('curriculumPage.nextUp') : t('curriculumPage.firstUp') }}
-                  <template #fallback>{{ t('curriculumPage.firstUp') }}</template>
+                  {{ started ? t('curriculumPage.continue') : t('curriculumPage.hero.first') }}
+                  <template #fallback>
+                    {{ t('curriculumPage.hero.first') }}
+                  </template>
                 </ClientOnly>
+              </UButton>
+              <ClientOnly>
+                <UButton
+                  v-if="!isSignedIn"
+                  :to="localePath('/sign-up')"
+                  size="xl"
+                  color="neutral"
+                  variant="outline"
+                  icon="i-lucide-user-plus"
+                >
+                  {{ t('curriculumPage.start.account') }}
+                </UButton>
+              </ClientOnly>
+            </div>
+            <ul class="mt-6 flex flex-wrap gap-2 text-sm font-semibold text-(--ink2)">
+              <li
+                v-for="f in facts"
+                :key="f.label"
+                class="flex items-center gap-1.5 rounded-full border border-(--line) bg-(--paper) px-3 py-1.5"
+              >
+                <UIcon
+                  :name="f.icon"
+                  class="size-4 text-(--signal)"
+                />{{ f.label }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- Your place: the next lesson and how far along you are -->
+          <div class="rounded-3xl border border-(--line) bg-(--paper) p-5">
+            <p class="text-xs font-bold text-(--label)">
+              <ClientOnly>
+                {{ started ? t('curriculumPage.nextUp') : t('curriculumPage.firstUp') }}
+                <template #fallback>
+                  {{ t('curriculumPage.firstUp') }}
+                </template>
+              </ClientOnly>
+            </p>
+            <NuxtLink
+              v-if="nextUp"
+              :to="localePath(nextUp.path!)"
+              class="group mt-3 flex items-center gap-3"
+              :style="{ '--tone': TONES[(nextUp.section.n - 1) % TONES.length] }"
+            >
+              <CourseCover
+                :kind="nextUp.section.slug"
+                class="h-16 w-24 shrink-0"
+              />
+              <span class="min-w-0 flex-1">
+                <span class="block text-xs font-semibold text-(--ink2)">{{ nextUp.section.title }}</span>
+                <span class="block font-bold leading-snug text-(--ink) group-hover:text-(--signal)">{{ nextUp.title }}</span>
               </span>
-              <span class="block truncate font-bold">{{ nextUp.title }}</span>
-            </span>
-            <UIcon
-              name="i-lucide-arrow-right"
-              class="bp-arrow size-5 shrink-0"
-            />
-          </NuxtLink>
-          <p
-            v-else
-            class="flex items-center gap-2 text-sm font-semibold text-(--leaf)"
-          >
-            <UIcon
-              name="i-lucide-party-popper"
-              class="size-5"
-            />{{ t('curriculumPage.allDone') }}
-          </p>
+            </NuxtLink>
+            <p
+              v-else
+              class="mt-3 flex items-center gap-2 text-sm font-semibold text-(--leaf)"
+            >
+              <UIcon
+                name="i-lucide-party-popper"
+                class="size-5"
+              />{{ t('curriculumPage.allDone') }}
+            </p>
+            <div class="mt-4 border-t border-(--line) pt-4">
+              <ClientOnly>
+                <div
+                  v-if="isSignedIn"
+                  class="flex items-center gap-3"
+                >
+                  <span class="h-2.5 flex-1 overflow-hidden rounded-full bg-(--paper2)">
+                    <span
+                      class="block h-full rounded-full bg-linear-to-r from-(--signal) to-(--sky) transition-[width] duration-700"
+                      :style="{ width: `${pct}%` }"
+                    />
+                  </span>
+                  <span class="text-sm font-bold tabular-nums text-(--ink)">{{ doneTotal }}/{{ liveCount }}</span>
+                </div>
+                <p
+                  v-else
+                  class="text-sm text-(--ink2)"
+                >
+                  {{ t('curriculumPage.progressNone') }}
+                </p>
+                <template #fallback>
+                  <p class="text-sm text-(--ink2)">
+                    {{ t('curriculumPage.progressNone') }}
+                  </p>
+                </template>
+              </ClientOnly>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Every course, in order -->
-    <section class="mx-auto max-w-(--ui-container) px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <h2 class="sr-only">
-        {{ t('curriculumPage.courses') }}
-      </h2>
-      <ol class="timeline mx-auto max-w-4xl">
+    <div class="mx-auto grid max-w-(--ui-container) gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-8">
+      <!-- Start here, then every course in order -->
+      <ol class="timeline min-w-0">
+        <li
+          id="start"
+          class="stop relative scroll-mt-24 pb-5 ps-16 sm:ps-20"
+          style="--tone: var(--navy)"
+        >
+          <span class="node tone-solid absolute start-0 top-3 flex size-12 items-center justify-center rounded-2xl shadow-(--soft) sm:size-14">
+            <UIcon
+              name="i-lucide-flag"
+              class="size-6 sm:size-7"
+            />
+          </span>
+          <div class="rounded-2xl border border-(--line) bg-(--card) p-5 shadow-(--soft)">
+            <h2 class="text-lg font-bold text-(--ink)">
+              {{ t('curriculumPage.start.title') }}
+            </h2>
+            <p class="mt-1 text-sm text-(--ink2)">
+              {{ t('curriculumPage.start.lead') }}
+            </p>
+            <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+              <li
+                v-for="st in startSteps"
+                :key="st.key"
+              >
+                <NuxtLink
+                  :to="st.to"
+                  class="group flex h-full items-center gap-3 rounded-xl border border-(--line) bg-(--paper) p-3 transition-colors hover:border-(--signal)"
+                  :style="{ '--tone': st.tone }"
+                >
+                  <span class="tone-fill flex size-10 shrink-0 items-center justify-center rounded-xl">
+                    <UIcon
+                      :name="st.icon"
+                      class="size-5"
+                    />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-bold text-(--ink)">{{ t(`curriculumPage.start.${st.key}`) }}</span>
+                    <span class="block text-xs text-(--ink2)">{{ t(`curriculumPage.start.${st.key}Text`) }}</span>
+                  </span>
+                  <UIcon
+                    name="i-lucide-arrow-right"
+                    class="bp-arrow size-4 shrink-0 text-(--ink2)"
+                  />
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+        </li>
         <li
           v-for="(s, i) in sections"
           :id="s.key"
@@ -252,25 +376,10 @@ onMounted(() => {
                   </ClientOnly>
                 </span>
               </span>
-              <!-- A small picture of what the course builds -->
-              <span
-                class="cover relative hidden h-24 w-36 shrink-0 overflow-hidden rounded-2xl sm:block"
-                aria-hidden="true"
-              >
-                <span class="absolute inset-x-3 bottom-3 flex h-12 items-end gap-1.5">
-                  <span
-                    v-for="(h, k) in COVER_BARS[i % COVER_BARS.length]"
-                    :key="k"
-                    class="flex-1 rounded-t bg-white/45"
-                    :style="{ height: `${h}%` }"
-                  />
-                </span>
-                <UIcon
-                  :name="s.icon"
-                  class="absolute end-2 top-2 size-7 text-white/90"
-                />
-                <span class="absolute start-3 top-2.5 text-2xl font-extrabold leading-none text-white/90">{{ String(s.n).padStart(2, '0') }}</span>
-              </span>
+              <CourseCover
+                :kind="s.slug"
+                class="hidden h-24 w-36 shrink-0 sm:block"
+              />
               <UIcon
                 name="i-lucide-chevron-down"
                 class="mt-1 size-5 shrink-0 text-(--ink2) transition-transform group-open:rotate-180"
@@ -323,7 +432,67 @@ onMounted(() => {
           </details>
         </li>
       </ol>
-    </section>
+
+      <!-- Beside the list: account, plans, one sponsored slot -->
+      <aside class="space-y-4 lg:sticky lg:top-[calc(var(--ui-header-height)+1.5rem)] lg:self-start">
+        <ClientOnly>
+          <div
+            v-if="!isSignedIn"
+            class="rounded-2xl bg-linear-to-br from-(--signal) to-(--navy) p-5 text-white"
+          >
+            <UIcon
+              name="i-lucide-user-plus"
+              class="size-6"
+            />
+            <p class="mt-2 text-lg font-bold">
+              {{ t('curriculumPage.side.accountTitle') }}
+            </p>
+            <p class="mt-1 text-sm text-white/80">
+              {{ t('curriculumPage.side.accountText') }}
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <UButton
+                :to="localePath('/sign-up')"
+                color="neutral"
+                class="bg-white text-(--signal) hover:bg-white/90"
+              >
+                {{ t('curriculumPage.start.account') }}
+              </UButton>
+              <UButton
+                :to="localePath('/sign-in')"
+                color="neutral"
+                variant="ghost"
+                class="text-white hover:bg-white/10"
+              >
+                {{ t('nav.signIn') }}
+              </UButton>
+            </div>
+          </div>
+        </ClientOnly>
+        <NuxtLink
+          :to="localePath('/pro')"
+          class="flex items-center gap-3 rounded-2xl border border-(--line) bg-(--card) p-4 hover:border-(--signal)"
+        >
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-(--ice) text-(--signal)">
+            <UIcon
+              name="i-lucide-sparkles"
+              class="size-5"
+            />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-sm font-bold text-(--ink)">{{ t('curriculumPage.side.proTitle') }}</span>
+            <span class="block text-xs text-(--ink2)">{{ t('curriculumPage.side.proText') }}</span>
+          </span>
+          <UIcon
+            name="i-lucide-arrow-right"
+            class="size-4 shrink-0 text-(--ink2)"
+          />
+        </NuxtLink>
+        <div class="flex justify-center">
+          <PromoSlot unit="square300x250" />
+        </div>
+      </aside>
+    </div>
   </div>
 </template>
 
@@ -331,7 +500,7 @@ onMounted(() => {
 .course summary::-webkit-details-marker { display: none; }
 .course { transition: border-color .2s; }
 .course:hover, .course[open] { border-color: var(--tone); }
-.cover { background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, var(--navy))); }
+.hero { background-image: radial-gradient(60rem 20rem at 85% 0%, color-mix(in srgb, var(--signal) 10%, transparent), transparent); }
 /* The line joining one course's icon to the next. */
 .stop:not(:last-child)::before {
   content: '';

@@ -1319,7 +1319,7 @@
     "hero": {
       "eyebrow": "Formação",
       "title": "CRM Analytics formação",
-      "lead": "Sete pratos, em ordem. Cada um é um punhado de curtas aulas de vídeo.",
+      "lead": "Sete cursos de curta aula de vídeo, na ordem que você iria aprender no trabalho.",
       "first": "Iniciar a lição 1",
       "pricing": "Ver os planos"
     },
@@ -1346,7 +1346,8 @@
       "minutes": "minutos ao vivo",
       "languages": "idiomas",
       "free": "para sempre",
-      "freeValue": "Livre"
+      "freeValue": "Livre",
+      "courses": "cursos"
     },
     "crumb": "Formação",
     "path": "O caminho",
@@ -1364,7 +1365,25 @@
     "courses": "Todos os cursos",
     "course": "Curso {n}",
     "open": "Abrir curso",
-    "lessonsDone": "{done} de {total} feito"
+    "lessonsDone": "{done} de {total} feito",
+    "start": {
+      "title": "Começa aqui",
+      "lead": "Quatro pequenas coisas antes do curso 1.",
+      "concept": "O conceito",
+      "conceptText": "O que você vai construir, e porquê",
+      "plan": "O plano",
+      "planText": "Sete cursos, um após o outro",
+      "account": "Criar uma conta gratuita",
+      "accountText": "Então o seu progresso está salvo",
+      "data": "Dados de prática",
+      "dataText": "O conjunto de dados de vendas cada lição usa"
+    },
+    "side": {
+      "accountTitle": "Salve o seu lugar",
+      "accountText": "Uma conta gratuita lembra todas as lições que você termina, em qualquer dispositivo.",
+      "proTitle": "Desbloquear todas as lições",
+      "proText": "Veja os planos"
+    }
   },
   "lesson": {
     "authors": {

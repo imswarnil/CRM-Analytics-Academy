@@ -1319,7 +1319,7 @@
     "hero": {
       "eyebrow": "トレーニング",
       "title": "CRM Analytics トレーニング",
-      "lead": "セブンコース、オーダー それぞれが短いビデオレッスンです。",
+      "lead": "ショートビデオレッスンの7つのコースは、あなたが仕事でそれらを学んだ順序で。",
       "first": "レッスン開始 1",
       "pricing": "プランを見る"
     },
@@ -1346,7 +1346,8 @@
       "minutes": "ライブ時間",
       "languages": "多言語対応",
       "free": "永遠に",
-      "freeValue": "無料"
+      "freeValue": "無料",
+      "courses": "コース"
     },
     "crumb": "トレーニング",
     "path": "パス",
@@ -1364,7 +1365,25 @@
     "courses": "すべてのコース",
     "course": "コース {n}",
     "open": "オープンコース",
-    "lessonsDone": "{done} インフォメーション {total} 行程"
+    "lessonsDone": "{done} インフォメーション {total} 行程",
+    "start": {
+      "title": "詳しくはこちら",
+      "lead": "コース前の4つの小さなこと。",
+      "concept": "コンセプト",
+      "conceptText": "あなたが構築するものと理由",
+      "plan": "プラン",
+      "planText": "セブンコース、次々のコース",
+      "account": "無料アカウントを作成する",
+      "accountText": "あなたの進捗は保存されます",
+      "data": "練習データ",
+      "dataText": "レッスンごとの売上データセット"
+    },
+    "side": {
+      "accountTitle": "あなたの場所を保存",
+      "accountText": "無料アカウントは、すべてのデバイスで、終了したすべてのレッスンを記憶します。",
+      "proTitle": "すべてのレッスンをアンロックする",
+      "proText": "プランを見る"
+    }
   },
   "lesson": {
     "authors": {

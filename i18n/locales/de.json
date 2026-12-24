@@ -1319,7 +1319,7 @@
     "hero": {
       "eyebrow": "Ausbildung",
       "title": "CRM Analytics Ausbildung",
-      "lead": "Sieben Kurse, in Ordnung. Jeder ist eine handvoll kurzer videolektionen.",
+      "lead": "Sieben Kurse mit kurzen Videostunden, in der Reihenfolge, in der Sie sie bei der Arbeit lernen würden.",
       "first": "Beginn der Lektion 1",
       "pricing": "Siehe Pläne"
     },
@@ -1346,7 +1346,8 @@
       "minutes": "Minuten Leben",
       "languages": "Sprachen",
       "free": "für immer",
-      "freeValue": "frei"
+      "freeValue": "frei",
+      "courses": "Kurse"
     },
     "crumb": "Ausbildung",
     "path": "Der Weg",
@@ -1364,7 +1365,25 @@
     "courses": "Alle Kurse",
     "course": "Kurs {n}",
     "open": "Offener Kurs",
-    "lessonsDone": "{done} von {total} fertig"
+    "lessonsDone": "{done} von {total} fertig",
+    "start": {
+      "title": "Beginnen Sie hier",
+      "lead": "Vier kleine Dinge vor Kurs 1.",
+      "concept": "Das Konzept",
+      "conceptText": "Was Sie bauen werden und warum",
+      "plan": "Der Plan",
+      "planText": "Sieben Kurse, einer nach dem anderen",
+      "account": "Erstellen Sie ein kostenloses Konto",
+      "accountText": "So wird dein Fortschritt gerettet",
+      "data": "Praxisdaten",
+      "dataText": "Der Verkaufsdatensatz, den jede Lektion verwendet"
+    },
+    "side": {
+      "accountTitle": "Rette deinen Platz",
+      "accountText": "Ein kostenloses Konto erinnert sich an jede Lektion, die Sie beenden, auf jedem Gerät.",
+      "proTitle": "Freischalten jeder Lektion",
+      "proText": "Siehe die Pläne"
+    }
   },
   "lesson": {
     "authors": {
