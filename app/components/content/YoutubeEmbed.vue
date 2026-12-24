@@ -12,10 +12,12 @@
  * lesson is about rather than the whole video. YouTube honours both as URL
  * parameters, so the clipping needs no JavaScript at all.
  *
- * `loading="lazy"` is doing real work: without it every one of the 49 lessons
- * would pull YouTube's player on page load, for a video most readers scroll
- * past. -nocookie keeps a reader who never presses play out of YouTube's
- * tracking cookie.
+ * `loading="lazy"` keeps a video in a lesson body from pulling YouTube's
+ * player until it is scrolled to. The lesson's own video at the top passes
+ * `autoplay`: it loads at once and starts muted (browsers refuse autoplay
+ * with sound). The embed's URL carries the site language (`hl`, captions), so
+ * switching language reloads the player in that language. Under the frame a
+ * strip says which language it is playing in and links to YouTube.
  *
  * When the video is someone else's, `author` (and `authorUrl`, `creditTitle`)
  * print a credit line under the frame — "Video by <author> — <title> ↗" —
@@ -32,6 +34,8 @@ const props = withDefaults(defineProps<{
   creditTitle?: string
   /** A dubbed upload per site language, e.g. { es: 'abc123' } — overrides `id` in that language. */
   ids?: Record<string, string>
+  /** Start playing on load. Browsers only allow that muted, so it starts muted. */
+  autoplay?: boolean
 }>(), {
   start: 0,
   end: undefined,
@@ -40,7 +44,8 @@ const props = withDefaults(defineProps<{
   authorUrl: undefined,
   creditTitle: undefined
 })
-const { t, locale } = useI18n()
+const { t, locale, locales } = useI18n()
+const languageName = computed(() => locales.value.find(l => l.code === locale.value)?.name || locale.value)
 // The video follows the site language: a dubbed upload when the lesson has one
 // for this language; otherwise the original with the player, its audio track
 // (when the upload has multi-language audio) and captions in this language.
@@ -53,6 +58,10 @@ const src = computed(() => {
     q.set('cc_lang_pref', locale.value)
     q.set('cc_load_policy', '1')
   }
+  if (props.autoplay) {
+    q.set('autoplay', '1')
+    q.set('mute', '1')
+  }
   if (props.start) q.set('start', String(props.start))
   if (props.end) q.set('end', String(props.end))
   return `https://www.youtube-nocookie.com/embed/${videoId.value}?${q.toString()}`
@@ -60,60 +69,61 @@ const src = computed(() => {
 </script>
 
 <template>
-  <!-- The design system's video well: a heavy ink frame around a dark stage. -->
-  <figure
-    v-if="author"
-    class="not-prose m-0"
-  >
-    <div class="aspect-video w-full overflow-hidden border border-(--line) bg-(--ink)">
+  <figure class="not-prose m-0 overflow-hidden rounded-3xl border border-(--line) bg-(--card) shadow-(--soft)">
+    <div class="aspect-video w-full bg-black">
       <iframe
+        :key="src"
         :src="src"
         :title="title || creditTitle"
         class="size-full border-0"
-        loading="lazy"
+        :loading="autoplay ? 'eager' : 'lazy'"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen
       />
     </div>
-    <figcaption class="mt-2 flex flex-wrap items-baseline gap-x-1.5 font-medium text-[11px] text-(--ink2)">
-      <UIcon
-        name="i-lucide-video"
-        class="size-3.5 self-center text-(--signal)"
-      />
-      {{ t('credits.videoBy') }}
-      <a
-        v-if="authorUrl"
-        :href="authorUrl"
-        target="_blank"
-        rel="noopener"
-        class="font-semibold text-(--ink) hover:text-(--signal)"
-      >{{ author }}</a>
+    <figcaption class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 text-sm text-(--ink2)">
+      <span class="flex items-center gap-1.5 rounded-full bg-(--ice) px-3 py-1 text-xs font-bold text-(--signal)">
+        <UIcon
+          name="i-lucide-languages"
+          class="size-4"
+        />{{ languageName }}
+      </span>
       <span
-        v-else
-        class="font-semibold text-(--ink)"
-      >{{ author }}</span>
-      <span aria-hidden="true">—</span>
+        v-if="autoplay"
+        class="flex items-center gap-1.5 text-xs"
+      >
+        <UIcon
+          name="i-lucide-volume-x"
+          class="size-4"
+        />{{ t('lesson.videoMuted') }}
+      </span>
+      <span
+        v-if="author"
+        class="flex min-w-0 items-center gap-1.5 text-xs"
+      >
+        {{ t('credits.videoBy') }}
+        <a
+          v-if="authorUrl"
+          :href="authorUrl"
+          target="_blank"
+          rel="noopener"
+          class="font-semibold text-(--ink) hover:text-(--signal)"
+        >{{ author }}</a>
+        <span
+          v-else
+          class="font-semibold text-(--ink)"
+        >{{ author }}</span>
+      </span>
       <a
         :href="watchUrl"
         target="_blank"
         rel="noopener"
-        class="normal-case tracking-normal text-(--ink) underline-offset-4 hover:text-(--signal) hover:underline"
-      >{{ creditTitle || t('credits.onYoutube') }} ↗</a>
+        class="ms-auto flex items-center gap-1.5 text-xs font-semibold text-(--ink) hover:text-(--signal)"
+      ><UIcon
+        name="i-simple-icons-youtube"
+        class="size-4 text-[#ff0000]"
+      />{{ creditTitle || t('credits.onYoutube') }}</a>
     </figcaption>
   </figure>
-  <div
-    v-else
-    class="aspect-video w-full overflow-hidden border border-(--line) bg-(--ink)"
-  >
-    <iframe
-      :src="src"
-      :title="title"
-      class="size-full border-0"
-      loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen
-    />
-  </div>
 </template>

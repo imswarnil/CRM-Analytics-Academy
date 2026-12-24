@@ -74,7 +74,6 @@ const RETIRED: Record<string, string> = {
   '/visualiser/**': '/training',
   // 2026-11-18: the course page was /start; since 2026-11-23 it is /course
   // ("Start here" in the navbar), and every lesson is under it.
-  '/start': '/training',
   '/curriculum': '/training',
   '/introduction': '/training',
   '/introduction/**': '/training',
@@ -93,7 +92,9 @@ const RETIRED: Record<string, string> = {
   // 2026-12-23: simplified — capstone, wall of fame and the resources list retired.
   '/capstone': '/training',
   '/wall-of-fame': '/training',
-  '/resources': '/training'
+  '/resources': '/training',
+  // 2026-12-24: the dashboard catalogue page was removed.
+  '/dashboards': '/training'
 }
 
 // 2026-11-23: lessons moved from /<section>/<lesson> to /course/<section>/<lesson>

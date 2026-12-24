@@ -32,7 +32,8 @@
       "concept": "Concepts",
       "about": "À propos",
       "pricing": "Prix",
-      "dashboards": "Tableaux de bord"
+      "dashboards": "Tableaux de bord",
+      "start": "Commencez ici"
     },
     "team": "Équipe",
     "forTeams": "Pour les équipes et les collèges",
@@ -46,8 +47,8 @@
     "tab": {
       "home": "Sommaire",
       "course": "Formation",
-      "build": "Construire",
-      "me": "Moi"
+      "me": "Moi",
+      "start": "Démarrer"
     }
   },
   "home": {
@@ -80,11 +81,10 @@
       }
     ],
     "hero": {
-      "eyebrow": "Cours vidéo pour Salesforce CRM Analytics",
-      "title": "Regardez une leçon. Construire un tableau de bord.",
+      "eyebrow": "Regardez une leçon. Construire un tableau de bord.",
+      "title": "Apprendre Salesforce CRM Analytics De rien.",
       "lead": "De courtes leçons vidéo dans votre langue. Suivez dans votre propre libre Salesforce org: apportez les données, créez des recettes, écrivez des requêtes et expédiez les tableaux de bord une équipe de recettes ouvre chaque matin.",
       "start": "Début de la formation",
-      "watch": "Regardez sur YouTube",
       "social": "Rejoignez les apprenants qui construisent leur premier tableau de bord.",
       "companies": "Les vraies équipes courent CRM Analytics",
       "proof": {
@@ -93,7 +93,9 @@
         "ai": "Comprend l'IA pour l'analyse"
       },
       "pricing": "Voir plans",
-      "stack": "Salesforce, recettes, ensembles de données, tableaux de bord et Einstein, sur une entreprise réelle."
+      "stack": "Salesforce, recettes, ensembles de données, tableaux de bord et Einstein, sur une entreprise réelle.",
+      "cta": "Commencez à apprendre gratuitement",
+      "how": "Voyez comment ça marche"
     },
     "author": {
       "eyebrow": "Auteur",
@@ -283,7 +285,6 @@
       "eyebrow": "Comment ça marche",
       "title": "Regarde. Construire. Vérifiez.",
       "lead": "Chaque leçon est une courte vidéo d'abord. La page ci-dessous est la même leçon à lire, dans votre langue.",
-      "langTitle": "Dans votre langue",
       "langText": "Choisissez une langue une fois. La vidéo, ses légendes et la page suivent."
     },
     "close": {
@@ -415,12 +416,6 @@
           "text": "Tout le site, les leçons et la construction — le lire, le biffer, envoyer un correctif."
         }
       }
-    },
-    "build": {
-      "eyebrow": "Construis, ne regarde pas",
-      "title": "Les tableaux de bord d'une équipe de revenus fonctionne sur",
-      "lead": "Pipeline, prévision, gain-perte, rétention — plus les modèles réutilisables pour tout ensemble de données. Chacun construit avec un copilote AI à vos côtés.",
-      "cta": "Voir le catalogue du tableau de bord"
     },
     "ai": {
       "eyebrow": "Construit avec AI",
@@ -694,23 +689,6 @@
       "lead": "Le cours marche sur les mêmes quatre couches que vous venez de lire, sur les données réelles.",
       "hire": "Embauchez-moi pour le construire"
     }
-  },
-  "dashboardsPage": {
-    "eyebrow": "Catalogue des tableaux de bord",
-    "title": "Les tableaux de bord que vous allez construire",
-    "lead": "Chaque tableau de bord dans le cours, groupé en go-to-market et générique, chacun avec les étapes pour le construire et où l'IA fait le levage lourd.",
-    "cat": {
-      "gtm": "Vers le marché",
-      "generic": "Générique et réutilisable"
-    },
-    "catDesc": {
-      "gtm": "Les membres de l'équipe d'administration des recettes s'occupent des pipelines, des prévisions, de la conversion, de la conservation.",
-      "generic": "Patterns vous pouvez tomber dans n'importe quel ensemble de données, dans n'importe quelle entreprise."
-    },
-    "uses": "Utilisations",
-    "build": "Comment le construire",
-    "ctaTitle": "Construis ça avec moi, pas à pas.",
-    "cta": "Commencez le cours"
   },
   "academyPage": {
     "demoTitle": "Démo éducative.",
@@ -1313,12 +1291,12 @@
   },
   "curriculumPage": {
     "seo": {
-      "title": "Salesforce CRM Analytics formation: chaque cours, dans l'ordre",
+      "title": "CRM Analytics formation : formez-vous à l'as Salesforce CRM Analytics",
       "description": "Tous les CRM Analytics formation pour: Salesforce modèle de données, préparation de données, visualisation, SAQL, fixations, partage et intégration, et Einstein Discovery. De courtes leçons vidéo."
     },
     "hero": {
       "eyebrow": "Formation",
-      "title": "CRM Analytics formation",
+      "title": "Entraînez-vous à l'as CRM Analytics",
       "lead": "Sept cours de courtes leçons vidéo, dans l'ordre vous les apprendriez sur le travail.",
       "first": "Début de la leçon 1",
       "pricing": "Voir plans"
@@ -1367,22 +1345,17 @@
     "open": "Cours ouvert",
     "lessonsDone": "{done} des {total} Fait",
     "start": {
-      "title": "Commencez ici",
-      "lead": "Quatre petites choses avant le cours 1.",
-      "concept": "Le concept",
-      "conceptText": "Ce que vous allez construire, et pourquoi",
-      "plan": "Le plan",
-      "planText": "Sept cours, l'un après l'autre",
-      "account": "Créer un compte gratuit",
-      "accountText": "Vos progrès sont donc sauvés",
-      "data": "Données pratiques",
-      "dataText": "L'ensemble de données de vente chaque leçon utilise"
+      "account": "Créer un compte gratuit"
     },
     "side": {
-      "accountTitle": "Sauve ta place",
-      "accountText": "Un compte gratuit se souvient de chaque leçon que vous avez terminée, sur n'importe quel appareil.",
-      "proTitle": "Débloquer chaque leçon",
-      "proText": "Voir les plans"
+      "eyebrow": "Formation",
+      "title": "Entraînez-vous à l'as CRM Analytics",
+      "video": "Cours de vidéo courte durée",
+      "org": "Mains dans votre propre org libre",
+      "quiz": "Un quiz après chaque leçon",
+      "notes": "Notes d'une page par cours",
+      "languages": "En sept langues",
+      "proTitle": "Débloquer chaque leçon avec Pro"
     }
   },
   "lesson": {
@@ -1422,7 +1395,8 @@
     },
     "previous": "Précédent",
     "next": "Suivant",
-    "contents": "Sommaire"
+    "contents": "Sommaire",
+    "videoMuted": "Commence à être muet. Allumez le son dans le lecteur."
   },
   "credits": {
     "title": "Crédits & sources",
@@ -2447,5 +2421,35 @@
     "credential": "Crédance",
     "print": "Télécharger le PDF",
     "sent": "C'est gentil. Nous passons en revue les démos en quelques jours."
+  },
+  "startPage": {
+    "seo": {
+      "title": "Commencez ici: comment CRM Analytics Travaux de l'Académie",
+      "description": "Quoi ? CRM Analytics Académie est et comment commencer: de courtes leçons vidéo, votre propre gratuit Salesforce org, un ensemble de données sur les ventes et les quatre premières étapes à franchir."
+    },
+    "title": "Nouveau ici ? Commencez par cette page.",
+    "lead": "CRM Analytics L'Académie enseigne Salesforce CRM Analytics en le construisant: vous regardez une courte leçon, puis faites la même chose dans votre propre org.",
+    "toTraining": "Aller à la formation",
+    "lessons": "Enseignements",
+    "what": {
+      "title": "Une leçon, trois coups",
+      "lead": "Chaque leçon de l'Académie va de la même façon."
+    },
+    "steps": {
+      "title": "Vos quatre premiers pas",
+      "concept": "Lire le concept",
+      "conceptText": "Ce que vous allez construire à la fin, et comment les pièces s'adaptent.",
+      "account": "Créer un compte gratuit",
+      "accountText": "Le site se souvient de chaque leçon et de chaque quiz que vous avez terminé.",
+      "data": "Obtenir les données pratiques",
+      "dataText": "Chargez le jeu de données de vente chaque leçon utilisée dans votre org.",
+      "lesson": "Regardez la leçon 1",
+      "lessonText": "Sept cours en ordre. Commencez par les fondations."
+    },
+    "more": {
+      "about": "Qui enseigne cela",
+      "pricing": "Gratuit et pro",
+      "concept": "Le concept"
+    }
   }
 }

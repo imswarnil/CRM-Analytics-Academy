@@ -12,8 +12,8 @@ const route = useRoute()
 // behind it), the same for everyone: signed in or out, the bar never
 // changes shape.
 const NAV = [
+  { key: 'start', icon: 'i-lucide-flag', to: '/start' },
   { key: 'course', icon: 'i-lucide-circle-play', to: '/training' },
-  { key: 'dashboards', icon: 'i-lucide-layout-dashboard', to: '/dashboards' },
   { key: 'pricing', icon: 'i-lucide-tag', to: '/pro' },
   { key: 'about', icon: 'i-lucide-badge-info', to: '/about' }
 ] as const

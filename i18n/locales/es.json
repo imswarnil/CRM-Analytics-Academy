@@ -32,7 +32,8 @@
       "concept": "Conceptos",
       "about": "Acerca de",
       "pricing": "Precios",
-      "dashboards": "Dashboards"
+      "dashboards": "Dashboards",
+      "start": "Empieza aquí"
     },
     "team": "Equipo",
     "forTeams": "Para equipos y universidades",
@@ -46,8 +47,8 @@
     "tab": {
       "home": "Inicio",
       "course": "Capacitación",
-      "build": "Build",
-      "me": "Me"
+      "me": "Me",
+      "start": "Comienzo"
     }
   },
   "home": {
@@ -80,11 +81,10 @@
       }
     ],
     "hero": {
-      "eyebrow": "Curso de vídeo para Salesforce CRM Analytics",
-      "title": "Mira una lección. Construye un dashboard.",
+      "eyebrow": "Mira una lección. Construye un dashboard.",
+      "title": "Aprender Salesforce CRM Analytics desde cero.",
       "lead": "Clases de vídeo cortas en tu idioma. Seguir adelante en su propio libre Salesforce org: traer los datos, construir recetas, escribir consultas y enviar los dashboards un equipo de ingresos se abre cada mañana.",
       "start": "Formación inicial",
-      "watch": "Mira en YouTube",
       "social": "Únete a los estudiantes construyendo su primer dashboard.",
       "companies": "Equipos reales corren CRM Analytics",
       "proof": {
@@ -93,7 +93,9 @@
         "ai": "Incluye AI para análisis"
       },
       "pricing": "Ver planes",
-      "stack": "Salesforce, recetas, datasets, dashboards y Einstein, en una empresa real."
+      "stack": "Salesforce, recetas, datasets, dashboards y Einstein, en una empresa real.",
+      "cta": "Empieza a aprender gratis",
+      "how": "Ver cómo funciona"
     },
     "author": {
       "eyebrow": "El autor",
@@ -283,7 +285,6 @@
       "eyebrow": "Cómo funciona",
       "title": "Mira. Construir. Mira.",
       "lead": "Cada lección es un video corto primero. La página debajo de ella es la misma lección que leer, en su idioma.",
-      "langTitle": "En tu idioma",
       "langText": "Elige un idioma una vez. El video, sus capciones y la página siguen."
     },
     "close": {
@@ -415,12 +416,6 @@
           "text": "Todo el sitio, las lecciones y la construcción — leerlo, prenderlo, enviar una solución."
         }
       }
-    },
-    "build": {
-      "eyebrow": "Construir, no sólo mirar",
-      "title": "Los dashboards un equipo de ingresos se ejecuta",
-      "lead": "Pipeline, pronóstico, pérdida de ganancias, retención — más patrones reutilizables para cualquier conjunto de datos. Cada uno construyó con un copiloto AI a tu lado.",
-      "cta": "Ver el catálogo del panel"
     },
     "ai": {
       "eyebrow": "Construido con AI",
@@ -694,23 +689,6 @@
       "lead": "El curso camina las mismas cuatro capas que acabas de leer, en datos reales.",
       "hire": "Contratadme para construirlo"
     }
-  },
-  "dashboardsPage": {
-    "eyebrow": "Catálogo de pizarra",
-    "title": "Los paneles que construirás",
-    "lead": "Cada dashboard en el curso, agrupado en go-to-market y genérico, cada uno con los pasos para construirlo y donde AI hace el levantamiento pesado.",
-    "cat": {
-      "gtm": "Ir al mercado",
-      "generic": "Genérico y reutilizable"
-    },
-    "catDesc": {
-      "gtm": "Las juntas un equipo de ingresos se ejecuta en — tubería, pronóstico, conversión, retención.",
-      "generic": "Patrones que puede caer en cualquier conjunto de datos, en cualquier negocio."
-    },
-    "uses": "Usos",
-    "build": "Cómo construirlo",
-    "ctaTitle": "Construir esto conmigo, paso a paso.",
-    "cta": "Iniciar el curso"
   },
   "academyPage": {
     "demoTitle": "Demo educativo.",
@@ -1313,12 +1291,12 @@
   },
   "curriculumPage": {
     "seo": {
-      "title": "Salesforce CRM Analytics entrenamiento: cada curso, en orden",
+      "title": "CRM Analytics entrenar: entrenar a as Salesforce CRM Analytics",
       "description": "Todo el mundo CRM Analytics formación en orden: Salesforce modelo de datos, preparación de datos, visualización, SAQL, vinculantes, compartir e incrustar, y Einstein DiscoveryLecciones cortas de vídeo."
     },
     "hero": {
       "eyebrow": "Capacitación",
-      "title": "CRM Analytics Capacitación",
+      "title": "Entrenarte a as CRM Analytics",
       "lead": "Siete cursos de video lecciones cortas, en el orden que los aprendería en el trabajo.",
       "first": "Comience la lección 1",
       "pricing": "Ver planes"
@@ -1367,22 +1345,17 @@
     "open": "Curso abierto",
     "lessonsDone": "{done} de {total} hecho",
     "start": {
-      "title": "Empieza aquí",
-      "lead": "Cuatro pequeñas cosas antes del curso 1.",
-      "concept": "El concepto",
-      "conceptText": "Lo que construirás, y por qué",
-      "plan": "El plan",
-      "planText": "Siete cursos, uno tras otro",
-      "account": "Crear una cuenta gratuita",
-      "accountText": "Así que tu progreso se salva",
-      "data": "Datos de práctica",
-      "dataText": "El conjunto de datos de ventas cada lección utiliza"
+      "account": "Crear una cuenta gratuita"
     },
     "side": {
-      "accountTitle": "Guarda tu lugar",
-      "accountText": "Una cuenta gratuita recuerda cada lección que acabas, en cualquier dispositivo.",
-      "proTitle": "Desbloquear cada lección",
-      "proText": "Vea los planes"
+      "eyebrow": "Capacitación",
+      "title": "Entrenarte a as CRM Analytics",
+      "video": "Clases breves de vídeo",
+      "org": "Manos a mano en su propia org gratis",
+      "quiz": "Una prueba después de cada lección",
+      "notes": "Notas de una página por curso",
+      "languages": "En siete idiomas",
+      "proTitle": "Desbloquear cada lección con Pro"
     }
   },
   "lesson": {
@@ -1422,7 +1395,8 @@
     },
     "previous": "Anterior",
     "next": "Siguiente",
-    "contents": "Índice"
+    "contents": "Índice",
+    "videoMuted": "Empieza a morir. Enciende el sonido en el jugador."
   },
   "credits": {
     "title": "Créditos & fuentes",
@@ -2447,5 +2421,35 @@
     "credential": "Credencial",
     "print": "Descargar PDF",
     "sent": "Gracias. Revisamos las demos dentro de unos días."
+  },
+  "startPage": {
+    "seo": {
+      "title": "Empieza aquí: cómo CRM Analytics Obras de la Academia",
+      "description": "¿Qué? CRM Analytics La academia es y cómo empezar: lecciones de vídeo cortas, su propio libre Salesforce org, un conjunto de datos de ventas, y los primeros cuatro pasos a tomar."
+    },
+    "title": "¿Eres nuevo aquí? Empieza con esta página.",
+    "lead": "CRM Analytics Academia Salesforce CRM Analytics edificándolo: observas una breve lección, y luego haces lo mismo en tu propia org.",
+    "toTraining": "Vaya a la formación",
+    "lessons": "lecciones",
+    "what": {
+      "title": "Una lección, tres movimientos",
+      "lead": "Cada lección de la Academia va de la misma manera."
+    },
+    "steps": {
+      "title": "Sus primeros cuatro pasos",
+      "concept": "Lea el concepto",
+      "conceptText": "Lo que construirás al final, y cómo encajan las piezas.",
+      "account": "Crear una cuenta gratuita",
+      "accountText": "Así que el sitio recuerda cada lección y prueba que acaba.",
+      "data": "Obtener los datos de la práctica",
+      "dataText": "Cargue el conjunto de datos de ventas cada lección utiliza en su org.",
+      "lesson": "Ver la lección uno",
+      "lessonText": "Siete cursos en orden. Empieza con Fundaciones."
+    },
+    "more": {
+      "about": "Quien enseña esto",
+      "pricing": "Libre y Pro",
+      "concept": "El concepto"
+    }
   }
 }

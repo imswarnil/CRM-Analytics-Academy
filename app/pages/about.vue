@@ -142,25 +142,21 @@ const links = AUTHOR.social.filter(s => ['linkedin', 'github', 'site'].includes(
       <h2 class="bp-h3">
         {{ t('about.what.title') }}
       </h2>
-      <ul class="mt-5 grid gap-4 md:grid-cols-3">
+      <ul class="mt-5 grid divide-(--line) overflow-hidden rounded-3xl border border-(--line) bg-(--card) max-md:divide-y md:grid-cols-3 md:divide-x">
         <li
           v-for="p in PILLARS"
           :key="p.key"
-          class="rounded-2xl border border-(--line) bg-(--card) p-5"
+          class="flex items-start gap-3 p-5"
           :style="{ '--tone': p.tone }"
         >
-          <span class="tone-fill flex size-11 items-center justify-center rounded-2xl">
-            <UIcon
-              :name="p.icon"
-              class="size-5"
-            />
+          <UIcon
+            :name="p.icon"
+            class="mt-0.5 size-6 shrink-0 text-(--tone)"
+          />
+          <span>
+            <span class="block font-bold text-(--ink)">{{ t(`about.page.pillars.${p.key}`) }}</span>
+            <span class="mt-0.5 block text-sm leading-relaxed text-(--ink2)">{{ t(`about.what.${p.key}`) }}</span>
           </span>
-          <p class="mt-3 font-bold text-(--ink)">
-            {{ t(`about.page.pillars.${p.key}`) }}
-          </p>
-          <p class="mt-1 text-sm leading-relaxed text-(--ink2)">
-            {{ t(`about.what.${p.key}`) }}
-          </p>
         </li>
       </ul>
     </section>

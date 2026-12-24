@@ -32,7 +32,8 @@
       "concept": "Concepts",
       "about": "About",
       "pricing": "Pricing",
-      "dashboards": "Dashboards"
+      "dashboards": "Dashboards",
+      "start": "Start here"
     },
     "team": "Team",
     "forTeams": "For teams and colleges",
@@ -46,8 +47,8 @@
     "tab": {
       "home": "Home",
       "course": "Training",
-      "build": "Build",
-      "me": "Me"
+      "me": "Me",
+      "start": "Start"
     }
   },
   "home": {
@@ -80,11 +81,10 @@
       }
     ],
     "hero": {
-      "eyebrow": "Video course for Salesforce CRM Analytics",
-      "title": "Watch a lesson. Build a dashboard.",
+      "eyebrow": "Watch a lesson. Build a dashboard.",
+      "title": "Learn Salesforce CRM Analytics from scratch.",
       "lead": "Short video lessons in your language. Follow along in your own free Salesforce org: bring the data in, build recipes, write queries and ship the dashboards a revenue team opens every morning.",
       "start": "Start training",
-      "watch": "Watch on YouTube",
       "social": "Join learners building their first dashboard.",
       "companies": "Real teams run on CRM Analytics",
       "proof": {
@@ -93,7 +93,9 @@
         "ai": "Includes AI for analytics"
       },
       "pricing": "See plans",
-      "stack": "Salesforce, recipes, datasets, dashboards and Einstein, on one real company."
+      "stack": "Salesforce, recipes, datasets, dashboards and Einstein, on one real company.",
+      "cta": "Start learning free",
+      "how": "See how it works"
     },
     "author": {
       "eyebrow": "The author",
@@ -283,7 +285,6 @@
       "eyebrow": "How it works",
       "title": "Watch. Build. Check.",
       "lead": "Every lesson is a short video first. The page under it is the same lesson to read, in your language.",
-      "langTitle": "In your language",
       "langText": "Pick a language once. The video, its captions and the page all follow."
     },
     "close": {
@@ -415,12 +416,6 @@
           "text": "The whole site, lessons and build — read it, fork it, send a fix."
         }
       }
-    },
-    "build": {
-      "eyebrow": "Build, don't just watch",
-      "title": "The dashboards a revenue team runs on",
-      "lead": "Pipeline, forecast, win-loss, retention — plus reusable patterns for any dataset. Each one built with an AI copilot beside you.",
-      "cta": "See the dashboard catalogue"
     },
     "ai": {
       "eyebrow": "Built with AI",
@@ -694,23 +689,6 @@
       "lead": "The course walks the same four layers you just read, on real data.",
       "hire": "Hire me to build it"
     }
-  },
-  "dashboardsPage": {
-    "eyebrow": "Dashboard catalogue",
-    "title": "The dashboards you will build",
-    "lead": "Every dashboard in the course, grouped into go-to-market and generic, each with the steps to build it and where AI does the heavy lifting.",
-    "cat": {
-      "gtm": "Go-to-market",
-      "generic": "Generic and reusable"
-    },
-    "catDesc": {
-      "gtm": "The boards a revenue team runs on — pipeline, forecast, conversion, retention.",
-      "generic": "Patterns you can drop into any dataset, in any business."
-    },
-    "uses": "Uses",
-    "build": "How to build it",
-    "ctaTitle": "Build these with me, step by step.",
-    "cta": "Start the course"
   },
   "academyPage": {
     "demoTitle": "Educational demo.",
@@ -1313,12 +1291,12 @@
   },
   "curriculumPage": {
     "seo": {
-      "title": "Salesforce CRM Analytics training: every course, in order",
+      "title": "CRM Analytics training: train yourself to ace Salesforce CRM Analytics",
       "description": "All the CRM Analytics training in order: the Salesforce data model, data prep, visualization, SAQL, bindings, sharing and embedding, and Einstein Discovery. Short video lessons."
     },
     "hero": {
       "eyebrow": "Training",
-      "title": "CRM Analytics training",
+      "title": "Train yourself to ace CRM Analytics",
       "lead": "Seven courses of short video lessons, in the order you would learn them on the job.",
       "first": "Start lesson 1",
       "pricing": "See plans"
@@ -1367,22 +1345,17 @@
     "open": "Open course",
     "lessonsDone": "{done} of {total} done",
     "start": {
-      "title": "Start here",
-      "lead": "Four small things before course 1.",
-      "concept": "The concept",
-      "conceptText": "What you will build, and why",
-      "plan": "The plan",
-      "planText": "Seven courses, one after another",
-      "account": "Create a free account",
-      "accountText": "So your progress is saved",
-      "data": "Practice data",
-      "dataText": "The sales dataset every lesson uses"
+      "account": "Create a free account"
     },
     "side": {
-      "accountTitle": "Save your place",
-      "accountText": "A free account remembers every lesson you finish, on any device.",
-      "proTitle": "Unlock every lesson",
-      "proText": "See the plans"
+      "eyebrow": "Training",
+      "title": "Train yourself to ace CRM Analytics",
+      "video": "Short video lessons",
+      "org": "Hands-on in your own free org",
+      "quiz": "A quiz after every lesson",
+      "notes": "One-page notes per course",
+      "languages": "In seven languages",
+      "proTitle": "Unlock every lesson with Pro"
     }
   },
   "lesson": {
@@ -1422,7 +1395,8 @@
     },
     "previous": "Previous",
     "next": "Next",
-    "contents": "Contents"
+    "contents": "Contents",
+    "videoMuted": "Starts muted. Turn the sound on in the player."
   },
   "credits": {
     "title": "Credits & sources",
@@ -2447,5 +2421,35 @@
     "credential": "Credential",
     "print": "Download PDF",
     "sent": "Thanks. We review demos within a few days."
+  },
+  "startPage": {
+    "seo": {
+      "title": "Start here: how CRM Analytics Academy works",
+      "description": "What CRM Analytics Academy is and how to begin: short video lessons, your own free Salesforce org, one sales dataset, and the first four steps to take."
+    },
+    "title": "New here? Start with this page.",
+    "lead": "CRM Analytics Academy teaches Salesforce CRM Analytics by building it: you watch a short lesson, then make the same thing in your own org.",
+    "toTraining": "Go to the training",
+    "lessons": "lessons",
+    "what": {
+      "title": "One lesson, three moves",
+      "lead": "Every lesson in the Academy goes the same way."
+    },
+    "steps": {
+      "title": "Your first four steps",
+      "concept": "Read the concept",
+      "conceptText": "What you will build by the end, and how the pieces fit.",
+      "account": "Create a free account",
+      "accountText": "So the site remembers every lesson and quiz you finish.",
+      "data": "Get the practice data",
+      "dataText": "Load the sales dataset every lesson uses into your org.",
+      "lesson": "Watch lesson one",
+      "lessonText": "Seven courses in order. Begin with Foundations."
+    },
+    "more": {
+      "about": "Who teaches this",
+      "pricing": "Free and Pro",
+      "concept": "The concept"
+    }
   }
 }

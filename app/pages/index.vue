@@ -2,7 +2,6 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import { ROADMAP } from '~/data/roadmap'
 import { AUTHOR } from '~/data/author'
-import { DASHBOARDS } from '~/data/dashboards'
 
 /**
  * The home page, video-first and one action: the hero (the promise, "Start
@@ -160,18 +159,11 @@ const heroFacts = computed(() => [
   { icon: 'i-lucide-languages', label: t('home.v2.factLang') }
 ])
 const linkedin = AUTHOR.social.find(s => s.key === 'linkedin')?.url || SITE.github
-const dashboardPreview = DASHBOARDS.slice(0, 6)
 // One cloud colour per slot: sections, steps, cards and the avatar cluster.
 const TONES = ['var(--signal)', 'var(--violet)', 'var(--teal)', 'var(--pink)', 'var(--sky)', 'var(--leaf)', 'var(--sun)']
 const tone = (i: number) => TONES[i % TONES.length]
 // Icon avatars — a community cue, not real people.
 const avatars = ['i-lucide-smile', 'i-lucide-user-round', 'i-lucide-glasses', 'i-lucide-laugh', 'i-lucide-graduation-cap']
-const steps = computed(() => [
-  { icon: 'i-lucide-circle-play', title: t('home.v2.watch'), text: t('home.v2.watchText') },
-  { icon: 'i-lucide-hammer', title: t('home.v2.build'), text: t('home.v2.buildText') },
-  { icon: 'i-lucide-circle-check-big', title: t('home.v2.check'), text: t('home.v2.checkText') },
-  { icon: 'i-lucide-languages', title: t('home.how.langTitle'), text: t('home.how.langText') }
-])
 const seatFrom = usd(seatQuote(100).perSeat)
 </script>
 
@@ -203,21 +195,20 @@ const seatFrom = usd(seatQuote(100).perSeat)
                 :to="localePath('/training')"
                 size="xl"
                 color="neutral"
-                trailing-icon="i-lucide-arrow-right"
+                icon="i-lucide-play"
                 class="bg-white font-bold text-(--navy) shadow-xl shadow-blue-950/30 hover:bg-white/90"
               >
-                {{ t('home.hero.start') }}
+                {{ t('home.hero.cta') }}
               </UButton>
               <UButton
-                :to="SITE.youtube"
-                target="_blank"
+                :to="localePath('/start')"
                 size="xl"
                 color="neutral"
                 variant="ghost"
-                icon="i-simple-icons-youtube"
+                trailing-icon="i-lucide-arrow-right"
                 class="text-white ring-1 ring-inset ring-white/40 hover:bg-white/15 hover:text-white"
               >
-                {{ t('home.hero.watch') }}
+                {{ t('home.hero.how') }}
               </UButton>
             </div>
             <!-- An icon-avatar cluster and one honest line -->
@@ -279,27 +270,13 @@ const seatFrom = usd(seatQuote(100).perSeat)
             {{ t('home.how.lead') }}
           </p>
         </div>
-        <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <li
-            v-for="(s, i) in steps"
-            :key="s.icon"
-            class="tile reveal rounded-2xl border border-(--line) bg-(--card) p-5 shadow-(--soft)"
-            :style="{ '--tone': tone(i) }"
-          >
-            <span class="tile-icon tone-solid flex size-12 items-center justify-center rounded-2xl">
-              <UIcon
-                :name="s.icon"
-                class="size-6"
-              />
-            </span>
-            <h3 class="mt-4 text-lg font-bold text-(--ink)">
-              {{ s.title }}
-            </h3>
-            <p class="mt-1 text-sm leading-relaxed text-(--ink2)">
-              {{ s.text }}
-            </p>
-          </li>
-        </ol>
+        <HomeLoop class="reveal mt-12" />
+        <p class="reveal mx-auto mt-10 flex w-fit max-w-full items-center gap-2 rounded-full border border-(--line) bg-(--card) px-4 py-2 text-sm text-(--ink2)">
+          <UIcon
+            name="i-lucide-languages"
+            class="size-4 shrink-0 text-(--pink)"
+          />{{ t('home.how.langText') }}
+        </p>
       </section>
 
       <!-- THE COURSE: seven icon tiles -->
@@ -354,58 +331,6 @@ const seatFrom = usd(seatQuote(100).perSeat)
         </ol>
       </section>
     </HomeBackdrop>
-
-    <!-- DASHBOARD CATALOGUE: what you build, teased -->
-    <section class="border-y border-(--line) bg-(--card)">
-      <div class="mx-auto max-w-(--ui-container) px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div class="reveal flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-2xl">
-            <p class="eyebrow">
-              {{ t('home.build.eyebrow') }}
-            </p>
-            <h2 class="bp-h2 mt-3">
-              {{ t('home.build.title') }}
-            </h2>
-            <p class="mt-3 text-(--ink2)">
-              {{ t('home.build.lead') }}
-            </p>
-          </div>
-          <UButton
-            :to="localePath('/dashboards')"
-            size="lg"
-            color="neutral"
-            variant="outline"
-            trailing-icon="i-lucide-arrow-right"
-          >
-            {{ t('home.build.cta') }}
-          </UButton>
-        </div>
-        <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <li
-            v-for="(d, i) in dashboardPreview"
-            :key="d.id"
-            class="reveal"
-          >
-            <NuxtLink
-              :to="localePath('/dashboards')"
-              class="tile flex h-full items-center gap-3 rounded-2xl border border-(--line) bg-(--paper) p-4"
-              :style="{ '--tone': tone(i) }"
-            >
-              <span class="tile-icon tone-fill flex size-11 shrink-0 items-center justify-center rounded-xl">
-                <UIcon
-                  :name="d.icon"
-                  class="size-5"
-                />
-              </span>
-              <span class="min-w-0">
-                <span class="block truncate font-semibold text-(--ink)">{{ d.title }}</span>
-                <span class="block truncate text-xs text-(--ink2)">{{ d.blurb }}</span>
-              </span>
-            </NuxtLink>
-          </li>
-        </ul>
-      </div>
-    </section>
 
     <!-- REAL COMPANIES, each with its public source -->
     <HomeCompanies />

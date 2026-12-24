@@ -379,7 +379,6 @@ const lesson = computed(() => unlocked.value
   : page.value!)
 
 const lessonVideo = computed(() => (unlocked.value ? proLesson.value?.video : null) ?? page.value?.video ?? englishVideo.value)
-const hasMedia = computed(() => Boolean(lessonVideo.value?.id))
 
 // The lesson's headings, shown under the current lesson in the course
 // contents with the one being read highlighted (useLessonToc). Prerendered
@@ -540,22 +539,19 @@ onBeforeUnmount(() => {
 
     <div class="mx-auto max-w-[68rem] px-4 py-8 sm:px-8">
       <!-- The media, framed as a figure -->
-      <div
-        v-if="hasMedia"
-        class="mb-6 overflow-hidden rounded-3xl border border-(--line) bg-black shadow-(--soft)"
-      >
-        <YoutubeEmbed
-          v-if="lessonVideo?.id"
-          :id="lessonVideo.id"
-          :start="lessonVideo.start"
-          :end="lessonVideo.end"
-          :title="page.title"
-          :author="videoCredit?.author"
-          :author-url="videoCredit?.authorUrl ?? undefined"
-          :credit-title="videoCredit?.title ?? undefined"
-          :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
-        />
-      </div>
+      <YoutubeEmbed
+        v-if="lessonVideo?.id"
+        :id="lessonVideo.id"
+        :start="lessonVideo.start"
+        :end="lessonVideo.end"
+        :title="page.title"
+        :author="videoCredit?.author"
+        :author-url="videoCredit?.authorUrl ?? undefined"
+        :credit-title="videoCredit?.title ?? undefined"
+        :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
+        autoplay
+        class="mb-6"
+      />
 
       <!-- Where this lesson sits in the whole training -->
       <div
