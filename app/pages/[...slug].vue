@@ -62,7 +62,7 @@ if (!page.value) {
 
 // Authors (content/people) and third-party credits, read from the English
 // lesson like the video — see useLessonCredits.
-const { authors: lessonAuthors, credits: lessonCredits, videoCredit, authorLd, citationLd } = await useLessonCredits({
+const { credits: lessonCredits, videoCredit, authorLd, citationLd } = await useLessonCredits({
   page,
   contentPath: contentPath.value,
   englishPath: englishPath.value
@@ -324,19 +324,17 @@ if (video?.id) {
 useJsonLd(jsonLd)
 
 // Player chrome: position in the course, prev / next, completion.
-const { current, previous, next, position, total: courseTotal } = useCourse()
+const { current } = useCourse()
 // The course this lesson belongs to: its icon and colour, the same ones the
 // /training list gives it.
 const LESSON_TONES = ['var(--signal)', 'var(--violet)', 'var(--teal)', 'var(--pink)', 'var(--sky)', 'var(--leaf)', 'var(--sun)']
 const courseIndex = computed(() => Math.max(0, current.value?.moduleIndex ?? 0))
 const courseIcon = computed(() => ROADMAP[courseIndex.value]?.icon ?? 'i-lucide-circle-play')
 const courseTone = computed(() => LESSON_TONES[courseIndex.value % LESSON_TONES.length])
-const coursePct = computed(() => position.value && courseTotal.value ? Math.round((position.value / courseTotal.value) * 100) : 0)
-const { isDone, setDone, isSaved, setSaved } = useProgress()
+const { isSaved, setSaved } = useProgress()
 const { isSignedIn } = useAuth()
 const { of: metaOf } = useLessonMeta()
 const meta = computed(() => metaOf(route.path))
-const done = computed(() => isDone(route.path))
 const mobileContents = useState('bp-contents-mobile', () => false)
 
 const saved = computed(() => isSaved(route.path))
@@ -346,14 +344,6 @@ async function toggleSaved() {
     return
   }
   await setSaved(route.path, !saved.value)
-}
-
-async function toggleDone() {
-  if (!isSignedIn.value) {
-    await navigateTo({ path: localePath('/sign-in'), query: { redirect: useRouter().currentRoute.value.fullPath } })
-    return
-  }
-  await setDone(route.path, !done.value)
 }
 
 // Pro lessons: the prerendered page is a teaser stub (scripts/gate-content.mjs).
@@ -416,7 +406,7 @@ onBeforeUnmount(() => {
     >
       <!-- Same column as the lesson body below, so the title lines up with the
            text whether the course contents are open or collapsed. -->
-      <div class="relative mx-auto max-w-[68rem] px-4 pb-8 pt-6 sm:px-8">
+      <div class="relative mx-auto max-w-[54rem] px-4 pb-8 pt-6 sm:px-8">
         <div class="relative flex items-center justify-between gap-3">
           <nav
             aria-label="Breadcrumb"
@@ -472,72 +462,49 @@ onBeforeUnmount(() => {
             >
               {{ page.description }}
             </p>
-            <div class="lesson-facts mt-5 flex flex-wrap items-center gap-2 text-sm text-(--ink2)">
+            <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-(--ink2)">
               <span
                 v-if="!page.comingSoon"
-                class="flex items-center gap-1.5 font-semibold"
-                :class="isProLesson ? 'text-(--ink)' : 'text-success'"
+                class="flex items-center gap-1.5"
+                :class="isProLesson ? 'text-(--ink)' : 'text-(--leaf)'"
               ><UIcon
                 :name="isProLesson ? (unlocked ? 'i-lucide-lock-keyhole-open' : 'i-lucide-lock-keyhole') : 'i-lucide-gift'"
                 class="size-4"
               />{{ isProLesson ? t('pro.tag') : t('pro.freeLesson') }}</span>
-              <UTooltip
-                v-if="position && !page.comingSoon"
-                :text="t('lesson.positionTip')"
-              >
-                <span class="flex items-center gap-1.5">
-                  <UIcon
-                    name="i-lucide-map-pin"
-                    class="size-4"
-                  />{{ position }} / {{ courseTotal }}
-                </span>
-              </UTooltip>
-              <UTooltip :text="meta.type === 'video' ? t('lesson.videoTip') : t('lesson.readTip')">
-                <span class="flex items-center gap-1.5">
-                  <UIcon
-                    :name="meta.type === 'video' ? 'i-lucide-circle-play' : 'i-lucide-clock'"
-                    class="size-4"
-                  />{{ meta.minutes }} min
-                </span>
-              </UTooltip>
-              <UTooltip
+              <span class="flex items-center gap-1.5">
+                <UIcon
+                  :name="meta.type === 'video' ? 'i-lucide-circle-play' : 'i-lucide-clock'"
+                  class="size-4"
+                />{{ t('curriculumPage.minutes', { n: meta.minutes }) }}
+              </span>
+              <span
                 v-if="lesson.quiz?.length"
-                :text="t('lesson.quizTip')"
+                class="flex items-center gap-1.5"
               >
-                <span class="flex items-center gap-1.5">
-                  <UIcon
-                    name="i-lucide-list-checks"
-                    class="size-4"
-                  />{{ lesson.quiz.length }}
-                </span>
-              </UTooltip>
+                <UIcon
+                  name="i-lucide-list-checks"
+                  class="size-4"
+                />{{ t('curriculumPage.quiz') }}
+              </span>
               <ClientOnly>
                 <UButton
                   :icon="saved ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
                   size="xs"
                   :color="saved ? 'primary' : 'neutral'"
                   variant="ghost"
+                  class="ms-auto"
                   @click="toggleSaved"
                 >
                   {{ saved ? t('lesson.saved') : t('lesson.save') }}
                 </UButton>
               </ClientOnly>
-              <UButton
-                v-for="(link, index) in page.links"
-                :key="index"
-                v-bind="link"
-                size="xs"
-                color="neutral"
-                variant="outline"
-              />
-              <PageHeaderLinks />
             </div>
           </div>
         </div>
       </div>
     </header>
 
-    <div class="mx-auto max-w-[68rem] px-4 py-8 sm:px-8">
+    <div class="mx-auto max-w-[54rem] px-4 py-8 sm:px-8">
       <!-- The media, framed as a figure -->
       <YoutubeEmbed
         v-if="lessonVideo?.id"
@@ -552,75 +519,6 @@ onBeforeUnmount(() => {
         autoplay
         class="mb-6"
       />
-
-      <!-- Where this lesson sits in the whole training -->
-      <div
-        v-if="position && !page.comingSoon"
-        class="mb-6 flex items-center gap-3 text-xs font-semibold text-(--ink2)"
-      >
-        <span class="tabular-nums">{{ position }} / {{ courseTotal }}</span>
-        <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-(--paper2)">
-          <span
-            class="block h-full rounded-full"
-            :style="{ width: `${coursePct}%`, background: courseTone }"
-          />
-        </span>
-      </div>
-
-      <!-- Prev / mark complete / next -->
-      <div
-        v-if="!page.comingSoon"
-        class="mb-8 grid items-stretch overflow-hidden rounded-2xl border border-(--line) bg-(--card)"
-        style="grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)"
-      >
-        <NuxtLink
-          v-if="previous"
-          :to="localePath(previous.path)"
-          class="group flex min-w-0 items-center gap-2 px-3 py-2.5 hover:bg-(--ice)"
-        >
-          <UIcon
-            name="i-lucide-arrow-left"
-            class="size-4 flex-none transition-transform group-hover:-translate-x-0.5"
-          />
-          <span class="min-w-0">
-            <span class="block text-[11px] font-medium text-(--ink2)">{{ t('lesson.previous') }}</span>
-            <span class="block truncate text-sm font-semibold">{{ previous.title }}</span>
-          </span>
-        </NuxtLink>
-        <span v-else />
-        <ClientOnly>
-          <button
-            type="button"
-            class="flex items-center gap-2 border-x border-(--line) px-4 text-xs font-bold transition-colors"
-            :class="done ? 'bg-(--leaf) text-white' : 'text-(--signal) hover:bg-(--ice)'"
-            @click="toggleDone"
-          >
-            <UIcon
-              :name="done ? 'i-lucide-check-check' : 'i-lucide-check'"
-              class="size-4"
-            />
-            <span class="hidden sm:inline">{{ done ? t('course.completed') : t('course.markComplete') }}</span>
-          </button>
-          <template #fallback>
-            <span class="border-x border-(--line) px-4" />
-          </template>
-        </ClientOnly>
-        <NuxtLink
-          v-if="next"
-          :to="localePath(next.path)"
-          class="group flex min-w-0 items-center justify-end gap-2 px-3 py-2.5 text-end hover:bg-(--ice)"
-        >
-          <span class="min-w-0">
-            <span class="block text-[11px] font-medium text-(--ink2)">{{ t('lesson.next') }}</span>
-            <span class="block truncate text-sm font-semibold">{{ next.title }}</span>
-          </span>
-          <UIcon
-            name="i-lucide-arrow-right"
-            class="size-4 flex-none transition-transform group-hover:translate-x-0.5"
-          />
-        </NuxtLink>
-        <span v-else />
-      </div>
 
       <!-- The admin reading a draft: what learners see instead. -->
       <p
@@ -673,27 +571,12 @@ onBeforeUnmount(() => {
         :questions="lesson.quiz"
       />
 
-      <CourseLessonAuthors
-        :authors="lessonAuthors"
-        class="mt-10"
-      />
+      <CourseLessonComplete v-if="!page.comingSoon" />
+
       <CourseLessonCredits
         :credits="lessonCredits"
         :video="videoCredit"
       />
-
-      <CourseLessonComplete v-if="!page.comingSoon" />
-
-      <div class="my-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-(--line) bg-(--ice) p-5">
-        <p class="font-bold text-(--ink)">
-          {{ t('share.lessonPrompt') }}
-        </p>
-        <ShareBar
-          :title="page.title"
-          :text="t('share.lessonText', { title: page.title })"
-          compact
-        />
-      </div>
 
       <!-- One discussion per lesson across all languages: the path is
            locale-stripped, so a question asked on the Spanish page is there
@@ -702,6 +585,8 @@ onBeforeUnmount(() => {
 
       <PromoSlot unit="multiplexHorizontal" />
 
+      <!-- Previous and next. The prerenderer also follows these links to
+           reach every lesson, so they stay. -->
       <UContentSurround
         :surround="surround"
         class="mt-10"
@@ -711,16 +596,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* The lesson's facts read as chips: free or Pro, place, length, quiz. */
-.lesson-facts > span,
-.lesson-facts > :deep(span.flex) {
-  border-radius: 999px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: .3rem .7rem;
-  font-size: .8125rem;
-  font-weight: 600;
-}
 .lesson-head {
   background-image: linear-gradient(180deg, color-mix(in srgb, var(--tone) 7%, transparent), transparent 70%);
 }
