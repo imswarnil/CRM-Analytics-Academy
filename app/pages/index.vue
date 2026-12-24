@@ -177,12 +177,12 @@ const seatFrom = usd(seatQuote(100).perSeat)
             <p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">
               <UIcon
                 name="i-lucide-graduation-cap"
-                class="size-4 text-(--sun)"
+                class="size-4 text-white"
               />{{ t('home.hero.eyebrow') }}
             </p>
             <h1 class="mt-5 max-w-xl text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.25rem]">
               {{ t('home.hero.title') }}
-              <span class="block text-(--sun)">{{ t('home.hero.title2') }}</span>
+              <span class="block text-white/75">{{ t('home.hero.title2') }}</span>
             </h1>
             <p class="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/85">
               {{ t('home.hero.lead') }}
@@ -216,7 +216,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
               >
                 <UIcon
                   :name="f.icon"
-                  class="size-4 text-(--sun)"
+                  class="size-4 text-white"
                 />{{ f.label }}
               </li>
             </ul>
