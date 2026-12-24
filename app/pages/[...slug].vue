@@ -18,76 +18,29 @@ if (import.meta.server && !import.meta.prerender && !import.meta.dev) {
 const localePath = useLocalePath()
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
-// Content lives under content/<locale>/…; map the route to the content path.
-const { t, locale, locales } = useI18n()
-const localeCodes = locales.value.map(l => l.code)
-const contentPath = computed(() => routeToContentPath(route.path, localeCodes))
-
-// The same path under the default locale, used whenever this one is untranslated.
-const englishPath = computed(() =>
-  contentPath.value.replace(new RegExp(`^/(${localeCodes.join('|')})(?=/|$)`), `/${DEFAULT_LOCALE}`)
-)
-
-// The video is declared on the English lesson (translations are generated and
-// may not carry the field), so a translated page borrows English's YouTube id.
-const { data: englishVideo } = await useAsyncData(`video-${englishPath.value}`, async () => {
-  if (contentPath.value === englishPath.value) return null
-  const doc = await queryCollection('docs').path(englishPath.value).select('video').first().catch(() => null)
-  return doc?.video ?? null
-})
+// Content lives under content/en/…; map the route to the content path.
+const { t } = useI18n()
+const contentPath = computed(() => routeToContentPath(route.path))
 
 const { normalise } = useProgress()
 const lessonKey = computed(() => normalise(route.path))
 
-// True when this locale has no translation and the English page is shown.
-// Such a copy is not its own document: it points its canonical at English and
-// stays out of the index, rather than claiming to be a German page.
-const servedEnglish = useState(`served-en-${route.path}`, () => false)
-
 const { data: page } = await useAsyncData(`page-${route.path}`, () => queryCollection('docs').path(contentPath.value).first())
 if (!page.value) {
-  // Some newer modules only have English content so far. Rather than 404 a
-  // reader whose locale (or the language switcher) points at a path that was
-  // never translated, fall back to serving the English version of the page.
-  if (englishPath.value !== contentPath.value) {
-    // On the Worker (no content database) this throws; that is a missing
-    // page, not a server error.
-    page.value = await queryCollection('docs').path(englishPath.value).first().catch(() => null)
-    servedEnglish.value = Boolean(page.value)
-  }
-  if (!page.value) {
-    throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-  }
+  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-// Authors (content/people) and third-party credits, read from the English
-// lesson like the video — see useLessonCredits.
-const { credits: lessonCredits, videoCredit, authorLd, citationLd } = await useLessonCredits({
-  page,
-  contentPath: contentPath.value,
-  englishPath: englishPath.value
-})
+// Authors (content/people) and third-party credits — see useLessonCredits.
+const { credits: lessonCredits, videoCredit, authorLd, citationLd } = await useLessonCredits({ page })
 
-const { data: surroundRaw } = await useAsyncData(`${route.path}-surround`, async () => {
-  const own = await queryCollectionItemSurroundings('docs', contentPath.value, {
+const { data: surroundRaw } = await useAsyncData(`${route.path}-surround`, () =>
+  queryCollectionItemSurroundings('docs', contentPath.value, {
     fields: ['description']
-  })
-  if (own?.some(Boolean)) return own
-
-  // An untranslated locale has no surroundings of its own, which cost more than
-  // the missing prev/next buttons: the prerenderer walks the curriculum through
-  // this chain, so without it only the first module of that locale ever gets
-  // built. Borrow the English chain and point it at this locale's URLs.
-  if (englishPath.value === contentPath.value) return own
-  return queryCollectionItemSurroundings('docs', englishPath.value, {
-    fields: ['description']
-  })
-})
+  }))
 
 // Surroundings come back with *content* paths (/en/foundations/…), and rendering
-// them directly produced a second, self-canonical copy of every English page at
-// /en/… — real duplicate content, since the default locale is unprefixed. Map
-// them to route paths the same way the navigation tree is mapped.
+// them directly produced a second, self-canonical copy of every page at
+// /en/…. Map them to route paths the same way the navigation tree is mapped.
 const surround = computed(() =>
   (surroundRaw.value ?? []).map(item =>
     item ? { ...item, path: localePath(contentToRoutePath(item.path)) } : item
@@ -121,8 +74,8 @@ const renderedPage = computed(() => {
   // page shipped two <h1> elements: the header's title and the body's copy of
   // it. That is a duplicate heading for a reader and an ambiguous document
   // outline for a crawler — one <h1> per page is the whole point of the
-  // element. Dropped here rather than edited out of 49 lessons x 12 locales,
-  // and only when it is genuinely the first node.
+  // element. Dropped here rather than edited out of every lesson, and
+  // only when it is genuinely the first node.
   const body = p.body.value[0]?.[0] === 'h1'
     ? p.body.value.slice(1)
     : p.body.value
@@ -157,22 +110,14 @@ const crumbLabel = (seg: string) => sectionTitles.value[seg]
 // A coming-soon lesson (not a section page): its public copy is a title and a
 // description (scripts/gate-content.mjs), so there is nothing to index yet.
 const isDraft = computed(() => Boolean(page.value?.comingSoon) && !String(page.value?.stem ?? '').endsWith('index'))
-if (isDraft.value && !servedEnglish.value) {
+if (isDraft.value) {
   useHead({ meta: [{ name: 'robots', content: 'noindex, follow' }] })
 }
 
-if (servedEnglish.value) {
-  useHead({
-    link: [{ rel: 'canonical', href: `${SITE.url}${contentToRoutePath(englishPath.value)}` }],
-    meta: [{ name: 'robots', content: 'noindex, follow' }]
-  })
-}
-
-// Structured data: the lesson as a learning article + a breadcrumb trail. The
-// locale is part of the URL, not a level of the hierarchy, so it is not a crumb.
-const { t: tCrumb } = useI18n()
+// Structured data: the lesson as a learning article + a breadcrumb trail.
+const tCrumb = t
 const crumbs = computed(() => {
-  const segments = route.path.split('/').filter(Boolean).filter(s => !(localeCodes as string[]).includes(s))
+  const segments = route.path.split('/').filter(Boolean)
   const items = segments.map((seg, i) => ({
     '@type': 'ListItem',
     'position': i + 2,
@@ -182,9 +127,9 @@ const crumbs = computed(() => {
   return [{ '@type': 'ListItem', 'position': 1, 'name': tCrumb('nav.home'), 'item': `${SITE.url}${localePath('/') === '/' ? '' : localePath('/')}` }, ...items]
 })
 
-// Visible breadcrumb trail (locale segment stripped; last crumb = page title).
+// Visible breadcrumb trail (last crumb = page title).
 const breadcrumbItems = computed(() => {
-  const segments = route.path.split('/').filter(Boolean).filter(s => !(localeCodes as string[]).includes(s))
+  const segments = route.path.split('/').filter(Boolean)
   const items = segments.map((seg, i) => ({
     label: crumbLabel(seg),
     to: localePath(`/${segments.slice(0, i + 1).join('/')}`)
@@ -201,33 +146,23 @@ const paywall = page.value?.access === 'pro'
   ? { isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', 'isAccessibleForFree': false, 'cssSelector': '.pro-locked' } }
   : { isAccessibleForFree: true }
 
-// Every lesson exists in twelve languages at twelve URLs. The English one is
-// the original; the rest say they are translations of it, and it lists them —
-// so search engines treat them as one work in many languages rather than as
-// twelve near-duplicates.
-const englishRoute = normalise(route.path)
-const articleId = (code: string) => `${SITE.url}${code === DEFAULT_LOCALE ? '' : `/${code}`}${englishRoute === '/' ? '' : englishRoute}#article`
-const translations = locale.value === DEFAULT_LOCALE
-  ? { workTranslation: localeCodes.filter(c => c !== DEFAULT_LOCALE).map(c => ({ '@id': articleId(c), 'inLanguage': locales.value.find(l => l.code === c)?.language || c })) }
-  : { translationOfWork: { '@id': articleId(DEFAULT_LOCALE) } }
+const articleId = `${SITE.url}${normalise(route.path)}#article`
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const jsonLd: any[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    '@id': articleId(locale.value),
+    '@id': articleId,
     'headline': title,
     'description': description,
-    // The locale this page was prerendered for, not a fixed 'en'.
-    'inLanguage': locales.value.find(l => l.code === locale.value)?.language || locale.value,
+    'inLanguage': 'en-US',
     'mainEntityOfPage': SITE.url + route.path,
     'author': authorLd.value,
     ...citationLd.value,
     'publisher': { '@id': ORG_ID },
     'isPartOf': { '@type': 'Course', 'name': SITE.name, 'url': SITE.url },
     'timeRequired': `PT${lessonMeta.minutes}M`,
-    ...translations,
     ...paywall,
     ...(page.value?.comingSoon ? { creativeWorkStatus: 'Coming soon' } : {})
   },
@@ -250,7 +185,7 @@ jsonLd.push({
   'name': title,
   'description': description,
   'url': SITE.url + route.path,
-  'inLanguage': locales.value.find(l => l.code === locale.value)?.language || locale.value,
+  'inLanguage': 'en-US',
   'learningResourceType': page.value?.walkthrough?.shots?.length ? 'Hands-on exercise' : 'Lesson',
   'educationalLevel': 'Professional',
   'teaches': 'Salesforce CRM Analytics',
@@ -275,7 +210,7 @@ if (shots?.length) {
     '@type': 'HowTo',
     'name': title,
     'description': description,
-    'inLanguage': locales.value.find(l => l.code === locale.value)?.language || locale.value,
+    'inLanguage': 'en-US',
     'totalTime': `PT${Math.max(1, Math.round(shots.reduce((n, sh) => n + (sh.seconds ?? 0), 0) / 60))}M`,
     ...(page.value?.walkthrough?.org
       ? { supply: [{ '@type': 'HowToSupply', 'name': page.value.walkthrough.org }] }
@@ -293,7 +228,7 @@ if (shots?.length) {
 }
 
 // VideoObject for the lesson video (helps this lesson surface as a video result).
-const video = page.value?.video ?? englishVideo.value
+const video = page.value?.video
 if (video?.id) {
   jsonLd.push({
     '@context': 'https://schema.org',
@@ -368,7 +303,7 @@ const lesson = computed(() => unlocked.value
   ? { ...page.value!, quiz: proLesson.value!.quiz ?? page.value!.quiz, walkthrough: proLesson.value!.walkthrough }
   : page.value!)
 
-const lessonVideo = computed(() => (unlocked.value ? proLesson.value?.video : null) ?? page.value?.video ?? englishVideo.value)
+const lessonVideo = computed(() => (unlocked.value ? proLesson.value?.video : null) ?? page.value?.video)
 
 // The lesson's headings, shown under the current lesson in the course
 // contents with the one being read highlighted (useLessonToc). Prerendered
@@ -417,7 +352,6 @@ onBeforeUnmount(() => {
         :author="videoCredit?.author"
         :author-url="videoCredit?.authorUrl ?? undefined"
         :credit-title="videoCredit?.title ?? undefined"
-        :ids="(lessonVideo as { ids?: Record<string, string> }).ids"
         autoplay
         flush
       />
@@ -587,9 +521,7 @@ onBeforeUnmount(() => {
         :video="videoCredit"
       />
 
-      <!-- One discussion per lesson across all languages: the path is
-           locale-stripped, so a question asked on the Spanish page is there
-           for English readers too. -->
+      <!-- One discussion per lesson, keyed by its path. -->
       <CourseLessonComments :lesson-path="lessonKey" />
 
       <PromoSlot unit="multiplexHorizontal" />

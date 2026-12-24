@@ -2,9 +2,7 @@
  * Who wrote a lesson and whose work it embeds, resolved for rendering and for
  * JSON-LD.
  *
- * Authors and credits are declared on the ENGLISH lesson only (translations
- * are generated and may mangle or drop the fields), so a translated page reads
- * them from the English document — the same way it borrows the video. Author slugs
+ * Authors and credits are declared in the lesson's frontmatter. Author slugs
  * resolve against the people collection (content/people/<slug>.yml); a lesson
  * with no authors is the site owner's.
  */
@@ -61,20 +59,10 @@ export function toLessonPerson(p: { stem?: string, id?: string, name: string, ro
 
 export async function useLessonCredits(opts: {
   page: Ref<CreditFields | null | undefined>
-  contentPath: string
-  englishPath: string
 }) {
-  const isEnglish = opts.contentPath === opts.englishPath
-  const [{ data: english }, { data: people }] = await Promise.all([
-    useAsyncData(`credits-${opts.englishPath}`, async () => {
-      if (isEnglish) return null
-      const doc = await queryCollection('docs').path(opts.englishPath).select('authors', 'credits', 'video').first()
-      return (doc as CreditFields | null) ?? null
-    }),
-    usePeople()
-  ])
+  const { data: people } = await usePeople()
 
-  const source = computed<CreditFields>(() => (isEnglish ? opts.page.value : english.value) ?? opts.page.value ?? {})
+  const source = computed<CreditFields>(() => opts.page.value ?? {})
 
   const authors = computed<LessonPerson[]>(() => {
     const all = (people.value ?? []).map(toLessonPerson)

@@ -5,8 +5,7 @@
  *
  *   node scripts/lesson-meta.mjs      # writes app/data/lesson-meta.json
  *
- * Read from the English lessons only; translated routes look themselves up by
- * their locale-stripped path. Minutes = reading at 200 wpm plus the
+ * Read from content/en. Minutes = reading at 200 wpm plus the
  * walkthrough's spoken seconds, never under 3. A lesson is a "video" when it
  * has a YouTube `video` or a recording script (`walkthrough`). Committed, so
  * dev and typecheck always have it; run by `pnpm build`.

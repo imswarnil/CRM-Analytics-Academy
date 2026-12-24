@@ -11,9 +11,8 @@ const gatedFiles: string[] = existsSync('.gated-files.json')
 export default defineContentConfig({
   collections: {
     // Section notes (handwritten style, downloadable): one file per finished
-    // section, per locale — content/<locale>/notes/<section-slug>.md. The body
-    // is markdown with hand-drawn figures (::hand-chart). Translated by the
-    // build like lessons.
+    // section — content/en/notes/<section-slug>.md. The body is markdown with
+    // hand-drawn figures (::hand-chart).
     notes: defineCollection({
       type: 'page',
       source: '*/notes/*.md',
@@ -22,10 +21,10 @@ export default defineContentConfig({
         lessons: z.number().int().optional()
       })
     }),
-    // The people registry:    // The people registry: instructors, the bloggers and creators whose work
+    // The people registry: instructors, the bloggers and creators whose work
     // lessons embed, and community contributors. One YAML file per person,
     // content/people/<slug>.yml; lessons name their authors by that slug
-    // (`authors: [slug]`). Not localized — a name is a name. Rendered on
+    // (`authors: [slug]`). Rendered on
     // /instructors and as the author chips under a lesson title.
     people: defineCollection({
       type: 'data',
@@ -49,9 +48,8 @@ export default defineContentConfig({
 
     docs: defineCollection({
       type: 'page',
-      // Content is organised per locale: content/<locale>/training/<NN.section>/<NN.lesson>.md (URL /training/<section>/<lesson>).
-      // The non-localized collections above live in their own top-level folders
-      // and are excluded so they aren't ingested twice.
+      // Lessons: content/en/training/<NN.section>/<NN.lesson>.md (URL /training/<section>/<lesson>).
+      // The collections above are excluded so they aren't ingested twice.
       // Pro lessons are swapped for their public stubs (scripts/gate-content.mjs):
       // this collection ships to the browser whole, so a body that must stay
       // private can never be in it.
@@ -69,8 +67,8 @@ export default defineContentConfig({
         // A hero image for the lesson (public/ path). Without one, the hero
         // shows an illustration for its section (LessonArt.vue).
         image: z.string().optional(),
-        // `pro` = Pro members (monthly, lifetime or a team seat). Set on the
-        // English lesson; translations follow (scripts/gate-content.mjs).
+        // `pro` = Pro members (monthly, lifetime or a team seat); see
+        // scripts/gate-content.mjs.
         access: z.enum(['free', 'pro']).optional(),
         links: z.array(z.object({
           label: z.string(),
@@ -78,15 +76,11 @@ export default defineContentConfig({
           to: z.string(),
           target: z.string().optional()
         })).optional(),
-        // The lesson video, on YouTube: uploaded,
-        // and its id set here on the English lesson — every locale plays it.
+        // The lesson video, on YouTube: uploaded, and its id set here.
         // Rendered at the top of the lesson via YoutubeEmbed; also surfaced as
         // VideoObject JSON-LD. `start`/`end` clip someone else's video.
         video: z.object({
           id: z.string(),
-          // Dubbed uploads by site language (es, pt, ja, de); the player
-          // otherwise shows `id` with captions in the reader's language.
-          ids: z.record(z.string(), z.string()).optional(),
           start: z.number().optional(),
           end: z.number().optional(),
           // Attribution when the video is someone else's: rendered as
@@ -95,13 +89,12 @@ export default defineContentConfig({
           author: z.string().optional(),
           authorUrl: z.string().optional()
         }).optional(),
-        // Who wrote the lesson: slugs from content/people. Declared on the
-        // English file only; translations borrow it at render time. None
-        // means the site owner.
+        // Who wrote the lesson: slugs from content/people. None means the
+        // site owner.
         authors: z.array(z.string()).optional(),
         // Third-party work the lesson embeds or builds on. Listed under
         // "Credits & sources" at the end of the lesson and emitted as
-        // schema.org `citation`. English only, like authors.
+        // schema.org `citation`.
         credits: z.array(z.object({
           kind: z.enum(['video', 'post', 'article', 'image', 'dataset']),
           title: z.string(),

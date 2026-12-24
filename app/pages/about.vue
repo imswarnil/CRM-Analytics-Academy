@@ -46,8 +46,7 @@ const PILLARS = [
 const skills = AUTHOR.skills.filter(g => ['GTM', 'Salesforce', 'Data'].includes(g.group))
 const stats = computed(() => [
   { value: '7+', label: t('about.stats.years') },
-  { value: String(ROADMAP.length), label: t('about.stats.sections') },
-  { value: '7', label: t('about.stats.languages') }
+  { value: String(ROADMAP.length), label: t('about.stats.sections') }
 ])
 const links = AUTHOR.social.filter(s => ['linkedin', 'github', 'site'].includes(s.key))
 </script>
@@ -105,7 +104,7 @@ const links = AUTHOR.social.filter(s => ['linkedin', 'github', 'site'].includes(
               </p>
             </div>
           </div>
-          <dl class="mt-5 grid grid-cols-3 gap-2">
+          <dl class="mt-5 grid grid-cols-2 gap-2">
             <div
               v-for="st in stats"
               :key="st.label"

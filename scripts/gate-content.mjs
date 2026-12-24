@@ -2,13 +2,14 @@
 /**
  * Gated lessons: keeps their bodies out of everything public.
  *
- * A lesson is gated when its ENGLISH frontmatter says `access: pro`; every
- * translation follows. For each such lesson, in every locale that has it:
+ * A lesson is gated when its frontmatter says `access: pro`. For each such
+ * lesson (content lives under content/en/, and the `en` segment is kept in
+ * the output paths):
  *
- *   server/assets/gated/<locale>/<route>.json   the full markdown + the quiz,
+ *   server/assets/gated/en/<route>.json         the full markdown + the quiz,
  *                                               interview and walkthrough —
  *                                               bundled into the Worker only
- *   .gated-stubs/<locale>/training/<NN.section>/<NN.lesson>.md
+ *   .gated-stubs/en/training/<NN.section>/<NN.lesson>.md
  *                                               a public stub: title, navigation,
  *                                               description, `access: pro` and a
  *                                               two-paragraph teaser
@@ -21,12 +22,11 @@
  * lesson and its recording script can be written, reviewed and recorded on
  * the live site before anyone else can read a word of it.
  *
- * The body is served by /api/lesson/<locale>/<route> to members with Pro
+ * The body is served by /api/lesson/en/<route> to members with Pro
  * (server/utils/entitlement.ts), or to the admin for a draft. All three outputs are gitignored and
  * rebuilt on every `pnpm build` (scripts/prebuild.mjs), in CI too.
  */
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'yaml'
@@ -36,6 +36,7 @@ const CONTENT = path.join(ROOT, 'content')
 const STUBS = path.join(ROOT, '.gated-stubs')
 const ASSETS = path.join(ROOT, 'server', 'assets', 'gated')
 const LIST = path.join(ROOT, '.gated-files.json')
+const LOCALE = 'en'
 const NON_LESSON = new Set(['interview-questions', 'exam', 'notes'])
 // Fields only members get; the stub never carries them.
 const PRIVATE_FIELDS = ['quiz', 'interview', 'walkthrough', 'video']
@@ -54,8 +55,8 @@ function split(raw) {
   return m ? { data: parse(m[1]) ?? {}, body: raw.slice(m[0].length) } : { data: {}, body: raw }
 }
 
-/** The lesson's route: locale + path segments without their NN. prefixes. */
-const routeOf = (locale, rel) => [locale, ...rel.replace(/\.md$/, '').split('/').map(s => s.replace(/^\d+\./, ''))]
+/** The lesson's route: `en` + path segments without their NN. prefixes. */
+const routeOf = rel => [LOCALE, ...rel.replace(/\.md$/, '').split('/').map(s => s.replace(/^\d+\./, ''))]
   .filter(s => s !== 'index').join('/')
 
 /** The first two prose paragraphs — enough to know what the lesson is about. */
@@ -68,33 +69,25 @@ function teaser(body) {
 await rm(STUBS, { recursive: true, force: true })
 await rm(ASSETS, { recursive: true, force: true })
 
-const locales = (await readdir(CONTENT, { withFileTypes: true }))
-  .filter(d => d.isDirectory() && /^[a-z]{2}$/.test(d.name)).map(d => d.name)
 const gated = []
-for (const en of await walk(path.join(CONTENT, 'en'))) {
-  const rel = path.relative(path.join(CONTENT, 'en'), en)
-  const head = split(await readFile(en, 'utf8')).data
-  const draft = head.comingSoon === true && !/(^|\/)\d{2}\.index\.md$/.test(rel)
-  const access = head.access === 'pro' ? 'pro' : 'free'
+for (const file of await walk(path.join(CONTENT, LOCALE))) {
+  const rel = path.relative(path.join(CONTENT, LOCALE), file)
+  const { data, body } = split(await readFile(file, 'utf8'))
+  const draft = data.comingSoon === true && !/(^|\/)\d{2}\.index\.md$/.test(rel)
+  const access = data.access === 'pro' ? 'pro' : 'free'
   if (access !== 'pro' && !draft) continue
-  for (const locale of locales) {
-    const file = path.join(CONTENT, locale, rel)
-    if (!existsSync(file)) continue
-    const { data, body } = split(await readFile(file, 'utf8'))
-    const route = routeOf(locale, rel)
-    const asset = path.join(ASSETS, `${route}.json`)
-    await mkdir(path.dirname(asset), { recursive: true })
-    const extra = Object.fromEntries(PRIVATE_FIELDS.filter(k => data[k] !== undefined).map(k => [k, data[k]]))
-    await writeFile(asset, JSON.stringify({ access, ...(draft ? { draft: true } : {}), markdown: body, data: extra }))
+  const asset = path.join(ASSETS, `${routeOf(rel)}.json`)
+  await mkdir(path.dirname(asset), { recursive: true })
+  const extra = Object.fromEntries(PRIVATE_FIELDS.filter(k => data[k] !== undefined).map(k => [k, data[k]]))
+  await writeFile(asset, JSON.stringify({ access, ...(draft ? { draft: true } : {}), markdown: body, data: extra }))
 
-    const stub = { ...data, ...(access === 'pro' ? { access } : {}) }
-    for (const k of PRIVATE_FIELDS) delete stub[k]
-    const out = path.join(STUBS, locale, rel)
-    await mkdir(path.dirname(out), { recursive: true })
-    // A draft's stub is the title and description only: nothing of the body.
-    await writeFile(out, `---\n${stringify(stub, { lineWidth: 0 }).trimEnd()}\n---\n${draft ? '' : `\n${teaser(body)}\n`}`)
-    gated.push(`${locale}/${rel}`)
-  }
+  const stub = { ...data, ...(access === 'pro' ? { access } : {}) }
+  for (const k of PRIVATE_FIELDS) delete stub[k]
+  const out = path.join(STUBS, LOCALE, rel)
+  await mkdir(path.dirname(out), { recursive: true })
+  // A draft's stub is the title and description only: nothing of the body.
+  await writeFile(out, `---\n${stringify(stub, { lineWidth: 0 }).trimEnd()}\n---\n${draft ? '' : `\n${teaser(body)}\n`}`)
+  gated.push(`${LOCALE}/${rel}`)
 }
 await writeFile(LIST, JSON.stringify(gated, null, 2))
-console.log(`[gate] ${gated.length} lesson file(s) gated (Pro and drafts) across ${locales.length} locales`)
+console.log(`[gate] ${gated.length} lesson file(s) gated (Pro and drafts)`)

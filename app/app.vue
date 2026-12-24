@@ -2,43 +2,30 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 
 const { seo } = useAppConfig()
-const { locale, locales: allLocales } = useI18n()
 
-// Navigation: the current locale's tree only, with paths rewritten to
-// localized routes.
-//
-// This used to query every locale and pick one branch client-side, which put
-// all twelve trees — 12 × 161 titles, in scripts from Bengali to Arabic — into
-// every page's payload: ~380KB fetched on every client-side navigation, and
-// the main reason moving between lessons felt slow. Filtering in the query
-// keeps the payload to the one tree the page renders. A locale with no
-// translated content yet still falls back to the English tree below.
+// Navigation: the course tree, with content paths (/en/training/…) rewritten
+// to routes (/training/…).
 const { data: navTree, refresh: refreshNav } = await useAsyncData(
-  () => `navigation-${locale.value}`,
+  'navigation',
   async () => {
     // The Worker has no content database: querying it there fails and logs
     // one error per content row (it once used most of the daily Workers Logs
     // allowance). Prerendered pages resolve this at build time; pages the
     // Worker renders borrow the tree in the browser (onMounted below).
     if (import.meta.server && !import.meta.prerender && !import.meta.dev) return []
-    const own = await queryCollectionNavigation('docs', ['comingSoon']).where('path', 'LIKE', `/${locale.value}/%`)
-    if (own?.length || locale.value === DEFAULT_LOCALE) return own
     return queryCollectionNavigation('docs', ['comingSoon']).where('path', 'LIKE', `/${DEFAULT_LOCALE}/%`)
-  },
-  { watch: [locale] }
+  }
 )
 
 // On a prerendered page this resolved at build time and arrives in the
 // payload. On a route the Worker renders at runtime — /dashboard, /admin —
 // there is no content database bound to the Worker, so the query comes back
-// empty. Rather than query the client-side database (a 4.5 MB download of all
-// twelve locales), borrow the tree from a prerendered page's payload, which
-// already carries exactly this locale's navigation.
-const localePathFn = useLocalePath()
+// empty. Rather than query the client-side database, borrow the tree from a
+// prerendered page's payload, which already carries the navigation.
 onMounted(async () => {
   if (navTree.value?.length) return
-  const payload = await loadPayload(localePathFn('/training')).catch(() => null) as { data?: Record<string, ContentNavigationItem[]> } | null
-  const tree = payload?.data?.[`navigation-${locale.value}`]
+  const payload = await loadPayload('/training').catch(() => null) as { data?: Record<string, ContentNavigationItem[]> } | null
+  const tree = payload?.data?.navigation
   if (tree?.length) navTree.value = tree
   else refreshNav()
 })
@@ -51,47 +38,32 @@ onMounted(() => {
   restoreSession()
 })
 watch(isSignedIn, ok => ok && loadProgress(), { immediate: true })
-// The sections sit under content/<locale>/training/ (URLs /training/<section>/…),
-// so the tree is /<locale> → /<locale>/training → sections. Everything that
-// injects `navigation` wants the sections, so the course level is unwrapped.
-const sectionsOf = (code: string) => {
-  const branch = navTree.value?.find(item => item.path === `/${code}`)
-  const course = branch?.children?.find(item => item.path === `/${code}${COURSE_BASE}`)
-  return (course?.children ?? []) as ContentNavigationItem[]
-}
+// The sections sit under content/en/training/ (URLs /training/<section>/…),
+// so the tree is /en → /en/training → sections. Everything that injects
+// `navigation` wants the sections, so the course level is unwrapped.
 const navigation = computed<ContentNavigationItem[]>(() => {
-  const own = sectionsOf(locale.value)
-  if (own.length) return localizeNavigation(own)
-
-  // A locale with no translated content yet borrows the English tree, pointed at
-  // its own URLs. Without this the prerenderer never discovers those routes —
-  // crawlLinks only follows links that exist — so every lesson 404s in that
-  // language and the hreflang alternates advertise dead pages. The routes do
-  // render: [...slug].vue already falls back to the English document.
-  const english = sectionsOf(DEFAULT_LOCALE)
-  return english.length ? localizeNavigation(english, locale.value) : []
+  const branch = navTree.value?.find(item => item.path === `/${DEFAULT_LOCALE}`)
+  const course = branch?.children?.find(item => item.path === `/${DEFAULT_LOCALE}${COURSE_BASE}`)
+  return localizeNavigation((course?.children ?? []) as ContentNavigationItem[])
 })
 
-// Site search. The sections come from public/search/<locale>.json, built by
+// Site search. The sections come from public/search/en.json, built by
 // scripts/build-search-index.mjs, and are fetched the first time the dialog
-// opens — never on page load. (The previous client-side content query pulled
-// the entire 12-locale database into every page view; see that script.)
+// opens — never on page load.
 type SearchFile = { id: string, title: string, titles: string[], level: number, content: string }
 const { open: searchOpen } = useContentSearch()
 const files = ref<SearchFile[]>([])
-const searchLocale = ref<string | null>(null)
-watch([searchOpen, locale], async ([open, code]) => {
-  if (!open || searchLocale.value === code) return
-  searchLocale.value = code
-  files.value = await $fetch<SearchFile[]>(`/search/${code}.json`).catch(() => [])
+let searchLoaded = false
+watch(searchOpen, async (open) => {
+  if (!open || searchLoaded) return
+  searchLoaded = true
+  files.value = await $fetch<SearchFile[]>('/search/en.json').catch(() => [])
 })
 
 const route = useRoute()
 
-// i18n SEO: localized <html lang/dir>, canonical, and hreflang alternates.
-const i18nHead = useLocaleHead()
-
 useHead({
+  htmlAttrs: { lang: 'en-US', dir: 'ltr' },
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     // Matches manifest.webmanifest; a stale value here shows as the wrong
@@ -115,14 +87,6 @@ useHead({
     : []
 })
 
-// Nuxt 4.6 narrowed useHead's input type; the ref is still accepted at runtime.
-useHead(i18nHead as unknown as Parameters<typeof useHead>[0])
-
-// useLocaleHead emits the hreflang alternates and <html lang/dir>, but not a
-// canonical, so add one. Every locale prerenders its own copy of a page and each
-// copy is its own canonical URL — the alternates above are what ties the twelve
-// together, so pointing them all at English would instead ask Google to drop
-// eleven of them.
 const canonical = computed(() => {
   const path = route.path.replace(/\/+$/, '')
   return `${SITE.url}${path || ''}`
@@ -132,27 +96,16 @@ useHead({
   link: [{ rel: 'canonical', href: canonical }]
 })
 
-/** BCP-47 tag for a locale, in the underscore form Open Graph expects. */
-const ogLocale = (code: string) =>
-  (allLocales.value.find(l => l.code === code)?.language || code).replace('-', '_')
-
 useSeoMeta({
   titleTemplate: `%s - ${seo?.siteName}`,
   ogSiteName: seo?.siteName,
   ogType: 'website',
   ogUrl: canonical,
-  ogLocale: () => ogLocale(locale.value),
-  ogLocaleAlternate: () => allLocales.value
-    .filter(l => l.code !== locale.value)
-    .map(l => ogLocale(l.code)),
+  ogLocale: 'en_US',
   twitterCard: 'summary_large_image'
 })
 
-// Site-wide structured data. It must declare the language actually rendered:
-// every locale prerenders its own copy of this page, and a hardcoded 'en' told
-// search engines all twelve of them were English.
-const bcp47 = computed(() => ogLocale(locale.value).replace('_', '-'))
-
+// Site-wide structured data.
 useJsonLd([
   {
     '@context': 'https://schema.org',
@@ -175,7 +128,7 @@ useJsonLd([
     'publisher': { '@id': ORG_ID },
     'url': SITE.url,
     'description': SITE.description,
-    'inLanguage': bcp47.value
+    'inLanguage': 'en-US'
   }
 ])
 

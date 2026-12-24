@@ -12,7 +12,7 @@
  * --quiz     how many quiz questions to stub (default 3)
  * --publish  drop `comingSoon` from the section index, publishing the section
  *
- * English only: the build translates the other 11 locales. Prints the route
+ * Prints the route
  * and the file; `pnpm lesson:check` validates it once written.
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises'

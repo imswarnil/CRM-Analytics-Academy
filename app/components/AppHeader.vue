@@ -4,7 +4,7 @@ import type { ContentNavigationItem } from '@nuxt/content'
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 const { header } = useAppConfig()
-const { t, locale, locales, setLocale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 
@@ -44,7 +44,6 @@ onMounted(() => {
   fit()
 })
 onBeforeUnmount(() => navRo?.disconnect())
-watch(locale, () => nextTick(fit))
 
 function isActive(item: { to: string, exact?: boolean }) {
   if (item.exact) return route.path === item.to || route.path === `${item.to}/`
@@ -88,20 +87,6 @@ const accountItems = computed(() => [
     : []),
   [{ label: t('nav.signOut'), icon: 'i-lucide-log-out', onSelect: () => signOut() }]
 ])
-
-// Language switcher. The choice is written to the same cookie the first-visit
-// auto-pick reads, so picking a language here ends auto-detection for good.
-const localeChoice = useCookie<string | null>(LOCALE_CHOICE_COOKIE, { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-const localeItems = computed(() =>
-  locales.value.map(l => ({
-    label: l.name || l.code,
-    icon: l.code === locale.value ? 'i-lucide-check' : undefined,
-    onSelect: () => {
-      localeChoice.value = l.code
-      setLocale(l.code)
-    }
-  }))
-)
 </script>
 
 <template>
@@ -124,7 +109,7 @@ const localeItems = computed(() =>
 
       <!-- Nav cells, full header height, hairline-separated. -->
       <!-- The nav takes whatever width the buttons leave (a container), and
-           shows labels only when they fit in it — in any language. -->
+           shows labels only when they fit in it. -->
       <div
         v-if="examMode"
         id="exam-bar"
@@ -206,23 +191,6 @@ const localeItems = computed(() =>
             variant="ghost"
             color="neutral"
           />
-          <UDropdownMenu
-            :items="localeItems"
-            :content="{ align: 'end' }"
-            class="max-lg:hidden"
-          >
-            <button
-              type="button"
-              class="nav-icon w-auto gap-1 px-2 text-xs font-bold uppercase"
-              :aria-label="t('nav.chooseLanguage')"
-              :title="t('nav.chooseLanguage')"
-            >
-              <UIcon
-                name="i-lucide-globe"
-                class="size-[1.125rem]"
-              />{{ locale }}
-            </button>
-          </UDropdownMenu>
           <UTooltip :text="t('nav.youtube')">
             <a
               :href="SITE.youtube"
@@ -383,18 +351,6 @@ const localeItems = computed(() =>
             {{ t('nav.signIn') }}
           </UButton>
         </ClientOnly>
-        <UDropdownMenu
-          :items="localeItems"
-          :content="{ align: 'start' }"
-        >
-          <UButton
-            icon="i-lucide-languages"
-            :label="t('nav.chooseLanguage')"
-            color="neutral"
-            variant="outline"
-            size="sm"
-          />
-        </UDropdownMenu>
         <UColorModeButton class="rounded-md border border-(--line)" />
       </div>
     </template>

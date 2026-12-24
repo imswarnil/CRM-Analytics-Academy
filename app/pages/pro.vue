@@ -43,7 +43,7 @@ async function buy(plan: PaidPlan) {
   busy.value = plan
   error.value = ''
   try {
-    const res = await $fetch<{ url: string }>('/api/billing/checkout', { method: 'POST', body: { plan, locale: locale.value } })
+    const res = await $fetch<{ url: string }>('/api/billing/checkout', { method: 'POST', body: { plan } })
     track('checkout', plan)
     window.location.href = res.url
   } catch (e) {

@@ -50,8 +50,7 @@ async function submit() {
     await $fetch('/api/quiz', {
       method: 'POST',
       body: {
-        // Locale-stripped, like progress, so a learner who switches language
-        // keeps one best score per quiz rather than one per translation.
+        // The same key progress uses for the lesson.
         lessonPath: normalise(route.path),
         score: score.value,
         total: total.value

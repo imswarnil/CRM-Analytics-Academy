@@ -12,9 +12,8 @@ const table = meta as Record<string, LessonMeta>
 const FALLBACK: LessonMeta = { minutes: 8, type: 'article', quiz: false }
 
 /**
- * Length and kind for any lesson route, in any locale. Generated from the
- * English lessons by scripts/lesson-meta.mjs; a translated route is looked up
- * by its locale-stripped path.
+ * Length and kind for any lesson route. Generated from the lessons by
+ * scripts/lesson-meta.mjs.
  */
 export function useLessonMeta() {
   const { normalise } = useProgress()

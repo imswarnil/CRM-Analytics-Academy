@@ -7,12 +7,9 @@ const { copy, copied } = useClipboard()
 const site = useSiteConfig()
 
 // Raw markdown is a static file per lesson, written at build time by
-// scripts/build-search-index.mjs: /raw/<route>.md for English (no locale
-// segment, like the page URL) and /raw/<locale>/<route>.md for translations.
-const { t, locales } = useI18n()
-const localeCodes = locales.value.map(l => l.code)
-const contentPath = computed(() => routeToContentPath(route.path, localeCodes))
-const rawPath = computed(() => `/raw${contentPath.value.replace(/^\/en(?=\/|$)/, '')}.md`)
+// scripts/build-search-index.mjs: /raw/<route>.md, like the page URL.
+const { t } = useI18n()
+const rawPath = computed(() => `/raw${route.path.replace(/\/+$/, '')}.md`)
 const mdPath = computed(() => `${site.url}${rawPath.value}`)
 
 const items = computed(() => [

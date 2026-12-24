@@ -4,37 +4,16 @@ import { COURSE_BASE, LEGACY_SECTIONS, OLD_COURSE_BASE } from './shared/utils/co
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
-// The 7 locales the site ships (2026-11-18: the biggest Salesforce markets,
-// the highest ad rates and the largest learner audiences — English, Spanish,
-// Portuguese, German, French, Japanese, Hindi). The five retired locales 301
-// to English (DROPPED_LOCALES below). `language` is the BCP-47 tag that lands in
-// <html lang> and in the hreflang alternates; `dir` drives <html dir> so Arabic
-// and Urdu lay out right-to-left.
-//
-// Defined here rather than inline under `i18n` because the prerender rules
-// below have to agree with it. Writing the two out separately is exactly how
-// eleven localized copies of /dashboard were prerendered as logged-out shells
-// while the unprefixed English one was correctly skipped.
+// The site is English only (2026-12-24). @nuxtjs/i18n stays as the app's
+// strings file (i18n/locales/en.json, `t()` and `localePath()` everywhere),
+// with this one locale, no URL prefix and no detection.
 const locales = [
-  { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
-  { code: 'es', language: 'es-ES', name: 'Español', file: 'es.json' },
-  { code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de.json' },
-  { code: 'pt', language: 'pt-BR', name: 'Português', file: 'pt.json' },
-  { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
-  { code: 'ja', language: 'ja-JP', name: '日本語', file: 'ja.json' },
-  { code: 'hi', language: 'hi-IN', name: 'हिन्दी', file: 'hi.json' }
+  { code: 'en', language: 'en-US', name: 'English', file: 'en.json' }
 ] as const
 
-const DEFAULT_LOCALE = 'en'
-
-// Routes that must never become a static file: they are personal, so a
-// prerendered copy is by definition the wrong user's view of them.
-//
-// Nitro matches these as path prefixes, and only the default locale is
-// unprefixed — so each one needs its eleven prefixed forms spelled out too.
-// scripts/gate-content.mjs does the same thing for gated lessons.
 /**
- * Signed-in surfaces, excluded from the prerender in every locale.
+ * Signed-in surfaces, excluded from the prerender: they are personal, so a
+ * prerendered copy is by definition the wrong user's view of them.
  *
  * These are REGULAR EXPRESSIONS anchored at a path boundary, not bare strings.
  * Nitro matches a string in this list as a PREFIX, so '/dashboard' also
@@ -96,37 +75,37 @@ const RETIRED: Record<string, string> = {
   // 2026-12-24: the dashboard catalogue page was removed.
   '/dashboards': '/training',
   // 2026-12-24: the concept page was folded into Start here.
-  '/concept': '/start'
+  '/concept': '/start',
+  // 2026-12-24: one language, so one sitemap file instead of an index of them.
+  '/sitemap_index.xml': '/sitemap.xml'
 }
 
 // 2026-11-23: lessons moved from /<section>/<lesson> to /course/<section>/<lesson>
 // (shared/utils/coursePaths.ts). Each old section index and everything under
-// it 301s to the new place, in every locale; lesson slugs are unchanged, so
-// the wildcard carries the rest of the path across.
-const legacyCourseRules = Object.fromEntries(Object.entries(LEGACY_SECTIONS).flatMap(([from, to]) =>
-  ['', ...locales.filter(l => l.code !== DEFAULT_LOCALE).map(l => `/${l.code}`)].flatMap(prefix => [
-    [`${prefix}/${from}`, { redirect: { to: `${prefix}${COURSE_BASE}/${to}`, statusCode: 301 } }],
-    [`${prefix}/${from}/**`, { redirect: { to: `${prefix}${COURSE_BASE}/${to}/**`, statusCode: 301 } }]
-  ])))
+// it 301s to the new place; lesson slugs are unchanged, so the wildcard
+// carries the rest of the path across.
+const legacyCourseRules = Object.fromEntries(Object.entries(LEGACY_SECTIONS).flatMap(([from, to]) => [
+  [`/${from}`, { redirect: { to: `${COURSE_BASE}/${to}`, statusCode: 301 } }],
+  [`/${from}/**`, { redirect: { to: `${COURSE_BASE}/${to}/**`, statusCode: 301 } }]
+]))
 
-// 2026-12-24: /course became /training — the page and every lesson under it,
-// in every locale.
-const courseEraRules = Object.fromEntries(
-  ['', ...locales.filter(l => l.code !== DEFAULT_LOCALE).map(l => `/${l.code}`)].flatMap(prefix => [
-    [`${prefix}${OLD_COURSE_BASE}`, { redirect: { to: `${prefix}${COURSE_BASE}`, statusCode: 301 } }],
-    [`${prefix}${OLD_COURSE_BASE}/**`, { redirect: { to: `${prefix}${COURSE_BASE}/**`, statusCode: 301 } }]
-  ]))
+// 2026-12-24: /course became /training — the page and every lesson under it.
+const courseEraRules = Object.fromEntries([
+  [OLD_COURSE_BASE, { redirect: { to: COURSE_BASE, statusCode: 301 } }],
+  [`${OLD_COURSE_BASE}/**`, { redirect: { to: `${COURSE_BASE}/**`, statusCode: 301 } }]
+])
 
-const DROPPED_LOCALES = ['zh', 'ar', 'ru', 'bn', 'ur']
+// Every language the site ever had a prefix for. The site is English only
+// since 2026-12-24, so /es/training/… 301s to /training/… — the same path
+// without the prefix (which may itself be an older URL that redirects on).
+const DROPPED_LOCALES = ['es', 'de', 'pt', 'fr', 'ja', 'hi', 'zh', 'ar', 'ru', 'bn', 'ur']
 const droppedRules = Object.fromEntries(DROPPED_LOCALES.flatMap(c => [
   [`/${c}`, { redirect: { to: '/', statusCode: 301 } }],
   [`/${c}/**`, { redirect: { to: '/**', statusCode: 301 } }]
 ]))
 
-const redirectRules = Object.fromEntries(Object.entries(RETIRED).flatMap(([from, to]) => [
-  [from, { redirect: { to, statusCode: 301 } }],
-  ...locales.filter(l => l.code !== DEFAULT_LOCALE).map(l => [`/${l.code}${from}`, { redirect: { to: `/${l.code}${to === '/' ? '' : to}`, statusCode: 301 } }])
-]))
+const redirectRules = Object.fromEntries(Object.entries(RETIRED).map(([from, to]) =>
+  [from, { redirect: { to, statusCode: 301 } }]))
 
 // Security headers on everything the Worker answers (pages it renders, the
 // API). Static files get the same set from public/_headers. The CSP is narrow
@@ -143,12 +122,8 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy': 'frame-ancestors \'self\'; object-src \'none\'; base-uri \'self\'; form-action \'self\'; upgrade-insecure-requests'
 }
 
-const privateRoutes = PRIVATE_PATHS.flatMap(route => [
-  route,
-  ...locales
-    .filter(l => l.code !== DEFAULT_LOCALE)
-    .map(l => `/${l.code}${route}`)
-]).map(route => new RegExp(`^${route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$)`))
+const privateRoutes = PRIVATE_PATHS
+  .map(route => new RegExp(`^${route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$)`))
 
 export default defineNuxtConfig({
   modules: [
@@ -323,18 +298,16 @@ export default defineNuxtConfig({
       // Don't abort the whole build if a single crawled route errors.
       failOnError: false,
       ignore: [
-        // The signed-in surface, in every locale. Prerendering it bakes the
+        // The signed-in surface. Prerendering it bakes the
         // logged-out shell into a public file, which then has to be corrected
         // on the client on every visit — a flash of the wrong state, and files
         // that exist only to be replaced.
         ...privateRoutes,
         // Redirect sources are answered by the Worker (routeRules above), and
-        // must never be crawled: rendered through the lesson catch-all, each
-        // one advertised hreflang alternates like /ja/ru/jobs, whose
-        // alternates nested again — thousands of phantom routes until the
-        // prerenderer ran out of memory.
+        // must never be crawled: the lesson catch-all would render each one
+        // as a page of its own.
         ...Object.keys({ ...redirectRules, ...legacyCourseRules, ...courseEraRules }).filter(path => !path.endsWith('/**')).map(path => new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$|\\?)`)),
-        new RegExp(`^/(${locales.map(l => l.code).join('|')})/(${locales.map(l => l.code).join('|')})(/|$)`),
+        new RegExp(`^/(${DROPPED_LOCALES.join('|')})(/|$)`),
         // The editor is a signed-in surface too; a prerendered copy would be
         // a logged-out shell.
         '/_studio',
@@ -380,22 +353,14 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    // vue-i18n options, chiefly `fallbackLocale: 'en'`. Without it a key a
-    // locale has not been translated yet renders as the key itself — which is
-    // exactly what shipped: Spanish, German and Hindi lesson pages showed the
-    // literal text `course.curriculum`.
+    // English only: one locale, no URL prefix, no detection. The module is
+    // kept as the strings file (i18n/locales/en.json).
     vueI18n: './i18n.config.ts',
 
-    strategy: 'prefix_except_default',
+    strategy: 'no_prefix',
     defaultLocale: 'en',
     baseUrl: 'https://crmanalytics.imswarnil.com',
     locales: [...locales],
-    // The module's own detection is off. It ran on `/` only (`redirectOn:
-    // 'root'`, because on prefixed routes it rendered every locale as English
-    // during prerender), switched the locale mid-hydration of the English HTML
-    // — a hydration mismatch — and wrote `i18n_redirected=en` on every
-    // unprefixed page, which then silenced plugins/locale-auto.client.ts. That
-    // plugin is now the one place the first-visit language is decided.
     detectBrowserLanguage: false
   },
 
@@ -421,9 +386,6 @@ export default defineNuxtConfig({
     defaults: { width: 1200, height: 630 }
   },
 
-  // The site had no sitemap at all: hundreds of prerendered pages across the locales
-  // and nothing telling a crawler they exist beyond following links.
-  //
   // The module reads the prerendered routes, so the sitemap is generated from
   // what was actually built rather than from a hand-kept list that drifts the
   // first time a lesson is added.
@@ -433,15 +395,12 @@ export default defineNuxtConfig({
     // that a URL is worth indexing — listing them would contradict the meta.
     exclude: [
       '/dashboard', '/account', '/submit', '/admin', '/_studio', '/team', '/sign-in', '/sign-up',
-      '/*/dashboard', '/*/account', '/*/submit', '/*/admin', '/*/_studio', '/*/team', '/*/sign-in', '/*/sign-up',
       // The raw-markdown surface is for LLMs and is already advertised by
       // llms.txt. In a sitemap it would be duplicate content.
       '/raw/**'
     ],
-    // hreflang alternates for the eleven translated locales, so a crawler
-    // serves the right language rather than treating twelve copies of a
-    // lesson as duplicates of each other.
-    autoI18n: true
+    // One language, so no hreflang alternates.
+    autoI18n: false
   },
 
   // Nuxt Studio — the in-site editor for content/, served by this Worker at
@@ -452,7 +411,7 @@ export default defineNuxtConfig({
   // editor never appeared on the live site. The module now runs on our own
   // server: it signs the editor in through a GitHub OAuth app, edits
   // markdown through the GitHub API and commits to `main`, so publishing goes
-  // through the same push -> translate -> deploy chain as a hand-written
+  // through the same push -> deploy chain as a hand-written
   // commit rather than around it.
   //
   // Credentials are Worker secrets, never config:

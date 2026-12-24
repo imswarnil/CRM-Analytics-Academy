@@ -3,18 +3,18 @@ import pdfs from '~/data/notes-pdfs.json'
 
 /**
  * /notes/<section> — a section's notes, as a PDF: a small hero with a direct
- * download, then the PDF itself in an inline viewer. Prerendered per locale
- * from the `notes` collection (content/<locale>/notes/<section>.md); the
+ * download, then the PDF itself in an inline viewer. Prerendered
+ * from the `notes` collection (content/en/notes/<section>.md); the
  * Worker has no content database, so an unknown slug is a 404 there.
  *
- * The PDF is a real file, public/notes/<locale>/<section>.pdf, printed from
+ * The PDF is a real file, public/notes/en/<section>.pdf, printed from
  * THIS page by `scripts/notes-pdf.mjs` (local headless Chrome, A4 print
  * stylesheet in NotesSheet) and committed; `app/data/notes-pdfs.json` lists
  * the files that exist. Phones get the sheet as HTML (embedded PDF viewers
  * are poor there) with the same download; so does print, and so does a sheet
  * whose PDF has not been generated yet. Saved offline by the service worker.
  */
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const slug = String(route.params.slug)
@@ -22,14 +22,13 @@ const slug = String(route.params.slug)
 if (import.meta.server && !import.meta.prerender && !import.meta.dev) {
   throw createError({ statusCode: 404, statusMessage: 'Notes not found', fatal: true })
 }
-const { data: sheet } = await useAsyncData(`notes-${locale.value}-${slug}`, async () =>
-  (await queryCollection('notes').path(`/${locale.value}/notes/${slug}`).first())
-  ?? (locale.value === DEFAULT_LOCALE ? null : await queryCollection('notes').path(`/${DEFAULT_LOCALE}/notes/${slug}`).first()))
+const { data: sheet } = await useAsyncData(`notes-${slug}`, () =>
+  queryCollection('notes').path(`/${DEFAULT_LOCALE}/notes/${slug}`).first())
 if (!sheet.value) throw createError({ statusCode: 404, statusMessage: 'Notes not found', fatal: true })
 
-// This language's PDF, else the English one, else none (print instead).
+// The printed PDF, else none (print instead).
 const files = pdfs as Record<string, { bytes: number }>
-const pdfKey = [`${locale.value}/${slug}`, `${DEFAULT_LOCALE}/${slug}`].find(k => files[k])
+const pdfKey = [`${DEFAULT_LOCALE}/${slug}`].find(k => files[k])
 const pdf = pdfKey ? { href: `/notes/${pdfKey}.pdf`, size: `${Math.max(1, Math.round(files[pdfKey]!.bytes / 1024))} KB` } : null
 const fileName = `crm-analytics-notes-${slug}.pdf`
 

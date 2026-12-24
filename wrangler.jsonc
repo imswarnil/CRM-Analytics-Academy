@@ -26,7 +26,7 @@
   },
 
   "assets": {
-    // The prerendered curriculum — every lesson, in all 12 locales, plus
+    // The prerendered curriculum — every lesson, plus
     // _nuxt/. Cloudflare serves anything matching a file here directly from
     // the edge and never starts the Worker, so the reading experience costs
     // no compute and stays as fast as the old GitHub Pages build.
@@ -47,12 +47,7 @@
 
     // Don't let the asset layer answer a miss with its own 404 — a miss is
     // exactly what has to reach the Worker.
-    "not_found_handling": "none",
-
-    // The home page runs the Worker first so it can open in the visitor's
-    // language by country (server/middleware/home-locale.ts). Every other
-    // page is still served straight from the edge.
-    "run_worker_first": ["/"]
+    "not_found_handling": "none"
   },
 
   // Keep the *.workers.dev hostname alive. Declaring `routes` below turns it

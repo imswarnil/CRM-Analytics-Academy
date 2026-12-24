@@ -12,7 +12,7 @@
  *
  * It used to carry an animated figure on the right; that was removed
  * (2026-12-07) to keep lessons plain. `figure` is still accepted so the
- * markdown in every locale keeps working, and is ignored.
+ * markdown keeps working, and is ignored.
  */
 const props = withDefaults(defineProps<{
   figure?: string

@@ -1,17 +1,15 @@
 /**
  * Build the static search indexes: the site search (⌘K) and the MCP server.
  *
- * 1. public/search/<locale>.json — the ⌘K dialog's sections, one file per
- *    locale, fetched the first time a visitor opens search. This replaced
- *    @nuxt/content's client-side search, which on EVERY page load downloaded
- *    the whole 12-locale content database (4.5 MB on the wire), started a
- *    SQLite wasm runtime and replayed 2,286 inserts on the main thread — to
- *    serve a dialog almost nobody opens. It was the reason every page felt slow.
+ * 1. public/search/en.json — the ⌘K dialog's sections, fetched the first
+ *    time a visitor opens search. This replaced @nuxt/content's client-side
+ *    search, which on EVERY page load downloaded the whole content database,
+ *    started a SQLite wasm runtime and replayed its inserts on the main
+ *    thread — to serve a dialog almost nobody opens.
  *
  * 2. public/ask-index.json — the MCP server's lesson index (below).
  * *
- * Parses every markdown file under content/en/ (English is the source of
- * truth — the index is deliberately monolingual) and writes
+ * Parses every markdown file under content/en/ and writes
  * public/ask-index.json: one entry per lesson
  * with its route path, title, description, headings, and a plain-text
  * body capped at ~2000 chars. The MCP
@@ -20,8 +18,7 @@
  *
  * 3. public/llms.txt + public/llms-full.txt — the curriculum for AI
  *    assistants, in learning order, and public/raw/** — every lesson as
- *    markdown (English at /raw/<route>.md, translations at /raw/<locale>/…).
- *    public/<locale>/llms.txt indexes each translation.
+ *    markdown, at /raw/<route>.md.
  *
  * Runs before `nuxt build` (scripts/prebuild.mjs).
  */
@@ -33,13 +30,11 @@ import { parse as parseYaml } from 'yaml'
 const ROOT = process.cwd()
 const CONTENT_ROOT = path.join(ROOT, 'content')
 const CONTENT = path.join(CONTENT_ROOT, 'en')
-// The course: content/<locale>/training/<NN.section>/<NN.lesson>.md → /training/<section>/<lesson>.
+// The course: content/en/training/<NN.section>/<NN.lesson>.md → /training/<section>/<lesson>.
 const COURSE = path.join(CONTENT, 'training')
 const SEARCH_OUT = path.join(ROOT, 'public', 'search')
-const LOCALES = ['en', 'es', 'de', 'pt', 'fr', 'ja', 'hi']
 const SECTION_CAP = 320
 const SITE = 'https://crmanalytics.imswarnil.com'
-const LLMS_BLURB = 'A free, open-source curriculum for mastering Salesforce CRM Analytics — data prep, SAQL, dashboards, and Einstein Discovery. Machine-translated from English.'
 const OUT = path.join(ROOT, 'public', 'ask-index.json')
 const TEXT_CAP = 2000
 
@@ -228,7 +223,7 @@ function rawMarkdown(title, description, body) {
 }
 
 /**
- * The English llms.txt and llms-full.txt, in the order the course is meant
+ * llms.txt and llms-full.txt, in the order the course is meant
  * to be taken: what the Academy is, how to use it, then every section with its
  * lessons numbered. llms-full.txt is the same list followed by every lesson's
  * full markdown, in order — one file an assistant can read to teach the course.
@@ -252,7 +247,6 @@ async function buildLlms() {
     '- Every lesson opens with what it teaches, ends with a quiz, and embeds its YouTube video.',
     '- Practise in a free Salesforce Developer Edition org; the datasets are at ' + SITE + '/datasets.',
     '- Each lesson link below is the raw markdown of that lesson. The rendered page is the same path without /raw and .md.',
-    `- Translations: every lesson is translated into Spanish, Portuguese, German, French, Japanese and Hindi; each has its own index at ${SITE}/<locale>/llms.txt (es, pt, de, fr, ja, hi).`,
     `- MCP: ${SITE}/mcp (list_curriculum, search_lessons, get_lesson).`,
     ''
   ]
@@ -297,59 +291,26 @@ async function buildLlms() {
 
 async function buildSearch() {
   await mkdir(SEARCH_OUT, { recursive: true })
-  // English is the fallback for any lesson a locale has not translated yet,
-  // pointed at the locale's own URL.
-  const english = new Map()
-  for (const file of await walk(CONTENT)) english.set(path.relative(CONTENT, file), file)
-
-  for (const locale of LOCALES) {
-    const base = path.join(CONTENT_ROOT, locale)
-    const own = new Set((await walk(base)).map(f => path.relative(base, f)))
-    const rels = [...new Set([...english.keys(), ...own])]
-      .filter(rel => english.has(rel))
-      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
-    const out = []
-    const llms = []
-    for (const rel of rels) {
-      const file = own.has(rel) ? path.join(base, rel) : english.get(rel)
-      const { data, body } = parseFrontmatter(await readLesson(file))
-      const route = (locale === 'en' ? '' : `/${locale}`) + toRoute(english.get(rel))
-      const title = String(data.title ?? '')
-      out.push(...toSections(route, title, body))
-      // Every lesson in this locale's own words gets a raw markdown copy; an
-      // untranslated lesson is already in the English one.
-      if (own.has(rel)) {
-        const raw = locale === 'en' ? `/raw${toRoute(english.get(rel))}.md` : `/raw/${locale}${toRoute(english.get(rel))}.md`
-        llms.push({ route, raw, title, description: String(data.description ?? '') })
-        // Written as static files straight from the markdown — no renderer.
-        const target = path.join(ROOT, 'public', raw)
-        await mkdir(path.dirname(target), { recursive: true })
-        await writeFile(target, rawMarkdown(title, data.description, body), 'utf8')
-      }
-    }
-    await writeFile(path.join(SEARCH_OUT, `${locale}.json`), JSON.stringify(out), 'utf8')
-    if (locale !== 'en') {
-      await mkdir(path.join(ROOT, 'public', locale), { recursive: true })
-      await writeFile(path.join(ROOT, 'public', locale, 'llms.txt'), [
-        `# CRM Analytics Academy (${locale})`,
-        '',
-        `> ${LLMS_BLURB}`,
-        '',
-        `Language: ${locale}. The English original is at ${SITE}/llms.txt.`,
-        '',
-        '## Lessons',
-        '',
-        ...llms.map(l => `- [${l.title}](${SITE}${l.raw}): ${l.description}`.trim()),
-        ''
-      ].join('\n'), 'utf8')
-    }
+  const files = (await walk(CONTENT)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+  const out = []
+  for (const file of files) {
+    const { data, body } = parseFrontmatter(await readLesson(file))
+    const route = toRoute(file)
+    const title = String(data.title ?? '')
+    out.push(...toSections(route, title, body))
+    // Every lesson gets a raw markdown copy, written as a static file
+    // straight from the markdown — no renderer.
+    const target = path.join(ROOT, 'public', `raw${route}.md`)
+    await mkdir(path.dirname(target), { recursive: true })
+    await writeFile(target, rawMarkdown(title, data.description, body), 'utf8')
   }
-  console.log(`[search] ${LOCALES.length} locale index(es) -> public/search/`)
+  await writeFile(path.join(SEARCH_OUT, 'en.json'), JSON.stringify(out), 'utf8')
+  console.log(`[search] ${files.length} lesson(s) -> public/search/en.json`)
 }
 
 /**
  * public/offline-pages.json — what the service worker saves for offline use
- * after install: the core pages and every English lesson (each with its Nuxt
+ * after install: the core pages and every lesson (each with its Nuxt
  * payload, so moving between them works without a connection).
  */
 async function buildOfflineList() {
@@ -357,7 +318,7 @@ async function buildOfflineList() {
   const notesDir = path.join(CONTENT, 'notes')
   const notes = existsSync(notesDir) ? (await readdir(notesDir)).filter(f => f.endsWith('.md')).map(f => `/notes/${f.replace(/\.md$/, '')}`) : []
   const pages = ['/', '/training', '/pro', '/notes', ...notes, ...lessons]
-  // The notes PDFs (scripts/notes-pdf.mjs, committed) in English, when printed.
+  // The notes PDFs (scripts/notes-pdf.mjs, committed), when printed.
   const pdfs = existsSync(path.join(ROOT, 'public', 'notes', 'en')) ? (await readdir(path.join(ROOT, 'public', 'notes', 'en'))).filter(f => f.endsWith('.pdf')).map(f => `/notes/en/${f}`) : []
   const urls = [...pages.flatMap(p => [p, `${p === '/' ? '' : p}/_payload.json`]), ...pdfs, '/search/en.json']
   await writeFile(path.join(ROOT, 'public', 'offline-pages.json'), JSON.stringify({ urls }), 'utf8')

@@ -456,7 +456,6 @@ const date = (d: string | null) => d ? new Date(d).toLocaleDateString([], { day:
                       class="underline"
                     >Nuxt Studio</a> (commits to main) or in <code>content/en/</code>.
                   </li>
-                  <li>Locally: <code>pnpm build</code> translates into 11 languages with the local LibreTranslate.</li>
                   <li>Commit and push — Cloudflare deploys.</li>
                   <li>Videos: record → YouTube → <code>video: {id}</code> on the English lesson.</li>
                 </ol>

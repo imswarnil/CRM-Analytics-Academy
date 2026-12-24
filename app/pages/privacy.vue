@@ -1,6 +1,5 @@
 <script setup lang="ts">
-const { t, tm, rt, locale } = useI18n()
-const switchLocalePath = useSwitchLocalePath()
+const { t, tm, rt } = useI18n()
 const title = computed(() => t('privacy.seo.title'))
 const description = computed(() => t('privacy.seo.description'))
 
@@ -9,7 +8,7 @@ defineOgImage('Docs', { title: title.value, description: description.value })
 
 usePageSchema(() => ({ name: title.value, description: description.value, type: 'WebPage' }))
 
-// Literal values kept out of the translatable copy.
+// Literal values kept out of the copy.
 const params = {}
 
 const sections = computed(() =>
@@ -33,22 +32,6 @@ const sections = computed(() =>
         <p class="mt-4 max-w-2xl bp-lead">
           {{ t('privacy.hero.lead') }}
         </p>
-        <i18n-t
-          v-if="locale !== 'en'"
-          keypath="privacy.englishPrevails"
-          tag="p"
-          scope="global"
-          class="mt-4 max-w-2xl text-sm text-(--ink2)"
-        >
-          <template #link>
-            <NuxtLink
-              :to="switchLocalePath('en')"
-              class="text-(--signal) hover:underline"
-            >
-              {{ t('privacy.englishLink') }}
-            </NuxtLink>
-          </template>
-        </i18n-t>
       </UContainer>
     </section>
 

@@ -8,15 +8,12 @@ import { AUTHOR } from '~/data/author'
  * the course" → /training, the data model becoming a dashboard in
  * HomeHeroArt), how a lesson works and the seven courses, real companies
  * with public sources, the free library, the prices, the FAQ, a "hire me" band, one closing action.
- * Prerendered per locale; nothing here fetches at runtime.
+ * Prerendered; nothing here fetches at runtime.
  */
-const { t, tm, rt, locale, locales } = useI18n()
+const { t, tm, rt } = useI18n()
 const localePath = useLocalePath()
 
-// The BCP-47 tag of the locale this copy of the page is prerendered for —
-// every language emits its own JSON-LD, so 'en' hardcoded here would tell
-// search engines all twelve copies are English.
-const bcp47 = computed(() => locales.value.find(l => l.code === locale.value)?.language || locale.value)
+const bcp47 = { value: 'en-US' }
 
 const title = computed(() => t('seo.homeTitle'))
 const description = computed(() => t('seo.homeDesc'))
@@ -43,7 +40,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation', ref([]))
  * The curriculum rows, derived from the same navigation tree the sidebar and
  * /curriculum read, so title, route, lesson count and order cannot drift.
  * Only the one-line description per section is authored, in en.json
- * (`home.blurbs.<section slug>`), so it is translated with everything else.
+ * (`home.blurbs.<section slug>`).
  */
 const blurbs = computed(() => (tm('home.blurbs') ?? {}) as Record<string, string>)
 const blurb = (slug: string) => (blurbs.value[slug] ? rt(blurbs.value[slug]) : '')
@@ -110,7 +107,7 @@ useJsonLd({
   'educationalLevel': 'Beginner to advanced',
   'coursePrerequisites': 'Basic Salesforce familiarity; a free CRM Analytics Developer Edition org',
   'audience': { '@type': 'Audience', 'audienceType': 'Salesforce admins, developers and analysts' },
-  'availableLanguage': locales.value.map(l => l.language || l.code),
+  'availableLanguage': ['en-US'],
   'hasCourseInstance': {
     '@type': 'CourseInstance',
     'courseMode': 'online',
@@ -153,8 +150,7 @@ useJsonLd({
 const usd = (n: number) => `$${n}`
 const heroFacts = computed(() => [
   { icon: 'i-lucide-gift', label: t('home.v2.factFree') },
-  { icon: 'i-lucide-cloud', label: t('home.v2.factOrg') },
-  { icon: 'i-lucide-languages', label: t('home.v2.factLang') }
+  { icon: 'i-lucide-cloud', label: t('home.v2.factOrg') }
 ])
 const linkedin = AUTHOR.social.find(s => s.key === 'linkedin')?.url || SITE.github
 // One cloud colour per slot: sections, steps, cards and the avatar cluster.
@@ -241,12 +237,6 @@ const seatFrom = usd(seatQuote(100).perSeat)
           </p>
         </div>
         <HomeLoop class="reveal mt-12" />
-        <p class="reveal mx-auto mt-10 flex w-fit max-w-full items-center gap-2 rounded-full border border-(--line) bg-(--card) px-4 py-2 text-sm text-(--ink2)">
-          <UIcon
-            name="i-lucide-languages"
-            class="size-4 shrink-0 text-(--pink)"
-          />{{ t('home.how.langText') }}
-        </p>
       </section>
 
       <!-- THE COURSE: seven icon tiles -->

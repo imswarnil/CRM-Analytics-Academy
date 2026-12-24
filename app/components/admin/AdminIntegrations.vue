@@ -73,7 +73,7 @@ const TOOLS = computed<Tool[]>(() => [
   {
     name: 'Google Search Console',
     icon: 'i-simple-icons-googlesearchconsole',
-    what: 'Search queries, impressions, clicks, indexing. The sitemap is /sitemap_index.xml.',
+    what: 'Search queries, impressions, clicks, indexing. The sitemap is /sitemap.xml.',
     on: Boolean(pub.gscVerification),
     how: 'Domain property is verified by DNS; for a URL-prefix property set NUXT_PUBLIC_GSC_VERIFICATION.',
     to: 'https://search.google.com/search-console'

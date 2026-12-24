@@ -7,10 +7,11 @@ import meta from '~~/app/data/lesson-meta.json'
  * neither earn points on the leaderboard nor fill a table with junk.
  */
 const LESSONS = meta as Record<string, { quiz?: boolean }>
+// A path stored or sent from the multilingual era (/es/training/…) still resolves.
 const LOCALE_PREFIX = /^\/(en|es|de|pt|fr|ja|hi)(?=\/|$)/
 
 /**
- * Locale-stripped, trailing-slash-free path; '' when it is not a lesson. A
+ * Prefix-free, trailing-slash-free path; '' when it is not a lesson. A
  * pre-2026-11-23 path (/saql/…) is accepted and returned as its /training/… form.
  */
 export function lessonPath(raw: unknown): string {

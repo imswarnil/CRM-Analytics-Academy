@@ -30,7 +30,7 @@ export interface ProgressData {
  * Completion and bookmarks are optimistic: the tick flips immediately and the
  * request follows; if the write fails the state is rolled back.
  *
- * Paths are stored locale-stripped, so switching language keeps progress.
+ * Paths are stored without a language prefix (/training/…).
  */
 export function useProgress() {
   const completed = useState<Set<string>>('progress-completed', () => new Set())
@@ -38,7 +38,7 @@ export function useProgress() {
   const data = useState<ProgressData | null>('progress-data', () => null)
   const loaded = useState('progress-loaded', () => false)
   const { isSignedIn } = useAuth()
-  const { locales, t } = useI18n()
+  const { t } = useI18n()
   const toast = useToast()
 
   const admin = computed(() => Boolean(data.value?.admin))
@@ -50,8 +50,7 @@ export function useProgress() {
   const rank = computed(() => data.value?.rank ?? null)
 
   function normalise(path: string) {
-    const codes = locales.value.map(l => l.code).join('|')
-    return path.replace(new RegExp(`^/(${codes})(?=/|$)`), '') || '/'
+    return path.replace(/^\/en(?=\/|$)/, '') || '/'
   }
 
   async function load() {

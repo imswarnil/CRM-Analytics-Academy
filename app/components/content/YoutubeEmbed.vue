@@ -15,9 +15,7 @@
  * `loading="lazy"` keeps a video in a lesson body from pulling YouTube's
  * player until it is scrolled to. The lesson's own video at the top passes
  * `autoplay`: it loads at once and asks to play with sound (browsers may refuse autoplay
- * with sound). The embed's URL carries the site language (`hl`, captions), so
- * switching language reloads the player in that language. Under the frame a
- * strip says which language it is playing in and links to YouTube.
+ * with sound). Under the frame a strip links to YouTube.
  *
  * When the video is someone else's, `author` (and `authorUrl`, `creditTitle`)
  * print a credit line under the frame — "Video by <author> — <title> ↗" —
@@ -32,8 +30,6 @@ const props = withDefaults(defineProps<{
   author?: string
   authorUrl?: string
   creditTitle?: string
-  /** A dubbed upload per site language, e.g. { es: 'abc123' } — overrides `id` in that language. */
-  ids?: Record<string, string>
   /** Ask to play on load, with sound. A browser that refuses shows the play button; one click plays it with sound. */
   autoplay?: boolean
   /** Edge to edge: no frame, no rounded corners, capped to the viewport height. */
@@ -46,33 +42,17 @@ const props = withDefaults(defineProps<{
   authorUrl: undefined,
   creditTitle: undefined
 })
-const { t, locale, locales } = useI18n()
-const languageName = computed(() => locales.value.find(l => l.code === locale.value)?.name || locale.value)
-// The video follows the site language. Audio: a dubbed upload when the lesson
-// lists one for this language (`ids`), which is the only way to be certain of
-// the audio; otherwise the original with `hl` set to this language, which
-// only changes the player's own interface: tested 2026-12-24, an embed neither
-// follows `hl` for audio nor exposes audio tracks to the page. Captions in
-// this language are switched on for a language other than English.
-const videoId = computed(() => props.ids?.[locale.value] || props.id)
-// An embed cannot choose the audio track (the player offers captions only to
-// the page), so in another language without a dubbed upload we say where the
-// viewer switches it.
-const audioHint = computed(() => locale.value !== 'en' && !props.ids?.[locale.value])
-const watchUrl = computed(() => `https://www.youtube.com/watch?v=${videoId.value}${props.start ? `&t=${props.start}s` : ''}`)
+const { t } = useI18n()
+const watchUrl = computed(() => `https://www.youtube.com/watch?v=${props.id}${props.start ? `&t=${props.start}s` : ''}`)
 
 const src = computed(() => {
-  const q = new URLSearchParams({ rel: '0', modestbranding: '1', playsinline: '1', hl: locale.value })
-  if (locale.value !== 'en' && !props.ids?.[locale.value]) {
-    q.set('cc_lang_pref', locale.value)
-    q.set('cc_load_policy', '1')
-  }
+  const q = new URLSearchParams({ rel: '0', modestbranding: '1', playsinline: '1' })
   if (props.autoplay) {
     q.set('autoplay', '1')
   }
   if (props.start) q.set('start', String(props.start))
   if (props.end) q.set('end', String(props.end))
-  return `https://www.youtube-nocookie.com/embed/${videoId.value}?${q.toString()}`
+  return `https://www.youtube-nocookie.com/embed/${props.id}?${q.toString()}`
 })
 </script>
 
@@ -101,21 +81,6 @@ const src = computed(() => {
       class="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 text-sm text-(--ink2)"
       :class="flush ? 'px-4 sm:px-8' : 'px-4'"
     >
-      <span class="flex items-center gap-1.5 rounded-full bg-(--ice) px-3 py-1 text-xs font-bold text-(--signal)">
-        <UIcon
-          name="i-lucide-languages"
-          class="size-4"
-        />{{ languageName }}
-      </span>
-      <span
-        v-if="audioHint"
-        class="flex items-center gap-1.5 text-xs"
-      >
-        <UIcon
-          name="i-lucide-settings"
-          class="size-4"
-        />{{ t('lesson.videoAudio') }}
-      </span>
       <span
         v-if="author"
         class="flex min-w-0 items-center gap-1.5 text-xs"

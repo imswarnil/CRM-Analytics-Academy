@@ -1,12 +1,10 @@
 {
-  "language": "English",
   "nav": {
     "dashboards": "Dashboards",
     "academy": "Campuses",
     "about": "About",
     "github": "View on GitHub",
     "theme": "Theme",
-    "chooseLanguage": "Choose language",
     "datasets": "Datasets",
     "contribute": "Contribute",
     "privacy": "Privacy Policy",
@@ -87,7 +85,6 @@
       "companies": "Real teams run on CRM Analytics",
       "proof": {
         "free": "Free, no card",
-        "languages": "7 languages",
         "ai": "Includes AI for analytics"
       },
       "pricing": "See plans",
@@ -166,7 +163,7 @@
     "inside": {
       "lessons": {
         "title": "Short lessons, step by step",
-        "body": "Video and text, a quiz after each, in 7 languages."
+        "body": "Video and text, with a quiz after each."
       },
       "visualisers": {
         "title": "See it run",
@@ -276,15 +273,13 @@
     "facts": {
       "sections": "course sections, in order",
       "exam": "question practice exam",
-      "languages": "languages, incl. Hindi",
       "freeValue": "Free",
       "free": "to start, no card"
     },
     "how": {
       "eyebrow": "How it works",
       "title": "Watch. Build. Check.",
-      "lead": "Every lesson is a short video first. The page under it is the same lesson to read, in your language.",
-      "langText": "Pick a language once. The video, its captions and the page all follow."
+      "lead": "Every lesson is a short video first. The page under it is the same lesson to read."
     },
     "close": {
       "title": "Build your first data model today.",
@@ -332,7 +327,6 @@
       "closeLead": "Sign up for a free org and follow lesson one.",
       "factFree": "Free to start, no card",
       "factOrg": "Your own free org",
-      "factLang": "7 languages",
       "live": "{n} live",
       "barDay": "Salesforce instructor-led, 1 day",
       "barDays": "Salesforce instructor-led, 3 days",
@@ -389,7 +383,7 @@
     "learn": {
       "eyebrow": "Learn in public",
       "title": "Everything open, and free.",
-      "lead": "The whole course, the sample datasets, the one-page notes and the source — free, open source and in 7 languages. New lessons land on YouTube as video walkthroughs.",
+      "lead": "The whole course, the sample datasets, the one-page notes and the source — free and open source. New lessons land on YouTube as video walkthroughs.",
       "open": "Open",
       "yt": {
         "tag": "YouTube",
@@ -480,7 +474,7 @@
   },
   "seo": {
     "homeTitle": "Learn Salesforce CRM Analytics — CRM Analytics Academy",
-    "homeDesc": "Learn Salesforce CRM Analytics with short video lessons in 7 languages. Build recipes, SAQL queries and dashboards in your own free org. Free to start.",
+    "homeDesc": "Learn Salesforce CRM Analytics with short video lessons. Build recipes, SAQL queries and dashboards in your own free org. Free to start.",
     "aboutTitle": "About",
     "aboutDesc": "The story behind CRM Analytics Academy — an open-source curriculum for Salesforce CRM Analytics — and the person who builds it.",
     "resourcesTitle": "Resources",
@@ -657,7 +651,7 @@
     "signUpLink": "Create an account",
     "asideTitle": "Learn CRM Analytics the way it is used at work.",
     "asideText": "Short video lessons, one sales dataset and a quiz after each. Signed in, the site remembers your place.",
-    "asideMeta": "Free · no card · 7 languages",
+    "asideMeta": "Free · no card",
     "eyebrowSignIn": "Sign in",
     "eyebrowSignUp": "Enroll",
     "pageSignIn": "Sign in",
@@ -774,10 +768,6 @@
     },
     "search": "Search resources"
   },
-  "localeAuto": {
-    "switched": "Showing this page in {language}",
-    "keepEnglish": "Keep English"
-  },
   "about": {
     "work": {
       "title": "Seven years of go-to-market analytics"
@@ -789,8 +779,7 @@
     },
     "stats": {
       "years": "years in GTM",
-      "sections": "courses",
-      "languages": "languages"
+      "sections": "courses"
     },
     "page": {
       "title": "Taught by someone who builds these dashboards for a living.",
@@ -814,13 +803,13 @@
   "contribute": {
     "seo": {
       "title": "Contribute",
-      "description": "Full contributor guide: set up locally, write and translate lessons, suggest resources, follow the code style, and open a pull request."
+      "description": "Full contributor guide: set up locally, write lessons, suggest resources, follow the code style, and open a pull request."
     },
     "hero": {
       "eyebrow": "Contribute",
       "title": "Help build the {em}",
       "titleEm": "community",
-      "lead": "Everything you need to add a lesson, translate content, suggest a resource, or improve the code.",
+      "lead": "Everything you need to add a lesson, suggest a resource, or improve the code.",
       "github": "View on GitHub",
       "suggest": "Suggest a resource"
     },
@@ -837,11 +826,6 @@
           "title": "Fix or suggest a lesson",
           "text": "Something unclear or wrong, or a topic you want covered.",
           "cta": "Send a fix"
-        },
-        "translation": {
-          "title": "Improve a translation",
-          "text": "A sentence that reads wrong in your language.",
-          "cta": "Suggest wording"
         },
         "code": {
           "title": "Improve the code",
@@ -992,8 +976,6 @@
       "eyebrow": "Privacy",
       "lead": "CRM Analytics Academy is a free curriculum, funded by advertising. Here is exactly what it stores and what the ads do."
     },
-    "englishPrevails": "This policy is machine-translated from English. If the two versions differ, the English version prevails. {link}",
-    "englishLink": "Read the English version",
     "sections": [
       {
         "title": "What we collect",
@@ -1050,8 +1032,6 @@
       "eyebrow": "Terms",
       "lead": "The ground rules for using this free curriculum."
     },
-    "englishPrevails": "These terms are machine-translated from English. If the two versions differ, the English version prevails. {link}",
-    "englishLink": "Read the English version",
     "sections": [
       {
         "title": "Using this site",
@@ -1120,7 +1100,7 @@
       "lessons": "lessons planned",
       "live": "live now",
       "minutes": "minutes live",
-      "languages": "languages",
+      "languages": "learning path",
       "free": "forever",
       "freeValue": "Free",
       "courses": "courses"
@@ -1152,7 +1132,7 @@
       "org": "Hands-on in your own free org",
       "quiz": "A quiz after every lesson",
       "notes": "One-page notes per course",
-      "languages": "In seven languages",
+      "languages": "Sample data to practise on",
       "proTitle": "Unlock every lesson with Pro"
     }
   },
@@ -1193,8 +1173,7 @@
     },
     "previous": "Previous",
     "next": "Next",
-    "contents": "Contents",
-    "videoAudio": "For audio in your language: player settings, then Audio track."
+    "contents": "Contents"
   },
   "credits": {
     "title": "Credits & sources",
@@ -1528,10 +1507,6 @@
       "lesson": {
         "label": "A lesson fix or idea",
         "hint": "Something wrong in a lesson, or a topic you want covered."
-      },
-      "translation": {
-        "label": "A translation fix",
-        "hint": "A sentence that reads wrong in your language."
       }
     },
     "f": {
@@ -1548,23 +1523,18 @@
       "idea": "Suggest a lesson",
       "whichLesson": "Which lesson? (title or link)",
       "ideaTitle": "What should the lesson be about?",
-      "language": "Language",
-      "page": "Which page?",
-      "wrong": "What it says now",
       "resType": "What kind is it?",
       "section": "Which part of the course does it help with?"
     },
     "ph": {
       "company": "e.g. Acme Corp",
-      "source": "A job post, customer story or case study that names CRM Analytics.",
-      "page": "Paste the page link or its title."
+      "source": "A job post, customer story or case study that names CRM Analytics."
     },
     "body": {
       "resource": "Why is it useful?",
       "company": "What does the source say?",
       "nominate": "Why do they deserve it?",
-      "lesson": "Describe it",
-      "translation": "What it should say"
+      "lesson": "Describe it"
     },
     "bodyHelp": "A few sentences is plenty.",
     "optional": "Optional",
@@ -1594,9 +1564,6 @@
       "why": "Write at least a sentence (20 characters or more).",
       "company": "Add the company's name.",
       "name": "Add their name.",
-      "locale": "Pick the language.",
-      "page": "Say which page it is on.",
-      "correction": "Fill in both what it says and what it should say.",
       "generic": "That didn't go through. Please try again."
     },
     "pointsBadge": "+25 points for every approved contribution",
@@ -2008,7 +1975,7 @@
     "slotCta": "Become a sponsor",
     "eyebrow": "Sponsor the Academy",
     "title": "Reach the people who build Salesforce analytics.",
-    "lead": "Salesforce admins, analysts, GTM engineers and RevOps teams learn CRM Analytics here, in 7 languages. Sponsors support free lessons and appear where learners already are.",
+    "lead": "Salesforce admins, analysts, GTM engineers and RevOps teams learn CRM Analytics here. Sponsors support free lessons and appear where learners already are.",
     "whereTitle": "Where sponsors appear",
     "where": {
       "lessons": {
@@ -2057,8 +2024,7 @@
     "features": {
       "f1": "One page per section, short and to the point",
       "f2": "Hand-drawn diagrams and charts",
-      "f3": "A real PDF: preview it, download it, print it",
-      "f4": "In seven languages, including Hindi and Japanese"
+      "f3": "A real PDF: preview it, download it, print it"
     },
     "seePreview": "See a preview",
     "status": "{ready} of {total} sections ready",

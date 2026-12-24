@@ -67,7 +67,7 @@ const bars = [120, 190, 160, 250, 300]
       <div :style="{ display: 'flex', alignItems: 'center', gap: '18px', borderTop: `2px solid ${C.line}`, paddingTop: '22px' }">
         <span :style="{ fontSize: '22px', fontWeight: 600, color: C.white, letterSpacing: '0.04em' }">crmanalytics.imswarnil.com</span>
         <span :style="{ flex: 1 }" />
-        <span :style="{ fontSize: '20px', fontWeight: 700, color: C.white, background: C.signal, padding: '8px 16px', borderRadius: '6px', letterSpacing: '0.08em' }">{{ spec || 'FREE TO START · 7 LANGUAGES' }}</span>
+        <span :style="{ fontSize: '20px', fontWeight: 700, color: C.white, background: C.signal, padding: '8px 16px', borderRadius: '6px', letterSpacing: '0.08em' }">{{ spec || 'FREE TO START' }}</span>
       </div>
     </div>
   </div>

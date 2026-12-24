@@ -20,27 +20,21 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, 
 const url = path => `https://${HOST}${path === '/' ? '' : path}`
 const strip = s => s.replace(/^\d+\./, '').replace(/\.md$/, '')
 
-/** content/es/training/04.saql/03.functions.md → /es/course/saql/functions */
+/** content/en/training/04.saql/03.functions.md → /training/saql/functions */
 function routeOf(file) {
   const parts = file.split('/')
   if (parts[0] !== 'content') return null
   if (parts[1] === 'resources') return '/resources'
   if (parts.length !== 5 || parts[2] !== 'training' || !file.endsWith('.md')) return null
   const [, locale, , section, lesson] = parts
-  const prefix = locale === 'en' ? '' : `/${locale}`
+  if (locale !== 'en') return null
   const slug = strip(lesson)
-  return `${prefix}/training/${strip(section)}${slug === 'index' ? '' : `/${slug}`}`
+  return `/training/${strip(section)}${slug === 'index' ? '' : `/${slug}`}`
 }
 
 async function fromSitemap() {
-  const index = await (await fetch(url('/sitemap_index.xml'))).text()
-  const children = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
-  const urls = new Set()
-  for (const child of children) {
-    const xml = await (await fetch(child)).text()
-    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) urls.add(m[1])
-  }
-  return [...urls]
+  const xml = await (await fetch(url('/sitemap.xml'))).text()
+  return [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]))]
 }
 
 let urls

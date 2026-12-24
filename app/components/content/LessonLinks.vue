@@ -13,9 +13,6 @@ defineProps<{
   items: { label: string, to: string, description?: string, icon?: string }[]
 }>()
 
-const { locale, localeCodes } = useI18n()
-const localized = (to: string) => localizeHref(to, locale.value, localeCodes.value)
-
 function external(to: string) {
   return /^https?:\/\//.test(to)
 }
@@ -26,7 +23,7 @@ function external(to: string) {
     <NuxtLink
       v-for="(link, i) in items"
       :key="i"
-      :to="localized(link.to)"
+      :to="link.to"
       :target="external(link.to) ? '_blank' : undefined"
       :rel="external(link.to) ? 'noopener' : undefined"
       class="group flex min-w-0 items-center gap-3 border border-(--line) bg-(--card) px-4 py-3 transition hover:border-(--signal) hover:bg-(--ice) rounded-2xl"

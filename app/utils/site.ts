@@ -7,10 +7,3 @@ export const SITE = {
   github: 'https://github.com/imswarnil/CRM-Analytics-Academy',
   youtube: 'https://www.youtube.com/@crmanalyticsacademy'
 }
-
-/**
- * The visitor's language decision — written by the first-visit auto-pick
- * (plugins/locale-auto.client.ts) and by the header switcher, and by nothing
- * else. The i18n module's own cookie can't serve: it rewrites it on hydration.
- */
-export const LOCALE_CHOICE_COOKIE = 'crma_locale'

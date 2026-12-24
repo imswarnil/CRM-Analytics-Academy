@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * The notes as real PDF files: public/notes/<locale>/<section>.pdf, printed
- * from the rendered notes page (/[<locale>/]notes/<section>) by local headless
- * Chrome with the page's own A4 print stylesheet. The PDFs are committed, the
- * way translations are; `app/data/notes-pdfs.json` lists them (the page shows
+ * The notes as real PDF files: public/notes/en/<section>.pdf, printed
+ * from the rendered notes page (/notes/<section>) by local headless
+ * Chrome with the page's own A4 print stylesheet. The PDFs are committed;
+ * `app/data/notes-pdfs.json` lists them (the page shows
  * a download and a preview only for files that exist) with a hash of what
  * each one was printed from, so only changed sheets are printed again.
  *
@@ -27,7 +27,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CONTENT = path.join(ROOT, 'content')
 const MANIFEST = path.join(ROOT, 'app/data/notes-pdfs.json')
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const DEFAULT_LOCALE = 'en'
+const LOCALE = 'en'
 // What a sheet looks like on paper depends on these as well as its markdown.
 const LOOK = ['app/components/NotesSheet.vue', 'app/components/content/HandChart.vue', 'app/pages/notes/[slug].vue']
 
@@ -43,20 +43,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 function sheets() {
   const out = []
-  for (const locale of readdirSync(CONTENT)) {
-    const dir = path.join(CONTENT, locale, 'notes')
-    if (!existsSync(dir) || !statSync(dir).isDirectory()) continue
-    for (const f of readdirSync(dir).filter(f => f.endsWith('.md'))) {
-      const slug = f.replace(/\.md$/, '')
-      out.push({ locale, slug, key: `${locale}/${slug}`, src: path.join(dir, f) })
-    }
+  const dir = path.join(CONTENT, LOCALE, 'notes')
+  if (!existsSync(dir)) return out
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.md'))) {
+    const slug = f.replace(/\.md$/, '')
+    out.push({ slug, key: `${LOCALE}/${slug}`, src: path.join(dir, f) })
   }
   return out.sort((a, b) => a.key.localeCompare(b.key))
 }
 
 const look = createHash('sha256').update(LOOK.map(f => existsSync(path.join(ROOT, f)) ? readFileSync(path.join(ROOT, f)) : '').join('\n')).digest('hex')
 const hashOf = s => createHash('sha256').update(readFileSync(s.src)).update(look).digest('hex').slice(0, 16)
-const pdfPath = s => path.join(ROOT, 'public', 'notes', s.locale, `${s.slug}.pdf`)
+const pdfPath = s => path.join(ROOT, 'public', 'notes', LOCALE, `${s.slug}.pdf`)
 
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {}
 const all = sheets()
@@ -86,7 +84,7 @@ if (!existsSync(CHROME)) {
 
 async function reachable(base, s) {
   try {
-    const res = await fetch(`${base}${s.locale === DEFAULT_LOCALE ? '' : `/${s.locale}`}/notes/${s.slug}`, { signal: AbortSignal.timeout(60_000) })
+    const res = await fetch(`${base}/notes/${s.slug}`, { signal: AbortSignal.timeout(60_000) })
     return res.ok
   } catch {
     return false
@@ -185,7 +183,7 @@ try {
   }
   chrome = await openChrome()
   for (const s of stale) {
-    const url = `${base}${s.locale === DEFAULT_LOCALE ? '' : `/${s.locale}`}/notes/${s.slug}`
+    const url = `${base}/notes/${s.slug}`
     // Warm the route (dev compiles on first hit), then print it.
     await reachable(base, s)
     const out = pdfPath(s)

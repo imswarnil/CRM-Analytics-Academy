@@ -17,20 +17,19 @@ import { ROADMAP } from '~/data/roadmap'
 
 definePageMeta({ middleware: 'auth' })
 
-const { t, locales } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 useSeoMeta({ title: t('contrib.title'), robots: 'noindex, nofollow' })
 
-type Type = 'resource' | 'company' | 'nominate' | 'lesson' | 'translation'
+type Type = 'resource' | 'company' | 'nominate' | 'lesson'
 type Kind = 'resource' | 'lesson-idea' | 'nomination'
 
 const TYPES: { value: Type, icon: string }[] = [
   { value: 'resource', icon: 'i-lucide-link' },
   { value: 'company', icon: 'i-lucide-building-2' },
   { value: 'nominate', icon: 'i-lucide-award' },
-  { value: 'lesson', icon: 'i-lucide-lightbulb' },
-  { value: 'translation', icon: 'i-lucide-languages' }
+  { value: 'lesson', icon: 'i-lucide-lightbulb' }
 ]
 const LEGACY: Record<string, Type> = { 'resource': 'resource', 'lesson-idea': 'lesson', 'nomination': 'nominate', 'snippet': 'lesson', 'dashboard': 'resource' }
 const fromQuery = String(route.query.type ?? route.query.kind ?? '')
@@ -46,8 +45,6 @@ const form = reactive({
   role: 'learner' as string,
   self: false,
   lessonMode: 'fix' as 'fix' | 'idea',
-  locale: '' as string,
-  wrong: '',
   resType: 'article' as ResType,
   section: '' as string,
   website: '' // honeypot — hidden from people
@@ -82,7 +79,6 @@ function guessTitle() {
   }
 }
 const ROLES = ['learner', 'mentor', 'creator', 'contributor'] as const
-const localeItems = computed(() => locales.value.filter(l => l.code !== 'en').map(l => ({ label: l.name ?? l.code, value: l.code as string })))
 
 const len = (s: string) => s.trim().length
 
@@ -108,11 +104,6 @@ const problem = computed(() => {
       if (len(form.title) < 3) return t('contrib.err.title')
       if (len(form.body) < 20) return t('contrib.err.why')
       return ''
-    case 'translation':
-      if (!form.locale) return t('contrib.err.locale')
-      if (len(form.title) < 3) return t('contrib.err.page')
-      if (len(form.wrong) < 2 || len(form.body) < 2) return t('contrib.err.correction')
-      return ''
   }
   return t('contrib.err.pick')
 })
@@ -129,14 +120,6 @@ function payload() {
       return { kind: 'nomination' as Kind, title: clip(form.title, 160), url: form.url.trim() || undefined, description: clip(form.body, 2000), tags: [form.role], details: { type: 'nominate', role: form.role, self: form.self } }
     case 'lesson':
       return { kind: 'lesson-idea' as Kind, title: clip(`${form.lessonMode === 'fix' ? 'Fix' : 'Idea'}: ${form.title}`, 160), description: clip(form.body, 2000), tags: [form.lessonMode === 'fix' ? 'lesson-fix' : 'lesson-idea'], details: { type: 'lesson', mode: form.lessonMode } }
-    case 'translation':
-      return {
-        kind: 'lesson-idea' as Kind,
-        title: clip(`Translation (${form.locale}): ${form.title}`, 160),
-        description: clip(`Wrong: ${form.wrong}\nSuggested: ${form.body}`, 2000),
-        tags: ['translation', form.locale],
-        details: { type: 'translation', locale: form.locale, lessonPath: form.title.trim(), wrong: form.wrong.trim(), suggested: form.body.trim() }
-      }
   }
   throw new Error('pick a type')
 }
@@ -156,7 +139,7 @@ async function send() {
     useNuxtApp().$track?.('contribute', type.value ?? '')
     sent.value = true
     tried.value = false
-    Object.assign(form, { url: '', title: '', body: '', company: '', wrong: '', self: false, section: '' })
+    Object.assign(form, { url: '', title: '', body: '', company: '', self: false, section: '' })
     await refreshMine()
   } catch (e) {
     const err = e as { statusMessage?: string, data?: { statusMessage?: string } }
@@ -419,42 +402,6 @@ const STATUS: Record<Mine['status'], string> = {
               <UInput
                 v-model="form.title"
                 size="lg"
-                class="w-full"
-              />
-            </UFormField>
-          </template>
-
-          <template v-if="type === 'translation'">
-            <UFormField
-              :label="t('contrib.f.language')"
-              required
-            >
-              <USelect
-                v-model="form.locale"
-                :items="localeItems"
-                size="lg"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              :label="t('contrib.f.page')"
-              :hint="t('contrib.ph.page')"
-              required
-            >
-              <UInput
-                v-model="form.title"
-                size="lg"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              :label="t('contrib.f.wrong')"
-              required
-            >
-              <UTextarea
-                v-model="form.wrong"
-                :rows="2"
-                autoresize
                 class="w-full"
               />
             </UFormField>

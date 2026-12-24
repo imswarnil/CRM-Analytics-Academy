@@ -7,7 +7,7 @@
 export default defineEventHandler(async (event) => {
   const user = await requireUser(event)
   await rateLimit(event, 'checkout', 20, 60)
-  const body = await readBody<{ plan?: string, locale?: string }>(event).catch(() => null)
+  const body = await readBody<{ plan?: string }>(event).catch(() => null)
   const plan = body?.plan === 'lifetime' ? 'lifetime' : isSubscriptionPlan(body?.plan) ? body.plan : null
   if (!plan) throw createError({ statusCode: 400, statusMessage: 'Pick monthly, yearly or lifetime.' })
   if (await hasPro(user.id)) throw createError({ statusCode: 409, statusMessage: 'You already have Pro.' })
@@ -44,7 +44,7 @@ export default defineEventHandler(async (event) => {
     ...(plan !== 'lifetime' ? { subscription_data: { metadata: meta } } : { payment_intent_data: { metadata: meta } }),
     success_url: `${origin}/dashboard?checkout=success`,
     cancel_url: `${origin}/pro?checkout=cancelled`,
-    locale: ['es', 'de', 'pt', 'fr', 'ja'].includes(String(body?.locale)) ? body!.locale : 'auto'
+    locale: 'auto'
   })
   return { url: session.url }
 })

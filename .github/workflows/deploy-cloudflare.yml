@@ -43,9 +43,8 @@ jobs:
       - run: pnpm typecheck
 
       # `pnpm build` runs scripts/prebuild.mjs first (lesson meta, search index,
-      # llms.txt, raw markdown) and raises the V8 heap — prerendering 12 locales
-      # plus the OG images exceeds the default. Translation is skipped here
-      # (CI is set): the locales are translated locally and committed.
+      # llms.txt, raw markdown) and raises the V8 heap — prerendering every
+      # page plus the OG images exceeds the default.
       - name: Build (prerender + Worker)
         run: pnpm build
         env:

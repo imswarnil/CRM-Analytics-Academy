@@ -8,23 +8,21 @@ import pdfs from '~/data/notes-pdfs.json'
  * show as coming); "Download all as PDF" prints the whole stack, one sheet per
  * A4 page. Each sheet also has its own page at /notes/<section>.
  */
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 
 if (import.meta.server && !import.meta.prerender && !import.meta.dev) {
   throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
 }
-const { data: sheets } = await useAsyncData(`notes-all-${locale.value}`, async () => {
-  const own = await queryCollection('notes').where('path', 'LIKE', `/${locale.value}/notes/%`).all()
-  return own.length || locale.value === DEFAULT_LOCALE ? own : queryCollection('notes').where('path', 'LIKE', `/${DEFAULT_LOCALE}/notes/%`).all()
-})
+const { data: sheets } = await useAsyncData('notes-all', () =>
+  queryCollection('notes').where('path', 'LIKE', `/${DEFAULT_LOCALE}/notes/%`).all())
 const rows = computed(() => ROADMAP.map((s, i) => {
   const sheet = (sheets.value ?? []).find(n => n.section === s.slug)
   return { n: i + 1, slug: s.slug, icon: s.icon, title: sheet?.title ?? t(`roadmap.${s.key}.title`), sheet }
 }))
 const ready = computed(() => rows.value.filter(r => r.sheet))
-// The printed PDF of a sheet (scripts/notes-pdf.mjs): this language's, else English.
-const pdfOf = (slug: string) => [`${locale.value}/${slug}`, `${DEFAULT_LOCALE}/${slug}`].find(k => (pdfs as Record<string, unknown>)[k])
+// The printed PDF of a sheet (scripts/notes-pdf.mjs), when there is one.
+const pdfOf = (slug: string) => [`${DEFAULT_LOCALE}/${slug}`].find(k => (pdfs as Record<string, unknown>)[k])
 
 const print = () => {
   // Print every sheet in full, whatever is expanded on screen.
@@ -126,12 +124,12 @@ usePageSchema(() => ({
 
           <ul class="mt-5 grid gap-2 sm:grid-cols-2">
             <li
-              v-for="(f, i) in ['f1', 'f2', 'f3', 'f4']"
+              v-for="(f, i) in ['f1', 'f2', 'f3']"
               :key="f"
               class="flex items-start gap-2.5 text-sm text-(--ink)"
             >
               <UIcon
-                :name="['i-lucide-file-text', 'i-lucide-chart-column', 'i-lucide-file-down', 'i-lucide-languages'][i]!"
+                :name="['i-lucide-file-text', 'i-lucide-chart-column', 'i-lucide-file-down'][i]!"
                 class="mt-0.5 size-5 shrink-0 text-(--signal)"
               />{{ t(`notes.features.${f}`) }}
             </li>

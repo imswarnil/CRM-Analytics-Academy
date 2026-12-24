@@ -1,29 +1,7 @@
 /**
- * Countries, the site language each opens in, and the region each is ranked
- * in. Shared by the first-visit language pick (app/plugins/locale-auto.client.ts),
- * the regional leaderboard and the home page's reach stats (server/api).
+ * Countries and the region each is ranked in.
  * Codes are ISO 3166-1 alpha-2, as Cloudflare sends them (`cf.country`).
  */
-
-/**
- * Country → site locale. Unlisted countries open in English. India, Pakistan,
- * the Philippines, Nigeria and similar are deliberately not mapped: the
- * Salesforce work there happens in English.
- */
-export const COUNTRY_LOCALE: Record<string, string> = {
-  // Spanish
-  ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es',
-  DO: 'es', HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', GQ: 'es',
-  // German
-  DE: 'de', AT: 'de', LI: 'de', CH: 'de',
-  // Portuguese
-  BR: 'pt', PT: 'pt', AO: 'pt', MZ: 'pt', CV: 'pt',
-  // French
-  FR: 'fr', MC: 'fr', SN: 'fr', CI: 'fr', ML: 'fr', BF: 'fr', NE: 'fr', TG: 'fr', BJ: 'fr', GA: 'fr', CD: 'fr', CG: 'fr', HT: 'fr',
-  GN: 'fr', CM: 'fr', MG: 'fr', LU: 'fr', BE: 'fr',
-  // Japanese
-  JP: 'ja'
-}
 
 export const REGIONS = {
   'north-america': 'North America',
