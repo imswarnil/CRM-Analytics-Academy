@@ -43,7 +43,7 @@ const localePath = useLocalePath()
           {{ t('soon.youtube') }}
         </UButton>
         <UButton
-          :to="localePath('/course')"
+          :to="localePath('/training')"
           color="neutral"
           variant="outline"
           size="lg"

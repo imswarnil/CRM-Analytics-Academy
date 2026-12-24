@@ -29,10 +29,6 @@ usePageSchema(() => ({
   <div>
     <!-- Header -->
     <section class="relative overflow-hidden bg-(--navy) text-white">
-      <div
-        class="graph-paper-navy pointer-events-none absolute inset-0 opacity-40"
-        aria-hidden="true"
-      />
       <div class="relative mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <p class="eyebrow text-blueprint-200">
           {{ t('dashboardsPage.eyebrow') }}
@@ -147,7 +143,7 @@ usePageSchema(() => ({
           {{ t('dashboardsPage.ctaTitle') }}
         </h2>
         <UButton
-          :to="localePath('/course')"
+          :to="localePath('/training')"
           size="xl"
           trailing-icon="i-lucide-arrow-right"
           class="mt-6"

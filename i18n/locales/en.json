@@ -28,7 +28,7 @@
     "pro": "Pricing",
     "billing": "Access",
     "main": {
-      "course": "Course",
+      "course": "Training",
       "concept": "Concepts",
       "about": "About",
       "pricing": "Pricing",
@@ -45,7 +45,7 @@
     "hire": "Hire me",
     "tab": {
       "home": "Home",
-      "course": "Course",
+      "course": "Training",
       "build": "Build",
       "me": "Me"
     }
@@ -83,11 +83,10 @@
       "eyebrow": "Video course for Salesforce CRM Analytics",
       "title": "Watch a lesson. Build a dashboard.",
       "lead": "Short video lessons in your language. Follow along in your own free Salesforce org: bring the data in, build recipes, write queries and ship the dashboards a revenue team opens every morning.",
-      "start": "Start the course",
+      "start": "Start training",
       "watch": "Watch on YouTube",
       "social": "Join learners building their first dashboard.",
       "companies": "Real teams run on CRM Analytics",
-      "curriculum": "Start here",
       "proof": {
         "free": "Free, no card",
         "languages": "7 languages",
@@ -310,7 +309,7 @@
     },
     "v2": {
       "learnEyebrow": "The course",
-      "learnTitle": "Seven sections. One path.",
+      "learnTitle": "Seven courses. One path.",
       "learnLead": "From your first dataset to predictions on Salesforce records.",
       "lessons": "{n} lessons",
       "howTitle": "How every lesson works",
@@ -378,7 +377,7 @@
         "metric": "win likelihood"
       },
       "pathLead": "Fundamentals first, then one dashboard after another.",
-      "seeCourse": "See the whole course"
+      "seeCourse": "See all training"
     },
     "scenes": {
       "alt": "A CRM Analytics dashboard: pipeline KPIs, a monthly bar chart, a stage donut and a conversion funnel",
@@ -454,7 +453,7 @@
       "linkedin": "Connect on LinkedIn"
     },
     "art": {
-      "alt": "A person at a laptop, with Salesforce data, a recipe, a query and a dashboard around them"
+      "alt": "A sales dashboard with the recipe that feeds it and the query behind it"
     },
     "companies": {
       "eyebrow": "In the real world",
@@ -480,7 +479,15 @@
       },
       "country": "Country",
       "note": "Medians from the SF Ben Salesforce Salary Survey 2025-26 ({n} respondents). The levels are the survey's own, not years of experience, and a dash means it had too few answers. Pay also changes with the company and the city.",
-      "source": "Read the survey"
+      "source": "Read the survey",
+      "currency": "Currency",
+      "local": "Local currency",
+      "periodLabel": "Period",
+      "period": {
+        "annual": "Per year",
+        "monthly": "Per month"
+      },
+      "rateNote": "Other currencies are converted at the European Central Bank reference rates of {date}. That shows the size of the number, not what the job pays in your country."
     }
   },
   "footer": {
@@ -682,7 +689,7 @@
       }
     },
     "close": {
-      "eyebrow": "Start here",
+      "eyebrow": "Training",
       "title": "Build the whole stack, one lesson at a time",
       "lead": "The course walks the same four layers you just read, on real data.",
       "hire": "Hire me to build it"
@@ -873,7 +880,7 @@
     "noAccount": "New here?",
     "signUpLink": "Create an account",
     "asideTitle": "Learn CRM Analytics the way it is used at work.",
-    "asideText": "Most lessons, every dataset and every quiz are free. Signed in, you read without ads and the site remembers your place.",
+    "asideText": "Short video lessons, one sales dataset and a quiz after each. Signed in, the site remembers your place.",
     "asideMeta": "Free · no card · 7 languages",
     "eyebrowSignIn": "Sign in",
     "eyebrowSignUp": "Enroll",
@@ -1006,17 +1013,26 @@
     },
     "stats": {
       "years": "years in GTM",
-      "sections": "course sections",
+      "sections": "courses",
       "languages": "languages"
     },
     "page": {
       "title": "Taught by someone who builds these dashboards for a living.",
-      "lead": "I spent seven years turning pipeline, CPQ and product data into dashboards sales teams open every morning. This course is that work, in order, for anyone who wants to learn it.",
+      "lead": "I spent seven years turning pipeline, CPQ and product data into dashboards sales teams open every morning. This training is that work, in order, for anyone who wants to learn it.",
       "pillars": {
         "free": "Free to start",
         "path": "A path, not a pile",
         "hands": "Built on real data"
       }
+    },
+    "what": {
+      "title": "What this training is",
+      "free": "The core lessons are open to everyone. No card, no trial clock.",
+      "path": "Seven courses in the order you would learn them on the job.",
+      "hands": "Every lesson uses one sales dataset, so the dashboards you build look like real ones."
+    },
+    "built": {
+      "title": "What I built along the way"
     }
   },
   "contribute": {
@@ -1297,13 +1313,13 @@
   },
   "curriculumPage": {
     "seo": {
-      "title": "Start learning Salesforce CRM Analytics — the full course",
-      "description": "The CRM Analytics course in order: the Salesforce data model, data prep, visualization, SAQL, bindings, sharing and embedding, and Einstein Discovery."
+      "title": "Salesforce CRM Analytics training: every course, in order",
+      "description": "All the CRM Analytics training in order: the Salesforce data model, data prep, visualization, SAQL, bindings, sharing and embedding, and Einstein Discovery. Short video lessons."
     },
     "hero": {
-      "eyebrow": "The course",
-      "title": "Start here.",
-      "lead": "Seven sections, in order. Finish one and you can build what it teaches.",
+      "eyebrow": "Training",
+      "title": "CRM Analytics training",
+      "lead": "Seven courses, in order. Each one is a handful of short video lessons.",
       "first": "Start lesson 1",
       "pricing": "See plans"
     },
@@ -1332,7 +1348,7 @@
       "free": "forever",
       "freeValue": "Free"
     },
-    "crumb": "Course",
+    "crumb": "Training",
     "path": "The path",
     "pathLead": "Seven sections, one after another. Each lesson builds on the one before it.",
     "kind": {
@@ -1344,7 +1360,9 @@
     "nextUp": "Next up",
     "firstUp": "Start with",
     "continue": "Continue",
-    "allDone": "You finished every published lesson."
+    "allDone": "You finished every published lesson.",
+    "courses": "All courses",
+    "course": "Course {n}"
   },
   "lesson": {
     "authors": {

@@ -42,3 +42,13 @@ export const SALARIES: Record<'developer' | 'analyst', SalaryRow[]> = {
     { country: 'AU', currency: 'AUD', junior: null, mid: 111500, senior: 150000 }
   ]
 }
+
+/**
+ * Units of each currency per 1 US dollar: European Central Bank reference
+ * rates (via frankfurter.dev) on the date below. Only used when a reader asks
+ * to see every row in one currency; refresh them with the survey figures.
+ */
+export const FX = {
+  date: '2026-12-23',
+  perUsd: { USD: 1, INR: 92.85, GBP: 0.78357, EUR: 0.9365, CAD: 1.4381, AUD: 1.5393, BRL: 5.652 } as Record<string, number>
+}

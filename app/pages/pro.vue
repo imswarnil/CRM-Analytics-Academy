@@ -192,7 +192,7 @@ usePageSchema(() => ({
             </p>
             <p class="mt-2 h-5 text-sm text-(--ink2)" />
             <UButton
-              :to="localePath('/course')"
+              :to="localePath('/training')"
               block
               size="lg"
               color="neutral"

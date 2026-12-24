@@ -41,7 +41,7 @@ defineProps<{
       <li
         v-for="(s, i) in items"
         :key="i"
-        class="flex w-[calc(100%-2rem)] shrink-0 snap-start flex-col border border-(--line) graph-paper-fine bg-(--card) p-5 sm:w-[19rem] rounded-2xl"
+        class="flex w-[calc(100%-2rem)] shrink-0 snap-start flex-col border border-(--line) bg-(--card) p-5 sm:w-[19rem] rounded-2xl"
       >
         <div class="mb-3 flex items-center justify-between gap-2">
           <span

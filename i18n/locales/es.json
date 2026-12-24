@@ -45,7 +45,7 @@
     "hire": "Contratadme",
     "tab": {
       "home": "Inicio",
-      "course": "Curso",
+      "course": "Capacitación",
       "build": "Build",
       "me": "Me"
     }
@@ -83,11 +83,10 @@
       "eyebrow": "Curso de vídeo para Salesforce CRM Analytics",
       "title": "Mira una lección. Construye un dashboard.",
       "lead": "Clases de vídeo cortas en tu idioma. Seguir adelante en su propio libre Salesforce org: traer los datos, construir recetas, escribir consultas y enviar los dashboards un equipo de ingresos se abre cada mañana.",
-      "start": "Iniciar el curso",
+      "start": "Formación inicial",
       "watch": "Mira en YouTube",
       "social": "Únete a los estudiantes construyendo su primer dashboard.",
       "companies": "Equipos reales corren CRM Analytics",
-      "curriculum": "Empieza aquí",
       "proof": {
         "free": "Libre, sin tarjeta",
         "languages": "7 idiomas",
@@ -310,7 +309,7 @@
     },
     "v2": {
       "learnEyebrow": "El curso",
-      "learnTitle": "Siete secciones. Un camino.",
+      "learnTitle": "Siete cursos. Un camino.",
       "learnLead": "Desde su primer conjunto de datos a predicciones sobre Salesforce registros.",
       "lessons": "{n} lecciones",
       "howTitle": "Cómo funciona cada lección",
@@ -378,7 +377,7 @@
         "metric": "ganar probabilidad"
       },
       "pathLead": "Fundamentos primero, luego un tablero tras otro.",
-      "seeCourse": "Ver todo el curso"
+      "seeCourse": "Ver todo el entrenamiento"
     },
     "scenes": {
       "alt": "A CRM Analytics dashboard: tubería KPIs, un gráfico de barras mensual, un donut de etapa y un embudo de conversión",
@@ -454,7 +453,7 @@
       "linkedin": "Conectarse en LinkedIn"
     },
     "art": {
-      "alt": "Una persona en un portátil, con Salesforce datos, una receta, una consulta y un panel alrededor de ellos"
+      "alt": "Un panel de ventas con la receta que lo alimenta y la consulta detrás de ella"
     },
     "companies": {
       "eyebrow": "En el mundo real",
@@ -480,7 +479,15 @@
       },
       "country": "País",
       "note": "Medianos del SF Ben Salesforce Encuesta de sueldos 2025-26 (en inglés){n} encuestados). Los niveles son los propios de la encuesta, no años de experiencia, y un dash significa que tenía muy pocas respuestas. Pagar también cambia con la compañía y la ciudad.",
-      "source": "Lea la encuesta"
+      "source": "Lea la encuesta",
+      "currency": "Moneda",
+      "local": "Moneda local",
+      "periodLabel": "Período",
+      "period": {
+        "annual": "Por año",
+        "monthly": "Por mes"
+      },
+      "rateNote": "Otras monedas se convierten en las tasas de referencia del Banco Central Europeo {date}. Eso muestra el tamaño del número, no lo que el trabajo paga en su país."
     }
   },
   "footer": {
@@ -682,7 +689,7 @@
       }
     },
     "close": {
-      "eyebrow": "Empieza aquí",
+      "eyebrow": "Capacitación",
       "title": "Construir toda la pila, una lección a la vez",
       "lead": "El curso camina las mismas cuatro capas que acabas de leer, en datos reales.",
       "hire": "Contratadme para construirlo"
@@ -873,7 +880,7 @@
     "noAccount": "¿Eres nuevo aquí?",
     "signUpLink": "Crear una cuenta",
     "asideTitle": "Aprender CRM Analytics como se utiliza en el trabajo.",
-    "asideText": "La mayoría de las lecciones, cada conjunto de datos y cada prueba son libres. Iniciada, lee sin anuncios y el sitio recuerda su lugar.",
+    "asideText": "Clases de vídeo cortas, un conjunto de datos de ventas y una prueba después de cada uno. Firmada, el sitio recuerda su lugar.",
     "asideMeta": "Gratis · sin tarjeta · 7 idiomas",
     "eyebrowSignIn": "Iniciar sesión",
     "eyebrowSignUp": "Inscripción",
@@ -1006,17 +1013,26 @@
     },
     "stats": {
       "years": "años en GTM",
-      "sections": "secciones del curso",
+      "sections": "cursos",
       "languages": "idiomas"
     },
     "page": {
       "title": "Traido por alguien que construye estos tableros para vivir.",
-      "lead": "Pasé siete años convirtiendo datos de tuberías, CPQ y productos en equipos de ventas de paneles abiertos cada mañana. Este curso es ese trabajo, en orden, para cualquiera que quiera aprenderlo.",
+      "lead": "Pasé siete años convirtiendo datos de tuberías, CPQ y productos en equipos de ventas de paneles abiertos cada mañana. Este entrenamiento es ese trabajo, en orden, para cualquiera que quiera aprenderlo.",
       "pillars": {
         "free": "Gratis para empezar",
         "path": "Un camino, no un montón",
         "hands": "Construido en datos reales"
       }
+    },
+    "what": {
+      "title": "Qué es este entrenamiento",
+      "free": "Las lecciones básicas están abiertas a todos. Sin tarjeta, sin reloj de prueba.",
+      "path": "Siete cursos en el orden que los aprendería en el trabajo.",
+      "hands": "Cada lección utiliza un conjunto de datos de ventas, así que los paneles que construyes parecen reales."
+    },
+    "built": {
+      "title": "Lo que construí en el camino"
     }
   },
   "contribute": {
@@ -1297,13 +1313,13 @@
   },
   "curriculumPage": {
     "seo": {
-      "title": "Empieza a aprender Salesforce CRM Analytics - el curso completo",
-      "description": "El CRM Analytics curso en orden: el Salesforce modelo de datos, preparación de datos, visualización, SAQL, vinculantes, compartir e incrustar, y Einstein Discovery."
+      "title": "Salesforce CRM Analytics entrenamiento: cada curso, en orden",
+      "description": "Todo el mundo CRM Analytics formación en orden: Salesforce modelo de datos, preparación de datos, visualización, SAQL, vinculantes, compartir e incrustar, y Einstein DiscoveryLecciones cortas de vídeo."
     },
     "hero": {
-      "eyebrow": "El curso",
-      "title": "Empieza aquí.",
-      "lead": "Siete secciones, en orden. Termina uno y puedes construir lo que enseña.",
+      "eyebrow": "Capacitación",
+      "title": "CRM Analytics Capacitación",
+      "lead": "Siete cursos, en orden. Cada uno es un puñado de lecciones de video cortas.",
       "first": "Comience la lección 1",
       "pricing": "Ver planes"
     },
@@ -1332,7 +1348,7 @@
       "free": "para siempre",
       "freeValue": "Gratis"
     },
-    "crumb": "Curso",
+    "crumb": "Capacitación",
     "path": "El camino",
     "pathLead": "Siete secciones, una tras otra. Cada lección se basa en la anterior.",
     "kind": {
@@ -1344,7 +1360,9 @@
     "nextUp": "Siguiente",
     "firstUp": "Empieza con",
     "continue": "Continuar",
-    "allDone": "Terminaste cada lección publicada."
+    "allDone": "Terminaste cada lección publicada.",
+    "courses": "Todos los cursos",
+    "course": "Curso {n}"
   },
   "lesson": {
     "authors": {

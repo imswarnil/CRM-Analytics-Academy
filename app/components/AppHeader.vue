@@ -10,10 +10,9 @@ const route = useRoute()
 
 // Four plain links (watch the course, see what you build, the price, who is
 // behind it), the same for everyone: signed in or out, the bar never
-// changes shape. The account slot on the right has one fixed width in both
-// states, so the room left for the links (and whether titles fit) is too.
+// changes shape.
 const NAV = [
-  { key: 'course', icon: 'i-lucide-circle-play', to: '/course' },
+  { key: 'course', icon: 'i-lucide-circle-play', to: '/training' },
   { key: 'dashboards', icon: 'i-lucide-layout-dashboard', to: '/dashboards' },
   { key: 'pricing', icon: 'i-lucide-tag', to: '/pro' },
   { key: 'about', icon: 'i-lucide-badge-info', to: '/about' }
@@ -188,7 +187,7 @@ const localeItems = computed(() =>
     <template #right>
       <UButton
         v-if="examMode && !examRunning"
-        :to="localePath('/course')"
+        :to="localePath('/training')"
         icon="i-lucide-x"
         color="neutral"
         variant="outline"
@@ -260,14 +259,9 @@ const localeItems = computed(() =>
           </UButton>
         </div>
 
-        <span
-          class="mx-2 h-6 w-px bg-(--line) max-sm:hidden"
-          aria-hidden="true"
-        />
-
         <!-- Account: one fixed-width slot either way, so the bar keeps its
              shape across sign-in. Dashboard and admin live in the menu. -->
-        <div class="flex shrink-0 items-center justify-end gap-2 sm:w-[8.5rem]">
+        <div class="flex shrink-0 items-center justify-end gap-2">
           <ClientOnly>
             <UDropdownMenu
               v-if="isSignedIn"
@@ -323,19 +317,15 @@ const localeItems = computed(() =>
               <UButton
                 :to="signInTo"
                 size="md"
+                icon="i-lucide-log-in"
                 class="h-9 justify-center whitespace-nowrap px-4 max-sm:w-9 max-sm:px-0"
                 :aria-label="t('nav.signIn')"
               >
-                <!-- An icon on phones, so the header row fits a 360px screen. -->
-                <UIcon
-                  name="i-lucide-log-in"
-                  class="size-[1.125rem] sm:hidden"
-                />
                 <span class="max-sm:sr-only">{{ t('nav.signIn') }}</span>
               </UButton>
             </template>
             <template #fallback>
-              <div class="h-9 w-full" />
+              <div class="h-9 w-24" />
             </template>
           </ClientOnly>
         </div>

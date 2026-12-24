@@ -45,7 +45,7 @@
     "hire": "Hire me",
     "tab": {
       "home": "Zuhause",
-      "course": "Kurs",
+      "course": "Ausbildung",
       "build": "Bau",
       "me": "Meso"
     }
@@ -83,11 +83,10 @@
       "eyebrow": "Videokurs für Salesforce CRM Analytics",
       "title": "Sehen Sie sich eine Lektion an. Erstellen Sie ein Dashboard.",
       "lead": "Kurzer Videounterricht in Ihrer Sprache. Folgen Sie in Ihrem eigenen freien Salesforce org: Bringen Sie die Daten ein, erstellen Sie Rezepte, schreiben Sie Abfragen und versenden Sie die Dashboards, die jeden Morgen von einem Revenue-Team geöffnet werden.",
-      "start": "Starten Sie den Kurs",
+      "start": "Beginn der Schulung",
       "watch": "Sehen Sie auf YouTube",
       "social": "Begleiten Sie die Lernenden beim Aufbau ihres ersten Dashboards.",
       "companies": "Echte Teams laufen auf CRM Analytics",
-      "curriculum": "Beginnen Sie hier",
       "proof": {
         "free": "Frei, keine Karte",
         "languages": "7 Sprachen",
@@ -310,7 +309,7 @@
     },
     "v2": {
       "learnEyebrow": "Der Kurs",
-      "learnTitle": "Sieben Abschnitte. Ein Weg.",
+      "learnTitle": "Sieben Kurse. Ein Weg.",
       "learnLead": "Von Ihrem ersten Datensatz bis zu Vorhersagen Salesforce Aufzeichnungen.",
       "lessons": "{n} Unterricht",
       "howTitle": "Wie jede Lektion funktioniert",
@@ -378,7 +377,7 @@
         "metric": "Gewinnwahrscheinlichkeit"
       },
       "pathLead": "Zuerst die Grundlagen, dann ein Dashboard nach dem anderen.",
-      "seeCourse": "Sehen Sie den gesamten Kurs"
+      "seeCourse": "Alle Schulungen ansehen"
     },
     "scenes": {
       "alt": "A CRM Analytics Dashboard: Pipeline KPIs, ein monatliches Balkendiagramm, ein Stage Donut und ein Conversion Funnel",
@@ -454,7 +453,7 @@
       "linkedin": "Connect auf LinkedIn"
     },
     "art": {
-      "alt": "Eine Person an einem Laptop, mit Salesforce Daten, ein Rezept, eine Abfrage und ein Dashboard um sie herum"
+      "alt": "Ein Verkaufs-Dashboard mit dem Rezept, das es füttert, und der Abfrage dahinter"
     },
     "companies": {
       "eyebrow": "In der realen Welt",
@@ -480,7 +479,15 @@
       },
       "country": "Land",
       "note": "Mediane aus dem SF Ben Salesforce Gehaltserhebung 2025-26 (){n} Befragte. Die Ebenen sind die Umfrage eigene, nicht jahrelange Erfahrung, und ein Strich bedeutet, dass es zu wenige Antworten hatte. Die Bezahlung ändert sich auch mit dem Unternehmen und der Stadt.",
-      "source": "Lesen Sie die Umfrage"
+      "source": "Lesen Sie die Umfrage",
+      "currency": "Währung",
+      "local": "Lokale Währung",
+      "periodLabel": "Zeitraum",
+      "period": {
+        "annual": "pro Jahr",
+        "monthly": "pro Monat"
+      },
+      "rateNote": "Andere Währungen werden zu den Referenzkursen der Europäischen Zentralbank umgerechnet. {date}Das zeigt die Größe der Zahl, nicht was der Job in Ihrem Land bezahlt."
     }
   },
   "footer": {
@@ -682,7 +689,7 @@
       }
     },
     "close": {
-      "eyebrow": "Beginnen Sie hier",
+      "eyebrow": "Ausbildung",
       "title": "Bauen Sie den gesamten Stapel, eine Lektion nach der anderen",
       "lead": "Der Kurs geht die gleichen vier Schichten, die Sie gerade gelesen haben, auf realen Daten.",
       "hire": "Miete mich, um es zu bauen"
@@ -873,7 +880,7 @@
     "noAccount": "Neu hier?",
     "signUpLink": "Erstellen Sie ein Konto",
     "asideTitle": "Lernen CRM Analytics die Art und Weise, wie es bei der Arbeit verwendet wird.",
-    "asideText": "Die meisten Lektionen, jeder Datensatz und jedes Quiz sind kostenlos. Angemeldet, lesen Sie ohne Werbung und die Website erinnert sich an Ihren Platz.",
+    "asideText": "Kurze Videostunden, ein Verkaufsdatensatz und ein Quiz nach jedem. Angemeldet, erinnert sich die Website an Ihren Platz.",
     "asideMeta": "Kostenlos · keine Karte · 7 Sprachen",
     "eyebrowSignIn": "Zeichen",
     "eyebrowSignUp": "Einschreiben",
@@ -1006,17 +1013,26 @@
     },
     "stats": {
       "years": "Jahre in GTM",
-      "sections": "Streckenabschnitte",
+      "sections": "Kurse",
       "languages": "Sprachen"
     },
     "page": {
       "title": "Unterrichtet von jemandem, der diese Dashboards für seinen Lebensunterhalt baut.",
-      "lead": "Ich verbrachte sieben Jahre damit, Pipeline-, CPQ- und Produktdaten in Dashboards zu verwandeln, die jeden Morgen geöffnet sind. Dieser Kurs ist, dass Arbeit, in Ordnung, für jeden, der es lernen will.",
+      "lead": "Ich verbrachte sieben Jahre damit, Pipeline-, CPQ- und Produktdaten in Dashboards zu verwandeln, die jeden Morgen geöffnet sind. Dieses Training ist, dass Arbeit, in Ordnung, für jeden, der es lernen will.",
       "pillars": {
         "free": "Freier Start",
         "path": "Ein Weg, kein Haufen",
         "hands": "Basierend auf realen Daten"
       }
+    },
+    "what": {
+      "title": "Was dieses Training ist",
+      "free": "Die Kernlektionen stehen allen offen. Keine Karte, keine Trial Clock.",
+      "path": "Sieben Kurse in der Reihenfolge, in der Sie sie bei der Arbeit lernen würden.",
+      "hands": "Jede Lektion verwendet einen Verkaufsdatensatz, so dass die Dashboards, die Sie erstellen, wie echte aussehen."
+    },
+    "built": {
+      "title": "Was ich auf dem Weg gebaut habe"
     }
   },
   "contribute": {
@@ -1297,13 +1313,13 @@
   },
   "curriculumPage": {
     "seo": {
-      "title": "Starten Sie das Lernen Salesforce CRM Analytics — der vollständige Kurs",
-      "description": "Die CRM Analytics Kurs in der Reihenfolge: die Salesforce Datenmodell, Datenvorbereitung, Visualisierung, SAQL, Bindungen, Teilen und Einbetten, und Einstein Discovery."
+      "title": "Salesforce CRM Analytics Training: jeder Kurs, in Ordnung",
+      "description": "Alle CRM Analytics Ausbildung in der Reihenfolge: die Salesforce Datenmodell, Datenvorbereitung, Visualisierung, SAQL, Bindungen, Teilen und Einbetten, und Einstein Discovery. Kurzer Videounterricht."
     },
     "hero": {
-      "eyebrow": "Der Kurs",
-      "title": "Beginnen Sie hier.",
-      "lead": "Sieben Abschnitte, in der Reihenfolge. Beende einen und du kannst bauen, was er lehrt.",
+      "eyebrow": "Ausbildung",
+      "title": "CRM Analytics Ausbildung",
+      "lead": "Sieben Kurse, in Ordnung. Jeder ist eine handvoll kurzer videolektionen.",
       "first": "Beginn der Lektion 1",
       "pricing": "Siehe Pläne"
     },
@@ -1332,7 +1348,7 @@
       "free": "für immer",
       "freeValue": "frei"
     },
-    "crumb": "Kurs",
+    "crumb": "Ausbildung",
     "path": "Der Weg",
     "pathLead": "Sieben Abschnitte, einer nach dem anderen. Jede Lektion baut auf der vorherigen auf.",
     "kind": {
@@ -1344,7 +1360,9 @@
     "nextUp": "Nächster Schritt",
     "firstUp": "Beginnen Sie mit",
     "continue": "Weiterfahren",
-    "allDone": "Du hast jede veröffentlichte Lektion beendet."
+    "allDone": "Du hast jede veröffentlichte Lektion beendet.",
+    "courses": "Alle Kurse",
+    "course": "Kurs {n}"
   },
   "lesson": {
     "authors": {

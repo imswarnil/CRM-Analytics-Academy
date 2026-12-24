@@ -83,11 +83,11 @@ async function submit() {
 </script>
 
 <template>
-  <!-- Blueprint auth: a graph-paper sheet with one ink-framed card on it —
-       what an account gets you on the left, the form on the right. -->
-  <div class="graph-paper flex min-h-[calc(100vh-var(--ui-header-height))] items-center justify-center p-4 sm:p-10">
-    <div class="crosshair grid w-full max-w-4xl border border-(--line) bg-(--card) md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] overflow-hidden rounded-2xl">
-      <aside class="graph-paper-navy hidden flex-col justify-between gap-8 border-e border-(--line) p-8 text-white md:flex">
+  <!-- One card on a soft page: what an account gets you on the left, the
+       form on the right. -->
+  <div class="flex min-h-[calc(100vh-var(--ui-header-height))] items-center justify-center bg-linear-to-b from-(--ice) to-(--paper) p-4 sm:p-10">
+    <div class="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-(--line) bg-(--card) shadow-(--soft) md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <aside class="hidden flex-col justify-between gap-8 bg-linear-to-br from-(--signal) to-(--navy) p-8 text-white md:flex">
         <div>
           <NuxtLink
             :to="localePath('/')"
@@ -95,7 +95,7 @@ async function submit() {
           >
             <AppLogo inverted />
           </NuxtLink>
-          <p class="font-medium text-[11px] text-(--glow)">
+          <p class="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
             {{ t('auth.asideMeta') }}
           </p>
           <h2 class="mt-3 text-2xl font-semibold tracking-[-0.02em]">
@@ -109,12 +109,14 @@ async function submit() {
           <li
             v-for="b in benefits"
             :key="b.icon"
-            class="flex items-start gap-3 text-sm text-white/90"
+            class="flex items-center gap-3 text-sm text-white/90"
           >
-            <UIcon
-              :name="b.icon"
-              class="mt-0.5 size-4 shrink-0 text-(--glow)"
-            />
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white/15">
+              <UIcon
+                :name="b.icon"
+                class="size-4"
+              />
+            </span>
             {{ b.text }}
           </li>
         </ul>
@@ -161,6 +163,7 @@ async function submit() {
             <UInput
               v-model="name"
               autocomplete="name"
+              icon="i-lucide-user"
               size="lg"
               class="w-full"
               required
@@ -175,6 +178,7 @@ async function submit() {
               v-model="email"
               type="email"
               autocomplete="email"
+              icon="i-lucide-mail"
               size="lg"
               class="w-full"
               required
@@ -190,6 +194,7 @@ async function submit() {
               v-model="password"
               type="password"
               :autocomplete="isSignUp ? 'new-password' : 'current-password'"
+              icon="i-lucide-lock"
               size="lg"
               class="w-full"
               :minlength="isSignUp ? 8 : undefined"
@@ -222,7 +227,7 @@ async function submit() {
 
         <!-- The demo is the secondary path: below the form, so the screen has
              one primary action. It is read-only (no comments, no progress). -->
-        <div class="flex flex-col items-center gap-2 border-t border-dashed border-(--line) pt-4 text-center">
+        <div class="flex flex-col items-center gap-2 border-t border-(--line) pt-4 text-center">
           <p class="text-sm text-(--ink2)">
             {{ t('auth.testRideHint') }}
           </p>
@@ -232,7 +237,7 @@ async function submit() {
           />
         </div>
 
-        <p class="text-center font-medium text-[11px] text-(--ink2)">
+        <p class="text-center text-sm text-(--ink2)">
           <template v-if="isSignUp">
             {{ t('auth.haveAccount') }}
             <ULink

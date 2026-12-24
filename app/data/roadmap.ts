@@ -1,11 +1,11 @@
 /**
- * The course plan, section by section (mirrors CURRICULUM.md). /course renders
+ * The course plan, section by section (mirrors CURRICULUM.md). /training renders
  * it: a lesson that exists in content/ links to its page; the rest show as
  * "coming". Wording lives in i18n (`roadmap.<key>.title|blurb|l1…lN`) so it
  * is translated with everything else; this file only holds structure.
  *
- * `slug` is the content folder without its number (content/en/course/
- * 01.foundations → foundations), i.e. the section's URL /course/<slug>; a
+ * `slug` is the content folder without its number (content/en/training/
+ * 01.foundations → foundations), i.e. the section's URL /training/<slug>; a
  * planned section has one already so its URLs are stable from the day it is
  * published.
  */

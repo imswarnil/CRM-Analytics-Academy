@@ -33,8 +33,8 @@ import { parse as parseYaml } from 'yaml'
 const ROOT = process.cwd()
 const CONTENT_ROOT = path.join(ROOT, 'content')
 const CONTENT = path.join(CONTENT_ROOT, 'en')
-// The course: content/<locale>/course/<NN.section>/<NN.lesson>.md → /course/<section>/<lesson>.
-const COURSE = path.join(CONTENT, 'course')
+// The course: content/<locale>/training/<NN.section>/<NN.lesson>.md → /training/<section>/<lesson>.
+const COURSE = path.join(CONTENT, 'training')
 const SEARCH_OUT = path.join(ROOT, 'public', 'search')
 const LOCALES = ['en', 'es', 'de', 'pt', 'fr', 'ja', 'hi']
 const SECTION_CAP = 320
@@ -74,7 +74,7 @@ async function walk(dir, out = []) {
 }
 
 /**
- * content/en/course/01.foundations/02.objects.md -> /course/foundations/objects
+ * content/en/training/01.foundations/02.objects.md -> /training/foundations/objects
  * Numeric prefixes stripped, index.md collapses to the directory route —
  * matching how [...slug].vue and gate-content.mjs map content to routes.
  */
@@ -243,11 +243,11 @@ async function buildLlms() {
     '',
     '> A course for Salesforce CRM Analytics (formerly Tableau CRM / Einstein Analytics), taught the way go-to-market teams use it: first the Salesforce platform and its data model, then GTM basics, then data architecture across many sources, then the dashboards revenue teams use every week (KPI, snapshot, change analytics, conversion, adoption), then bindings, sharing and embedding. Every lesson has a video.',
     '',
-    `Site: ${SITE} · Course page: ${SITE}/course · Source: https://github.com/imswarnil/CRM-Analytics-Academy · License: MIT · Author: Swarnil Singhai`,
+    `Site: ${SITE} · Course page: ${SITE}/training · Source: https://github.com/imswarnil/CRM-Analytics-Academy · License: MIT · Author: Swarnil Singhai`,
     '',
     '## How to learn with this course',
     '',
-    '- The sections are numbered and build on each other; take them in order: Salesforce Foundations → Data Prep → Visualization → SAQL → Interactions and Bindings → Sharing and Embedding → Einstein Discovery. Every lesson is at ' + SITE + '/course/<section>/<lesson>. The course is published lesson by lesson; ' + SITE + '/course shows the whole plan and what is live.',
+    '- The sections are numbered and build on each other; take them in order: Salesforce Foundations → Data Prep → Visualization → SAQL → Interactions and Bindings → Sharing and Embedding → Einstein Discovery. Every lesson is at ' + SITE + '/training/<section>/<lesson>. The course is published lesson by lesson; ' + SITE + '/training shows the whole plan and what is live.',
     '- Free lessons are open to everyone. Pro (monthly, or one lifetime payment) unlocks every lesson and every dataset with no ads. Companies, colleges and teams buy seats for their people.',
     '- Every lesson opens with what it teaches, ends with a quiz, and embeds its YouTube video.',
     '- Practise in a free Salesforce Developer Edition org; the datasets are at ' + SITE + '/datasets.',
@@ -283,7 +283,7 @@ async function buildLlms() {
   const more = [
     '## More',
     '',
-    `- [Start here](${SITE}/course): the whole course on one page — every planned lesson, what is live, length and Free or Pro.`,
+    `- [Training](${SITE}/training): every course on one page — every planned lesson, what is live, length and Free or Pro.`,
     `- [Plans](${SITE}/pro): Free; Pro Monthly; Pro Lifetime (one payment); Teams & institutions — seats for companies, colleges and teams.`,
     `- [YouTube channel](https://www.youtube.com/@crmanalyticsacademy): the lesson videos.`,
     `- [Datasets](${SITE}/datasets): practice data for the exercises.`,
@@ -356,7 +356,7 @@ async function buildOfflineList() {
   const lessons = (await walk(CONTENT)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => toRoute(f))
   const notesDir = path.join(CONTENT, 'notes')
   const notes = existsSync(notesDir) ? (await readdir(notesDir)).filter(f => f.endsWith('.md')).map(f => `/notes/${f.replace(/\.md$/, '')}`) : []
-  const pages = ['/', '/course', '/pro', '/notes', ...notes, ...lessons]
+  const pages = ['/', '/training', '/pro', '/notes', ...notes, ...lessons]
   // The notes PDFs (scripts/notes-pdf.mjs, committed) in English, when printed.
   const pdfs = existsSync(path.join(ROOT, 'public', 'notes', 'en')) ? (await readdir(path.join(ROOT, 'public', 'notes', 'en'))).filter(f => f.endsWith('.pdf')).map(f => `/notes/en/${f}`) : []
   const urls = [...pages.flatMap(p => [p, `${p === '/' ? '' : p}/_payload.json`]), ...pdfs, '/search/en.json']

@@ -304,17 +304,17 @@ const tiles = computed(() => [
         </section>
 
         <!-- Weekly goal -->
-        <section class="graph-paper-navy flex flex-col rounded-2xl bg-(--navy) p-5 text-white">
-          <p class="font-medium text-[11px] text-(--glow)">
+        <section class="flex flex-col rounded-2xl bg-linear-to-br from-(--signal) to-(--navy) p-5 text-white">
+          <p class="text-xs font-bold text-white/80">
             {{ t('dashboard.goal') }}
           </p>
           <div class="mt-4 flex items-end gap-3">
             <span class="text-5xl font-bold tabular-nums tracking-tight">{{ thisWeek }}</span>
-            <span class="pb-2 font-mono text-sm text-white/70">/ {{ goal }} {{ t('dashboard.lessons') }}</span>
+            <span class="pb-2 text-sm text-white/70">/ {{ goal }} {{ t('dashboard.lessons') }}</span>
           </div>
-          <div class="mt-4 h-3 border border-white/60">
+          <div class="mt-4 h-3 overflow-hidden rounded-full bg-white/20">
             <div
-              class="h-full bg-(--glow) transition-[width] duration-700"
+              class="h-full rounded-full bg-white transition-[width] duration-700"
               :style="{ width: `${goalPct}%` }"
             />
           </div>
@@ -322,13 +322,13 @@ const tiles = computed(() => [
             {{ goalPct >= 100 ? t('dashboard.goalDone') : t('dashboard.goalLeft', { n: Math.max(0, goal - thisWeek) }) }}
           </p>
           <div class="mt-4 flex items-center gap-2">
-            <span class="font-medium text-[11px] text-white/60">{{ t('dashboard.goalSet') }}</span>
+            <span class="text-xs text-white/70">{{ t('dashboard.goalSet') }}</span>
             <button
               v-for="g in [2, 3, 5, 7, 10]"
               :key="g"
               type="button"
-              class="size-8 border font-mono text-xs"
-              :class="g === goal ? 'border-(--glow) bg-(--glow) text-(--navy)' : 'border-white/40 text-white hover:border-white'"
+              class="size-8 rounded-full text-xs font-bold"
+              :class="g === goal ? 'bg-white text-(--signal)' : 'bg-white/15 text-white hover:bg-white/25'"
               @click="goal = g"
             >
               {{ g }}
@@ -336,7 +336,7 @@ const tiles = computed(() => [
           </div>
           <div class="mt-auto flex flex-wrap gap-2 pt-6">
             <UButton
-              :to="localePath('/course')"
+              :to="localePath('/training')"
               icon="i-lucide-graduation-cap"
               color="secondary"
               size="sm"
@@ -359,7 +359,7 @@ const tiles = computed(() => [
       <!-- Pro: status for members, the next step for everyone else -->
       <NuxtLink
         :to="localePath('/pro')"
-        class="graph-paper-navy flex flex-wrap items-center gap-4 border border-(--line) bg-(--navy) p-5 text-white"
+        class="flex flex-wrap items-center gap-4 rounded-2xl bg-(--navy) p-5 text-white transition-transform hover:-translate-y-0.5"
       >
         <UIcon
           :name="data?.pro ? 'i-lucide-badge-check' : 'i-lucide-sparkles'"

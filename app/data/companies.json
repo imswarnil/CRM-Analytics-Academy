@@ -1,5 +1,5 @@
 {
- "checked": "2026-10-28",
+ "checked": "2026-12-24",
  "companies": [
   {
    "name": "RBC Wealth Management (U.S.)",
@@ -44,7 +44,8 @@
      "type": "talk",
      "note": "Salesforce video describing Accenture using Einstein Analytics within its own sales organization."
     }
-   ]
+   ],
+   "icon": "i-simple-icons-accenture"
   },
   {
    "name": "Allianz Global Investors",
@@ -83,7 +84,8 @@
      "type": "customer-story",
      "note": "Salesforce customer story stating that with Tableau CRM, Shazam leadership can visualize its data."
     }
-   ]
+   ],
+   "icon": "i-simple-icons-shazam"
   },
   {
    "name": "NI (National Instruments)",
@@ -154,7 +156,8 @@
      "type": "other",
      "note": "Article names GE Capital as an early pilot client of Salesforce Wave (Analytics Cloud) and says GE Aviation later became a customer."
     }
-   ]
+   ],
+   "icon": "i-simple-icons-generalelectric"
   },
   {
    "name": "EMC",
@@ -218,6 +221,19 @@
      "url": "https://jobs.birlasoft.com/job/Pune-Salesforce-CRM-Analytics-Specialist-INDI/56989044/",
      "type": "job-posting",
      "note": "Job posting (may expire) for a Salesforce CRM Analytics Specialist at Birlasoft's Pune office."
+    }
+   ]
+  },
+  {
+   "name": "Huron Consulting Group",
+   "kind": "hires",
+   "industry": "Professional services / consulting",
+   "evidence": [
+    {
+     "title": "Salesforce Analytics Developer at Huron Consulting Group (Illinois JobLink)",
+     "url": "https://illinoisjoblink.illinois.gov/jobs/11599098",
+     "type": "job-posting",
+     "note": "Job posting for a Salesforce Analytics Developer at Huron Consulting Group in Chicago."
     }
    ]
   },

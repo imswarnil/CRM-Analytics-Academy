@@ -37,7 +37,7 @@ const { data: navTree, refresh: refreshNav } = await useAsyncData(
 const localePathFn = useLocalePath()
 onMounted(async () => {
   if (navTree.value?.length) return
-  const payload = await loadPayload(localePathFn('/course')).catch(() => null) as { data?: Record<string, ContentNavigationItem[]> } | null
+  const payload = await loadPayload(localePathFn('/training')).catch(() => null) as { data?: Record<string, ContentNavigationItem[]> } | null
   const tree = payload?.data?.[`navigation-${locale.value}`]
   if (tree?.length) navTree.value = tree
   else refreshNav()
@@ -51,8 +51,8 @@ onMounted(() => {
   restoreSession()
 })
 watch(isSignedIn, ok => ok && loadProgress(), { immediate: true })
-// The sections sit under content/<locale>/course/ (URLs /course/<section>/…),
-// so the tree is /<locale> → /<locale>/course → sections. Everything that
+// The sections sit under content/<locale>/training/ (URLs /training/<section>/…),
+// so the tree is /<locale> → /<locale>/training → sections. Everything that
 // injects `navigation` wants the sections, so the course level is unwrapped.
 const sectionsOf = (code: string) => {
   const branch = navTree.value?.find(item => item.path === `/${code}`)

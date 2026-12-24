@@ -12,7 +12,7 @@ const columns = computed(() => [
   {
     label: t('footer.learn'),
     children: [
-      { label: t('nav.main.course'), to: localePath('/course') },
+      { label: t('nav.main.course'), to: localePath('/training') },
       { label: t('nav.main.concept'), to: localePath('/concept') },
       { label: t('nav.dashboards'), to: localePath('/dashboards') },
       { label: t('nav.notes'), to: localePath('/notes') }

@@ -184,7 +184,7 @@ usePageSchema(() => ({
         </section>
       </div>
 
-      <div class="graph-paper-navy mt-14 border border-(--line) bg-(--navy) p-6 text-white">
+      <div class="mt-14 border border-(--line) bg-(--navy) p-6 text-white">
         <p class="font-medium text-[11px] text-(--glow)">
           {{ t('datasets.procedure.title') }}
         </p>

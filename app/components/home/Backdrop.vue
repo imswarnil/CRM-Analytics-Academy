@@ -145,8 +145,8 @@
   }
 }
 @keyframes settle {
-  from { opacity: .7; filter: blur(0); transform: translateY(-45vh) scale(.45) rotate(14deg); }
-  60% { opacity: .6; filter: blur(0); }
+  from { opacity: .3; filter: blur(0); transform: translateY(-30vh) scale(.6) rotate(8deg); }
+  60% { opacity: .25; filter: blur(0); }
   to { opacity: .1; filter: blur(1px); transform: none; }
 }
 .dark .shape { opacity: .14; }

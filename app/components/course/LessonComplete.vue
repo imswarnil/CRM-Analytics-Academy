@@ -23,7 +23,7 @@ async function toggle() {
 <template>
   <div
     class="mt-12 flex flex-wrap items-center justify-between gap-4 border border-(--line) p-4 transition-colors"
-    :class="done ? 'bg-(--ice)' : 'graph-paper-fine bg-(--card)'"
+    :class="done ? 'bg-(--ice)' : 'bg-(--card)'"
   >
     <ClientOnly>
       <UButton

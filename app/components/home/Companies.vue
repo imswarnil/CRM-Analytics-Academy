@@ -3,8 +3,8 @@ import data from '~/data/companies.json'
 
 // Real organisations only, each with the public source that names CRM
 // Analytics (or its older names, Tableau CRM / Einstein Analytics / Wave):
-// app/data/companies.json. Names are plain text links to that source — no
-// logos, so nothing here implies an endorsement.
+// app/data/companies.json. Each name links to that source, behind a small
+// mark: the brand's icon where the icon set has one, else its initial.
 const { t } = useI18n()
 type Kind = 'uses' | 'hires' | 'partner'
 const GROUPS: { kind: Kind, icon: string, tone: string }[] = [
@@ -14,7 +14,7 @@ const GROUPS: { kind: Kind, icon: string, tone: string }[] = [
 ]
 const groups = GROUPS.map(g => ({
   ...g,
-  rows: data.companies.filter(c => c.kind === g.kind).map(c => ({ name: c.name, industry: c.industry, url: c.evidence[0]?.url }))
+  rows: (data.companies as { name: string, kind: string, industry: string, icon?: string, evidence: { url: string }[] }[]).filter(c => c.kind === g.kind).map(c => ({ name: c.name, industry: c.industry, icon: c.icon, initial: c.name.replace(/^[^A-Za-z]+/, '').slice(0, 1).toUpperCase(), url: c.evidence[0]?.url }))
 }))
 </script>
 
@@ -56,8 +56,15 @@ const groups = GROUPS.map(g => ({
               target="_blank"
               rel="noopener nofollow"
               :title="c.industry"
-              class="inline-flex items-center gap-1 rounded-full border border-(--line) bg-(--paper) px-3 py-1.5 text-sm font-semibold text-(--ink) transition-colors hover:border-(--tone) hover:text-(--tone)"
-            >{{ c.name }}<UIcon
+              class="inline-flex items-center gap-2 rounded-full border border-(--line) bg-(--paper) py-1 ps-1 pe-3 text-sm font-semibold text-(--ink) transition-colors hover:border-(--tone) hover:text-(--tone)"
+            ><span class="tone-fill flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold">
+              <UIcon
+                v-if="c.icon"
+                :name="c.icon"
+                class="size-4"
+              />
+              <template v-else>{{ c.initial }}</template>
+            </span>{{ c.name }}<UIcon
               name="i-lucide-arrow-up-right"
               class="size-3.5 opacity-50"
             /></a>

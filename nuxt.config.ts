@@ -1,6 +1,6 @@
 import { realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { COURSE_BASE, LEGACY_SECTIONS } from './shared/utils/coursePaths'
+import { COURSE_BASE, LEGACY_SECTIONS, OLD_COURSE_BASE } from './shared/utils/coursePaths'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
@@ -47,54 +47,53 @@ const PRIVATE_PATHS = ['/dashboard', '/account', '/team', '/submit', '/admin', '
 /** Pages that were removed, and where their visitors now go. */
 const RETIRED: Record<string, string> = {
   // 2026-12-22: certification retired — old exam permalinks fold into the course.
-  '/certification/paper-1': '/course',
+  '/certification/paper-1': '/training',
   '/leaderboard': '/dashboard',
   // 2026-11-23: the notes sheet is named after its section's new slug.
   '/notes/salesforce-foundations': '/notes/foundations',
-  '/ask': '/course',
-  '/training': '/course',
+  '/ask': '/training',
   '/sales': '/about',
   '/contact': '/about',
-  '/implementation': '/course',
+  '/implementation': '/training',
   '/experts': '/about',
   '/experts/join': '/about',
   // 2026-10-22: payments, teams and sponsorship removed — every lesson is free.
   '/pricing': '/pro',
   '/teams': '/pro',
   '/join': '/sign-up',
-  '/nominate': '/course',
+  '/nominate': '/training',
   // 2026-10-23: lessons published section by section; these pages retired.
-  '/showcase': '/course',
-  '/showcase/**': '/course',
+  '/showcase': '/training',
+  '/showcase/**': '/training',
   '/instructors': '/about',
-  '/roadmap': '/course',
+  '/roadmap': '/training',
   '/changelog': '/about',
   // 2026-11-16: the platform simplified — visualisers, the course pitch page
   // and sponsors retired; the curriculum restarts from scratch.
-  '/visualiser': '/course',
-  '/visualiser/**': '/course',
+  '/visualiser': '/training',
+  '/visualiser/**': '/training',
   // 2026-11-18: the course page was /start; since 2026-11-23 it is /course
   // ("Start here" in the navbar), and every lesson is under it.
-  '/start': '/course',
-  '/curriculum': '/course',
-  '/introduction': '/course',
-  '/introduction/**': '/course',
+  '/start': '/training',
+  '/curriculum': '/training',
+  '/introduction': '/training',
+  '/introduction/**': '/training',
   // 2026-12-21: three thin pages retired to keep the site focused on learning.
   '/sponsor': '/about',
   '/sponsor/**': '/about',
-  '/companies': '/course',
+  '/companies': '/training',
   '/contribute': '/about',
   // 2026-12-22: focus on GTM engineering — certification, interview prep and the
   // jobs feed retired; their visitors land on the course.
-  '/certification': '/course',
-  '/certification/**': '/course',
-  '/interview-questions': '/course',
-  '/interview-questions/**': '/course',
-  '/jobs': '/course',
+  '/certification': '/training',
+  '/certification/**': '/training',
+  '/interview-questions': '/training',
+  '/interview-questions/**': '/training',
+  '/jobs': '/training',
   // 2026-12-23: simplified — capstone, wall of fame and the resources list retired.
-  '/capstone': '/course',
-  '/wall-of-fame': '/course',
-  '/resources': '/course'
+  '/capstone': '/training',
+  '/wall-of-fame': '/training',
+  '/resources': '/training'
 }
 
 // 2026-11-23: lessons moved from /<section>/<lesson> to /course/<section>/<lesson>
@@ -106,6 +105,14 @@ const legacyCourseRules = Object.fromEntries(Object.entries(LEGACY_SECTIONS).fla
     [`${prefix}/${from}`, { redirect: { to: `${prefix}${COURSE_BASE}/${to}`, statusCode: 301 } }],
     [`${prefix}/${from}/**`, { redirect: { to: `${prefix}${COURSE_BASE}/${to}/**`, statusCode: 301 } }]
   ])))
+
+// 2026-12-24: /course became /training — the page and every lesson under it,
+// in every locale.
+const courseEraRules = Object.fromEntries(
+  ['', ...locales.filter(l => l.code !== DEFAULT_LOCALE).map(l => `/${l.code}`)].flatMap(prefix => [
+    [`${prefix}${OLD_COURSE_BASE}`, { redirect: { to: `${prefix}${COURSE_BASE}`, statusCode: 301 } }],
+    [`${prefix}${OLD_COURSE_BASE}/**`, { redirect: { to: `${prefix}${COURSE_BASE}/**`, statusCode: 301 } }]
+  ]))
 
 const DROPPED_LOCALES = ['zh', 'ar', 'ru', 'bn', 'ur']
 const droppedRules = Object.fromEntries(DROPPED_LOCALES.flatMap(c => [
@@ -256,6 +263,7 @@ export default defineNuxtConfig({
   routeRules: {
     ...redirectRules,
     ...legacyCourseRules,
+    ...courseEraRules,
     ...droppedRules,
     '/**': { headers: SECURITY_HEADERS }
   },
@@ -322,7 +330,7 @@ export default defineNuxtConfig({
         // one advertised hreflang alternates like /ja/ru/jobs, whose
         // alternates nested again — thousands of phantom routes until the
         // prerenderer ran out of memory.
-        ...Object.keys({ ...redirectRules, ...legacyCourseRules }).filter(path => !path.endsWith('/**')).map(path => new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$|\\?)`)),
+        ...Object.keys({ ...redirectRules, ...legacyCourseRules, ...courseEraRules }).filter(path => !path.endsWith('/**')).map(path => new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$|\\?)`)),
         new RegExp(`^/(${locales.map(l => l.code).join('|')})/(${locales.map(l => l.code).join('|')})(/|$)`),
         // The editor is a signed-in surface too; a prerendered copy would be
         // a logged-out shell.

@@ -133,7 +133,7 @@ const COLS = ['anytime', 'gtm', 'practice', 'keep'] as const
         {{ t('home.compare.cta') }}
       </UButton>
       <UButton
-        :to="localePath('/course')"
+        :to="localePath('/training')"
         size="lg"
         color="neutral"
         variant="outline"

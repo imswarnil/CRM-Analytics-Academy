@@ -155,7 +155,7 @@ const TOOLS = [
   },
   {
     name: 'get_lesson',
-    description: 'Fetch one lesson by path (as returned by list_curriculum or search_lessons), e.g. "/course/foundations/objects-fields-and-relationships".',
+    description: 'Fetch one lesson by path (as returned by list_curriculum or search_lessons), e.g. "/training/foundations/objects-fields-and-relationships".',
     inputSchema: {
       type: 'object',
       properties: {
@@ -168,8 +168,8 @@ const TOOLS = [
 ]
 
 function listCurriculum(docs: AskDoc[]): string {
-  // Group by section (/course/<section>/<lesson>); the section's own index
-  // page (/course/<section>) names the group.
+  // Group by section (/training/<section>/<lesson>); the section's own index
+  // page (/training/<section>) names the group.
   const modules = new Map<string, { title: string, lessons: AskDoc[] }>()
   for (const doc of docs) {
     const segments = doc.path.split('/').filter(Boolean).slice(1)

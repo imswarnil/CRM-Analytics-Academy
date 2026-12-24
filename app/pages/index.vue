@@ -6,7 +6,7 @@ import { DASHBOARDS } from '~/data/dashboards'
 
 /**
  * The home page, video-first and one action: the hero (the promise, "Start
- * the course" → /course, a person doing the work drawn in HomeHeroArt), how a
+ * the course" → /training, a person doing the work drawn in HomeHeroArt), how a
  * lesson works and the seven sections (over HomeBackdrop, where the hero's
  * shapes become the background on scroll), what you build, real companies
  * with public sources, what the skill pays (a sourced survey), the free
@@ -102,7 +102,7 @@ useJsonLd({
   'isAccessibleForFree': true,
   'provider': { '@type': 'Organization', '@id': ORG_ID, 'name': SITE.name, 'url': SITE.url },
   'offers': [
-    { '@type': 'Offer', 'category': 'Free', 'price': '0', 'priceCurrency': 'USD', 'url': `${SITE.url}/course` },
+    { '@type': 'Offer', 'category': 'Free', 'price': '0', 'priceCurrency': 'USD', 'url': `${SITE.url}/training` },
     { '@type': 'Offer', 'category': 'Subscription', 'name': 'Pro Monthly', 'price': String(PRICES.monthly.usd), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
     { '@type': 'Offer', 'category': 'Subscription', 'name': 'Pro Yearly', 'price': String(PRICES.yearly.usd), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
     { '@type': 'Offer', 'category': 'Paid', 'name': 'Pro Lifetime', 'price': String(PRICES.lifetime.usd), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` }
@@ -200,7 +200,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
             </p>
             <div class="mt-7 flex flex-wrap items-center gap-3">
               <UButton
-                :to="localePath('/course')"
+                :to="localePath('/training')"
                 size="xl"
                 color="neutral"
                 trailing-icon="i-lucide-arrow-right"
@@ -309,7 +309,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
             {{ t('home.v2.learnTitle') }}
           </h2>
           <UButton
-            :to="localePath('/course')"
+            :to="localePath('/training')"
             size="lg"
             color="neutral"
             variant="outline"
@@ -326,7 +326,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
             :class="i === 0 ? 'lg:col-span-2' : ''"
           >
             <NuxtLink
-              :to="localePath(`/course#${s.key}`)"
+              :to="localePath(`/training#${s.key}`)"
               :title="t(`roadmap.${s.key}.blurb`)"
               class="tile group flex h-full items-center gap-4 rounded-2xl border border-(--line) bg-(--card) p-4 shadow-(--soft)"
               :style="{ '--tone': tone(i) }"
@@ -436,7 +436,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
             {{ t('home.v2.freeText') }}
           </p>
           <UButton
-            :to="localePath('/course')"
+            :to="localePath('/training')"
             block
             size="lg"
             color="neutral"
@@ -571,7 +571,7 @@ const seatFrom = usd(seatQuote(100).perSeat)
           {{ t('home.v2.closeTitle') }}
         </h2>
         <UButton
-          :to="localePath('/course')"
+          :to="localePath('/training')"
           size="xl"
           color="neutral"
           trailing-icon="i-lucide-arrow-right"

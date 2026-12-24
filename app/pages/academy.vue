@@ -88,10 +88,6 @@ async function send() {
 
     <!-- HERO -->
     <section class="relative overflow-hidden bg-(--navy) text-white">
-      <div
-        class="graph-paper-navy pointer-events-none absolute inset-0 opacity-40"
-        aria-hidden="true"
-      />
       <div class="relative mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <p class="eyebrow text-blueprint-200">
           {{ t('academyPage.eyebrow') }}
@@ -111,7 +107,7 @@ async function send() {
             {{ t('academyPage.cta') }}
           </UButton>
           <UButton
-            :to="localePath('/course')"
+            :to="localePath('/training')"
             size="xl"
             color="neutral"
             variant="ghost"
@@ -188,7 +184,7 @@ async function send() {
             block
             :color="p.featured ? 'primary' : 'neutral'"
             :variant="p.featured ? 'solid' : 'outline'"
-            :to="p.id === 'self' ? localePath('/course') : undefined"
+            :to="p.id === 'self' ? localePath('/training') : undefined"
             @click="p.id === 'self' ? undefined : express()"
           >
             {{ p.id === 'self' ? t('academyPage.startFree') : t('academyPage.interest') }}

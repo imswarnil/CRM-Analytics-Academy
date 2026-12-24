@@ -9,7 +9,7 @@ const { isSignedIn } = useAuth()
 
 const tabs = computed(() => [
   { key: 'home', icon: 'i-lucide-house', to: localePath('/'), exact: true },
-  { key: 'course', icon: 'i-lucide-circle-play', to: localePath('/course') },
+  { key: 'course', icon: 'i-lucide-circle-play', to: localePath('/training') },
   { key: 'build', icon: 'i-lucide-layout-dashboard', to: localePath('/dashboards') },
   { key: 'me', icon: 'i-lucide-circle-user-round', to: localePath(isSignedIn.value ? '/dashboard' : '/sign-in') }
 ])

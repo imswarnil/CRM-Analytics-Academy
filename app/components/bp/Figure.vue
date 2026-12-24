@@ -21,7 +21,7 @@ defineProps<{
       <span>{{ spec }}</span>
     </figcaption>
     <div
-      class="crosshair flex flex-1 flex-col border border-(--line) bg-(--card) rounded-2xl"
+      class="flex flex-1 flex-col border border-(--line) bg-(--card) rounded-2xl"
       :class="shadow ? 'shadow-[0_12px_32px_-18px_rgb(12_27_51/.3)]' : ''"
     >
       <slot />

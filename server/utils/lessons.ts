@@ -11,7 +11,7 @@ const LOCALE_PREFIX = /^\/(en|es|de|pt|fr|ja|hi)(?=\/|$)/
 
 /**
  * Locale-stripped, trailing-slash-free path; '' when it is not a lesson. A
- * pre-2026-11-23 path (/saql/…) is accepted and returned as its /course/… form.
+ * pre-2026-11-23 path (/saql/…) is accepted and returned as its /training/… form.
  */
 export function lessonPath(raw: unknown): string {
   const p = currentLessonPath(String(raw ?? '').replace(LOCALE_PREFIX, '').replace(/\/+$/, ''))

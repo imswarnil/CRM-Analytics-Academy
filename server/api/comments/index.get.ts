@@ -12,8 +12,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Invalid lesson path' })
   }
 
-  // Comments written before lessons moved under /course still carry the old
-  // path until server/db/migrate-2026-11-23-course-urls.sql has run.
+  // Comments written before a URL move still carry the path of their day
+  // until the matching server/db/migrate-*-urls.sql has run.
   const legacy = legacyLessonPath(path)
   const sql = useDb()
   const rows = await sql`
@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
              u.name, u.image
       from app.comment c
       left join neon_auth."user" u on u.id::text = c.user_id
-      where c.lesson_path in (${path}, ${legacy}) and c.status = 'visible'
+      where c.lesson_path in (${path}, ${legacy}, ${courseEraLessonPath(path)}) and c.status = 'visible'
       order by c.created_at asc
       limit 300
     `
