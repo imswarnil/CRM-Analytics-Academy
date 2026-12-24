@@ -152,7 +152,7 @@ onMounted(() => {
           </ol>
         </nav>
 
-        <div class="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_26rem]">
+        <div class="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_28rem]">
           <div>
             <h1 class="text-4xl font-extrabold leading-[1.08] tracking-[-0.02em] text-(--ink) sm:text-5xl">
               {{ t('curriculumPage.hero.title') }}
@@ -201,26 +201,74 @@ onMounted(() => {
             </ul>
           </div>
 
-          <!-- The training as a picture: the seven courses, in order, as tiles -->
+          <!-- The training as a picture: a lesson playing, the seven courses under it -->
           <div
-            class="mosaic relative mx-auto hidden w-full max-w-[26rem] lg:block"
+            class="art relative mx-auto hidden w-full max-w-[28rem] pb-6 lg:block"
             aria-hidden="true"
           >
-            <div class="grid grid-cols-6 gap-3">
-              <CourseCover
-                v-for="(sec, k) in sections"
-                :key="sec.key"
-                :kind="sec.slug"
-                class="tile aspect-[3/2] shadow-(--soft)"
-                :class="k < 3 ? 'col-span-2' : 'col-span-3'"
-                :style="{ '--tone': TONES[k % TONES.length], '--tilt': `${[-3, 2, -2, 3, -2, 2, -3][k]}deg`, 'animationDelay': `${k * 70}ms` }"
-              />
+            <div class="player overflow-hidden rounded-3xl bg-(--card)">
+              <div class="flex items-center gap-2 border-b border-(--line) bg-(--paper) px-4 py-2.5">
+                <span class="size-2.5 rounded-full bg-(--line)" />
+                <span class="size-2.5 rounded-full bg-(--line)" />
+                <span class="size-2.5 rounded-full bg-(--line)" />
+                <span class="ms-2 h-2 w-28 rounded-full bg-(--line)" />
+              </div>
+              <!-- The lesson on screen -->
+              <div
+                class="relative m-3 overflow-hidden rounded-2xl"
+                style="--tone: var(--signal)"
+              >
+                <CourseCover
+                  kind="visualization"
+                  class="screen aspect-video w-full rounded-none!"
+                />
+                <span class="absolute start-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-(--signal) shadow-xl rtl:translate-x-1/2">
+                  <UIcon
+                    name="i-lucide-play"
+                    class="size-7"
+                  />
+                </span>
+                <span class="absolute inset-x-4 bottom-3 h-1.5 overflow-hidden rounded-full bg-white/30">
+                  <span class="scrub block h-full rounded-full bg-white" />
+                </span>
+              </div>
+              <!-- The seven courses, as a strip -->
+              <div class="grid grid-cols-7 gap-1.5 px-3 pb-3">
+                <span
+                  v-for="(sec, k) in sections"
+                  :key="sec.key"
+                  class="thumb flex aspect-square items-center justify-center rounded-xl"
+                  :class="k === 0 ? 'tone-solid ring-2 ring-(--tone) ring-offset-2 ring-offset-(--card)' : 'tone-fill'"
+                  :style="{ '--tone': TONES[k % TONES.length], 'animationDelay': `${k * 60 + 200}ms` }"
+                >
+                  <UIcon
+                    :name="sec.icon"
+                    class="size-5"
+                  />
+                </span>
+              </div>
             </div>
-            <span class="absolute start-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-(--signal) shadow-xl ring-8 ring-white/50 rtl:translate-x-1/2">
-              <UIcon
-                name="i-lucide-play"
-                class="size-7"
-              />
+            <!-- A quiz passed -->
+            <span class="float absolute -end-4 top-14 flex items-center gap-2 rounded-2xl bg-(--card) px-3 py-2 text-sm font-extrabold text-(--ink) shadow-(--soft) ring-1 ring-(--line)">
+              <span class="flex size-7 items-center justify-center rounded-full bg-(--leaf) text-white">
+                <UIcon
+                  name="i-lucide-check"
+                  class="size-4"
+                />
+              </span>3/3
+            </span>
+            <!-- Notes kept -->
+            <span class="float absolute -start-5 bottom-0 flex items-center gap-2 rounded-2xl bg-(--card) px-3 py-2 shadow-(--soft) ring-1 ring-(--line)">
+              <span class="flex size-7 items-center justify-center rounded-full bg-(--sun) text-white">
+                <UIcon
+                  name="i-lucide-notebook-pen"
+                  class="size-4"
+                />
+              </span>
+              <span class="space-y-1">
+                <span class="block h-1.5 w-16 rounded-full bg-(--line)" />
+                <span class="block h-1.5 w-10 rounded-full bg-(--line)" />
+              </span>
             </span>
           </div>
         </div>
@@ -446,9 +494,15 @@ onMounted(() => {
 .course summary::-webkit-details-marker { display: none; }
 .course { transition: border-color .2s; }
 .course:hover, .course[open] { border-color: var(--tone); }
-.tile { transform: rotate(var(--tilt)); animation: pop .5s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes pop { from { opacity: 0; transform: translateY(12px) rotate(0); } }
-@media (prefers-reduced-motion: reduce) { .tile { animation: none; } }
+.player { box-shadow: 0 30px 60px -30px rgb(0 40 100 / .45), 0 0 0 1px var(--line); }
+.scrub { width: 8%; animation: scrub 6s linear infinite; }
+.thumb { animation: pop .5s cubic-bezier(.2, .8, .2, 1) both; }
+.float { animation: bob 5s ease-in-out infinite; }
+.float + .float { animation-delay: -2.5s; }
+@keyframes scrub { to { width: 100%; } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.8); } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .scrub, .thumb, .float { animation: none; } }
 .hero { background-image: radial-gradient(60rem 20rem at 85% 0%, color-mix(in srgb, var(--signal) 10%, transparent), transparent); }
 /* The line joining one course's icon to the next. */
 .stop:not(:last-child)::before {

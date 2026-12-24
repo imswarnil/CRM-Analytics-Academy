@@ -2236,7 +2236,7 @@
   "startPage": {
     "seo": {
       "title": "スタート: セットアップと開始 CRM Analytics トレーニング",
-      "description": "学習を開始する4つのステップ Salesforce CRM Analytics: アカデミーアカウントを作成し、無料で入手 Salesforce オルガはアカデミーのプロジェクトをコピーし、あなたのオルガを接続し、レッスンを1つ見ます。"
+      "description": "学習を開始する4つのステップ Salesforce CRM Analytics: アカデミーアカウントを作成し、無料で入手 Salesforce オルガ、アカデミーをダウンロード Salesforce プロジェクトを org に展開し、レッスンを 1 つ見ます。"
     },
     "title": "一度設定してください。 それから見、造ります。",
     "lead": "4つの小さなステップでレッスンの準備ができます。 約15分。",
@@ -2262,10 +2262,10 @@
       "org": "自分で入手 Salesforce ログイン",
       "orgText": "無料の開発者版 org と CRM Analytics 既にオンにしました。 あなただけのものだから、何かを壊すことはできません。",
       "orgCta": "無料orgを入手",
-      "copy": "アカデミーをコンピュータにコピーして、オーガニゼーションを接続する",
-      "copyText": "ターミナルで実行します。 GitとGitが必要です Salesforce CLI インストール。",
+      "copy": "アカデミーをダウンロード Salesforce org にプロジェクトをデプロイしてデプロイする",
+      "copyText": "ターミナルで実行します。 あなただけの Salesforce フォルダのダウンロード GitとGitが必要です Salesforce CLI インストール。",
       "copied": "コピッド",
-      "copyNote": "最初のコースで練習データを org に読み込みます。 フォルダにある",
+      "copyNote": "練習データは別のダウンロードです。",
       "copyData": "練習データを見る",
       "watch": "観戦スタート",
       "watchText": "開講コース1、財団、およびあなたのorgに従う。",

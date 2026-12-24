@@ -2236,7 +2236,7 @@
   "startPage": {
     "seo": {
       "title": "Commencer ici: mettre en place et commencer CRM Analytics formation",
-      "description": "Quatre étapes pour commencer à apprendre Salesforce CRM Analytics: créer un compte Academy, obtenir un compte gratuit Salesforce org, copiez le projet Academy et connectez votre org, puis regardez la leçon un."
+      "description": "Quatre étapes pour commencer à apprendre Salesforce CRM Analytics: créer un compte Academy, obtenir un compte gratuit Salesforce org, télécharger l'Académie Salesforce projeter et le déployer à votre org, puis regarder la leçon un."
     },
     "title": "Installé une fois. Alors regardez et construisez.",
     "lead": "Quatre petits pas et vous êtes prêt pour la leçon 1. Ça prend environ quinze minutes.",
@@ -2262,10 +2262,10 @@
       "org": "Prends la tienne. Salesforce org",
       "orgText": "Une édition de développeur gratuite avec CRM Analytics déjà allumé. C'est à toi seul, donc rien que tu essaies ne peut rien casser.",
       "orgCta": "Obtenez un org gratuit",
-      "copy": "Copiez l'Académie sur votre ordinateur et connectez votre org",
-      "copyText": "Exécutez ça dans un terminal. Git et le Salesforce CLI installé.",
+      "copy": "Téléchargez l'Académie Salesforce projet et le déployer à votre org",
+      "copyText": "Exécutez ça dans un terminal. Seul le Salesforce dossier est téléchargé. Git et le Salesforce CLI installé.",
       "copied": "Copié",
-      "copyNote": "Vous chargez les données de pratique dans votre org dans le premier cours. Il est dans le dossier",
+      "copyNote": "Les données de pratique sont un téléchargement séparé.",
       "copyData": "Voir les données pratiques",
       "watch": "Commencez à regarder",
       "watchText": "Ouvrir le cours 1, Fondations, et suivre dans votre org.",

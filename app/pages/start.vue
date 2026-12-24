@@ -4,9 +4,9 @@
  * learner from nothing to lesson one: the concept in a single strip (what
  * you build: Salesforce data, a recipe, a query, a dashboard), then four
  * setup steps down one line, each with the one thing to do — create an
- * Academy account, get a free Salesforce org with CRM Analytics, copy the
- * Academy's project to your computer and connect your org (commands, with a
- * copy button), start watching. The courses themselves are on /training.
+ * Academy account, get a free Salesforce org with CRM Analytics, download the
+ * Academy's Salesforce project (only the salesforce folder) and deploy it to
+ * your org (commands, with a copy button), start watching. The courses themselves are on /training.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -37,11 +37,14 @@ const CHAIN = [
 
 // A Developer Edition org that already has CRM Analytics switched on.
 const ORG_SIGNUP = 'https://trailhead.salesforce.com/promo/orgs/analytics-de'
+// Only the salesforce folder is downloaded (a sparse checkout), not the site.
 const COMMANDS = [
-  `git clone ${SITE.github}.git`,
-  'cd CRM-Analytics-Academy/salesforce',
+  `git clone --depth 1 --filter=blob:none --sparse ${SITE.github}.git academy`,
+  'cd academy',
+  'git sparse-checkout set salesforce',
+  'cd salesforce',
   'sf org login web --alias my-org --set-default',
-  'sf org open'
+  'sf project deploy start'
 ]
 const copied = ref(false)
 async function copyCommands() {
@@ -211,7 +214,7 @@ async function copyCommands() {
             ><span class="select-none text-[#7cbeff]">$ </span>{{ c }}</span></code></pre>
           </div>
           <p class="mt-3 text-sm text-(--ink2)">
-            {{ t('startPage.steps.copyNote') }} <code class="rounded bg-(--paper2) px-1.5 py-0.5 text-[13px]">public/sample-data/academy</code>.
+            {{ t('startPage.steps.copyNote') }}
             <NuxtLink
               :to="localePath('/datasets')"
               class="font-semibold text-(--signal)"
