@@ -4,36 +4,39 @@ The full plan for CRM Analytics Academy: every section and every lesson title,
 in the order they are taught. Titles only. A lesson is written when it is
 recorded.
 
-**Method: first principles.** Each section starts from the question it answers
-and the smallest thing that works, then adds one idea per lesson. Nothing is
-used before it has been built once by hand.
+**Method: first principles.** Start with the business: its words, its sales,
+marketing and service cycles. Then how Salesforce stores that business. Then
+how each Salesforce idea carries over into CRM Analytics. Each section starts
+from the question it answers and adds one idea per lesson. Nothing is used
+before it has been built once by hand.
 
 **One company, one org.** Everything is built in the learner's own Salesforce
 org on the same sales company: its objects, its data, its recipes, its
 datasets, its dashboards and its apps. The data architecture grows section by
 section and every project reuses what came before.
 
-**Shape.** 11 parts, 65 sections, 719 lessons. A section is one idea family and can be 5
-lessons or 30. Sections marked *(function reference)* are one short lesson per
-function.
+**Shape.** 12 parts, 79 sections, 946 lessons. A section is one
+idea family and can be 5 lessons or 30. Sections marked *(function reference)*
+are one short lesson per function.
 
-| Part | Sections | What it covers |
-|---|---|---|
-| A | 1–5 | Salesforce, the sales org and its data model, querying it |
-| B | 6–10 | CRM Analytics building blocks, getting data in, datasets |
-| C | 11–24 | Data Prep: recipes, joins, every transform, architecture |
-| D | 25–31 | Lenses, charts, tables, dashboards, design |
-| E | 32–41 | SAQL and SQL |
-| F | 42–48 | Queries, faceting, bindings, dashboard JSON |
-| G | 49–51 | Security: who sees what |
-| H | 52–56 | Projects: the dashboards and apps a revenue team runs on |
-| I | 57–61 | Embedding, actions, shipping, performance, APIs |
-| J | 62–64 | Einstein Discovery |
-| K | 65 | Capstone |
+| Part | Sections | Lessons | What it covers |
+|---|---|---|---|
+| A | 1–6 | 95 | The business |
+| B | 7–16 | 147 | Salesforce core |
+| C | 17–23 | 84 | CRM Analytics building blocks |
+| D | 24–38 | 185 | Data Prep |
+| E | 39–45 | 93 | Explore and visualize |
+| F | 46–55 | 112 | SAQL and SQL |
+| G | 56–62 | 78 | Interactions and bindings |
+| H | 63–65 | 26 | Security |
+| I | 66–70 | 49 | Projects |
+| J | 71–75 | 43 | Embed, act and ship |
+| K | 76–78 | 24 | Einstein Discovery |
+| L | 79 | 10 | Capstone |
 
 ---
 
-## Part A — Salesforce and the sales org
+## Part A — The business
 
 ### 1. Start
 1. What CRM Analytics is
@@ -46,46 +49,244 @@ function.
 8. Tour of Analytics Studio
 9. Your first dashboard in ten minutes
 
-### 2. The data model
+### 2. Business terms
+1. Customer, prospect, lead
+2. Account and contact
+3. Deal and opportunity
+4. Pipeline
+5. Funnel
+6. Stage
+7. Forecast
+8. Quota and target
+9. Attainment
+10. Bookings, billings, revenue
+11. ARR and MRR
+12. ACV and TCV
+13. Churn and retention
+14. Expansion and contraction
+15. Win rate
+16. Conversion rate
+17. Sales cycle length
+18. Average deal size
+19. Sales velocity
+20. CAC and LTV
+21. Territory and segment
+22. Ideal customer profile
+23. SLA
+24. Metric vs KPI
+25. Leading vs lagging
+26. Cohort
+27. Snapshot vs trend
+
+### 3. The sales cycle
+1. The cycle on one page
+2. Prospecting
+3. Inbound and outbound
+4. Qualifying
+5. Qualification frameworks
+6. Discovery
+7. Demo and proposal
+8. Quote and pricing
+9. Negotiation
+10. Closed won, closed lost
+11. Handoff to success
+12. Renewal
+13. Upsell and cross-sell
+14. Sales stages
+15. Stage exit criteria
+16. Forecast categories
+17. Commit, best case, pipeline
+18. Sales motions
+19. SDR, AE, AM
+20. Managers and sales ops
+21. Pipeline review
+22. What each role asks
+
+### 4. The marketing cycle
+1. Campaigns
+2. Channels
+3. MQL and SQL
+4. Lead scoring
+5. Lead routing
+6. Marketing to sales handoff
+7. Attribution
+8. Marketing metrics
+9. What marketing asks
+
+### 5. The service cycle
+1. Support on one page
+2. Cases
+3. Channels
+4. Queues and assignment
+5. Priority and severity
+6. Case status
+7. Escalation
+8. SLAs and entitlements
+9. First response
+10. Resolution time
+11. Reopens
+12. Backlog
+13. CSAT and NPS
+14. Knowledge and deflection
+15. Service roles
+16. Service metrics
+17. What service leaders ask
+
+### 6. Revenue operations
+1. What RevOps is
+2. The revenue team's data
+3. Annual planning
+4. Quotas
+5. Territories
+6. Capacity
+7. The forecast call
+8. Quarterly business review
+9. Compensation
+10. Data quality
+11. Where analytics fits
+
+---
+
+## Part B — Salesforce core
+
+### 7. The platform
+1. Clouds
+2. Orgs and editions
+3. Production and sandboxes
+4. Setup
+5. Apps and tabs
+6. Record pages
+7. List views
+8. Search
+9. Metadata vs data
+10. Labels and API names
+11. Custom suffixes
+12. Platform limits
+
+### 8. The data model
 1. Objects, records, fields
 2. Standard and custom objects
 3. Field types
-4. Ids
-5. Lookup relationships
-6. Master-detail relationships
-7. Many-to-many and junction objects
-8. Hierarchies
-9. Record types
-10. Picklists
-11. Formula fields
-12. Roll-up summaries
-13. Schema Builder
-14. Reading an object model
+4. Text fields
+5. Number and currency fields
+6. Date and date-time fields
+7. Checkbox fields
+8. Picklists
+9. Multi-select picklists
+10. Ids
+11. External Ids
+12. System fields
+13. Lookup relationships
+14. Master-detail relationships
+15. Many-to-many and junction objects
+16. Hierarchies
+17. Polymorphic lookups
+18. Record types
+19. Formula fields
+20. Roll-up summaries
+21. Multi-currency
+22. Person accounts
+23. Schema Builder
+24. Reading an object model
 
-### 3. The sales org
+### 9. The sales org
 1. The company we model
 2. Leads
-3. Lead conversion
-4. Accounts
-5. Contacts
-6. Opportunities
-7. Stages and probability
-8. Opportunity contact roles
-9. Products and price books
-10. Opportunity products
-11. Quotes
-12. Campaigns
-13. Campaign members
-14. Activities: tasks and events
-15. Cases
-16. Users
-17. Roles and the hierarchy
-18. Territories
-19. Forecasts and quotas
-20. History and field tracking
-21. The whole model on one page
+3. Lead status and source
+4. Lead conversion
+5. Accounts
+6. Account hierarchy
+7. Contacts
+8. Opportunities
+9. Stages and probability
+10. Forecast category
+11. Opportunity contact roles
+12. Opportunity teams and splits
+13. Products and price books
+14. Opportunity products
+15. Quotes
+16. Contracts and orders
+17. Campaigns
+18. Campaign members
+19. Tasks and events
+20. Users
+21. Roles and the hierarchy
+22. Territories
+23. Forecasts and quotas
+24. Opportunity history
+25. Field history
+26. The whole model on one page
 
-### 4. Sales data questions
+### 10. The service org
+1. Cases
+2. Case fields
+3. Case origin
+4. Case status and closure
+5. Case owner and queues
+6. Case teams
+7. Case comments and emails
+8. Entitlements
+9. Milestones
+10. Knowledge articles
+11. Case history
+12. Assets
+13. The service model on one page
+
+### 11. Users and sharing
+1. Users
+2. Profiles
+3. Permission sets
+4. Permission set groups
+5. Object permissions
+6. Field-level security
+7. Org-wide defaults
+8. The role hierarchy
+9. Sharing rules
+10. Manual sharing
+11. Teams
+12. Territory sharing
+13. Public groups
+14. Queues
+15. View all and modify all
+16. Who can see this record
+
+### 12. Automation and data
+1. Validation rules
+2. Required fields
+3. Default values
+4. Flows
+5. Triggers
+6. Stored vs calculated
+7. Assignment rules
+8. Duplicate rules
+9. Why records and dashboards disagree
+
+### 13. Data quality and loading
+1. Data Import Wizard
+2. Data Loader
+3. Insert, update, upsert
+4. Dedupe
+5. Picklist hygiene
+6. Blank vs null
+7. Deleted and archived records
+8. Data volumes
+9. A data dictionary
+
+### 14. Reports and dashboards
+1. Report types
+2. Tabular, summary, matrix
+3. Joined reports
+4. Filters and cross filters
+5. Bucket fields
+6. Row-level formulas
+7. Summary formulas
+8. Historical trending
+9. Reporting snapshots
+10. Dashboards
+11. Dynamic dashboards
+12. Where reports stop
+
+### 15. Sales data questions
 1. Grain: what one row means
 2. Measures, dimensions, dates
 3. Funnel questions
@@ -93,27 +294,52 @@ function.
 5. Forecast questions
 6. Activity questions
 7. Customer questions
-8. From question to dataset
+8. Service questions
+9. From question to dataset
 
-### 5. Query Salesforce
+### 16. Query Salesforce
 1. SOQL basics
-2. Filters
-3. Sort and limit
-4. Parent fields
-5. Child subqueries
-6. Aggregates
-7. Group by
-8. Date literals
-9. Null and empty
-10. Many-to-many queries
-11. What SOQL cannot do
-12. Where CRM Analytics takes over
+2. Where to run a query
+3. Filters
+4. Sort and limit
+5. Relationship names
+6. Parent fields
+7. Child subqueries
+8. Semi-joins and anti-joins
+9. Aggregates
+10. Group by and having
+11. Date literals
+12. Null and empty
+13. Polymorphic queries
+14. Many-to-many queries
+15. Deleted rows
+16. What SOQL cannot do
+17. Where CRM Analytics takes over
 
 ---
 
-## Part B — CRM Analytics building blocks
+## Part C — CRM Analytics building blocks
 
-### 6. The pieces
+### 17. From Salesforce to CRM Analytics
+1. Object to dataset
+2. Record to row
+3. Field to column
+4. Text and picklist to dimension
+5. Number and currency to measure
+6. Date to date parts
+7. Relationship to join
+8. Report type to recipe
+9. Formula field to recipe formula
+10. Roll-up to aggregate
+11. Record type to filter
+12. Sharing to row security
+13. Role hierarchy to flatten
+14. History to snapshot
+15. Report to lens
+16. Dashboard to dashboard
+17. The vocabulary on one page
+
+### 18. The pieces
 1. Apps
 2. Datasets
 3. Lenses
@@ -124,7 +350,7 @@ function.
 8. Data Manager tour
 9. Limits to know early
 
-### 7. Data Sync
+### 19. Data Sync
 1. Why data is copied
 2. The local Salesforce connection
 3. Pick objects and fields
@@ -138,7 +364,25 @@ function.
 11. Monitor a sync
 12. Fix a failed sync
 
-### 8. External data
+### 20. Sync the sales org
+1. Plan what to sync
+2. Sync Account
+3. Sync Contact
+4. Sync Lead
+5. Sync Opportunity
+6. Sync Opportunity products
+7. Sync contact roles
+8. Sync Campaign and members
+9. Sync Task and Event
+10. Sync Case
+11. Sync User and UserRole
+12. Sync history objects
+13. Sync quotas and forecasts
+14. Formula fields in sync
+15. Multi-currency in sync
+16. Check row counts
+
+### 21. External data
 1. Upload a CSV
 2. The CSV schema file
 3. Replace and append
@@ -150,7 +394,7 @@ function.
 9. The External Data API
 10. Live datasets
 
-### 9. Datasets
+### 22. Datasets
 1. Inside a dataset
 2. Dimensions
 3. Measures
@@ -163,7 +407,7 @@ function.
 10. Edit a dataset
 11. Dataset usage and lineage
 
-### 10. Dataset metadata
+### 23. Dataset metadata
 1. What XMD is
 2. Labels
 3. Number formats
@@ -176,9 +420,9 @@ function.
 
 ---
 
-## Part C — Data Prep
+## Part D — Data Prep
 
-### 11. Recipe basics
+### 24. Recipe basics
 1. What a recipe is
 2. The canvas
 3. Input node
@@ -190,7 +434,7 @@ function.
 9. Read the run log
 10. Name and document nodes
 
-### 12. Joins
+### 25. Joins
 1. Why join
 2. Keys
 3. Lookup
@@ -210,7 +454,7 @@ function.
 17. Join order
 18. Pick the right join
 
-### 13. Append and aggregate
+### 26. Append and aggregate
 1. Append
 2. Map columns in an append
 3. Disallowed and missing columns
@@ -222,7 +466,7 @@ function.
 9. Hierarchical aggregates
 10. Aggregate then join back
 
-### 14. Formulas
+### 27. Formulas
 1. The formula editor
 2. Output type
 3. Operators
@@ -236,7 +480,7 @@ function.
 11. Row offsets
 12. Debug a formula
 
-### 15. Number functions *(function reference)*
+### 28. Number functions *(function reference)*
 1. Round
 2. Floor and ceiling
 3. Truncate
@@ -250,7 +494,7 @@ function.
 11. Precision and scale
 12. Divide by zero
 
-### 16. Text functions *(function reference)*
+### 29. Text functions *(function reference)*
 1. Concat
 2. Length
 3. Upper, lower, initcap
@@ -266,7 +510,7 @@ function.
 13. Clean messy text
 14. Build keys from text
 
-### 17. Dates
+### 30. Dates
 1. How dates are stored
 2. Date vs date-time
 3. Date formats
@@ -291,7 +535,7 @@ function.
 22. Period over period
 23. A date table
 
-### 18. Buckets and flags
+### 31. Buckets and flags
 1. Bucket a dimension
 2. Bucket a measure
 3. Bucket a date
@@ -299,7 +543,7 @@ function.
 5. Tiers and bands
 6. Other and unknown
 
-### 19. Window functions
+### 32. Window functions
 1. What a window is
 2. Partition
 3. Order
@@ -314,7 +558,7 @@ function.
 12. Percent of total
 13. Deduplicate with a window
 
-### 20. Reshape
+### 33. Reshape
 1. Flatten a hierarchy
 2. Flatten for the role hierarchy
 3. Split
@@ -327,7 +571,7 @@ function.
 10. Dimension to measure
 11. Measure to dimension
 
-### 21. Smart transforms
+### 34. Smart transforms
 1. Predict missing values
 2. Detect sentiment
 3. Cluster
@@ -335,7 +579,7 @@ function.
 5. Discovery predict
 6. Fuzzy match
 
-### 22. Outputs and runs
+### 35. Outputs and runs
 1. Output to a dataset
 2. Output to CSV
 3. Output to Salesforce objects
@@ -347,7 +591,7 @@ function.
 9. Staged data
 10. Version and restore
 
-### 23. Dataflows
+### 36. Dataflows
 1. What a dataflow is
 2. Dataflow vs recipe
 3. Read a dataflow
@@ -355,7 +599,7 @@ function.
 5. Convert to a recipe
 6. When you still meet them
 
-### 24. Data architecture
+### 37. Data architecture
 1. One dataset or many
 2. Choose the grain
 3. The sales model as datasets
@@ -375,11 +619,29 @@ function.
 17. Limits and row counts
 18. Document the architecture
 
+### 38. Complex cases
+1. Many-to-many: contact roles
+2. Many-to-many: campaign influence
+3. Line items without double counting
+4. Splits and teams
+5. Account hierarchy roll-up
+6. Polymorphic activities
+7. Activities to opportunities
+8. Multi-currency amounts
+9. Dated exchange rates
+10. Quota vs actual
+11. Open and closed in one dataset
+12. Stage history to durations
+13. Pipeline snapshots
+14. Slowly changing owners
+15. Late-arriving data
+16. Two orgs, one dataset
+
 ---
 
-## Part D — Explore and visualize
+## Part E — Explore and visualize
 
-### 25. Lenses
+### 39. Lenses
 1. Open a dataset
 2. Measures
 3. Group
@@ -393,7 +655,7 @@ function.
 11. Lens to dashboard
 12. Explore with natural language
 
-### 26. Charts
+### 40. Charts
 1. Choose a chart
 2. Bar and column
 3. Stacked bar
@@ -420,7 +682,7 @@ function.
 24. Conditional formatting
 25. Small multiples
 
-### 27. Tables
+### 41. Tables
 1. Values table
 2. Pivot table
 3. Compare table
@@ -435,7 +697,7 @@ function.
 12. Conditional formatting in tables
 13. Wide tables and export
 
-### 28. Dashboard basics
+### 42. Dashboard basics
 1. The dashboard designer
 2. Grid and layout
 3. Add a query
@@ -450,7 +712,7 @@ function.
 12. Preview and save
 13. Versions
 
-### 29. Filters
+### 43. Dashboard filters
 1. Global filters
 2. List widget
 3. Date widget
@@ -463,7 +725,7 @@ function.
 10. Filters across datasets
 11. Saved views
 
-### 30. Layout
+### 44. Layout
 1. Pages
 2. Page navigation
 3. Mobile layouts
@@ -474,7 +736,7 @@ function.
 8. Dashboard components
 9. Reuse a component
 
-### 31. Design
+### 45. Design
 1. One question per screen
 2. Reading order
 3. Numbers first
@@ -488,9 +750,9 @@ function.
 
 ---
 
-## Part E — SAQL and SQL
+## Part F — SAQL and SQL
 
-### 32. SAQL basics
+### 46. SAQL basics
 1. Why SAQL
 2. Where to write it
 3. Load
@@ -504,7 +766,7 @@ function.
 11. Query modes
 12. Error messages
 
-### 33. Group and aggregate
+### 47. Group and aggregate
 1. Group by
 2. Group by several fields
 3. Group by all
@@ -520,7 +782,7 @@ function.
 13. Grouping flags
 14. Grand totals
 
-### 34. Logic
+### 48. SAQL logic
 1. Case
 2. Nested case
 3. In and not in
@@ -530,7 +792,7 @@ function.
 7. Matches
 8. Like
 
-### 35. Number functions *(function reference)*
+### 49. SAQL numbers *(function reference)*
 1. Round
 2. Floor and ceil
 3. Trunc
@@ -542,7 +804,7 @@ function.
 9. String to number
 10. Safe division
 
-### 36. String functions *(function reference)*
+### 50. SAQL strings *(function reference)*
 1. Concat
 2. Len
 3. Lower and upper
@@ -554,7 +816,7 @@ function.
 9. Multi-value functions
 10. Build labels
 
-### 37. Date functions
+### 51. SAQL dates
 1. Date fields in a dataset
 2. Date parts
 3. toDate
@@ -574,7 +836,7 @@ function.
 17. Rolling periods
 18. Time zones
 
-### 38. Cogroup
+### 52. Cogroup
 1. Two streams
 2. Inner cogroup
 3. Left cogroup
@@ -586,7 +848,7 @@ function.
 9. Different grains
 10. Three streams
 
-### 39. Union and combine
+### 53. Union and combine
 1. Union
 2. Align columns
 3. Totals row with union
@@ -594,7 +856,7 @@ function.
 5. Sample
 6. Subqueries by stream
 
-### 40. Windowing
+### 54. Windowing
 1. The over clause
 2. Partition
 3. Window ranges
@@ -609,7 +871,7 @@ function.
 12. Reset by group
 13. Pareto
 
-### 41. Time series and SQL
+### 55. Time series and SQL
 1. Fill missing dates
 2. Fill with partitions
 3. Timeseries
@@ -624,9 +886,9 @@ function.
 
 ---
 
-## Part F — Interactions and bindings
+## Part G — Interactions and bindings
 
-### 42. Queries
+### 56. Queries
 1. What a query is
 2. Query types
 3. Aggregate queries
@@ -637,7 +899,7 @@ function.
 8. Query properties
 9. Query on load
 
-### 43. Faceting
+### 57. Faceting
 1. What faceting does
 2. Same dataset
 3. Connected data sources
@@ -646,7 +908,7 @@ function.
 6. Broadcast vs bind
 7. Debug faceting
 
-### 44. Selection bindings
+### 58. Selection bindings
 1. What a binding is
 2. Binding syntax
 3. cell
@@ -660,7 +922,7 @@ function.
 11. Bind a date range
 12. Empty selections
 
-### 45. Results bindings
+### 59. Results bindings
 1. When results bindings fit
 2. One query feeds another
 3. Bind a number
@@ -669,7 +931,7 @@ function.
 6. Chained queries
 7. Loops to avoid
 
-### 46. Binding functions *(function reference)*
+### 60. Binding functions *(function reference)*
 1. asString
 2. asObject
 3. asEquality
@@ -688,7 +950,7 @@ function.
 16. coalesce
 17. pluck
 
-### 47. Binding patterns
+### 61. Binding patterns
 1. Switch the measure
 2. Switch the grouping
 3. Switch the chart
@@ -705,7 +967,7 @@ function.
 14. Search box
 15. Static steps as menus
 
-### 48. Dashboard JSON
+### 62. Dashboard JSON
 1. Open the JSON
 2. The top-level shape
 3. Steps
@@ -720,9 +982,9 @@ function.
 
 ---
 
-## Part G — Security
+## Part H — Security
 
-### 49. Access
+### 63. Analytics access
 1. Licences
 2. Permission sets
 3. App sharing
@@ -732,7 +994,7 @@ function.
 7. The Security User
 8. Field-level access
 
-### 50. Row-level security
+### 64. Row-level security
 1. Why row security
 2. Security predicates
 3. Predicate syntax
@@ -746,7 +1008,7 @@ function.
 11. Inheritance limits
 12. Test as another user
 
-### 51. Security design
+### 65. Security design
 1. Security in the recipe
 2. Flatten for security
 3. One dataset, many audiences
@@ -756,9 +1018,9 @@ function.
 
 ---
 
-## Part H — Projects
+## Part I — Projects
 
-### 52. Sales dashboards
+### 66. Sales dashboards
 1. Pipeline overview
 2. Pipeline by stage
 3. Pipeline changes
@@ -776,7 +1038,7 @@ function.
 15. Whitespace and cross-sell
 16. Renewals
 
-### 53. Funnel and marketing
+### 67. Funnel and marketing
 1. Lead funnel
 2. Lead source
 3. Speed to lead
@@ -786,7 +1048,7 @@ function.
 7. Attribution models
 8. Cohorts
 
-### 54. Customers and service
+### 68. Customers and service
 1. Account 360
 2. Revenue by customer
 3. Retention and churn
@@ -796,7 +1058,7 @@ function.
 7. Resolution time
 8. Backlog and SLA
 
-### 55. Revenue and leadership
+### 69. Revenue and leadership
 1. Bookings
 2. Recurring revenue
 3. Quarter in review
@@ -805,7 +1067,7 @@ function.
 6. Executive summary
 7. Board view
 
-### 56. Build an app
+### 70. Build an app
 1. Plan the app
 2. Folder and naming
 3. Datasets it needs
@@ -819,9 +1081,9 @@ function.
 
 ---
 
-## Part I — Embed, act and ship
+## Part J — Embed, act and ship
 
-### 57. Embedding
+### 71. Embedding
 1. Where dashboards can live
 2. Lightning record pages
 3. Filter by the record
@@ -833,7 +1095,7 @@ function.
 9. Embed in a web page
 10. Embed in Slack
 
-### 58. Actions
+### 72. Actions
 1. Record actions
 2. Open a record
 3. Quick actions
@@ -842,7 +1104,7 @@ function.
 6. Links with filters
 7. Flows from a dashboard
 
-### 59. Subscriptions and alerts
+### 73. Subscriptions and alerts
 1. Email subscriptions
 2. Notifications
 3. Thresholds
@@ -850,7 +1112,7 @@ function.
 5. Download and export
 6. Presentations
 
-### 60. Ship and maintain
+### 74. Ship and maintain
 1. Dev, test, production
 2. Change sets
 3. Metadata and source control
@@ -862,7 +1124,7 @@ function.
 9. Asset clean-up
 10. Adoption analytics
 
-### 61. Performance and APIs
+### 75. Performance and APIs
 1. Why a dashboard is slow
 2. The query inspector
 3. Fewer, better queries
@@ -876,9 +1138,9 @@ function.
 
 ---
 
-## Part J — Einstein Discovery
+## Part K — Einstein Discovery
 
-### 62. Stories
+### 76. Stories
 1. What Einstein Discovery does
 2. Pick an outcome
 3. Prepare the data
@@ -889,7 +1151,7 @@ function.
 8. What could happen
 9. Improve the outcome
 
-### 63. Models
+### 77. Models
 1. What a model is
 2. Model metrics
 3. Thresholds
@@ -899,7 +1161,7 @@ function.
 7. Compare models
 8. Refresh a model
 
-### 64. Predictions in use
+### 78. Predictions in use
 1. Deploy a model
 2. Predictions on a record
 3. Predictions in a recipe
@@ -910,9 +1172,9 @@ function.
 
 ---
 
-## Part K — Capstone
+## Part L — Capstone
 
-### 65. Capstone
+### 79. Capstone
 1. The brief
 2. Model the data
 3. Build the recipes
@@ -923,13 +1185,3 @@ function.
 8. Embed it
 9. Present it
 10. Publish your work
-
----
-
-## From this plan to the site
-
-The site today shows seven courses (Foundations, Data Prep, Visualization,
-SAQL, Interactions and Bindings, Sharing and Embedding, Einstein Discovery)
-with 34 lesson files. They map onto parts A–J above. The folders and URLs are
-not changed by this plan; sections are added to the site as their first
-lessons are recorded.

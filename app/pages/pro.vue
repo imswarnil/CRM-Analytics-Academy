@@ -1,58 +1,63 @@
 <script setup lang="ts">
 /**
- * /pro — pricing, rendered from PLANS (shared/utils/products.ts):
+ * /pro — pricing.
  *
- *   B2C  Free · Pro Monthly (subscription) · Pro Lifetime (one payment)
- *        → POST /api/billing/checkout { plan }
- *   B2B  Seats for companies, colleges and teams — a price calculator
- *        (seatQuote, an estimate) beside a talk-to-sales form
- *        → POST /api/leads (kept in our own database), then an org in /admin
- *
- * Access is granted by the Stripe webhook (or a seat), never by this page.
+ *   Free    every free lesson and article
+ *   Member  a YouTube channel membership: member-only lessons carry a
+ *           member-only YouTube video, and YouTube decides who can play it.
+ *           Nothing is paid or verified on this site; the page only explains
+ *           it and links to the channel's Join page.
+ *   Teams   seats for companies, colleges and teams — a price calculator
+ *           (seatQuote, an estimate) beside a talk-to-sales form
+ *           → POST /api/leads (kept in our own database), then an org in /admin
  */
-const { t, locale } = useI18n()
+const { locale } = useI18n()
 const localePath = useLocalePath()
-const route = useRoute()
-const { user, isSignedIn } = useAuth()
+const { user } = useAuth()
 const { pro } = useProgress()
-const track = (name: string, label?: string) => useNuxtApp().$track?.(name, label)
 
-const usd = (n: number) => new Intl.NumberFormat(locale.value, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
-const busy = ref<PaidPlan | ''>('')
-const error = ref('')
-const cancelled = computed(() => route.query.checkout === 'cancelled')
-const price = (id: PlanId) => (id === 'free' ? usd(0) : id in PRICES ? usd(PRICES[id as PaidPlan].usd) : '')
-// Yearly, put in monthly terms, and what it saves against twelve months.
-const usd2 = (n: number) => new Intl.NumberFormat(locale.value, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n)
-const yearlyPerMonth = computed(() => usd2(PRICES.yearly.usd / 12))
-const yearlySave = Math.round((1 - PRICES.yearly.usd / (PRICES.monthly.usd * 12)) * 100)
-// One Pro card, three ways to pay — the way most SaaS pricing reads.
-const billing = ref<PaidPlan>('yearly')
-const billingOptions = computed(() => (Object.keys(PRICES) as PaidPlan[]).map(id => ({ id, label: t(`plans.billing.${id}`) })))
-const trust = [
-  { icon: 'i-lucide-lock', key: 'stripe' },
-  { icon: 'i-lucide-rotate-ccw', key: 'cancel' },
-  { icon: 'i-lucide-ban', key: 'noAds' }
+const JOIN_URL = `${SITE.youtube}/join`
+const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
+
+interface PlanColumn {
+  id: 'free' | 'member' | 'teams'
+  name: string
+  tagline: string
+  price: string
+  unit: string
+}
+const columns: PlanColumn[] = [
+  { id: 'free', name: 'Free', tagline: 'Start today. No card.', price: usd(0), unit: 'forever' },
+  { id: 'member', name: 'Member', tagline: 'Join on YouTube. Cancel there any time.', price: 'YouTube', unit: 'Price shown on YouTube' },
+  { id: 'teams', name: 'Teams', tagline: 'Seats for companies, colleges and teams.', price: 'Custom', unit: 'Per seat, invoiced yearly' }
+]
+// One list of rows, so the three plans read as a single comparison.
+const rows: { label: string, has: PlanColumn['id'][] }[] = [
+  { label: 'Every free lesson and article', has: ['free', 'member', 'teams'] },
+  { label: 'Practice in your own Salesforce org', has: ['free', 'member', 'teams'] },
+  { label: 'Every member-only video lesson', has: ['member'] },
+  { label: 'New member videos as they are published', has: ['member'] },
+  { label: 'Seats, a join code and progress for admins', has: ['teams'] },
+  { label: 'Invoiced billing and volume pricing', has: ['teams'] }
+]
+const steps = [
+  { icon: 'i-simple-icons-youtube', title: 'Join the channel', body: 'Pick a membership on YouTube.' },
+  { icon: 'i-lucide-lock-open', title: 'Open a member-only lesson', body: 'Any lesson here marked for members.' },
+  { icon: 'i-lucide-circle-play', title: 'Sign in and watch', body: 'Sign in to YouTube in the player.' }
+]
+const faq = [
+  { q: 'What do members get?', a: 'Every member-only video lesson, including new ones as they are published. Free lessons and articles stay free for everyone.' },
+  { q: 'How do I join?', a: 'Press Join on YouTube, choose a membership on the channel and pay there. YouTube sets the price for your country and handles billing; you can cancel on YouTube at any time.' },
+  { q: 'I joined, why is the video locked?', a: 'The player only knows you are a member when you are signed in to YouTube in the same browser, with the account that joined. If the embedded player still will not play, open the video on YouTube.' },
+  { q: 'Can my team get access?', a: 'Yes. Seats cover a company, college or team on one invoice. Price it with the calculator below and send the request.' }
 ]
 
-async function buy(plan: PaidPlan) {
-  if (!isSignedIn.value) {
-    await navigateTo({ path: localePath('/sign-up'), query: { redirect: `${localePath('/pro')}#plans` } })
-    return
-  }
-  busy.value = plan
-  error.value = ''
-  try {
-    const res = await $fetch<{ url: string }>('/api/billing/checkout', { method: 'POST', body: { plan } })
-    track('checkout', plan)
-    window.location.href = res.url
-  } catch (e) {
-    error.value = apiError(e) || t('contrib.err.generic')
-    busy.value = ''
-  }
-}
-
 /* --- Teams & institutions: a short seat request ---------------------------------- */
+const TEAM_FEATURES = ['Full access for every member', 'One join code; colleges can limit it to their email domain', 'Seat management and progress for admins', 'Invoiced billing and volume pricing', 'Onboarding help for your org']
+const NEXT_STEPS = ['You get a reply with a quote and an invoice.', 'Your organisation is set up with its seats and a join code.', 'Your people join with the code and start learning.']
+const KIND_LABEL: Record<OrgKind, string> = { company: 'Company', college: 'College', team: 'Team' }
+const WHEN_LABEL = { now: 'This month', quarter: 'This quarter', exploring: 'Just exploring' } as const
+const GENERIC_ERROR = 'That did not go through. Please try again.'
 const form = reactive({ orgKind: 'company' as OrgKind, company: '', seats: 25, when: 'now' as 'now' | 'quarter' | 'exploring', email: '', message: '', website: '' })
 watch(user, u => (form.email ||= u?.email ?? ''), { immediate: true })
 const token = ref('')
@@ -68,7 +73,7 @@ const formError = ref('')
 async function send() {
   formError.value = ''
   if (!token.value) {
-    formError.value = t('human.wait')
+    formError.value = 'One moment, still checking you are human.'
     return
   }
   sending.value = true
@@ -80,31 +85,29 @@ async function send() {
     })
     sent.value = true
   } catch (e) {
-    formError.value = apiError(e) || t('contrib.err.generic')
+    formError.value = apiError(e) || GENERIC_ERROR
     human.value?.reset()
   } finally {
     sending.value = false
   }
 }
 
-const title = computed(() => t('store.seoTitle'))
-const description = computed(() => t('store.seoDesc'))
+const title = `${SITE.name} pricing: free, YouTube members and team seats`
+const description = 'Learn Salesforce CRM Analytics free. Join the YouTube channel as a member to watch every member-only video lesson, or price seats for a company, college or team.'
 useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
-defineOgImage('Docs', { title: t('store.title'), description: description.value, headline: t('store.eyebrow'), spec: `PRO ${usd(PRICES.monthly.usd)}/MO · ${usd(PRICES.yearly.usd)}/YR · LIFETIME ${usd(PRICES.lifetime.usd)}` })
+defineOgImage('Docs', { title: 'Start free. Join on YouTube for every video.', description, headline: 'Pricing', spec: 'FREE · YOUTUBE MEMBERS · TEAM SEATS' })
 usePageSchema(() => ({
-  name: title.value,
-  description: description.value,
+  name: title,
+  description,
   type: 'WebPage',
-  trail: [{ name: t('store.eyebrow'), path: '/pro' }],
+  trail: [{ name: 'Pricing', path: '/pro' }],
   extra: [{
     '@type': 'Product',
-    'name': `${SITE.name} Pro`,
-    'description': t('plans.pro.tagline'),
+    'name': SITE.name,
+    'description': 'Free lessons and articles on Salesforce CRM Analytics. Member-only video lessons come with a YouTube channel membership, paid and managed on YouTube.',
     'brand': { '@type': 'Organization', 'name': SITE.name },
     'offers': [
-      { '@type': 'Offer', 'name': 'Pro Monthly', 'price': String(PRICES.monthly.usd), 'priceCurrency': 'USD' },
-      { '@type': 'Offer', 'name': 'Pro Yearly', 'price': String(PRICES.yearly.usd), 'priceCurrency': 'USD' },
-      { '@type': 'Offer', 'name': 'Pro Lifetime', 'price': String(PRICES.lifetime.usd), 'priceCurrency': 'USD' }
+      { '@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'USD', 'url': `${SITE.url}/training` }
     ]
   }]
 }))
@@ -115,25 +118,14 @@ usePageSchema(() => ({
     <section class="border-b border-(--line) bg-(--card)">
       <div class="mx-auto max-w-3xl px-4 py-10 text-center sm:py-12">
         <p class="eyebrow">
-          {{ t('store.eyebrow') }}
+          Pricing
         </p>
         <h1 class="mt-2 text-3xl font-bold leading-tight tracking-[-0.02em] text-(--ink) sm:text-4xl">
-          {{ t('store.title') }}
+          Start free. Join on YouTube for every video.
         </h1>
         <p class="mx-auto mt-3 max-w-xl text-[1.0625rem] text-(--ink2)">
-          {{ t('store.lead') }}
+          Nothing to pay on this site. Members join the YouTube channel and watch the member-only lessons here.
         </p>
-        <div class="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold">
-          <a
-            href="#compare"
-            class="inline-flex items-center gap-1 text-(--signal) hover:underline"
-          >
-            <UIcon
-              name="i-lucide-scale"
-              class="size-4"
-            />{{ t('store.toCompare') }}
-          </a>
-        </div>
       </div>
     </section>
 
@@ -141,200 +133,113 @@ usePageSchema(() => ({
       id="plans"
       class="mx-auto max-w-(--ui-container) scroll-mt-24 space-y-14 px-4 py-10 sm:px-6 lg:px-8"
     >
-      <UAlert
-        v-if="cancelled"
-        color="neutral"
-        variant="subtle"
-        icon="i-lucide-circle-x"
-        :description="t('plans.cancelled')"
-      />
-
-      <!-- The plans: Free · Pro (three ways to pay) · Teams -->
-      <section>
-        <div class="flex justify-center">
-          <div
-            class="inline-flex rounded-full border border-(--line) bg-(--card) p-1"
-            role="radiogroup"
-            :aria-label="t('plans.billing.label')"
+      <!-- One comparison: Free · Member (YouTube) · Teams -->
+      <section class="mx-auto max-w-5xl">
+        <div class="grid overflow-hidden rounded-xl border border-(--line) bg-(--card) shadow-(--soft) lg:grid-cols-3">
+          <article
+            v-for="c in columns"
+            :key="c.id"
+            class="flex flex-col border-(--line) p-6 max-lg:border-t max-lg:first:border-t-0 sm:p-7 lg:border-s lg:first:border-s-0"
+            :class="c.id === 'member' ? 'bg-(--ice)' : ''"
           >
-            <button
-              v-for="b in billingOptions"
-              :key="b.id"
-              type="button"
-              role="radio"
-              :aria-checked="billing === b.id"
-              class="flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors"
-              :class="billing === b.id ? 'bg-(--navy) text-white' : 'text-(--ink2) hover:text-(--ink)'"
-              @click="billing = b.id"
-            >
-              {{ b.label }}
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="flex items-center gap-2 text-lg font-bold text-(--ink)">
+                <UIcon
+                  v-if="c.id === 'member'"
+                  name="i-simple-icons-youtube"
+                  class="size-5 text-(--signal)"
+                />{{ c.name }}
+              </h2>
               <span
-                v-if="b.id === 'yearly'"
-                class="rounded-full px-1.5 text-[10px] font-bold"
-                :class="billing === b.id ? 'bg-white/20 text-white' : 'bg-success/10 text-success'"
-              >−{{ yearlySave }}%</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="mx-auto mt-8 grid max-w-5xl items-stretch gap-4 lg:grid-cols-3">
-          <!-- Free -->
-          <article class="flex flex-col rounded-xl border border-(--line) bg-(--card) p-7">
-            <h2 class="text-lg font-bold text-(--ink)">
-              {{ t('plans.free.name') }}
-            </h2>
+                v-if="c.id === 'member'"
+                class="rounded-full bg-(--signal) px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[.09em] whitespace-nowrap text-white"
+              >Every video</span>
+            </div>
             <p class="mt-1 text-sm text-(--ink2)">
-              {{ t('plans.free.tagline') }}
+              {{ c.tagline }}
             </p>
-            <p class="mt-6 flex items-baseline gap-1.5">
-              <span class="text-5xl font-bold tracking-tight tabular-nums text-(--ink)">{{ usd(0) }}</span>
-              <span class="text-sm text-(--ink2)">{{ t('plans.free.unit') }}</span>
+            <p class="mt-5 text-4xl font-bold tracking-tight tabular-nums text-(--ink)">
+              {{ c.price }}
             </p>
-            <p class="mt-2 h-5 text-sm text-(--ink2)" />
+            <p class="mt-1 text-sm text-(--ink2)">
+              {{ c.unit }}
+            </p>
             <UButton
+              v-if="c.id === 'free'"
               :to="localePath('/training')"
               block
               size="lg"
               color="neutral"
               variant="outline"
-              class="mt-6"
+              class="mt-5"
             >
-              {{ t('plans.free.cta') }}
+              Start training
             </UButton>
-            <ul class="mt-7 space-y-3 border-t border-(--line) pt-6">
-              <li
-                v-for="n in 4"
-                :key="n"
-                class="flex items-start gap-2.5 text-sm text-(--ink)"
-              >
-                <UIcon
-                  name="i-lucide-check"
-                  class="mt-0.5 size-4 shrink-0 text-(--ink2)"
-                />{{ t(`plans.free.f${n}`) }}
-              </li>
-            </ul>
-          </article>
-
-          <!-- Pro -->
-          <article class="relative flex flex-col rounded-xl border-2 border-(--signal) bg-(--card) p-7 shadow-[0_18px_40px_-24px_rgb(1_118_211/.55)] lg:-my-3 lg:py-10">
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-(--signal) px-3 py-1 text-[10px] font-bold uppercase tracking-[.09em] whitespace-nowrap text-white">{{ t('plans.best') }}</span>
-            <h2 class="flex items-center gap-2 text-lg font-bold text-(--ink)">
-              {{ t(`plans.${billing}.name`) }}
-            </h2>
-            <p class="mt-1 text-sm text-(--ink2)">
-              {{ t(`plans.${billing}.tagline`) }}
-            </p>
-            <p class="mt-6 flex items-baseline gap-1.5">
-              <span class="text-5xl font-bold tracking-tight tabular-nums text-(--ink)">{{ price(billing) }}</span>
-              <span class="text-sm text-(--ink2)">{{ t(`plans.${billing}.unit`) }}</span>
-            </p>
-            <p class="mt-2 flex h-5 items-center gap-2 text-sm text-(--ink2)">
-              <template v-if="billing === 'yearly'">
-                {{ t('plans.perMonth', { price: yearlyPerMonth }) }}
-                <span class="rounded-full bg-success/10 px-2 py-0.5 text-xs font-bold text-success">{{ t('plans.save', { pct: yearlySave }) }}</span>
-              </template>
-              <template v-else>
-                {{ t(`plans.note.${billing}`) }}
-              </template>
-            </p>
-            <ClientOnly>
-              <p
-                v-if="pro"
-                class="mt-6 flex h-11 items-center justify-center gap-2 rounded-md bg-(--paper) text-sm font-semibold text-(--ink2)"
-              >
-                <UIcon
-                  name="i-lucide-check"
-                  class="size-4"
-                />{{ t('plans.current') }}
-              </p>
-              <UButton
-                v-else
-                block
-                size="xl"
-                class="mt-6"
-                trailing-icon="i-lucide-arrow-right"
-                :loading="busy === billing"
-                @click="buy(billing)"
-              >
-                {{ t(`plans.${billing}.cta`) }}
-              </UButton>
-              <template #fallback>
-                <div class="mt-6 h-11" />
-              </template>
-            </ClientOnly>
-            <ul class="mt-7 space-y-3 border-t border-(--line) pt-6">
-              <li
-                v-for="n in 5"
-                :key="n"
-                class="flex items-start gap-2.5 text-sm text-(--ink)"
-              >
-                <UIcon
-                  name="i-lucide-circle-check"
-                  class="mt-0.5 size-4 shrink-0 text-(--signal)"
-                />{{ t(`plans.monthly.f${n}`) }}
-              </li>
-            </ul>
-          </article>
-
-          <!-- Teams -->
-          <article class="flex flex-col rounded-xl border border-(--line) bg-(--card) p-7">
-            <h2 class="text-lg font-bold text-(--ink)">
-              {{ t('plans.teams.name') }}
-            </h2>
-            <p class="mt-1 text-sm text-(--ink2)">
-              {{ t('plans.teams.tagline') }}
-            </p>
-            <p class="mt-6 flex items-baseline gap-1.5">
-              <span class="text-5xl font-bold tracking-tight text-(--ink)">{{ t('plans.teams.price') }}</span>
-            </p>
-            <p class="mt-2 h-5 text-sm text-(--ink2)">
-              {{ t('plans.teams.unit') }}
-            </p>
             <UButton
+              v-else-if="c.id === 'member'"
+              :to="JOIN_URL"
+              target="_blank"
+              rel="noopener"
+              external
+              block
+              size="lg"
+              icon="i-simple-icons-youtube"
+              class="mt-5"
+            >
+              Join on YouTube
+            </UButton>
+            <UButton
+              v-else
               block
               size="lg"
               color="neutral"
               variant="outline"
-              class="mt-6"
               icon="i-lucide-calculator"
+              class="mt-5"
               @click="toTeams"
             >
-              {{ t('home.v2.teamsCta') }}
+              Price it for your team
             </UButton>
-            <ul class="mt-7 space-y-3 border-t border-(--line) pt-6">
+            <ul class="mt-6 space-y-2.5 border-t border-(--line) pt-5">
               <li
-                v-for="n in 5"
-                :key="n"
-                class="flex items-start gap-2.5 text-sm text-(--ink)"
+                v-for="r in rows"
+                :key="r.label"
+                class="flex items-start gap-2.5 text-sm"
+                :class="r.has.includes(c.id) ? 'text-(--ink)' : 'text-(--ink2) opacity-60'"
               >
                 <UIcon
-                  name="i-lucide-check"
-                  class="mt-0.5 size-4 shrink-0 text-(--ink2)"
-                />{{ t(`plans.teams.f${n}`) }}
+                  :name="r.has.includes(c.id) ? 'i-lucide-check' : 'i-lucide-minus'"
+                  class="mt-0.5 size-4 shrink-0"
+                  :class="r.has.includes(c.id) ? 'text-(--signal)' : ''"
+                />
+                <span>{{ r.label }}<span class="sr-only">{{ r.has.includes(c.id) ? ': included' : ': not included' }}</span></span>
               </li>
             </ul>
           </article>
         </div>
 
-        <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-(--ink2)">
+        <!-- How membership works -->
+        <ol class="mt-4 grid gap-3 sm:grid-cols-3">
           <li
-            v-for="tr in trust"
-            :key="tr.key"
-            class="flex items-center gap-1.5"
+            v-for="(s, i) in steps"
+            :key="s.title"
+            class="flex items-start gap-3 rounded-lg border border-(--line) bg-(--card) p-4"
           >
-            <UIcon
-              :name="tr.icon"
-              class="size-4 text-(--signal)"
-            />{{ t(`plans.trust.${tr.key}`) }}
+            <span class="tone-fill flex size-9 shrink-0 items-center justify-center rounded-lg">
+              <UIcon
+                :name="s.icon"
+                class="size-4.5"
+              />
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm font-bold text-(--ink)">{{ i + 1 }}. {{ s.title }}</span>
+              <span class="block text-sm text-(--ink2)">{{ s.body }}</span>
+            </span>
           </li>
-        </ul>
-        <UAlert
-          v-if="error"
-          class="mx-auto mt-4 max-w-5xl"
-          color="error"
-          variant="subtle"
-          :description="error"
-        />
+        </ol>
+        <p class="mt-4 text-center text-sm text-(--ink2)">
+          Membership is paid and managed on YouTube. This site never takes your card.
+        </p>
       </section>
 
       <!-- Seats: price it, then talk to sales -->
@@ -344,13 +249,13 @@ usePageSchema(() => ({
       >
         <div class="mx-auto max-w-2xl text-center">
           <p class="eyebrow">
-            {{ t('plans.calc.eyebrow') }}
+            Teams, companies and colleges
           </p>
           <h2 class="bp-h2 mt-3">
-            {{ t('plans.calc.title') }}
+            Price it for your team
           </h2>
           <p class="mt-3 text-(--ink2)">
-            {{ t('plans.calc.lead') }}
+            Full access for every seat, billed once a year. Move the slider to see the price.
           </p>
         </div>
         <div class="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -360,7 +265,7 @@ usePageSchema(() => ({
               for="seat-range"
               class="flex items-baseline justify-between gap-3 font-bold"
             >
-              {{ form.orgKind === 'college' ? t('plans.f.students') : t('plans.calc.seats') }}
+              {{ form.orgKind === 'college' ? 'How many students?' : 'Seats' }}
               <span class="text-4xl font-extrabold tabular-nums">{{ quote.seats }}{{ quote.custom ? '+' : '' }}</span>
             </label>
             <input
@@ -391,23 +296,23 @@ usePageSchema(() => ({
             >
               <template v-if="quote.custom">
                 <p class="text-4xl font-extrabold">
-                  {{ t('plans.calc.customPrice') }}
+                  Let us talk
                 </p>
                 <p class="mt-2 text-white/85">
-                  {{ t('plans.calc.custom', { n: SEAT_CUSTOM_FROM }) }}
+                  For {{ SEAT_CUSTOM_FROM }} seats or more we write the quote with you.
                 </p>
               </template>
               <template v-else>
                 <p class="flex items-baseline gap-2">
                   <span class="text-5xl font-extrabold tabular-nums">{{ usd(quote.perSeat) }}</span>
-                  <span class="text-sm text-white/80">{{ t('plans.calc.perSeat') }}</span>
+                  <span class="text-sm text-white/80">per seat, per year</span>
                 </p>
                 <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-white/80">
-                  <span class="rounded-full bg-(--sun) px-2.5 py-0.5 font-bold text-(--navy)">{{ t('plans.calc.discount', { pct: quote.off }) }}</span>
-                  <span class="line-through">{{ t('plans.calc.list', { price: usd(quote.list) }) }}</span>
+                  <span class="rounded-full bg-white px-2.5 py-0.5 font-bold text-(--navy)">{{ quote.off }}% volume discount</span>
+                  <span class="line-through">List price {{ usd(quote.list) }} a seat</span>
                 </p>
                 <p class="mt-6 border-t border-white/20 pt-4 text-sm text-white/80">
-                  {{ t('plans.calc.total') }}
+                  Estimated total per year
                 </p>
                 <p class="text-3xl font-extrabold tabular-nums">
                   {{ usd(quote.total) }}
@@ -422,12 +327,12 @@ usePageSchema(() => ({
               >
                 <UIcon
                   name="i-lucide-check"
-                  class="mt-0.5 size-4 shrink-0 text-(--sun)"
-                />{{ t(`plans.teams.f${n}`) }}
+                  class="mt-0.5 size-4 shrink-0 text-white"
+                />{{ TEAM_FEATURES[n - 1] }}
               </li>
             </ul>
             <p class="mt-5 text-xs text-white/70">
-              {{ t('plans.calc.note') }}
+              An estimate, not an invoice. Colleges and non-profits can ask for education pricing.
             </p>
           </div>
 
@@ -437,10 +342,10 @@ usePageSchema(() => ({
               <UIcon
                 name="i-lucide-message-square-plus"
                 class="size-5 text-(--signal)"
-              />{{ t('plans.calc.formTitle') }}
+              />Talk to sales
             </h3>
             <p class="mb-6 mt-1 text-sm text-(--ink2)">
-              {{ t('plans.calc.formLead') }}
+              Send the numbers above and we reply with a quote.
             </p>
             <div
               v-if="sent"
@@ -453,10 +358,10 @@ usePageSchema(() => ({
                 />
               </span>
               <p class="mt-4 text-xl font-bold text-(--ink)">
-                {{ t('plans.sentTitle') }}
+                Request received
               </p>
               <p class="mt-2 max-w-sm text-(--ink2)">
-                {{ t('store.sentBody') }}
+                Swarnil will reply by email within two working days with the next steps.
               </p>
               <ol class="mt-6 space-y-2 text-start text-sm text-(--ink)">
                 <li
@@ -464,7 +369,7 @@ usePageSchema(() => ({
                   :key="n"
                   class="flex items-start gap-2.5"
                 >
-                  <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--ice) text-xs font-bold text-(--signal)">{{ n }}</span>{{ t(`plans.next.${n}`) }}
+                  <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--ice) text-xs font-bold text-(--signal)">{{ n }}</span>{{ NEXT_STEPS[n - 1] }}
                 </li>
               </ol>
             </div>
@@ -482,7 +387,7 @@ usePageSchema(() => ({
                 class="absolute -left-[9999px] size-px opacity-0"
               >
               <UFormField
-                :label="t('plans.f.kind')"
+                label="Who is it for?"
                 class="sm:col-span-2"
               >
                 <div class="grid grid-cols-3 gap-2">
@@ -498,17 +403,17 @@ usePageSchema(() => ({
                     <UIcon
                       :name="{ company: 'i-lucide-building-2', college: 'i-lucide-graduation-cap', team: 'i-lucide-users' }[k]"
                       class="size-5"
-                    />{{ t(`plans.kind.${k}`) }}
+                    />{{ KIND_LABEL[k] }}
                   </button>
                 </div>
               </UFormField>
               <UFormField
-                :label="form.orgKind === 'college' ? t('plans.f.college') : t('plans.f.org')"
+                :label="form.orgKind === 'college' ? 'College or university' : 'Organisation name'"
                 required
               >
                 <UInput
                   v-model="form.company"
-                  :placeholder="t('plans.orgName')"
+                  placeholder="Company, college or team name"
                   size="lg"
                   class="w-full"
                   autocomplete="organization"
@@ -516,7 +421,7 @@ usePageSchema(() => ({
                 />
               </UFormField>
               <UFormField
-                :label="t('plans.f.when')"
+                label="When do you want to start?"
                 class="sm:col-span-2"
               >
                 <div class="flex flex-wrap gap-2">
@@ -528,19 +433,19 @@ usePageSchema(() => ({
                     :class="form.when === w ? 'border-(--signal) bg-(--ice) text-(--signal)' : 'border-(--line) text-(--ink2) hover:border-(--signal)'"
                     @click="form.when = w"
                   >
-                    {{ t(`plans.when.${w}`) }}
+                    {{ WHEN_LABEL[w] }}
                   </button>
                 </div>
               </UFormField>
               <UFormField
-                :label="t('plans.f.email')"
-                :help="form.orgKind === 'college' ? t('plans.f.emailCollege') : undefined"
+                label="Your work email"
+                :help="form.orgKind === 'college' ? 'Use your college email: students with the same domain can join automatically.' : undefined"
                 required
               >
                 <UInput
                   v-model="form.email"
                   type="email"
-                  :placeholder="t('store.f.email')"
+                  placeholder="Email"
                   size="lg"
                   class="w-full"
                   autocomplete="email"
@@ -548,13 +453,13 @@ usePageSchema(() => ({
                 />
               </UFormField>
               <UFormField
-                :label="t('plans.f.message')"
-                :hint="t('contrib.optional')"
+                label="Anything we should know?"
+                hint="Optional"
                 class="sm:col-span-2"
               >
                 <UTextarea
                   v-model="form.message"
-                  :placeholder="t('plans.messagePlaceholder')"
+                  placeholder="What do you need? (optional)"
                   :rows="3"
                   autoresize
                   class="w-full"
@@ -580,30 +485,57 @@ usePageSchema(() => ({
                 block
                 class="sm:col-span-2"
               >
-                {{ t('plans.calc.cta') }}
+                Talk to sales
               </UButton>
               <p class="flex items-center justify-center gap-1.5 text-xs text-(--ink2) sm:col-span-2">
                 <UIcon
                   name="i-lucide-clock"
                   class="size-3.5"
-                />{{ t('plans.f.reply') }}
+                />A reply within two working days.
               </p>
             </form>
           </div>
         </div>
       </section>
 
-      <p class="text-center text-sm text-(--ink2)">
-        {{ t('plans.footnote') }}
-      </p>
-    </div>
+      <!-- Questions -->
+      <section class="mx-auto max-w-3xl">
+        <h2 class="bp-h3 text-center">
+          Questions
+        </h2>
+        <div class="mt-5 divide-y divide-(--line) rounded-xl border border-(--line) bg-(--card)">
+          <details
+            v-for="f in faq"
+            :key="f.q"
+            class="group px-5 py-4"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-(--ink) [&::-webkit-details-marker]:hidden">
+              {{ f.q }}
+              <UIcon
+                name="i-lucide-chevron-down"
+                class="size-4 shrink-0 text-(--ink2) transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <p class="mt-2 text-sm text-(--ink2)">
+              {{ f.a }}
+            </p>
+          </details>
+        </div>
+      </section>
 
-    <!-- How the price compares with classroom training -->
-    <div
-      id="compare"
-      class="scroll-mt-20 border-t border-(--line) bg-(--card)"
-    >
-      <HomeCompare />
+      <!-- Existing site subscribers keep their billing controls on the account page. -->
+      <ClientOnly>
+        <p
+          v-if="pro"
+          class="text-center text-sm text-(--ink2)"
+        >
+          Already paying on this site?
+          <NuxtLink
+            :to="localePath('/account')"
+            class="font-semibold text-(--signal) hover:underline"
+          >Manage your subscription</NuxtLink>
+        </p>
+      </ClientOnly>
     </div>
   </div>
 </template>
@@ -611,8 +543,8 @@ usePageSchema(() => ({
 <style scoped>
 .calc {
   background:
-    radial-gradient(60% 80% at 90% 0%, rgb(144 80 233 / .55), transparent 60%),
-    linear-gradient(135deg, #0b5cab, #0176d3 60%, #1b96ff);
+    radial-gradient(60% 80% at 90% 0%, color-mix(in oklab, var(--violet) 55%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--navy), var(--signal));
 }
-.seat-range { accent-color: #fcc003; height: 1.5rem; }
+.seat-range { accent-color: var(--sky); height: 1.5rem; }
 </style>
