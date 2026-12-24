@@ -14,7 +14,7 @@
  *
  * `loading="lazy"` keeps a video in a lesson body from pulling YouTube's
  * player until it is scrolled to. The lesson's own video at the top passes
- * `autoplay`: it loads at once and starts muted (browsers refuse autoplay
+ * `autoplay`: it loads at once and asks to play with sound (browsers may refuse autoplay
  * with sound). The embed's URL carries the site language (`hl`, captions), so
  * switching language reloads the player in that language. Under the frame a
  * strip says which language it is playing in and links to YouTube.
@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<{
   creditTitle?: string
   /** A dubbed upload per site language, e.g. { es: 'abc123' } — overrides `id` in that language. */
   ids?: Record<string, string>
-  /** Start playing on load. Browsers only allow that muted, so it starts muted. */
+  /** Ask to play on load, with sound. A browser that refuses shows the play button; one click plays it with sound. */
   autoplay?: boolean
   /** Edge to edge: no frame, no rounded corners, capped to the viewport height. */
   flush?: boolean
@@ -69,7 +69,6 @@ const src = computed(() => {
   }
   if (props.autoplay) {
     q.set('autoplay', '1')
-    q.set('mute', '1')
   }
   if (props.start) q.set('start', String(props.start))
   if (props.end) q.set('end', String(props.end))
@@ -107,15 +106,6 @@ const src = computed(() => {
           name="i-lucide-languages"
           class="size-4"
         />{{ languageName }}
-      </span>
-      <span
-        v-if="autoplay"
-        class="flex items-center gap-1.5 text-xs"
-      >
-        <UIcon
-          name="i-lucide-volume-x"
-          class="size-4"
-        />{{ t('lesson.videoMuted') }}
       </span>
       <span
         v-if="audioHint"
