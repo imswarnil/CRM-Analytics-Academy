@@ -9,8 +9,8 @@
 
 <p align="center">
   <a href="https://crmanalytics.imswarnil.com/training"><strong>Training</strong></a> ·
-  <a href="https://crmanalytics.imswarnil.com/training#start-here"><strong>Start here</strong></a> ·
-  <a href="https://crmanalytics.imswarnil.com/datasets"><strong>Datasets</strong></a> ·
+  <a href="https://crmanalytics.imswarnil.com/training"><strong>Start here</strong></a> ·
+  <a href="https://crmanalytics.imswarnil.com/resources"><strong>Resources</strong></a> ·
   <a href="https://crmanalytics.imswarnil.com/pro"><strong>Pricing</strong></a> ·
   <a href="https://www.youtube.com/@crmanalyticsacademy"><strong>YouTube</strong></a>
 </p>
@@ -47,8 +47,9 @@ The training is one plan in twelve parts, taken in order. The plan itself is [`C
 | | |
 | --- | --- |
 | **Training** (`/training`) | "Start here" (the one-time setup), then every part, section and lesson with its kind (video or article) and length. Progress for signed-in learners. Lessons at `/training/<section>/<lesson>` |
+| **Resources** (`/resources`) | Docs, Trailhead, books, blogs and channels, picked by hand and shared by learners |
 | **Datasets** (`/datasets`) | The practice data the lessons use |
-| **Pricing** (`/pro`) | Free lessons for everyone; member-only videos come with a YouTube channel membership; seats for teams and colleges |
+| **Pricing** (`/pro`) | Individual, billed monthly and self-serve; seats per month for companies, colleges and training institutes, requested from an organisation email |
 | **Dashboard** (`/dashboard`) | Your progress, streak and saved lessons |
 
 The site is in English and works offline as an installed app.

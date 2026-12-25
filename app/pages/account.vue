@@ -69,7 +69,11 @@ useSeoMeta({ title: () => t('account.title'), robots: 'noindex' })
             {{ t('account.seat', { org: billing.org.name }) }}
           </p>
           <p v-if="billing && billing.access !== 'pro'">
-            Member-only videos come with a YouTube channel membership, paid and managed on YouTube.
+            You are on the free lessons.
+            <NuxtLink
+              :to="localePath('/pro')"
+              class="font-semibold text-(--signal) hover:underline"
+            >See plans</NuxtLink>
           </p>
         </div>
 

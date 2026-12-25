@@ -35,6 +35,8 @@ for (const dir of (await readdir(EN, { withFileTypes: true })).filter(d => d.isD
   }
 }
 const routes = new Set(lessons.map(routeOf))
+// The site's own pages (app/pages/datasets.vue → 'datasets'): fine to link at the root.
+const sitePages = new Set((await readdir(path.join(ROOT, 'app/pages'))).map(f => f.replace(/\.vue$/, '')))
 
 for (const rel of lessons) {
   const src = await readFile(path.join(EN, rel), 'utf8')
@@ -60,7 +62,8 @@ for (const rel of lessons) {
     const first = link.split('/')[1]
     // A section linked at the site root is the pre-2026-11-23 URL: it only
     // works through a redirect. Course links are /training/<section>/<lesson>.
-    if ([...routes].some(r => r.split('/')[2] === first)) errors.push(`${rel}: link ${link} is an old URL — use /course${link}`)
+    // (A real page of the same name, like /datasets, is not one of those.)
+    if (!sitePages.has(first) && [...routes].some(r => r.split('/')[2] === first)) errors.push(`${rel}: link ${link} is an old URL — use /training${link}`)
     // Only course links are checked; pages like /pro or /visualiser are app routes.
     if (first !== 'training' || link.replace(/\/$/, '') === '/training') continue
     if (!routes.has(link.replace(/\/$/, ''))) errors.push(`${rel}: link ${link} points at no lesson`)

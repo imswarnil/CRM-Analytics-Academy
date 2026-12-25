@@ -9,8 +9,8 @@ const { isSignedIn } = useAuth()
 
 const tabs = computed(() => [
   { key: 'home', icon: 'i-lucide-house', to: localePath('/'), exact: true },
-  { key: 'course', icon: 'i-lucide-graduation-cap', to: localePath('/training') },
-  { key: 'datasets', icon: 'i-lucide-database', to: localePath('/datasets') },
+  { key: 'start', icon: 'i-lucide-flag', to: localePath('/training') },
+  { key: 'resources', icon: 'i-lucide-library', to: localePath('/resources') },
   { key: 'me', icon: 'i-lucide-circle-user-round', to: localePath(isSignedIn.value ? '/dashboard' : '/sign-in') }
 ])
 const active = (tab: { to: string, exact?: boolean }) => {

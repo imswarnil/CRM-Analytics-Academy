@@ -2,9 +2,10 @@
 import { PLAN, PLAN_SECTIONS } from '~/data/curriculum'
 
 /**
- * /training — the whole plan on one screen: "Start here" (the one-time setup,
- * formerly its own page at /start), then twelve parts, each a list of sections
- * that unfold into their lessons with their kind and length. The plan is app/data/curriculum.ts
+ * /training — "Start here": the whole plan on one screen, twelve parts, each
+ * a list of sections that unfold into their lessons with their kind and
+ * length. The one-time setup (account, free org, the Academy project) is
+ * taught as lessons in section 1, not as a block on this page. The plan is app/data/curriculum.ts
  * (generated from CURRICULUM.md with the lesson files), so everything listed
  * here has a page at /training/<section>/<lesson>. Prerendered; progress
  * hydrates on top for signed-in learners. /start, /course and /curriculum 301 here.
@@ -15,10 +16,10 @@ const { isDone } = useProgress()
 const { isSignedIn } = useAuth()
 
 const lessonCount = PLAN_SECTIONS.reduce((n, s) => n + s.lessons.length, 0)
-const title = 'CRM Analytics training: every section and lesson'
+const title = 'Start here: CRM Analytics training, every section and lesson'
 const description = `The full CRM Analytics Academy plan: ${PLAN.length} parts, ${PLAN_SECTIONS.length} sections and ${lessonCount} lessons, from the business and Salesforce core to recipes, SAQL, bindings, security and the dashboards a revenue team runs on.`
 useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
-defineOgImage('Docs', { title: 'Train yourself to ace CRM Analytics', description, headline: 'Training', spec: `${PLAN_SECTIONS.length} SECTIONS · CRM ANALYTICS` })
+defineOgImage('Docs', { title: 'Start here: learn CRM Analytics step by step', description, headline: 'Training', spec: `${PLAN_SECTIONS.length} SECTIONS · CRM ANALYTICS` })
 
 const lessonPath = (section: string, lesson: string) => `/training/${section}/${lesson}`
 const parts = PLAN.map(p => ({
@@ -91,10 +92,10 @@ onMounted(() => {
             Training
           </p>
           <h1 class="mt-2 text-3xl font-extrabold tracking-[-0.02em] text-(--ink) sm:text-4xl">
-            Train yourself to ace CRM Analytics
+            Start here
           </h1>
           <p class="mt-3 text-[1.0625rem] leading-relaxed text-(--ink2)">
-            Set up once, then learn CRM Analytics step by step in your own org: the data, recipes, dashboards, SAQL, bindings and security.
+            Learn Salesforce CRM Analytics step by step in your own free org: set up in section 1, then the data, recipes, dashboards, SAQL, bindings and security.
           </p>
           <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-(--ink2)">
             <li class="flex items-center gap-1.5">
@@ -172,20 +173,6 @@ onMounted(() => {
           aria-label="Parts"
         >
           <ol class="space-y-0.5">
-            <li>
-              <a
-                href="#start-here"
-                class="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm font-semibold text-(--ink2) hover:bg-(--card) hover:text-(--ink)"
-              >
-                <span class="flex size-6 flex-none items-center justify-center rounded-md bg-(--signal) text-white">
-                  <UIcon
-                    name="i-lucide-flag"
-                    class="size-3.5"
-                  />
-                </span>
-                <span class="truncate">Start here</span>
-              </a>
-            </li>
             <li
               v-for="p in parts"
               :key="p.slug"
@@ -207,8 +194,6 @@ onMounted(() => {
       </aside>
 
       <div class="min-w-0 space-y-12">
-        <CourseStartHere :first-path="firstPath" />
-
         <section
           v-for="p in parts"
           :id="p.slug"

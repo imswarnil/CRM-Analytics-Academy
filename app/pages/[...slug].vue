@@ -257,11 +257,6 @@ const sectionLessons = (section?.lessons ?? []).map((l, i) => {
   return { n: String(i + 1).padStart(2, '0'), title: l.title, kind: l.kind, path, members: Boolean(metaOf(path).members), minutes: metaOf(path).minutes }
 })
 const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
-
-// Member-only videos: YouTube decides who can play them. The site only says
-// so and points at the channel's Join page and the video itself.
-const joinUrl = `${SITE.youtube}/join`
-const watchUrl = video?.id ? `https://www.youtube.com/watch?v=${video.id}` : ''
 </script>
 
 <template>
@@ -287,31 +282,23 @@ const watchUrl = video?.id ? `https://www.youtube.com/watch?v=${video.id}` : ''
 
       <!-- Not centred: the title and the text start where the video starts. -->
       <div class="max-w-[58rem] px-4 pb-6 pt-5 sm:px-8">
-        <!-- Member-only video: who can watch, and where to join. -->
+        <!-- Member-only lesson: say so, and where the plans are. -->
         <aside
           v-if="isMembers && video?.id"
           class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-(--line) bg-(--ice) px-4 py-3"
-          aria-label="Member-only video"
+          aria-label="Member-only lesson"
         >
           <UIcon
             name="i-lucide-lock-keyhole"
             class="hidden size-5 flex-none text-(--signal) sm:block"
           />
           <p class="min-w-[14rem] flex-1 text-sm font-medium leading-snug text-(--ink)">
-            This is a member-only video. Join the channel on YouTube to watch it.
-            <a
-              :href="watchUrl"
-              target="_blank"
-              rel="noopener"
-              class="mt-0.5 block text-[13px] font-semibold text-(--signal) hover:underline"
-            >Already a member? Open it on YouTube</a>
+            This lesson is for members: one plan for you, or seats for your team or college.
           </p>
           <UButton
-            :to="joinUrl"
-            target="_blank"
-            rel="noopener"
-            icon="i-simple-icons-youtube"
-            label="Join on YouTube"
+            :to="localePath('/pro')"
+            icon="i-lucide-tag"
+            label="See plans"
             class="flex-none"
           />
         </aside>

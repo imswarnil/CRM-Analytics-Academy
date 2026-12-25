@@ -8,7 +8,7 @@
  */
 // Explicit, not auto-imported: the auto-import of LEAD_INTERESTS silently went
 // missing from this route's bundle once (2026-11-24) and every request 500ed.
-import { LEAD_INTERESTS, ORG_KINDS, type OrgKind } from '#shared/utils/products'
+import { LEAD_INTERESTS, ORG_EMAIL_ERROR, ORG_KINDS, type OrgKind } from '#shared/utils/products'
 
 // Control characters out (they could break a Salesforce field or a log line).
 const clean = (v: unknown, n: number) => [...String(v ?? '')].map(c => (c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127 ? ' ' : c)).join('').trim().slice(0, n)
@@ -23,8 +23,15 @@ export default defineEventHandler(async (event) => {
   const business = interest === 'seats' || interest === 'consulting' || interest === 'sponsorship'
   const user = await getSessionUser(event).catch(() => null)
 
-  const email = clean(user?.email ?? body.email, 254).toLowerCase()
+  // Seats are bought by an organisation, so the request must come from its own
+  // address: the one typed in the form (a learner may be signed in with a
+  // personal account), and never a free or throwaway mailbox.
+  const email = clean(interest === 'seats' ? (body.email || user?.email) : (user?.email ?? body.email), 254).toLowerCase()
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw createError({ statusCode: 400, statusMessage: 'A valid email is required.' })
+  if (interest === 'seats') {
+    const kind = domainKind(emailDomain(email))
+    if (!kind || kind === 'personal' || kind === 'disposable') throw createError({ statusCode: 400, statusMessage: ORG_EMAIL_ERROR })
+  }
   // One name field; split for Salesforce. Falls back to the email's name part.
   const fullName = clean(body.name ?? [body.firstName, body.lastName].filter(Boolean).join(' '), 120) || clean(user?.name, 120) || email.split('@')[0]!
   const [firstRaw, ...restName] = fullName.split(/\s+/)

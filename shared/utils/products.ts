@@ -1,19 +1,17 @@
 /**
- * The Academy's offer, in one place (read by /pro, the lesson gate, Stripe,
- * the admin console and Salesforce).
+ * The Academy's offer, in one place (read by /pro, checkout, the admin
+ * console and Salesforce). Two things to buy since 2026-12-25:
  *
- *   B2C  free       every `access: free` lesson (the default), with ads
- *        monthly    Pro — everything, no ads — a monthly Stripe subscription
- *        yearly     Pro for a year — a yearly Stripe subscription
- *        lifetime   Pro, forever — one Stripe payment
- *   B2B  teams      Pro for every seat of a company, college or team — a
- *                   sales conversation (POST /api/leads) → an org created in
- *                   /admin → members join with a code (and, for colleges,
- *                   a matching email domain)
+ *   Individual  PRICES.monthly, self-serve: POST /api/billing/checkout
+ *               { plan: 'monthly' } → a subscription, cancelled any time
+ *   Teams       seats for a company team, a college or a training institute,
+ *               SEAT_USD per seat per month (less than Individual): a request
+ *               from an organisation email (POST /api/leads) → an org created
+ *               in /admin → members join with a code or their email domain
  *
- * PLANS is data: /pro renders it, so adding or re-pricing a plan is an edit
- * here (and `pnpm stripe:setup` for a self-serve one). Points are
- * gamification only.
+ * Free lessons need neither. `yearly` and `lifetime` are no longer offered on
+ * /pro; they stay here because existing customers hold them and the checkout
+ * and webhook code reads them. Points are gamification only.
  */
 export type Access = 'free' | 'pro'
 export type PlanId = 'free' | 'monthly' | 'yearly' | 'lifetime' | 'teams'
@@ -58,23 +56,31 @@ export const PLANS: Plan[] = [
 ]
 
 /**
- * Seats: Pro for every member, billed yearly. The list price is Pro Yearly;
- * the discount grows with the count. /pro's calculator shows this as an
- * estimate — the quote itself comes from the sales conversation. At
+ * Seats: the Individual plan for every member of a company team, a college
+ * or a training institute, at a lower price per seat than one person pays.
+ * One flat price per seat per month; /pro's calculator multiplies it. At
  * SEAT_CUSTOM_FROM seats and above there is no public price.
  */
-export const SEAT_TIERS = [
-  { from: 100, off: 40 },
-  { from: 25, off: 30 },
-  { from: 10, off: 20 },
-  { from: 2, off: 10 }
-] as const
+export const SEAT_USD = 12
+export const SEAT_MIN = 2
 export const SEAT_CUSTOM_FROM = 250
 export function seatQuote(seats: number) {
-  const n = Math.max(2, Math.floor(seats) || 2)
-  const off = SEAT_TIERS.find(t => n >= t.from)?.off ?? 0
-  const perSeat = Math.round(PRICES.yearly.usd * (1 - off / 100))
-  return { seats: n, off, list: PRICES.yearly.usd, perSeat, total: perSeat * n, custom: n >= SEAT_CUSTOM_FROM }
+  const n = Math.max(SEAT_MIN, Math.floor(seats) || SEAT_MIN)
+  const list = PRICES.monthly.usd
+  return { seats: n, list, perSeat: SEAT_USD, off: Math.round((1 - SEAT_USD / list) * 100), total: SEAT_USD * n, custom: n >= SEAT_CUSTOM_FROM }
+}
+
+/**
+ * Seats are requested from an organisation's own address (you@company.com,
+ * you@college.edu). This short list gives the form an instant answer for the
+ * common personal mailboxes; POST /api/leads is the rule (server/utils/score.ts
+ * knows every free and disposable provider) and refuses the rest.
+ */
+export const COMMON_PERSONAL_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.in', 'yahoo.co.in', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'rediffmail.com', 'gmx.com', 'mail.com', 'yandex.com', 'zohomail.com'] as const
+export const ORG_EMAIL_ERROR = 'Use your organisation email, like you@your-company.com. Personal addresses such as Gmail are not accepted for team seats.'
+export function looksPersonalEmail(email: string): boolean {
+  const domain = email.trim().toLowerCase().split('@')[1] ?? ''
+  return (COMMON_PERSONAL_MAIL as readonly string[]).includes(domain)
 }
 
 /** Whether someone holding `has` may open a lesson marked `needs`. */

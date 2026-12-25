@@ -2,8 +2,8 @@
 /**
  * The footer: the brand and what the site is, then three short columns of
  * links (each with its icon), then one line of copyright, legal links and the
- * theme. It also carries what the header leaves out on purpose (Start here,
- * Hire me, GitHub), which keeps those pages link-reachable from every page.
+ * theme. It also carries what the header leaves out on purpose (Hire me,
+ * sharing a resource, GitHub), which keeps those pages link-reachable from every page.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -19,9 +19,8 @@ const columns = computed<{ title: string, links: FooterLink[] }[]>(() => [
   {
     title: t('footer.learn'),
     links: [
-      { label: t('nav.main.start'), icon: 'i-lucide-flag', to: `${localePath('/training')}#start-here` },
-      { label: t('nav.main.course'), icon: 'i-lucide-graduation-cap', to: localePath('/training') },
-      { label: t('nav.datasets'), icon: 'i-lucide-database', to: localePath('/datasets') },
+      { label: t('nav.main.start'), icon: 'i-lucide-flag', to: localePath('/training') },
+      { label: t('nav.main.resources'), icon: 'i-lucide-library', to: localePath('/resources') },
       { label: t('nav.dashboard'), icon: 'i-lucide-layout-dashboard', to: localePath('/dashboard') }
     ]
   },

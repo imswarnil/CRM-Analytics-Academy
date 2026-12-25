@@ -10,7 +10,7 @@
     "signOut": "Sign out",
     "dashboard": "Dashboard",
     "account": "Account",
-    "submit": "Contribute a resource",
+    "submit": "Share a resource",
     "home": "Home",
     "homeAria": "CRM Analytics Academy — home",
     "youtube": "CRM Analytics Academy on YouTube",
@@ -18,18 +18,18 @@
     "billing": "Access",
     "main": {
       "course": "Training",
-      "datasets": "Datasets",
       "pricing": "Pricing",
       "about": "About",
-      "start": "Start here"
+      "start": "Start here",
+      "resources": "Resources"
     },
     "team": "Team",
     "hire": "Hire me",
     "tab": {
       "home": "Home",
-      "course": "Training",
-      "datasets": "Data",
-      "me": "Me"
+      "me": "Me",
+      "start": "Start",
+      "resources": "Resources"
     }
   },
   "home": {
@@ -84,14 +84,6 @@
     },
     "art": {
       "alt": "Salesforce objects flowing into a dataset and then a dashboard"
-    },
-    "companies": {
-      "eyebrow": "In the real world",
-      "title": "Real teams run on CRM Analytics",
-      "lead": "Every name opens a public source: a customer story, a conference talk or a job post.",
-      "uses": "They use it",
-      "hires": "They hire for it",
-      "partner": "They build it for clients"
     },
     "careers": {
       "eyebrow": "Where it leads",
@@ -484,16 +476,8 @@
     "lead": "Pick what you have, fill in a few lines, send. A person reads every contribution before anything goes public, and approved ones count toward your rank.",
     "types": {
       "resource": {
-        "label": "A useful link",
-        "hint": "An article, video, tool or doc that helped you."
-      },
-      "company": {
-        "label": "A company",
-        "hint": "One that uses CRM Analytics or hires for it — with a public source."
-      },
-      "nominate": {
-        "label": "Nominate someone",
-        "hint": "A person who deserves the Wall of Fame. It can be you."
+        "label": "A resource",
+        "hint": "A book, blog, post, video, YouTube channel, author or tool worth sharing."
       },
       "lesson": {
         "label": "A lesson fix or idea",
@@ -561,13 +545,6 @@
     "ctaLine": "New lessons land on YouTube first. The whole Academy is open source.",
     "ctaYoutube": "Subscribe",
     "ctaGithub": "Star on GitHub",
-    "resTypes": {
-      "article": "Article",
-      "video": "Video",
-      "tool": "Tool",
-      "docs": "Docs",
-      "dataset": "Dataset"
-    },
     "anySection": "Any / not sure",
     "preview": "Preview on the resources page",
     "steps": {
@@ -777,30 +754,5 @@
     "assignButton": "Assign seats",
     "invited": "{n} people invited.",
     "withdraw": "Withdraw invite"
-  },
-  "startPage": {
-    "title": "Set up once. Then watch and build.",
-    "lead": "Four small steps and you are ready for lesson one. It takes about fifteen minutes.",
-    "steps": {
-      "account": "Create your Academy account",
-      "accountText": "Free. It saves every lesson you finish.",
-      "accountDone": "You are signed in.",
-      "org": "Get your own Salesforce org",
-      "orgText": "A free Developer Edition org with CRM Analytics already switched on. It is yours alone, so nothing you try can break anything.",
-      "orgCta": "Get a free org",
-      "copy": "Download the Academy Salesforce project and deploy it to your org",
-      "copyText": "Only the Salesforce folder is downloaded. The practice data is a separate download.",
-      "copied": "Copied",
-      "copyNote": "Run these in a terminal. You need Git and the Salesforce CLI installed.",
-      "copyData": "See the practice data",
-      "watch": "Start watching",
-      "watchText": "Open lesson one and follow along in your own org.",
-      "copyBtn": "Copy",
-      "accountCta": "Create a free account",
-      "watchCta": "Start lesson 1",
-      "commands": "Show the terminal commands for step 3"
-    },
-    "time": "About 15 minutes",
-    "step": "Step {n}"
   }
 }

@@ -71,10 +71,9 @@ const RETIRED: Record<string, string> = {
   '/interview-questions': '/training',
   '/interview-questions/**': '/training',
   '/jobs': '/training',
-  // 2026-12-23: simplified — capstone, wall of fame and the resources list retired.
+  // 2026-12-23: simplified — capstone and wall of fame retired. (/resources is a page again since 2026-12-25.)
   '/capstone': '/training',
   '/wall-of-fame': '/training',
-  '/resources': '/training',
   // 2026-12-24: the dashboard catalogue page was removed.
   '/dashboards': '/training',
   // 2026-12-25: "Start here" is the first block of the training page.

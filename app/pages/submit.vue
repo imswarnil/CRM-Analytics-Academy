@@ -14,6 +14,7 @@
  */
 import { isHttpUrl } from '~/utils/urlMeta'
 import { ROADMAP, sectionTitle } from '~/data/roadmap'
+import { RESOURCE_TYPES, isResourceType, resourceType, type ResourceType } from '#shared/utils/resources'
 
 definePageMeta({ middleware: 'auth' })
 
@@ -25,13 +26,13 @@ useSeoMeta({ title: t('contrib.title'), robots: 'noindex, nofollow' })
 type Type = 'resource' | 'company' | 'nominate' | 'lesson'
 type Kind = 'resource' | 'lesson-idea' | 'nomination'
 
+// Two things to share: a resource for /resources, or a lesson fix or idea.
+// (Company and nomination links from older pages land on the resource form.)
 const TYPES: { value: Type, icon: string }[] = [
   { value: 'resource', icon: 'i-lucide-link' },
-  { value: 'company', icon: 'i-lucide-building-2' },
-  { value: 'nominate', icon: 'i-lucide-award' },
   { value: 'lesson', icon: 'i-lucide-lightbulb' }
 ]
-const LEGACY: Record<string, Type> = { 'resource': 'resource', 'lesson-idea': 'lesson', 'nomination': 'nominate', 'snippet': 'lesson', 'dashboard': 'resource' }
+const LEGACY: Record<string, Type> = { 'resource': 'resource', 'lesson-idea': 'lesson', 'nomination': 'resource', 'nominate': 'resource', 'company': 'resource', 'snippet': 'lesson', 'dashboard': 'resource' }
 const fromQuery = String(route.query.type ?? route.query.kind ?? '')
 const type = ref<Type | null>(TYPES.some(x => x.value === fromQuery) ? fromQuery as Type : LEGACY[fromQuery] ?? null)
 
@@ -50,14 +51,11 @@ const form = reactive({
   website: '' // honeypot — hidden from people
 })
 const CATEGORIES = ['uses', 'hires', 'partner'] as const
-type ResType = 'article' | 'video' | 'tool' | 'docs' | 'dataset'
-const RES_TYPES: { value: ResType, icon: string }[] = [
-  { value: 'article', icon: 'i-lucide-file-text' },
-  { value: 'video', icon: 'i-lucide-circle-play' },
-  { value: 'tool', icon: 'i-lucide-wrench' },
-  { value: 'docs', icon: 'i-lucide-book-open' },
-  { value: 'dataset', icon: 'i-lucide-database' }
-]
+// What a resource can be: the same list /resources filters by.
+type ResType = ResourceType
+const RES_TYPES = RESOURCE_TYPES
+// /submit?type=resource&resType=book preselects the kind.
+if (isResourceType(route.query.resType)) form.resType = route.query.resType
 const sectionItems = computed(() => [{ label: t('contrib.anySection'), value: '' }, ...ROADMAP.map(r => ({ label: r.title, value: r.key }))])
 // The link's host, for the preview and a title guess.
 const host = computed(() => {
@@ -181,7 +179,7 @@ const summary = computed(() => {
   if (p.title) rows.push({ label: t('contrib.sum.title'), value: p.title })
   if (p.url) rows.push({ label: t('contrib.sum.link'), value: p.url })
   if (type.value === 'resource') {
-    rows.push({ label: t('contrib.f.resType'), value: t(`contrib.resTypes.${form.resType}`) })
+    rows.push({ label: t('contrib.f.resType'), value: resourceType(form.resType).label })
     if (form.section) rows.push({ label: t('contrib.f.section'), value: sectionTitle(form.section) })
   }
   if (p.description) rows.push({ label: t('contrib.sum.details'), value: p.description })
@@ -440,7 +438,7 @@ const STATUS: Record<Mine['status'], string> = {
                   <UIcon
                     :name="r.icon"
                     class="size-4"
-                  />{{ t(`contrib.resTypes.${r.value}`) }}
+                  />{{ r.label }}
                 </button>
               </div>
             </UFormField>
@@ -508,7 +506,7 @@ const STATUS: Record<Mine['status'], string> = {
             <div class="flex items-start gap-3 rounded-lg border border-(--line) bg-(--card) p-4">
               <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-(--ice) text-(--signal)">
                 <UIcon
-                  :name="RES_TYPES.find(r => r.value === form.resType)!.icon"
+                  :name="resourceType(form.resType).icon"
                   class="size-5"
                 />
               </span>

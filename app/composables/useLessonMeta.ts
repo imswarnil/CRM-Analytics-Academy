@@ -5,7 +5,7 @@ export interface LessonMeta {
   type: 'video' | 'article'
   /** Members only (`access: pro` on the English lesson). */
   pro?: boolean
-  /** A member-only video (`members: true`): YouTube channel members can play it. */
+  /** A member-only lesson (`members: true`): the page points at the plans on /pro. */
   members?: boolean
 }
 

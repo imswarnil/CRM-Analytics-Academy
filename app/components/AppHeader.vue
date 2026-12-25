@@ -8,9 +8,10 @@ const route = useRoute()
 // channel, and one action. The same for everyone, signed in or out, so the
 // bar never changes shape. Everything else (GitHub, Hire me, the theme) is
 // in the footer and the phone menu.
+// "Start here" IS the training: the plan, from lesson one.
 const NAV = [
-  { key: 'course', icon: 'i-lucide-graduation-cap', to: '/training' },
-  { key: 'datasets', icon: 'i-lucide-database', to: '/datasets' },
+  { key: 'start', icon: 'i-lucide-flag', to: '/training' },
+  { key: 'resources', icon: 'i-lucide-library', to: '/resources' },
   { key: 'pricing', icon: 'i-lucide-tag', to: '/pro' },
   { key: 'about', icon: 'i-lucide-info', to: '/about' }
 ] as const
@@ -18,13 +19,11 @@ const NAV = [
 const menuItems = computed(() => NAV.map(n => ({ label: t(`nav.main.${n.key}`), icon: n.icon, to: localePath(n.to) })))
 
 function isActive(item: { to: string }) {
-  if (item.to.includes('#')) return false
   return route.path === item.to || route.path.startsWith(`${item.to}/`)
 }
 
 // The rest of the site, for the phone menu only.
 const extraItems = computed(() => [
-  { label: t('nav.main.start'), icon: 'i-lucide-flag', to: `${localePath('/training')}#start-here` },
   { label: t('nav.hire'), icon: 'i-lucide-briefcase', to: localePath('/hire') },
   { label: t('nav.youtube'), icon: 'i-simple-icons-youtube', to: SITE.youtube, target: '_blank' },
   { label: t('nav.github'), icon: 'i-simple-icons-github', to: SITE.github, target: '_blank' }

@@ -170,7 +170,7 @@ const heroFacts = computed(() => [
                 {{ t('home.hero.cta') }}
               </UButton>
               <UButton
-                :to="`${localePath('/training')}#start-here`"
+                :to="localePath('/training')"
                 size="xl"
                 color="neutral"
                 variant="ghost"
@@ -269,9 +269,6 @@ const heroFacts = computed(() => [
 
     <!-- WHERE IT LEADS: the Salesforce roles this skill is used in -->
     <HomeCareers />
-
-    <!-- REAL COMPANIES, each with its public source -->
-    <HomeCompanies />
 
     <!-- CLOSE: one action -->
     <section class="mx-auto max-w-(--ui-container) px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">

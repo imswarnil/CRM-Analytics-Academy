@@ -65,23 +65,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Training",
-      "short_name": "Training",
-      "description": "Every section and lesson, in order",
-      "url": "/training?source=pwa",
-      "icons": [
-        {
-          "src": "/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "Start here",
       "short_name": "Start",
-      "description": "The one-time setup before lesson one",
-      "url": "/training?source=pwa#start-here",
+      "description": "Every section and lesson, in order",
+      "url": "/training?source=pwa",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -104,10 +91,10 @@
       ]
     },
     {
-      "name": "Datasets",
-      "short_name": "Data",
-      "description": "The practice data used in the lessons",
-      "url": "/datasets?source=pwa",
+      "name": "Resources",
+      "short_name": "Resources",
+      "description": "Docs, books, blogs and channels worth your time",
+      "url": "/resources?source=pwa",
       "icons": [
         {
           "src": "/icon-192.png",
