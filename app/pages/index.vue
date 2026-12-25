@@ -32,6 +32,26 @@ useSeoMeta({
 // The share card leads with the outcome, not the brand (the logo is on it).
 defineOgImage('Docs', { title: t('home.hero.title'), description: t('home.hero.lead'), headline: t('home.hero.eyebrow') })
 
+// The home page IS the course landing: a Course entity so search and answer
+// engines read it as "a free course that teaches CRM Analytics", with every
+// part as a topic it covers. The sitewide Organization and WebSite are in app.vue.
+useJsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  '@id': `${SITE.url}/#course`,
+  'name': SITE.name,
+  'description': t('seo.homeDesc'),
+  'url': SITE.url,
+  'inLanguage': 'en',
+  'provider': { '@id': ORG_ID },
+  'isAccessibleForFree': true,
+  'educationalLevel': 'Beginner to advanced',
+  'teaches': PLAN.map(p => p.title),
+  'about': 'Salesforce CRM Analytics',
+  'hasCourseInstance': { '@type': 'CourseInstance', 'courseMode': 'online', 'courseWorkload': 'PT47H' },
+  'offers': [{ '@type': 'Offer', 'category': 'Free', 'price': '0', 'priceCurrency': 'USD' }]
+})
+
 // Counted from the navigation tree rather than typed, because a hardcoded
 // lesson count is wrong within a week of anybody adding a lesson.
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation', ref([]))

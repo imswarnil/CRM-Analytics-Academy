@@ -26,6 +26,38 @@ const services = [
   { icon: 'i-lucide-sparkles', title: 'Einstein Discovery', text: 'Win, churn and risk models, read honestly and put on the record page.' }
 ]
 
+usePageSchema(() => ({
+  name: title,
+  description,
+  type: 'WebPage',
+  trail: [{ name: 'Hire me', path: '/hire' }],
+  extra: [{
+    '@type': 'ProfessionalService',
+    'name': `${AUTHOR.name} — CRM Analytics consulting`,
+    'description': description,
+    'url': `${SITE.url}/hire`,
+    'areaServed': 'Worldwide',
+    'availableLanguage': 'English',
+    'serviceType': 'Salesforce CRM Analytics consulting',
+    'provider': {
+      '@type': 'Person',
+      'name': AUTHOR.name,
+      'url': 'https://imswarnil.com',
+      'jobTitle': AUTHOR.role,
+      'sameAs': AUTHOR.social.map(s => s.url)
+    },
+    'knowsAbout': AUTHOR.skills.flatMap(g => g.items),
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': 'CRM Analytics services',
+      'itemListElement': services.map(s => ({
+        '@type': 'Offer',
+        'itemOffered': { '@type': 'Service', 'name': s.title, 'description': s.text }
+      }))
+    }
+  }]
+}))
+
 // How a whole project runs with one person and AI-assisted tooling.
 const steps = [
   { icon: 'i-lucide-search', title: 'Discover', text: 'One workshop: the decisions, the audience, the 5 numbers, the data owners.', ai: 'Notes, KPI definitions and a data map drafted the same day.' },

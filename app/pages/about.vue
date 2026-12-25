@@ -50,6 +50,13 @@ const roles = AUTHOR.roles.map(r => ({ ...r, note: ROLE_NOTES[r.company] }))
 const skills = AUTHOR.skills
   .filter(g => ['Salesforce', 'Data', 'GTM'].includes(g.group))
   .flatMap(g => g.items.slice(0, 5))
+
+// Years of experience, from the earliest role's start year — so the intro
+// stays true without a number to maintain by hand.
+const yearsOfExperience = computed(() => {
+  const start = Math.min(...AUTHOR.roles.map(r => parseInt(r.years, 10)).filter(n => !isNaN(n)))
+  return new Date().getFullYear() - start
+})
 </script>
 
 <template>
@@ -110,8 +117,30 @@ const skills = AUTHOR.skills
       </ul>
     </header>
 
-    <!-- What this is -->
+    <!-- Introduction -->
     <section class="mt-12 border-t border-(--line) pt-10 sm:mt-14 sm:pt-12">
+      <h2 class="bp-h3">
+        Hi, I'm Swarnil
+      </h2>
+      <div class="mt-3 space-y-4 text-[1.0625rem] leading-relaxed text-(--ink2)">
+        <p>
+          I'm a Salesforce engineer in {{ AUTHOR.place }}, and I've spent
+          {{ yearsOfExperience }} years turning go-to-market data — pipeline, funnel,
+          CPQ, forecasting and product usage — into dashboards that sales teams
+          actually open every morning. I've done that for Twilio, Cognizant,
+          Accenture and now {{ AUTHOR.company }}.
+        </p>
+        <p>
+          I built {{ SITE.name }} to teach CRM Analytics the way I learned it on the
+          job: in order, on real data, in a free org that is yours alone. Off the
+          clock I build the whole thing end to end — the site, the theme it runs on,
+          the design system under the theme, and the lessons on top.
+        </p>
+      </div>
+    </section>
+
+    <!-- What this is -->
+    <section class="mt-12 sm:mt-14">
       <h2 class="bp-h3">
         What this is
       </h2>

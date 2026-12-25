@@ -110,17 +110,27 @@ usePageSchema(() => ({
   description,
   type: 'WebPage',
   trail: [{ name: 'Pricing', path: '/pro' }],
-  extra: [{
-    '@type': 'Product',
-    'name': SITE.name,
-    'description': 'Video lessons and articles on Salesforce CRM Analytics, practised in your own org.',
-    'brand': { '@type': 'Organization', 'name': SITE.name },
-    'offers': [
-      { '@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
-      { '@type': 'Offer', 'name': 'Individual', 'price': String(PRICES.monthly.usd), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
-      { '@type': 'Offer', 'name': 'Teams, per seat', 'price': String(SEAT_USD), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro#teams` }
-    ]
-  }]
+  extra: [
+    {
+      '@type': 'Product',
+      'name': SITE.name,
+      'description': 'Video lessons and articles on Salesforce CRM Analytics, practised in your own org.',
+      'brand': { '@type': 'Organization', 'name': SITE.name },
+      'offers': [
+        { '@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
+        { '@type': 'Offer', 'name': 'Individual', 'price': String(PRICES.monthly.usd), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
+        { '@type': 'Offer', 'name': 'Teams, per seat', 'price': String(SEAT_USD), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro#teams` }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      'mainEntity': faq.map(f => ({
+        '@type': 'Question',
+        'name': f.q,
+        'acceptedAnswer': { '@type': 'Answer', 'text': f.a }
+      }))
+    }
+  ]
 }))
 </script>
 

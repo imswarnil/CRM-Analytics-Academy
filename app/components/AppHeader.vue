@@ -11,9 +11,9 @@ const route = useRoute()
 // "Start here" IS the training: the plan, from lesson one.
 const NAV = [
   { key: 'start', icon: 'i-lucide-flag', to: '/training' },
+  { key: 'about', icon: 'i-lucide-info', to: '/about' },
   { key: 'pricing', icon: 'i-lucide-tag', to: '/pro' },
-  { key: 'resources', icon: 'i-lucide-library', to: '/resources' },
-  { key: 'about', icon: 'i-lucide-info', to: '/about' }
+  { key: 'resources', icon: 'i-lucide-library', to: '/resources' }
 ] as const
 
 const menuItems = computed(() => NAV.map(n => ({ label: t(`nav.main.${n.key}`), icon: n.icon, to: localePath(n.to) })))

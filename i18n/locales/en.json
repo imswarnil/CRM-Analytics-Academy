@@ -116,6 +116,8 @@
     "completed": "Completed",
     "markComplete": "Mark as complete",
     "nextLesson": "Next: {title}",
+    "previous": "Previous",
+    "next": "Next",
     "showContents": "Show course contents"
   },
   "auth": {
@@ -429,7 +431,10 @@
     "you": "You",
     "errLoad": "Comments could not be loaded.",
     "errPost": "Could not post that. Please try again.",
-    "errDelete": "Could not delete that comment."
+    "errDelete": "Could not delete that comment.",
+    "justNow": "just now",
+    "replyOne": "reply",
+    "replyMany": "replies"
   },
   "buildBrief": {
     "title": "Build brief",

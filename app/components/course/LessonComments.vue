@@ -111,7 +111,24 @@ async function remove(id: number) {
   }
 }
 
-const when = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+// A live-feeling timestamp: "just now", "3 days ago", then the date once it is
+// more than a month old. Reads as activity rather than an archive.
+const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' })
+const DIVISIONS: [number, Intl.RelativeTimeFormatUnit][] = [
+  [60, 'second'], [60, 'minute'], [24, 'hour'], [7, 'day'], [4.345, 'week']
+]
+const when = (iso: string) => {
+  let n = (Date.now() - new Date(iso).getTime()) / 1000
+  if (n < 45) return t('comments.justNow')
+  for (const [step, unit] of DIVISIONS) {
+    if (Math.abs(n) < step) return rtf.format(-Math.round(n), unit)
+    n /= step
+  }
+  return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+// Total replies across threads, for the "N discussing" line in the header.
+const replyCount = computed(() => comments.value.filter(c => c.parentId).length)
 </script>
 
 <template>
@@ -133,8 +150,11 @@ const when = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day:
       </h2>
       <span
         v-if="loaded && comments.length"
-        class="border border-(--line) bg-(--card) px-2 font-mono text-[11px] font-semibold rounded-2xl"
-      >{{ comments.length }}</span>
+        class="flex items-center gap-1.5 text-[11px] font-semibold text-(--ink2)"
+      >
+        <span class="rounded-2xl border border-(--line) bg-(--card) px-2 font-mono">{{ threads.length }}</span>
+        <span v-if="replyCount">· {{ replyCount }} {{ replyCount === 1 ? t('comments.replyOne') : t('comments.replyMany') }}</span>
+      </span>
     </div>
 
     <div class="p-5 sm:p-6">
