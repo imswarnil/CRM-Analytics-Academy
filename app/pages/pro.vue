@@ -21,6 +21,7 @@ const { pro } = useProgress()
 
 const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 
+const FREE_FEATURES = ['Every free lesson and article', 'Your progress saved', 'Practice in your own Salesforce org', 'The resources library']
 const INDIVIDUAL_FEATURES = ['Every lesson, member-only ones included', 'New lessons as they are published', 'No ads', 'Cancel any time']
 const TEAM_FEATURES = ['Everything in Individual, for every seat', 'One join code, or automatic access by email domain', 'Add and remove people yourself', 'See your team\'s progress', 'One invoice for the organisation']
 const faq = [
@@ -103,7 +104,7 @@ async function send() {
 const title = `${SITE.name} pricing: Individual and Teams`
 const description = `Learn Salesforce CRM Analytics. Individual is ${usd(PRICES.monthly.usd)} a month, cancel any time. Teams, colleges and training institutes pay ${usd(SEAT_USD)} per seat a month.`
 useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
-defineOgImage('Docs', { title: 'One plan for you. Seats for your team.', description, headline: 'Pricing', spec: 'INDIVIDUAL · TEAMS · COLLEGES · INSTITUTES' })
+defineOgImage('Docs', { title: 'Free to start. One plan for you. Seats for your team.', description, headline: 'Pricing', spec: 'INDIVIDUAL · TEAMS · COLLEGES · INSTITUTES' })
 usePageSchema(() => ({
   name: title,
   description,
@@ -115,6 +116,7 @@ usePageSchema(() => ({
     'description': 'Video lessons and articles on Salesforce CRM Analytics, practised in your own org.',
     'brand': { '@type': 'Organization', 'name': SITE.name },
     'offers': [
+      { '@type': 'Offer', 'name': 'Free', 'price': '0', 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
       { '@type': 'Offer', 'name': 'Individual', 'price': String(PRICES.monthly.usd), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro` },
       { '@type': 'Offer', 'name': 'Teams, per seat', 'price': String(SEAT_USD), 'priceCurrency': 'USD', 'url': `${SITE.url}/pro#teams` }
     ]
@@ -130,7 +132,7 @@ usePageSchema(() => ({
           Pricing
         </p>
         <h1 class="mt-2 text-3xl font-bold leading-tight tracking-[-0.02em] text-(--ink) sm:text-4xl">
-          One plan for you. Seats for your team.
+          Free to start. One plan for you. Seats for your team.
         </h1>
         <p class="mx-auto mt-3 max-w-xl text-[1.0625rem] text-(--ink2)">
           Start with the free lessons: no card needed.
@@ -146,8 +148,47 @@ usePageSchema(() => ({
       id="plans"
       class="mx-auto max-w-(--ui-container) scroll-mt-24 space-y-14 px-4 py-10 sm:px-6 lg:px-8"
     >
-      <!-- Two plans: Individual · Teams -->
-      <section class="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+      <!-- Three plans: Free · Individual · Teams -->
+      <section class="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+        <article class="flex flex-col rounded-2xl border border-(--line) bg-(--card) p-6 shadow-(--soft) sm:p-7">
+          <h2 class="flex items-center gap-2 text-lg font-bold text-(--ink)">
+            <UIcon
+              name="i-lucide-gift"
+              class="size-5 text-(--signal)"
+            />Free
+          </h2>
+          <p class="mt-1 text-sm text-(--ink2)">
+            Sign in and open the free lessons.
+          </p>
+          <p class="mt-5 flex items-baseline gap-2">
+            <span class="text-4xl font-bold tracking-tight tabular-nums text-(--ink)">{{ usd(0) }}</span>
+            <span class="text-sm text-(--ink2)">no card</span>
+          </p>
+          <UButton
+            block
+            size="lg"
+            color="neutral"
+            variant="outline"
+            :icon="user ? 'i-lucide-play' : 'i-lucide-log-in'"
+            :to="localePath(user ? '/training' : '/sign-in')"
+            class="mt-5"
+          >
+            {{ user ? 'Go to the free lessons' : 'Sign in for the free lessons' }}
+          </UButton>
+          <ul class="mt-6 space-y-2.5 border-t border-(--line) pt-5">
+            <li
+              v-for="f in FREE_FEATURES"
+              :key="f"
+              class="flex items-start gap-2.5 text-sm text-(--ink)"
+            >
+              <UIcon
+                name="i-lucide-check"
+                class="mt-0.5 size-4 shrink-0 text-(--signal)"
+              />{{ f }}
+            </li>
+          </ul>
+        </article>
+
         <article class="flex flex-col rounded-2xl border-2 border-(--signal) bg-(--card) p-6 shadow-(--soft) sm:p-7">
           <h2 class="flex items-center gap-2 text-lg font-bold text-(--ink)">
             <UIcon

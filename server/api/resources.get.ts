@@ -31,6 +31,7 @@ export default defineEventHandler(async (event) => {
         url: r.url as string,
         note: r.description as string,
         by: String(r.name || 'A learner').trim().split(/\s+/)[0]!,
+        added: new Date(r.created_at as string).toISOString().slice(0, 10),
         image: typeof r.image === 'string' && r.image.startsWith('https://') ? r.image : null
       }
     })

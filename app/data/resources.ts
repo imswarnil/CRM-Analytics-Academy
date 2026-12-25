@@ -12,7 +12,12 @@ export interface Resource {
   url: string
   by: string
   note: string
+  /** The day it was listed, YYYY-MM-DD. The curated ones default to CURATED_ON. */
+  added?: string
 }
+
+/** When the curated list below was put together. */
+export const CURATED_ON = '2026-12-25'
 
 export const RESOURCES: Resource[] = [
   // Official documentation

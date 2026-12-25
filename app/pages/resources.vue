@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RESOURCES, type Resource } from '~/data/resources'
+import { CURATED_ON, RESOURCES, type Resource } from '~/data/resources'
 import { RESOURCE_TYPES, resourceType, type ResourceType } from '#shared/utils/resources'
 
 /**
@@ -32,14 +32,15 @@ usePageSchema(() => ({
 interface Row extends Resource {
   community?: boolean
   image?: string | null
+  added: string
 }
 const { data: shared } = useLazyFetch<{ resources: (Resource & { id: number, image: string | null })[] }>('/api/resources', { server: false, default: () => ({ resources: [] }) })
 const all = computed<Row[]>(() => {
   const seen = new Set(RESOURCES.map(r => r.url.replace(/\/+$/, '')))
   const community = (shared.value?.resources ?? [])
     .filter(r => !seen.has(r.url.replace(/\/+$/, '')))
-    .map(r => ({ ...r, community: true }))
-  return [...RESOURCES, ...community]
+    .map(r => ({ ...r, added: r.added ?? CURATED_ON, community: true }))
+  return [...RESOURCES.map(r => ({ ...r, added: r.added ?? CURATED_ON })), ...community]
 })
 
 // The kinds ticked in the sidebar. None ticked means everything.
@@ -61,12 +62,22 @@ const shown = computed(() => {
     && (!source.value.length || source.value.includes(r.community ? 'learners' : 'academy'))
     && (!q || `${r.title} ${r.by} ${r.note}`.toLowerCase().includes(q)))
 })
+// How the results are laid out. The timeline is newest first, by the day added.
+const VIEWS = [
+  { value: 'cards', label: 'Cards', icon: 'i-lucide-layout-grid' },
+  { value: 'list', label: 'List', icon: 'i-lucide-list' },
+  { value: 'timeline', label: 'Recent', icon: 'i-lucide-history' }
+] as const
+const view = ref<typeof VIEWS[number]['value']>('cards')
+const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const timeline = computed(() => {
+  const groups = new Map<string, Row[]>()
+  for (const r of [...shown.value].sort((a, b) => b.added.localeCompare(a.added))) {
+    groups.set(r.added, [...(groups.get(r.added) ?? []), r])
+  }
+  return [...groups].map(([date, items]) => ({ date, label: day(date), items }))
+})
 const filtering = computed(() => picked.value.length > 0 || source.value.length > 0 || query.value.trim() !== '')
-// Favicons that failed to load: the card shows the kind's icon instead.
-const noIcon = ref(new Set<string>())
-function iconFailed(url: string) {
-  noIcon.value = new Set(noIcon.value).add(url)
-}
 const host = (url: string) => {
   try {
     return new URL(url).hostname.replace(/^www\./, '')
@@ -182,118 +193,158 @@ function reset() {
       </aside>
 
       <div class="min-w-0">
-        <p class="text-sm font-semibold text-(--ink2)">
-          {{ shown.length }} of {{ all.length }} resources
-        </p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm font-semibold text-(--ink2)">
+            {{ shown.length }} of {{ all.length }} resources
+          </p>
+          <div
+            class="flex rounded-lg border border-(--line) bg-(--card) p-0.5"
+            role="group"
+            aria-label="View"
+          >
+            <button
+              v-for="v in VIEWS"
+              :key="v.value"
+              type="button"
+              class="view"
+              :class="view === v.value ? 'view--on' : ''"
+              :aria-pressed="view === v.value"
+              @click="view = v.value"
+            >
+              <UIcon
+                :name="v.icon"
+                class="size-4"
+              />{{ v.label }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards: icon, title, who made it, one line -->
         <ul
-          v-if="shown.length"
-          class="mt-4 grid gap-4 sm:grid-cols-2"
+          v-if="shown.length && view === 'cards'"
+          class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
         >
-          <template
-            v-for="(r, i) in shown"
+          <li
+            v-for="r in shown"
             :key="r.url"
           >
-            <li class="flex flex-col rounded-2xl border border-(--line) bg-(--card) p-5">
-              <div class="flex items-start gap-3">
-                <span class="flex size-10 flex-none items-center justify-center overflow-hidden rounded-lg border border-(--line) bg-(--paper)">
-                  <img
-                    v-if="faviconFor(r.url) && !noIcon.has(r.url)"
-                    :src="faviconFor(r.url)"
-                    alt=""
-                    width="24"
-                    height="24"
-                    loading="lazy"
-                    referrerpolicy="no-referrer"
-                    class="size-6"
-                    @error="iconFailed(r.url)"
-                  >
-                  <UIcon
-                    v-else
-                    :name="resourceType(r.type).icon"
-                    class="size-5 text-(--ink2)"
-                  />
+            <a
+              :href="r.url"
+              target="_blank"
+              :rel="r.community ? 'noopener nofollow ugc' : 'noopener'"
+              class="group flex h-full flex-col rounded-xl border border-(--line) bg-(--card) p-4 transition-colors hover:border-(--signal)"
+            >
+              <span class="flex items-center gap-3">
+                <ResourceIcon
+                  :url="r.url"
+                  :type="r.type"
+                />
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-xs font-semibold text-(--ink2)">{{ resourceType(r.type).label }} · {{ host(r.url) }}</span>
                 </span>
-                <div class="min-w-0 flex-1">
-                  <p class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[.08em] text-(--signal)">
-                    <UIcon
-                      :name="resourceType(r.type).icon"
-                      class="size-3.5"
-                    />{{ resourceType(r.type).label }}
-                  </p>
-                  <h2 class="mt-1 text-[1.0625rem] font-bold leading-snug text-(--ink)">
-                    {{ r.title }}
-                  </h2>
-                  <p
-                    v-if="!r.community"
-                    class="mt-0.5 text-sm font-semibold text-(--ink2)"
-                  >
-                    {{ r.by }}
-                  </p>
-                </div>
-              </div>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-(--ink2)">
-                {{ r.note }}
-              </p>
-              <div class="mt-4 flex items-center justify-between gap-3 border-t border-(--line) pt-4">
-                <!-- Who added it -->
-                <span class="flex min-w-0 items-center gap-2 text-xs text-(--ink2)">
-                  <img
-                    v-if="r.community"
-                    :src="avatarFor(r.image, r.by)"
-                    alt=""
-                    width="28"
-                    height="28"
-                    loading="lazy"
-                    referrerpolicy="no-referrer"
-                    class="size-7 flex-none rounded-full bg-(--paper2) object-cover"
-                  >
-                  <span
-                    v-else
-                    class="flex size-7 flex-none items-center justify-center rounded-full bg-(--signal) text-white"
-                  >
-                    <UIcon
-                      name="i-lucide-shield-check"
-                      class="size-4"
-                    />
-                  </span>
-                  <span class="min-w-0 truncate">
-                    <span class="font-semibold text-(--ink)">{{ r.community ? r.by : 'Admin' }}</span>
-                    {{ r.community ? '· learner' : '· Academy pick' }}
-                  </span>
-                </span>
-                <UButton
-                  :to="r.url"
+                <UIcon
+                  name="i-lucide-arrow-up-right"
+                  class="size-4 flex-none text-(--label) group-hover:text-(--signal)"
+                />
+              </span>
+              <span class="mt-3 font-bold leading-snug text-(--ink) group-hover:text-(--signal)">{{ r.title }}</span>
+              <span class="mt-1 line-clamp-2 flex-1 text-sm leading-relaxed text-(--ink2)">{{ r.note }}</span>
+              <span class="mt-3 flex items-center gap-2 text-xs text-(--ink2)">
+                <ResourceBy
+                  :community="r.community"
+                  :image="r.image"
+                  :name="r.by"
+                />
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- List: one line each -->
+        <ul
+          v-else-if="shown.length && view === 'list'"
+          class="mt-4 divide-y divide-(--line) overflow-hidden rounded-xl border border-(--line) bg-(--card)"
+        >
+          <li
+            v-for="r in shown"
+            :key="r.url"
+          >
+            <a
+              :href="r.url"
+              target="_blank"
+              :rel="r.community ? 'noopener nofollow ugc' : 'noopener'"
+              class="group flex items-center gap-3 px-4 py-3 hover:bg-(--paper)"
+            >
+              <ResourceIcon
+                :url="r.url"
+                :type="r.type"
+                small
+              />
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-semibold text-(--ink) group-hover:text-(--signal)">{{ r.title }}</span>
+                <span class="block truncate text-xs text-(--ink2)">{{ resourceType(r.type).label }} · {{ host(r.url) }}</span>
+              </span>
+              <span class="hidden items-center gap-2 text-xs text-(--ink2) sm:flex">
+                <ResourceBy
+                  :community="r.community"
+                  :image="r.image"
+                  :name="r.by"
+                />
+              </span>
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                class="size-4 flex-none text-(--label) group-hover:text-(--signal)"
+              />
+            </a>
+          </li>
+        </ul>
+
+        <!-- Timeline: newest first, by the day it was added -->
+        <ol
+          v-else-if="shown.length"
+          class="timeline mt-4"
+        >
+          <li
+            v-for="g in timeline"
+            :key="g.date"
+            class="relative pb-6 ps-6"
+          >
+            <span class="dot" />
+            <p class="text-xs font-bold uppercase tracking-[.08em] text-(--label)">
+              {{ g.label }} · {{ g.items.length }} added
+            </p>
+            <ul class="mt-2 divide-y divide-(--line) overflow-hidden rounded-xl border border-(--line) bg-(--card)">
+              <li
+                v-for="r in g.items"
+                :key="r.url"
+              >
+                <a
+                  :href="r.url"
                   target="_blank"
                   :rel="r.community ? 'noopener nofollow ugc' : 'noopener'"
-                  size="sm"
-                  color="neutral"
-                  variant="outline"
-                  trailing-icon="i-lucide-arrow-up-right"
-                  class="flex-none"
+                  class="group flex items-center gap-3 px-4 py-3 hover:bg-(--paper)"
                 >
-                  <img
-                    v-if="faviconFor(r.url) && !noIcon.has(r.url)"
-                    :src="faviconFor(r.url)"
-                    alt=""
-                    width="16"
-                    height="16"
-                    loading="lazy"
-                    referrerpolicy="no-referrer"
-                    class="size-4"
-                  >
-                  {{ host(r.url) }}
-                </UButton>
-              </div>
-            </li>
-            <!-- One unit in the list, after the sixth card -->
-            <li
-              v-if="i === 5 && shown.length > 6"
-              class="sm:col-span-2"
-            >
-              <PromoSlot unit="responsiveLeaderboard" />
-            </li>
-          </template>
-        </ul>
+                  <ResourceIcon
+                    :url="r.url"
+                    :type="r.type"
+                    small
+                  />
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate font-semibold text-(--ink) group-hover:text-(--signal)">{{ r.title }}</span>
+                    <span class="block truncate text-xs text-(--ink2)">{{ resourceType(r.type).label }} · {{ host(r.url) }}</span>
+                  </span>
+                  <span class="hidden items-center gap-2 text-xs text-(--ink2) sm:flex">
+                    <ResourceBy
+                      :community="r.community"
+                      :image="r.image"
+                      :name="r.by"
+                    />
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ol>
         <div
           v-else
           class="mt-4 rounded-2xl border border-dashed border-(--line) bg-(--card) p-10 text-center"
@@ -355,4 +406,28 @@ function reset() {
 }
 .check:hover { background: var(--card); }
 .check input { width: 1rem; height: 1rem; flex: none; accent-color: var(--signal); }
+.view {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  border-radius: .375rem;
+  padding: .375rem .75rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.view:hover { color: var(--ink); }
+.view--on, .view--on:hover { background: var(--ice); color: var(--signal); }
+.timeline > li { border-inline-start: 2px solid var(--line); }
+.timeline > li:last-child { border-color: transparent; }
+.dot {
+  position: absolute;
+  inset-inline-start: -.4375rem;
+  top: .125rem;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 999px;
+  border: 2px solid var(--signal);
+  background: var(--card);
+}
 </style>
