@@ -170,7 +170,7 @@ const heroFacts = computed(() => [
                 {{ t('home.hero.cta') }}
               </UButton>
               <UButton
-                :to="localePath('/start')"
+                :to="`${localePath('/training')}#start-here`"
                 size="xl"
                 color="neutral"
                 variant="ghost"

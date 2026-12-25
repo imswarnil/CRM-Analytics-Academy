@@ -77,13 +77,13 @@ useHead({
     { rel: 'manifest', href: '/manifest.webmanifest' }
   ]
 })
-// GTM integrations that cost the Worker nothing (admin → Integrations):
+// Integrations that cost the Worker nothing (admin → Integrations):
 // Cloudflare Web Analytics loads its own beacon; Search Console reads a meta tag.
-const { public: gtm } = useRuntimeConfig()
+const { public: integrations } = useRuntimeConfig()
 useHead({
-  meta: gtm.gscVerification ? [{ name: 'google-site-verification', content: String(gtm.gscVerification) }] : [],
-  script: gtm.cfBeaconToken
-    ? [{ 'src': 'https://static.cloudflareinsights.com/beacon.min.js', 'defer': true, 'data-cf-beacon': JSON.stringify({ token: gtm.cfBeaconToken }) }]
+  meta: integrations.gscVerification ? [{ name: 'google-site-verification', content: String(integrations.gscVerification) }] : [],
+  script: integrations.cfBeaconToken
+    ? [{ 'src': 'https://static.cloudflareinsights.com/beacon.min.js', 'defer': true, 'data-cf-beacon': JSON.stringify({ token: integrations.cfBeaconToken }) }]
     : []
 })
 
@@ -133,14 +133,6 @@ useJsonLd([
 ])
 
 provide('navigation', navigation)
-
-// Focus mode (a practice paper): the navbar stays; the footer,
-// promos and pop-ups step aside so the page can fit the viewport.
-// Pages declare it with definePageMeta({ focus: true }) — known before
-// anything renders, so the server never sends a footer the page hides; the
-// state is for a page that switches it at runtime.
-const focusState = useState('exam-focus', () => false)
-const focus = computed(() => Boolean(route.meta.focus) || focusState.value)
 </script>
 
 <template>
@@ -155,8 +147,8 @@ const focus = computed(() => Boolean(route.meta.focus) || focusState.value)
       </NuxtLayout>
     </UMain>
 
-    <AppFooter v-if="!focus" />
-    <AppTabBar v-if="!focus" />
+    <AppFooter />
+    <AppTabBar />
 
     <ClientOnly>
       <LazyUContentSearch

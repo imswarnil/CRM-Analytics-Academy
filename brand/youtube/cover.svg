@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
-  <defs><radialGradient id="r" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#0B3B78"/><stop offset="1" stop-color="#001A3E"/></radialGradient></defs>
+  <defs><radialGradient id="r" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EEFA"/></radialGradient></defs>
   <rect width="2560" height="1440" fill="url(#r)"/>
   <defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse">
-    <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgb(124,190,255)" stroke-opacity="0.06" stroke-width="1"/>
+    <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgb(1,118,211)" stroke-opacity="0.07" stroke-width="1"/>
   </pattern></defs>
   <rect width="2560" height="1440" fill="url(#g)"/>
   <rect width="2560" height="12" fill="#0176D3"/>
-  <g opacity=".07">
+  <g opacity=".16">
   <rect x="140" y="1103.6" width="109.2" height="176.4" rx="21" fill="#7CBEFF"/>
   <rect x="295.4" y="986" width="109.2" height="294" rx="21" fill="#1B96FF"/>
   <rect x="450.79999999999995" y="860" width="109.2" height="420" rx="21" fill="#0176D3"/>
@@ -16,19 +16,19 @@
   <g>
   <rect x="1225" y="566.3" width="28.6" height="46.199999999999996" rx="5.5" fill="#7CBEFF"/>
   <rect x="1265.6999999999998" y="535.5" width="28.6" height="77" rx="5.5" fill="#1B96FF"/>
-  <rect x="1306.4" y="502.5" width="28.6" height="110" rx="5.5" fill="#FFFFFF"/></g>
-  <text x="1280" y="726.5" text-anchor="middle" font-family="Switzer, Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="116" letter-spacing="-3" fill="#FFFFFF" xml:space="preserve">CRM Analytics <tspan fill="#1B96FF">Academy</tspan></text>
-  <text x="1280" y="798.5" text-anchor="middle" font-family="Switzer, Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#FFFFFF" fill-opacity=".9">Learn Salesforce CRM Analytics on real GTM data.</text>
-    <rect x="760.5" y="844.5" width="194" height="48" rx="24" fill="none" stroke="#7CBEFF" stroke-opacity=".45"/>
-    <text x="857.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#B0D7FF">DATA MODEL</text>
-    <rect x="968.5" y="844.5" width="149" height="48" rx="24" fill="none" stroke="#7CBEFF" stroke-opacity=".45"/>
-    <text x="1043" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#B0D7FF">RECIPES</text>
-    <rect x="1131.5" y="844.5" width="104" height="48" rx="24" fill="none" stroke="#7CBEFF" stroke-opacity=".45"/>
-    <text x="1183.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#B0D7FF">SAQL</text>
-    <rect x="1249.5" y="844.5" width="194" height="48" rx="24" fill="none" stroke="#7CBEFF" stroke-opacity=".45"/>
-    <text x="1346.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#B0D7FF">DASHBOARDS</text>
-    <rect x="1457.5" y="844.5" width="164" height="48" rx="24" fill="none" stroke="#7CBEFF" stroke-opacity=".45"/>
-    <text x="1539.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#B0D7FF">BINDINGS</text>
-    <rect x="1635.5" y="844.5" width="164" height="48" rx="24" fill="none" stroke="#7CBEFF" stroke-opacity=".45"/>
-    <text x="1717.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#B0D7FF">EINSTEIN</text>
+  <rect x="1306.4" y="502.5" width="28.6" height="110" rx="5.5" fill="#0176D3"/></g>
+  <text x="1280" y="726.5" text-anchor="middle" font-family="Switzer, Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="116" letter-spacing="-3" fill="#0B1F3A" xml:space="preserve">CRM Analytics <tspan fill="#0176D3">Academy</tspan></text>
+  <text x="1280" y="798.5" text-anchor="middle" font-family="Switzer, Figtree, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="500" fill="#4A5D78">Learn Salesforce CRM Analytics, step by step.</text>
+    <rect x="805.5" y="844.5" width="104" height="48" rx="24" fill="#FFFFFF" stroke="#B0D7FF"/>
+    <text x="857.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#0B5CAB">DATA</text>
+    <rect x="923.5" y="844.5" width="149" height="48" rx="24" fill="#FFFFFF" stroke="#B0D7FF"/>
+    <text x="998" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#0B5CAB">RECIPES</text>
+    <rect x="1086.5" y="844.5" width="194" height="48" rx="24" fill="#FFFFFF" stroke="#B0D7FF"/>
+    <text x="1183.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#0B5CAB">DASHBOARDS</text>
+    <rect x="1294.5" y="844.5" width="104" height="48" rx="24" fill="#FFFFFF" stroke="#B0D7FF"/>
+    <text x="1346.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#0B5CAB">SAQL</text>
+    <rect x="1412.5" y="844.5" width="164" height="48" rx="24" fill="#FFFFFF" stroke="#B0D7FF"/>
+    <text x="1494.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#0B5CAB">BINDINGS</text>
+    <rect x="1590.5" y="844.5" width="164" height="48" rx="24" fill="#FFFFFF" stroke="#B0D7FF"/>
+    <text x="1672.5" y="876.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="2.5" fill="#0B5CAB">SECURITY</text>
 </svg>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The phone's bottom tab bar: four thumb-reach destinations, so the site
 // moves like an installed app. Hidden from lg up (the header has the links)
-// and on focus pages; body gets `has-tabbar` so content clears it.
+// body gets `has-tabbar` so content clears it.
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
@@ -9,8 +9,8 @@ const { isSignedIn } = useAuth()
 
 const tabs = computed(() => [
   { key: 'home', icon: 'i-lucide-house', to: localePath('/'), exact: true },
-  { key: 'start', icon: 'i-lucide-flag', to: localePath('/start') },
-  { key: 'course', icon: 'i-lucide-circle-play', to: localePath('/training') },
+  { key: 'course', icon: 'i-lucide-graduation-cap', to: localePath('/training') },
+  { key: 'datasets', icon: 'i-lucide-database', to: localePath('/datasets') },
   { key: 'me', icon: 'i-lucide-circle-user-round', to: localePath(isSignedIn.value ? '/dashboard' : '/sign-in') }
 ])
 const active = (tab: { to: string, exact?: boolean }) => {

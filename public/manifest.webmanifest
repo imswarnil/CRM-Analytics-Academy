@@ -2,7 +2,7 @@
   "id": "/?source=pwa",
   "name": "CRM Analytics Academy",
   "short_name": "CRMA Academy",
-  "description": "Learn Salesforce CRM Analytics with short video lessons: recipes, SAQL and the dashboards revenue teams open every week. Works offline.",
+  "description": "Learn Salesforce CRM Analytics with short video lessons: data, recipes, dashboards, SAQL, bindings and security. Works offline.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -14,7 +14,7 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#0176D3",
+  "background_color": "#f6f9fc",
   "theme_color": "#0176D3",
   "categories": [
     "education",
@@ -65,10 +65,23 @@
   ],
   "shortcuts": [
     {
-      "name": "Start learning",
-      "short_name": "Course",
-      "description": "The whole course, in order",
-      "url": "/start?source=pwa",
+      "name": "Training",
+      "short_name": "Training",
+      "description": "Every section and lesson, in order",
+      "url": "/training?source=pwa",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start here",
+      "short_name": "Start",
+      "description": "The one-time setup before lesson one",
+      "url": "/training?source=pwa#start-here",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -91,10 +104,10 @@
       ]
     },
     {
-      "name": "Practice exam",
-      "short_name": "Exam",
-      "description": "The timed certification practice exam",
-      "url": "/certification?source=pwa",
+      "name": "Datasets",
+      "short_name": "Data",
+      "description": "The practice data used in the lessons",
+      "url": "/datasets?source=pwa",
       "icons": [
         {
           "src": "/icon-192.png",

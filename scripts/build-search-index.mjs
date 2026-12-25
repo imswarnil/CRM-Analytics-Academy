@@ -236,7 +236,7 @@ async function buildLlms() {
   const head = [
     '# CRM Analytics Academy',
     '',
-    '> A course for Salesforce CRM Analytics (formerly Tableau CRM / Einstein Analytics), taught the way go-to-market teams use it: first the Salesforce platform and its data model, then GTM basics, then data architecture across many sources, then the dashboards revenue teams use every week (KPI, snapshot, change analytics, conversion, adoption), then bindings, sharing and embedding. Every lesson has a video.',
+    '> A course for Salesforce CRM Analytics (formerly Tableau CRM / Einstein Analytics), taught step by step in your own org: first the business and the Salesforce data model, then getting data in, recipes, lenses and dashboards, SAQL, bindings, security, sharing and embedding, and Einstein Discovery.',
     '',
     `Site: ${SITE} · Course page: ${SITE}/training · Source: https://github.com/imswarnil/CRM-Analytics-Academy · License: MIT · Author: Swarnil Singhai`,
     '',
@@ -310,7 +310,7 @@ async function buildSearch() {
 
 /**
  * public/offline-pages.json — what the service worker saves for offline use
- * after install: the core pages and every lesson (each with its Nuxt
+ * when the installed app asks (never for a browser tab): the core pages and every lesson (each with its Nuxt
  * payload, so moving between them works without a connection).
  */
 async function buildOfflineList() {

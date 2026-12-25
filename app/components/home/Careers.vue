@@ -26,7 +26,7 @@ const ROLES = [
           {{ t('home.careers.lead') }}
         </p>
         <UButton
-          :to="localePath('/start')"
+          :to="`${localePath('/training')}#start-here`"
           class="mt-5"
           trailing-icon="i-lucide-arrow-right"
         >

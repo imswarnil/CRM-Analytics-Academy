@@ -2,11 +2,12 @@
 import { PLAN, PLAN_SECTIONS } from '~/data/curriculum'
 
 /**
- * /training — the whole plan on one screen: twelve parts, each a list of
- * sections that unfold into their lessons. The plan is app/data/curriculum.ts
+ * /training — the whole plan on one screen: "Start here" (the one-time setup,
+ * formerly its own page at /start), then twelve parts, each a list of sections
+ * that unfold into their lessons with their kind and length. The plan is app/data/curriculum.ts
  * (generated from CURRICULUM.md with the lesson files), so everything listed
  * here has a page at /training/<section>/<lesson>. Prerendered; progress
- * hydrates on top for signed-in learners. /course and /curriculum 301 here.
+ * hydrates on top for signed-in learners. /start, /course and /curriculum 301 here.
  */
 const localePath = useLocalePath()
 const route = useRoute()
@@ -26,6 +27,16 @@ const parts = PLAN.map(p => ({
 }))
 const first = PLAN_SECTIONS[0]!
 const firstPath = lessonPath(first.slug, first.lessons[0]!.slug)
+
+// Kind and length per lesson (app/data/lesson-meta.json, written by the build).
+const { of: metaOf } = useLessonMeta()
+const minutesOf = (section: string, lesson: string) => metaOf(lessonPath(section, lesson)).minutes
+const sectionMinutes = (s: { slug: string, lessons: { slug: string }[] }) =>
+  s.lessons.reduce((n, l) => n + minutesOf(s.slug, l.slug), 0)
+const videoCount = PLAN_SECTIONS.reduce((n, s) => n + s.lessons.filter(l => l.kind === 'video').length, 0)
+const totalHours = Math.round(PLAN_SECTIONS.reduce((n, s) => n + sectionMinutes(s), 0) / 60)
+/** 95 → "1 h 35 min", 40 → "40 min". */
+const duration = (min: number) => min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}` : `${min} min`
 
 const doneIn = (section: { slug: string, lessons: { slug: string }[] }) =>
   section.lessons.filter(l => isDone(lessonPath(section.slug, l.slug))).length
@@ -83,13 +94,40 @@ onMounted(() => {
             Train yourself to ace CRM Analytics
           </h1>
           <p class="mt-3 text-[1.0625rem] leading-relaxed text-(--ink2)">
-            Start with the business, then Salesforce, then build the whole analytics stack in your own org.
+            Set up once, then learn CRM Analytics step by step in your own org: the data, recipes, dashboards, SAQL, bindings and security.
           </p>
-          <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-(--ink2)">
-            <span>{{ PLAN.length }} parts</span>
-            <span>{{ PLAN_SECTIONS.length }} sections</span>
-            <span>{{ lessonCount }} lessons</span>
-          </p>
+          <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-(--ink2)">
+            <li class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-layers"
+                class="size-4 text-(--signal)"
+              />{{ PLAN.length }} parts
+            </li>
+            <li class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-folder-open"
+                class="size-4 text-(--signal)"
+              />{{ PLAN_SECTIONS.length }} sections
+            </li>
+            <li class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-circle-play"
+                class="size-4 text-(--signal)"
+              />{{ videoCount }} videos
+            </li>
+            <li class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-file-text"
+                class="size-4 text-(--signal)"
+              />{{ lessonCount - videoCount }} articles
+            </li>
+            <li class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-clock"
+                class="size-4 text-(--signal)"
+              />about {{ totalHours }} hours
+            </li>
+          </ul>
         </div>
         <div class="w-full sm:w-auto">
           <ClientOnly>
@@ -134,6 +172,20 @@ onMounted(() => {
           aria-label="Parts"
         >
           <ol class="space-y-0.5">
+            <li>
+              <a
+                href="#start-here"
+                class="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm font-semibold text-(--ink2) hover:bg-(--card) hover:text-(--ink)"
+              >
+                <span class="flex size-6 flex-none items-center justify-center rounded-md bg-(--signal) text-white">
+                  <UIcon
+                    name="i-lucide-flag"
+                    class="size-3.5"
+                  />
+                </span>
+                <span class="truncate">Start here</span>
+              </a>
+            </li>
             <li
               v-for="p in parts"
               :key="p.slug"
@@ -155,6 +207,8 @@ onMounted(() => {
       </aside>
 
       <div class="min-w-0 space-y-12">
+        <CourseStartHere :first-path="firstPath" />
+
         <section
           v-for="p in parts"
           :id="p.slug"
@@ -203,7 +257,7 @@ onMounted(() => {
                     class="text-xs font-bold text-(--leaf)"
                   >{{ doneIn(s) }}/{{ s.lessons.length }}</span>
                 </ClientOnly>
-                <span class="text-xs font-semibold text-(--ink2)">{{ s.lessons.length }} lessons</span>
+                <span class="text-xs font-semibold text-(--ink2)">{{ s.lessons.length }} lessons<span class="max-sm:hidden"> · {{ duration(sectionMinutes(s)) }}</span></span>
                 <UIcon
                   name="i-lucide-chevron-down"
                   class="size-4 flex-none text-(--ink2) transition-transform group-open:rotate-180"
@@ -220,16 +274,21 @@ onMounted(() => {
                   >
                     <span class="w-5 flex-none text-xs tabular-nums text-(--label)">{{ i + 1 }}</span>
                     <UIcon
-                      :name="l.kind === 'video' ? 'i-lucide-play' : 'i-lucide-file-text'"
-                      class="size-3.5 flex-none text-(--ink2)"
+                      :name="l.kind === 'video' ? 'i-lucide-circle-play' : 'i-lucide-file-text'"
+                      class="size-4 flex-none"
+                      :class="l.kind === 'video' ? 'text-(--tone)' : 'text-(--ink2)'"
+                      :aria-label="l.kind === 'video' ? 'Video' : 'Article'"
                     />
-                    <span class="truncate">{{ l.title }}</span>
+                    <span class="min-w-0 flex-1 truncate">{{ l.title }}</span>
+                    <span class="flex-none text-xs tabular-nums text-(--label)">{{ minutesOf(s.slug, l.slug) }} min</span>
                   </NuxtLink>
                 </li>
               </ol>
             </details>
           </div>
         </section>
+
+        <PromoSlot unit="responsiveLeaderboard" />
       </div>
     </div>
   </div>

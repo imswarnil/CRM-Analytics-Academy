@@ -4,33 +4,27 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 
-// A compact app bar: the logo, four plain links, search, the channel, and
-// one action. The same for everyone, signed in or out, so the bar never
-// changes shape. Everything else (datasets, GitHub, Hire me, the
-// theme) is in the footer and the phone menu.
+// A compact app bar: the logo, four links (icon + label), search, the
+// channel, and one action. The same for everyone, signed in or out, so the
+// bar never changes shape. Everything else (GitHub, Hire me, the theme) is
+// in the footer and the phone menu.
 const NAV = [
-  { key: 'start', icon: 'i-lucide-flag', to: '/start' },
-  { key: 'course', icon: 'i-lucide-circle-play', to: '/training' },
+  { key: 'course', icon: 'i-lucide-graduation-cap', to: '/training' },
+  { key: 'datasets', icon: 'i-lucide-database', to: '/datasets' },
   { key: 'pricing', icon: 'i-lucide-tag', to: '/pro' },
-  { key: 'about', icon: 'i-lucide-badge-info', to: '/about' }
+  { key: 'about', icon: 'i-lucide-info', to: '/about' }
 ] as const
-// Exam mode (a running practice paper): the bar shrinks to the logo, the
-// paper's name and one way out, like a test centre's screen.
-const focusState = useState('exam-focus', () => false)
-const examMode = computed(() => Boolean(route.meta.focus) || focusState.value)
-// While the clock runs the paper puts its own controls (progress, timer,
-// navigator, submit, exit) into #exam-bar, so there is one bar, not two.
-const examRunning = useState('exam-running', () => false)
 
 const menuItems = computed(() => NAV.map(n => ({ label: t(`nav.main.${n.key}`), icon: n.icon, to: localePath(n.to) })))
 
 function isActive(item: { to: string }) {
+  if (item.to.includes('#')) return false
   return route.path === item.to || route.path.startsWith(`${item.to}/`)
 }
 
 // The rest of the site, for the phone menu only.
 const extraItems = computed(() => [
-  { label: t('nav.datasets'), icon: 'i-lucide-database', to: localePath('/datasets') },
+  { label: t('nav.main.start'), icon: 'i-lucide-flag', to: `${localePath('/training')}#start-here` },
   { label: t('nav.hire'), icon: 'i-lucide-briefcase', to: localePath('/hire') },
   { label: t('nav.youtube'), icon: 'i-simple-icons-youtube', to: SITE.youtube, target: '_blank' },
   { label: t('nav.github'), icon: 'i-simple-icons-github', to: SITE.github, target: '_blank' }
@@ -67,8 +61,7 @@ const accountItems = computed(() => [
 
 <template>
   <UHeader
-    :toggle="!examMode"
-    :ui="{ container: examRunning ? 'max-w-none' : 'max-w-(--ui-container)', center: 'hidden', left: examMode ? 'min-w-0 flex-1' : 'lg:min-w-0 lg:flex-1', right: examMode ? 'flex-none lg:flex-none' : 'lg:flex-none', body: 'flex flex-col h-full p-0 overflow-hidden', toggle: 'rounded-md size-9 flex items-center justify-center' }"
+    :ui="{ container: 'max-w-(--ui-container)', center: 'hidden', left: 'lg:min-w-0 lg:flex-1', right: 'lg:flex-none', body: 'flex flex-col h-full p-0 overflow-hidden', toggle: 'rounded-md size-9 flex items-center justify-center' }"
     :to="localePath('/')"
   >
     <template #left>
@@ -77,29 +70,10 @@ const accountItems = computed(() => [
         class="shrink-0"
         :aria-label="t('nav.homeAria')"
       >
-        <AppLogo
-          compact
-          :short="examRunning"
-        />
+        <AppLogo compact />
       </NuxtLink>
 
-      <div
-        v-if="examMode"
-        id="exam-bar"
-        class="contents"
-      />
-      <p
-        v-if="examMode && !examRunning"
-        class="ms-4 flex min-w-0 items-center gap-2 border-s border-(--line) ps-4 text-sm font-semibold text-(--ink)"
-      >
-        <UIcon
-          name="i-lucide-badge-check"
-          class="size-4 shrink-0 text-(--signal)"
-        />
-        <span class="truncate max-sm:sr-only">{{ t('nav.examMode') }}</span>
-      </p>
       <nav
-        v-show="!examMode"
         class="ms-6 hidden min-w-0 items-center gap-0.5 lg:flex"
         aria-label="Main"
       >
@@ -111,26 +85,17 @@ const accountItems = computed(() => [
           :class="isActive(item) ? 'nav-link--on' : ''"
           :aria-current="isActive(item) ? 'page' : undefined"
         >
+          <UIcon
+            :name="item.icon"
+            class="size-4 shrink-0"
+          />
           {{ item.label }}
         </NuxtLink>
       </nav>
     </template>
 
     <template #right>
-      <UButton
-        v-if="examMode && !examRunning"
-        :to="localePath('/training')"
-        icon="i-lucide-x"
-        color="neutral"
-        variant="outline"
-        size="sm"
-      >
-        {{ t('nav.exitExam') }}
-      </UButton>
-      <div
-        v-else-if="!examMode"
-        class="ms-auto flex shrink-0 items-center gap-1.5"
-      >
+      <div class="ms-auto flex shrink-0 items-center gap-1.5">
         <UContentSearchButton
           v-if="header?.search"
           class="nav-icon"
@@ -262,6 +227,7 @@ const accountItems = computed(() => [
   display: inline-flex;
   height: 2.25rem;
   align-items: center;
+  gap: .4375rem;
   border-radius: var(--radius-md);
   padding-inline: .75rem;
   font-size: .875rem;

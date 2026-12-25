@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-  <defs><radialGradient id="r" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#0B3B78"/><stop offset="1" stop-color="#001A3E"/></radialGradient></defs>
+  <defs><radialGradient id="r" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBFB"/></radialGradient></defs>
   <rect width="800" height="800" fill="url(#r)"/>
   <rect x="220" y="428.79999999999995" width="93.60000000000001" height="151.2" rx="18" fill="#7CBEFF"/>
   <rect x="353.20000000000005" y="328" width="93.60000000000001" height="251.99999999999997" rx="18" fill="#1B96FF"/>
-  <rect x="486.4" y="220" width="93.60000000000001" height="360" rx="18" fill="#FFFFFF"/>
+  <rect x="486.4" y="220" width="93.60000000000001" height="360" rx="18" fill="#0176D3"/>
 </svg>

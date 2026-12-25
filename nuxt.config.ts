@@ -77,8 +77,9 @@ const RETIRED: Record<string, string> = {
   '/resources': '/training',
   // 2026-12-24: the dashboard catalogue page was removed.
   '/dashboards': '/training',
-  // 2026-12-24: the concept page was folded into Start here.
-  '/concept': '/start',
+  // 2026-12-25: "Start here" is the first block of the training page.
+  '/start': '/training',
+  '/concept': '/training',
   // 2026-12-24: one language, so one sitemap file instead of an index of them.
   '/sitemap_index.xml': '/sitemap.xml'
 }

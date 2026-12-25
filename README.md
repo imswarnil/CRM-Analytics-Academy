@@ -3,67 +3,55 @@
 <h1 align="center">CRM Analytics Academy</h1>
 
 <p align="center">
-  <strong>Build the dashboards your sales team opens every morning.</strong><br>
-  Learn Salesforce CRM Analytics on real sales data, one short lesson at a time.
+  <strong>Learn Salesforce CRM Analytics, step by step.</strong><br>
+  Short video lessons and articles you follow in your own free Salesforce org.
 </p>
 
 <p align="center">
-  <a href="https://crmanalytics.imswarnil.com/course"><strong>Start here</strong></a> ·
-  <a href="https://crmanalytics.imswarnil.com/certification"><strong>Practice exam</strong></a> ·
-  <a href="https://crmanalytics.imswarnil.com/interview-questions"><strong>Interview Q&amp;A</strong></a> ·
+  <a href="https://crmanalytics.imswarnil.com/training"><strong>Training</strong></a> ·
+  <a href="https://crmanalytics.imswarnil.com/training#start-here"><strong>Start here</strong></a> ·
+  <a href="https://crmanalytics.imswarnil.com/datasets"><strong>Datasets</strong></a> ·
   <a href="https://crmanalytics.imswarnil.com/pro"><strong>Pricing</strong></a> ·
   <a href="https://www.youtube.com/@crmanalyticsacademy"><strong>YouTube</strong></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/imswarnil/CRM-Analytics-Academy/actions/workflows/deploy-cloudflare.yml"><img src="https://github.com/imswarnil/CRM-Analytics-Academy/actions/workflows/deploy-cloudflare.yml/badge.svg" alt="Deploy"></a>
-  <img src="https://img.shields.io/badge/sections-7-0176D3?labelColor=032D60" alt="7 sections">
   <img src="https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&labelColor=032D60" alt="Nuxt 4">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-032D60" alt="MIT"></a>
 </p>
 
 ---
 
-## What you will be able to do
+## What you will learn
 
-| After | You can |
+The training is one plan in twelve parts, taken in order. The plan itself is [`CURRICULUM.md`](CURRICULUM.md).
+
+| Part | |
 | --- | --- |
-| **1 · Foundations** | Read the Salesforce data CRM Analytics uses, and run your own free org |
-| **2 · Data Prep** | Build datasets you can trust: recipes, every join type, grain, transpose, snapshots, row-level security |
-| **3 · Visualization** | Turn a dataset into charts and dashboards people read in seconds |
-| **4 · SAQL** | Write the query language behind every widget, from load to windowing and time series |
-| **5 · Interactions and Bindings** | Make dashboards respond to every click: faceting, selection and results bindings, dashboard JSON |
-| **6 · Sharing and Embedding** | Share securely, embed in Lightning, Experience Cloud and Slack, deploy and keep it fast |
-| **7 · Einstein Discovery** | Predict outcomes, read a model honestly, and put predictions on Salesforce records |
-
-Every lesson is the same three steps: **watch** a short video, **follow** a worked example, **keep** the
-one-page notes. The course is published section by section; `/course` ("Start here")
-shows what is live and what is coming, and every lesson is at `/course/<section>/<lesson>`.
+| **A · The business** | What the numbers on a dashboard mean before you build one |
+| **B · Salesforce core** | The platform, its data model, users and sharing, reports |
+| **C · CRM Analytics building blocks** | Data sync, datasets, dataset metadata |
+| **D · Data Prep** | Recipes: joins, aggregates, formulas, dates, buckets, windows, reshaping |
+| **E · Explore and visualize** | Lenses, charts, tables, dashboards, layout and design |
+| **F · SAQL and SQL** | The query language behind every widget |
+| **G · Interactions and bindings** | Faceting, selection and results bindings, dashboard JSON |
+| **H · Security** | Who sees what: access, row-level security, security design |
+| **I · Projects** | Complete dashboards, built end to end |
+| **J · Embed, act and ship** | Embedding, actions, subscriptions, shipping and performance |
+| **K · Einstein Discovery** | Stories, models and predictions in use |
+| **L · Capstone** | One build of your own, start to finish |
 
 ## What is on the site
 
 | | |
 | --- | --- |
-| **Course** (`/course`, "Start here") | 7 sections in order, progress for signed-in learners, one next step. Lessons at `/course/<section>/<lesson>` |
-| **Practice exam** (`/certification`) | 60 questions, 105 minutes, the real exam's domain weights, a certificate when you pass. While the clock runs, the paper's controls live in the site navbar (one bar) |
-| **Interview Q&A** (`/interview-questions`) | Real questions with model answers, by section, type, level and company |
-| **Notes** (`/notes`) | One handwritten-style sheet per finished section, as a real PDF (`public/notes/en/<section>.pdf`, printed by `scripts/notes-pdf.mjs`): inline preview + direct download |
-| **Jobs** (`/jobs`) | New CRM Analytics roles, grouped by day |
-| **Resources, datasets, companies** | Curated links, sample datasets, companies with a public CRM Analytics source |
+| **Training** (`/training`) | "Start here" (the one-time setup), then every part, section and lesson with its kind (video or article) and length. Progress for signed-in learners. Lessons at `/training/<section>/<lesson>` |
+| **Datasets** (`/datasets`) | The practice data the lessons use |
+| **Pricing** (`/pro`) | Free lessons for everyone; member-only videos come with a YouTube channel membership; seats for teams and colleges |
+| **Dashboard** (`/dashboard`) | Your progress, streak and saved lessons |
 
-The site is in English.
-
-## Plans
-
-| Plan | Price | What you get |
-| --- | --- | --- |
-| Free | $0 | Every free lesson, the practice exam, interview Q&A, progress and streaks. With ads |
-| Pro Monthly | $19 / month | Every lesson and dataset, full exam review, downloads, no ads |
-| Pro Yearly | $119 / year | The same, for about $9.92 a month |
-| Pro Lifetime | $249 once | The same, forever, including future lessons |
-| Teams & institutions | Custom | Pro seats for companies, colleges and teams, with a join code |
-
-Prices live in one file, [`shared/utils/products.ts`](shared/utils/products.ts); `pnpm stripe:setup` mirrors them in Stripe.
+The site is in English and works offline as an installed app.
 
 ## How it is built
 
@@ -79,14 +67,14 @@ Nuxt 4 + Nuxt Content 3 ──► prerendered HTML ──► Cloudflare Workers 
 
 - **Static first.** Every course page is prerendered. The Worker only answers `/api/**`, sign-in and private pages, so
   a visitor reading a lesson costs no server work.
-- **URLs do not break.** Lessons moved under `/course/<section>/` on 2026-11-23; every older lesson and section URL,
-  `/start` and `/curriculum` 301 to the new ones (the map is
+- **URLs do not break.** Lessons live under `/training/<section>/`; every older lesson and section URL,
+  `/course`, `/start` and `/curriculum` 301 to the new ones (the map is
   [`shared/utils/coursePaths.ts`](shared/utils/coursePaths.ts), read by `nuxt.config.ts`).
 - **English only.** The site was translated into six more languages until 2026-12-24; those URLs (`/es/…`, `/de/…`, `/pt/…`, `/fr/…`, `/ja/…`, `/hi/…`) 301 to the same page without the prefix.
 - **Pro lessons are gated at build time.** `scripts/gate-content.mjs` moves a Pro body into the Worker bundle;
   `scripts/verify-gating.mjs` fails the build if any of it is public.
-- **No tracking cookies.** Traffic is Cloudflare Web Analytics; the app records only milestones (sign-up, lesson complete, exam finished, checkout).
-- **GTM, first-party.** Sign-ups, requests, checkouts and milestones are enriched after the response (`waitUntil`) into `app.enrichment` (geo and AS organisation from Cloudflare, never the IP; email domain kind; the company's own home page cached in `app.company_domain`; product signals) and scored 0–100 with every reason. Leads reach Salesforce by Web-to-Lead with the score; active learners, team orgs and seats are upserted hourly by external ID (`app.sf_sync` keeps a payload hash so only changes are sent; `app.sf_sync_run` logs each run). Admin: `GET /api/admin/leads?view=requests|accounts`, `GET`/`POST /api/admin/salesforce` (status / sync now). `pnpm gtm:check` tests it all against fixtures and mocked Salesforce.
+- **No tracking cookies.** Traffic is Cloudflare Web Analytics; the app records only milestones (sign-up, lesson complete, checkout).
+- **Leads, first-party.** Sign-ups, requests, checkouts and milestones are enriched after the response (`waitUntil`) into `app.enrichment` (geo and AS organisation from Cloudflare, never the IP; email domain kind; the company's own home page cached in `app.company_domain`; product signals) and scored 0–100 with every reason. Leads reach Salesforce by Web-to-Lead with the score; active learners, team orgs and seats are upserted hourly by external ID (`app.sf_sync` keeps a payload hash so only changes are sent; `app.sf_sync_run` logs each run). Admin: `GET /api/admin/leads?view=requests|accounts`, `GET`/`POST /api/admin/salesforce` (status / sync now). `pnpm gtm:check` tests it all against fixtures and mocked Salesforce.
 - **Security:** CSRF origin check, rate limits, a proof-of-work captcha, escaped JSON-LD, security headers in `nuxt.config.ts` and `public/_headers`.
 
 | Layer | Choice |
@@ -96,7 +84,7 @@ Nuxt 4 + Nuxt Content 3 ──► prerendered HTML ──► Cloudflare Workers 
 | Data | Neon Postgres (schema `app`, [`server/db/schema.sql`](server/db/schema.sql)), Neon Auth |
 | Payments | Stripe over `fetch` (subscriptions, one-off, customer portal, webhook) |
 | CRM | Salesforce Web-to-Lead for leads (no credentials) + an hourly account sync over the REST API (OAuth client credentials, optional); org metadata in [`salesforce/crm/`](salesforce/crm/) |
-| GTM | First-party enrichment and a transparent lead score (`server/utils/enrich.ts`, `score.ts`): Cloudflare geo + network, email domain, company home page, product signals. No IP stored, no data brokers |
+| Leads | First-party enrichment and a transparent lead score (`server/utils/enrich.ts`, `score.ts`): Cloudflare geo + network, email domain, company home page, product signals. No IP stored, no data brokers |
 | Search, LLMs | ⌘K search index, `llms.txt`, `llms-full.txt`, raw markdown, a read-only MCP server at `/mcp` |
 
 ## Run it locally
@@ -122,19 +110,18 @@ pnpm dev                    # http://localhost:3000
 
 | Path | What |
 | --- | --- |
-| `content/en/` | Lessons (`course/<NN.section>/`), interview questions, exam questions, notes. The only place course text is written |
+| `content/en/` | Lessons (`training/<NN.section>/`). The only place course text is written |
 | `app/pages/`, `app/components/` | The site |
 | `server/api/`, `server/utils/`, `server/db/` | The Worker: accounts, progress, billing, leads, admin |
 | `shared/utils/products.ts` | Plans and prices |
 | `i18n/locales/en.json` | Every UI string |
 | `scripts/` | Build steps: search index, gating, Stripe setup |
 | `salesforce/` | The learning org's SFDX project and the Academy CRM (`crm/`) |
-| `studio/` | Video production: the After Effects motion kit, film builder, Premiere templates and sequences (see `studio/README.md`) |
 
 ## Publishing a lesson
 
-1. Write or edit `content/en/course/<NN.section>/<NN.lesson>.md` (or use Nuxt Studio at `/_studio`). It renders at
-   `/course/<section>/<lesson>`; link other lessons by that full path.
+1. Write or edit `content/en/training/<NN.section>/<NN.lesson>.md` (or use Nuxt Studio at `/_studio`). It renders at
+   `/training/<section>/<lesson>`; link other lessons by that full path.
 2. `pnpm build` checks everything.
 3. Commit and push. GitHub Actions deploys to Cloudflare.
 

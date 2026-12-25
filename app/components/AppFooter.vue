@@ -1,69 +1,111 @@
 <script setup lang="ts">
 /**
- * The footer, slim: one row of links and the two channels, then one line of
- * copyright, legal links and the theme. It also carries what the header
- * leaves out on purpose (datasets, Hire me, GitHub), which keeps those
- * pages link-reachable from every page.
+ * The footer: the brand and what the site is, then three short columns of
+ * links (each with its icon), then one line of copyright, legal links and the
+ * theme. It also carries what the header leaves out on purpose (Start here,
+ * Hire me, GitHub), which keeps those pages link-reachable from every page.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
 
-const links = computed(() => [
-  { label: t('nav.main.start'), to: localePath('/start') },
-  { label: t('nav.main.course'), to: localePath('/training') },
-  { label: t('nav.datasets'), to: localePath('/datasets') },
-  { label: t('nav.pro'), to: localePath('/pro') },
-  { label: t('nav.about'), to: localePath('/about') },
-  { label: t('nav.hire'), to: localePath('/hire') }
+interface FooterLink {
+  label: string
+  icon: string
+  to: string
+  external?: boolean
+}
+const columns = computed<{ title: string, links: FooterLink[] }[]>(() => [
+  {
+    title: t('footer.learn'),
+    links: [
+      { label: t('nav.main.start'), icon: 'i-lucide-flag', to: `${localePath('/training')}#start-here` },
+      { label: t('nav.main.course'), icon: 'i-lucide-graduation-cap', to: localePath('/training') },
+      { label: t('nav.datasets'), icon: 'i-lucide-database', to: localePath('/datasets') },
+      { label: t('nav.dashboard'), icon: 'i-lucide-layout-dashboard', to: localePath('/dashboard') }
+    ]
+  },
+  {
+    title: t('footer.project'),
+    links: [
+      { label: t('nav.pro'), icon: 'i-lucide-tag', to: localePath('/pro') },
+      { label: t('nav.about'), icon: 'i-lucide-info', to: localePath('/about') },
+      { label: t('nav.hire'), icon: 'i-lucide-briefcase', to: localePath('/hire') },
+      { label: t('nav.submit'), icon: 'i-lucide-circle-plus', to: localePath('/submit') }
+    ]
+  },
+  {
+    title: t('footer.community'),
+    links: [
+      { label: 'YouTube', icon: 'i-simple-icons-youtube', to: SITE.youtube, external: true },
+      { label: 'GitHub', icon: 'i-simple-icons-github', to: SITE.github, external: true }
+    ]
+  }
 ])
-const social = [
-  { label: 'YouTube', icon: 'i-simple-icons-youtube', to: SITE.youtube },
-  { label: 'GitHub', icon: 'i-simple-icons-github', to: SITE.github }
-]
 </script>
 
 <template>
   <footer class="border-t border-(--line) bg-(--card) text-sm text-(--ink2)">
     <div class="mx-auto max-w-(--ui-container) px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:gap-8">
-        <NuxtLink
-          :to="localePath('/')"
-          class="shrink-0"
-          :aria-label="t('nav.homeAria')"
-        >
-          <AppLogo />
-        </NuxtLink>
-        <nav
-          class="flex flex-1 flex-wrap items-center gap-x-5 gap-y-1"
-          aria-label="Footer"
-        >
+      <div class="grid gap-x-8 gap-y-10 py-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+        <div class="sm:col-span-3 lg:col-span-1">
           <NuxtLink
-            v-for="link in links"
-            :key="link.to"
-            :to="link.to"
-            class="flex min-h-8 items-center font-medium text-(--ink2) transition-colors hover:text-(--signal)"
+            :to="localePath('/')"
+            class="inline-flex"
+            :aria-label="t('nav.homeAria')"
           >
-            {{ link.label }}
+            <AppLogo />
           </NuxtLink>
-        </nav>
-        <div class="flex items-center gap-1">
-          <a
-            v-for="s in social"
-            :key="s.label"
-            :href="s.to"
+          <p class="mt-3 max-w-sm leading-relaxed">
+            {{ t('footer.tagline') }}
+          </p>
+          <UButton
+            :to="SITE.youtube"
             target="_blank"
             rel="noopener"
-            :aria-label="s.label"
-            :title="s.label"
-            class="flex size-9 items-center justify-center rounded-md text-(--ink2) transition-colors hover:bg-(--paper2) hover:text-(--ink)"
+            icon="i-simple-icons-youtube"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            class="mt-4"
           >
-            <UIcon
-              :name="s.icon"
-              class="size-[1.125rem]"
-            />
-          </a>
+            {{ t('footer.subscribe') }}
+          </UButton>
         </div>
+
+        <nav
+          v-for="col in columns"
+          :key="col.title"
+          :aria-label="col.title"
+        >
+          <p class="eyebrow">
+            {{ col.title }}
+          </p>
+          <ul class="mt-3 space-y-0.5">
+            <li
+              v-for="link in col.links"
+              :key="link.to"
+            >
+              <NuxtLink
+                :to="link.to"
+                :target="link.external ? '_blank' : undefined"
+                :rel="link.external ? 'noopener' : undefined"
+                class="group -mx-2 flex min-h-9 items-center gap-2.5 rounded-md px-2 font-medium text-(--ink2) transition-colors hover:bg-(--paper) hover:text-(--ink)"
+              >
+                <UIcon
+                  :name="link.icon"
+                  class="size-4 flex-none text-(--x) transition-colors group-hover:text-(--signal)"
+                />
+                {{ link.label }}
+                <UIcon
+                  v-if="link.external"
+                  name="i-lucide-arrow-up-right"
+                  class="size-3.5 flex-none text-(--x)"
+                />
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-(--line) py-4 text-xs">

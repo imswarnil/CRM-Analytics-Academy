@@ -1,123 +1,46 @@
 {
   "nav": {
-    "dashboards": "Dashboards",
-    "academy": "Campuses",
     "about": "About",
     "github": "View on GitHub",
     "theme": "Theme",
     "datasets": "Datasets",
-    "contribute": "Contribute",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "signIn": "Sign in",
     "signOut": "Sign out",
     "dashboard": "Dashboard",
     "account": "Account",
-    "curriculum": "Start learning",
     "submit": "Contribute a resource",
     "home": "Home",
-    "enrollFree": "Enroll free",
     "homeAria": "CRM Analytics Academy — home",
-    "starOnGithub": "Star CRM Analytics Academy on GitHub",
     "youtube": "CRM Analytics Academy on YouTube",
-    "certification": "Exams",
-    "interview": "Interviews",
-    "companies": "Companies",
     "pro": "Pricing",
     "billing": "Access",
     "main": {
       "course": "Training",
-      "about": "About",
+      "datasets": "Datasets",
       "pricing": "Pricing",
-      "dashboards": "Dashboards",
+      "about": "About",
       "start": "Start here"
     },
     "team": "Team",
-    "forTeams": "For teams and colleges",
-    "sponsor": "Sponsor",
-    "notes": "Notes",
-    "star": "Star",
-    "jobs": "Jobs",
-    "examMode": "Practice exam in progress",
-    "exitExam": "Exit exam",
     "hire": "Hire me",
     "tab": {
       "home": "Home",
       "course": "Training",
-      "me": "Me",
-      "start": "Start"
+      "datasets": "Data",
+      "me": "Me"
     }
   },
   "home": {
-    "modules": {
-      "foundations": {
-        "title": "Foundations"
-      }
-    },
-    "faqTitle": "Questions, answered",
-    "faqs": [
-      {
-        "q": "Is it really free?",
-        "a": "Yes — most lessons are free and open source, with no sign-up required. A few hands-on lessons are part of Pro."
-      },
-      {
-        "q": "Do I need a Salesforce org?",
-        "a": "A free Developer Edition org is enough to follow along with every lesson."
-      },
-      {
-        "q": "Do I need coding experience?",
-        "a": "No. We start from CRM basics and introduce SAQL gradually, step by step."
-      },
-      {
-        "q": "Do I need to be good with AI tools?",
-        "a": "No. You learn to use an AI copilot as you go — drafting recipes and SAQL, checking the model, mocking dashboards — and how to tell good output from bad."
-      },
-      {
-        "q": "What will I actually build?",
-        "a": "A complete go-to-market analytics stack: the Salesforce data foundation, data prep recipes, the dashboards a sales team runs on, and Einstein Discovery predictions on top."
-      }
-    ],
     "hero": {
       "eyebrow": "CRM Analytics Academy",
       "title": "Learn Salesforce CRM Analytics.",
       "lead": "The free academy for Salesforce CRM Analytics. Short video lessons take you from the data model to recipes, SAQL and dashboards, hands-on in your own Salesforce org.",
       "start": "Start training",
-      "companies": "Real teams run on CRM Analytics",
-      "proof": {
-        "free": "Free, no card",
-        "ai": "Includes AI for analytics"
-      },
-      "pricing": "See plans",
-      "stack": "Salesforce, recipes, datasets, dashboards and Einstein, on one real company.",
       "cta": "Start learning free",
       "how": "See how it works",
       "title2": "Build a Salesforce career."
-    },
-    "author": {
-      "eyebrow": "The author",
-      "figure": "Who teaches this",
-      "title": "Seven years of go-to-market dashboards, turned into a course.",
-      "more": "More about Swarnil",
-      "connect": "Connect on LinkedIn"
-    },
-    "figure": {
-      "caption": "Academy ARR by month",
-      "spec": "Built in Build 14",
-      "arr": "ARR",
-      "arrDelta": "{n} year on year",
-      "winRate": "Win rate",
-      "winRateDelta": "closed deals",
-      "nrr": "NRR",
-      "nrrDelta": "GRR {n}"
-    },
-    "plot": {
-      "eyebrow": "The curriculum",
-      "title": "{lessons} lessons published in {live} of {sections} sections",
-      "full": "Full curriculum",
-      "section": "Section",
-      "minutes": "{n} min",
-      "video": "Video walkthrough",
-      "article": "Article"
     },
     "blurbs": {
       "introduction": "What the course is, who it is for, a free org, and the first dataset loaded.",
@@ -140,305 +63,24 @@
       "pipeline-analytics": "Leads through to signature: routing, scoring, conversion, velocity and CPQ.",
       "revops-analytics": "Forecast, the ARR waterfall, consumption risk, service, and the executive board."
     },
-    "join": {
-      "eyebrow": "Free account",
-      "title": "Track your progress as every section goes live",
-      "lead": "Most lessons are free. With a free account you read without ads, keep your place, build a daily streak, save lessons for later and earn badges on your dashboard.",
-      "browse": "Browse the curriculum"
-    },
-    "wall": {
-      "eyebrow": "The community",
-      "all": "See the whole wall"
-    },
-    "reach": {
-      "eyebrow": "The project, live",
-      "title": "Who is learning here, and where",
-      "learners": "Learners",
-      "lessons": "Lessons completed",
-      "readers": "Readers, last 30 days",
-      "countries": "Countries",
-      "byRegion": "Readers by region",
-      "topCountries": "Top countries"
-    },
-    "inside": {
-      "lessons": {
-        "title": "Short lessons, step by step",
-        "body": "Video and text, one idea at a time."
-      },
-      "visualisers": {
-        "title": "See it run",
-        "body": "Watch SAQL, recipes, joins and bindings work row by row."
-      },
-      "exams": {
-        "title": "Practice exams",
-        "body": "Timed papers like the real certification."
-      },
-      "interview": {
-        "title": "Interview questions",
-        "body": "Real questions with model answers, by topic."
-      }
-    },
-    "story": {
-      "model": "Model the data",
-      "prep": "Build the recipe",
-      "saql": "Query with SAQL",
-      "dashboard": "Design the dashboard",
-      "ai": "Score with Einstein",
-      "share": "Share what matters",
-      "cap": {
-        "model": "Objects, and the relationships between them.",
-        "prep": "Filter, join and shape the raw data.",
-        "saql": "Ask the dataset exactly what you need.",
-        "dashboard": "The numbers a team checks every day.",
-        "ai": "Predict what will close, and why.",
-        "share": "The right view for the right people."
-      }
-    },
-    "approach": {
-      "eyebrow": "How you will learn it",
-      "title": "From the Salesforce platform to the dashboards revenue teams open every week.",
-      "lead": "Most courses start with charts. This one starts with the data underneath them, because that is where dashboards go right or wrong.",
-      "step": "Step {n}",
-      "patterns": "Dashboards you will build",
-      "cta": "See the full course",
-      "steps": {
-        "platform": {
-          "title": "Understand the platform",
-          "body": "Objects, fields, relationships and the data model behind every sales and marketing report."
-        },
-        "build": {
-          "title": "Build on it",
-          "body": "A small app of your own, data in and out through integrations, and enough Apex and LWC to read what developers write."
-        },
-        "gtm": {
-          "title": "Learn how GTM works",
-          "body": "Funnel, pipeline and revenue metrics — what marketing, sales and RevOps actually measure, and why."
-        },
-        "architecture": {
-          "title": "Design the data architecture",
-          "body": "Data stored in several places — Salesforce, web, marketing, billing — brought into one model with recipes and datasets."
-        },
-        "dashboards": {
-          "title": "Build the dashboards everyone uses",
-          "body": "KPI, snapshot, change, conversion and adoption dashboards, with the definitions written down."
-        },
-        "advanced": {
-          "title": "Make them work for people",
-          "body": "Bindings and interactions, sharing and row-level security, embedding in Lightning and beyond."
-        }
-      },
-      "pattern": {
-        "kpi": "KPI",
-        "snapshot": "Snapshot",
-        "change": "Change analytics",
-        "conversion": "Conversion",
-        "adoption": "Adoption",
-        "bindings": "Bindings",
-        "sharing": "Sharing",
-        "embedding": "Embedding"
-      }
-    },
-    "compare": {
-      "eyebrow": "What it costs",
-      "title": "Classroom skills, without the classroom price.",
-      "lead": "Instructor-led courses cost $600 to $2,700. Here you start free.",
-      "option": "Option",
-      "price": "Price",
-      "perDay": "for {n} day",
-      "perDays": "for {n} days",
-      "selfPaced": "self-paced modules",
-      "academyUnit": "free to start · Pro {monthly}/mo or once for life",
-      "source": "Listed price",
-      "yes": "Yes",
-      "no": "No",
-      "cols": {
-        "anytime": "Learn any time",
-        "gtm": "Real CRM Analytics builds",
-        "practice": "Certification practice",
-        "keep": "Keep access"
-      },
-      "rows": {
-        "ilt201": "Instructor-led class: Lenses, Dashboards and Apps (ANC201)",
-        "ilt301": "Instructor-led class: Implement and Manage CRM Analytics (ANC301)",
-        "trailhead": "Trailhead modules",
-        "academy": "CRM Analytics Academy"
-      },
-      "note": "Public list prices from an authorised Salesforce training partner, checked {date}; your region and currency may differ. The certification exam itself is a separate fee paid to Salesforce.",
-      "cta": "See plans"
-    },
-    "path": {
-      "title": "Seven sections. Each one ends with something you can build.",
-      "lead": "{lessons} lessons are live — the rest arrive section by section."
-    },
-    "facts": {
-      "sections": "course sections, in order",
-      "exam": "question practice exam",
-      "freeValue": "Free",
-      "free": "to start, no card"
-    },
     "how": {
       "eyebrow": "How it works",
       "title": "Watch. Build. Ship.",
       "lead": "Every lesson is a short video first. The page under it is the same lesson to read."
     },
-    "close": {
-      "title": "Build your first data model today.",
-      "lead": "Start free. Ten minutes a day is enough.",
-      "author": "Taught by Swarnil Singhai, CRM Analytics consultant"
-    },
-    "outcomes": {
-      "eyebrow": "What you will build",
-      "title": "Three dashboards every revenue team asks for.",
-      "pipeline": {
-        "title": "Pipeline health",
-        "text": "Open deals by stage, owner and age. Spot what is stuck."
-      },
-      "funnel": {
-        "title": "Lead-to-deal funnel",
-        "text": "Conversion at every stage, from first touch to closed won."
-      },
-      "revenue": {
-        "title": "Revenue and forecast",
-        "text": "Bookings against target, and where the quarter will land."
-      }
-    },
     "v2": {
-      "learnEyebrow": "The course",
       "learnTitle": "Twelve parts. One path.",
-      "learnLead": "From your first dataset to predictions on Salesforce records.",
-      "lessons": "{n} lessons",
-      "howTitle": "How every lesson works",
       "watch": "Watch",
       "watchText": "A short video, one idea at a time.",
       "build": "Build",
       "buildText": "Do it in your own free org, on the Academy data.",
-      "check": "Check",
-      "checkText": "A one-page note to lock it in.",
-      "priceTitle": "Free to start. Pro for the whole platform.",
-      "free": "Free",
-      "freeText": "Most video lessons and notes.",
-      "pro": "Pro",
-      "proText": "The whole platform: every lesson, dataset and download, no ads.",
-      "perMonth": "per month",
-      "orYear": "or {price} a year",
-      "orLifetime": "or {price} once",
-      "compare": "Compare plans",
       "closeTitle": "Your first dataset is fifteen minutes away.",
       "closeLead": "Sign up for a free org and follow lesson one.",
       "factFree": "Free to start, no card",
-      "factOrg": "Your own free org",
-      "live": "{n} live",
-      "barDay": "Salesforce instructor-led, 1 day",
-      "barDays": "Salesforce instructor-led, 3 days",
-      "barAcademy": "CRM Analytics Academy",
-      "capstone": "Capstone and certificate",
-      "certEyebrow": "Certification",
-      "certTitle": "Practise the real exam. Prove it with a build.",
-      "certSets": "full exam sets",
-      "certDrills": "domain drills",
-      "certCapstone": "capstone certificate",
-      "certCta": "Practice exams",
-      "ivTitle": "Interview prep, company by company",
-      "ivLead": "Real CRM Analytics interview questions with model answers, grouped by the company that asked them.",
-      "ivCta": "Interview questions",
-      "teams": "Teams",
-      "teamsText": "Pro for every seat, with a volume discount.",
-      "teamsCta": "Price it for your team",
-      "teamsFrom": "from {price} a seat"
+      "factOrg": "Your own free org"
     },
     "v3": {
-      "buildEyebrow": "What you will build",
-      "buildTitle": "The dashboards a business actually runs on.",
-      "conversion": {
-        "tag": "Conversion",
-        "title": "Lead to deal, stage by stage",
-        "text": "See where deals drop out and why."
-      },
-      "adoption": {
-        "tag": "Adoption",
-        "title": "Who uses Salesforce, and how much",
-        "text": "Logins, records touched, teams that lag."
-      },
-      "snapshots": {
-        "tag": "Snapshots",
-        "title": "Trends from weekly snapshots",
-        "text": "Pipeline as it was, every week, side by side."
-      },
-      "ai": {
-        "tag": "AI",
-        "title": "Predictions with Einstein Discovery",
-        "text": "Scores on records, and the factors behind them.",
-        "metric": "win likelihood"
-      },
-      "pathLead": "Fundamentals first, then one dashboard after another.",
       "seeCourse": "See all training"
-    },
-    "scenes": {
-      "alt": "A CRM Analytics dashboard: pipeline KPIs, a monthly bar chart, a stage donut and a conversion funnel",
-      "lesson": "Lesson",
-      "quiz": "Quiz",
-      "exam": "Exam",
-      "interview": "Interviews"
-    },
-    "learn": {
-      "eyebrow": "Learn in public",
-      "title": "Everything open, and free.",
-      "lead": "The whole course, the sample datasets, the one-page notes and the source — free and open source. New lessons land on YouTube as video walkthroughs.",
-      "open": "Open",
-      "yt": {
-        "tag": "YouTube",
-        "title": "Watch every lesson built, step by step",
-        "text": "Short walkthroughs that follow the course, one idea at a time.",
-        "cta": "Watch on YouTube"
-      },
-      "cards": {
-        "notes": {
-          "title": "One-page notes",
-          "text": "A printable sheet that sums up each section at a glance."
-        },
-        "datasets": {
-          "title": "Sample datasets",
-          "text": "The real sales data behind every lesson, ready to load into your org."
-        },
-        "resources": {
-          "title": "Curated resources",
-          "text": "The blogs, docs and tools worth your time, hand-picked."
-        },
-        "github": {
-          "title": "Open source on GitHub",
-          "text": "The whole site, lessons and build — read it, fork it, send a fix."
-        }
-      }
-    },
-    "ai": {
-      "eyebrow": "Built with AI",
-      "title": "Build it with AI, not by hand.",
-      "lead": "Every stage of GTM engineering goes faster with an AI copilot beside you. You learn to prompt it well, check what it gives back, and ship only the parts that hold up.",
-      "cards": {
-        "recipes": {
-          "title": "Draft recipes and SAQL",
-          "text": "Describe the transform or query in plain words, then refine the output into something that runs."
-        },
-        "model": {
-          "title": "Pressure-test the model",
-          "text": "Have AI review your data model and dashboards for the gaps you would miss on your own."
-        },
-        "dashboards": {
-          "title": "Mock dashboards fast",
-          "text": "Turn a rough idea into a layout you can react to, long before you build it for real."
-        },
-        "einstein": {
-          "title": "Explain the predictions",
-          "text": "Read Einstein Discovery scores and turn the top factors into plain language."
-        }
-      }
-    },
-    "hire": {
-      "eyebrow": "Work with me",
-      "title": "Need this built for your team?",
-      "lead": "I design and build Salesforce GTM analytics for real companies — data models, CRM Analytics dashboards and the AI on top. Swarnil Singhai.",
-      "cta": "Hire me",
-      "linkedin": "Connect on LinkedIn"
     },
     "art": {
       "alt": "Salesforce objects flowing into a dataset and then a dashboard"
@@ -466,158 +108,27 @@
     }
   },
   "footer": {
-    "tagline": "Learn Salesforce CRM Analytics, from the data model to the dashboards people use.",
+    "tagline": "Learn Salesforce CRM Analytics step by step: the data, recipes, dashboards, SAQL, bindings and security.",
     "project": "Project",
     "community": "Community",
     "learn": "Learn",
-    "notAffiliated": "Not affiliated with Salesforce, Inc."
+    "notAffiliated": "Not affiliated with Salesforce, Inc.",
+    "subscribe": "Subscribe on YouTube"
   },
   "seo": {
     "homeTitle": "Learn Salesforce CRM Analytics — CRM Analytics Academy",
-    "homeDesc": "Learn Salesforce CRM Analytics with short video lessons. Build recipes, SAQL queries and dashboards in your own free org. Free to start.",
-    "aboutTitle": "About",
-    "aboutDesc": "The story behind CRM Analytics Academy — an open-source curriculum for Salesforce CRM Analytics — and the person who builds it.",
-    "resourcesTitle": "Resources",
-    "resourcesDesc": "A curated list of the best Salesforce CRM Analytics resources — official docs, Trailhead, SAQL references, community, and tools.",
-    "conceptTitle": "Concepts — how CRM Analytics and GTM fit together",
-    "conceptDesc": "The big picture: CRM Analytics Academy runs like a real go-to-market company on Salesforce. See how the CRM, the analytics, the AI and sharing fit together before you build it."
-  },
-  "academyPage": {
-    "demoTitle": "Educational demo.",
-    "demo": "A fictional training institute for building the go-to-market stack end to end. Not a real school — no enrolment and no payment. The interest form writes a sample Salesforce lead so there is real data to learn on.",
-    "eyebrow": "In-person campuses",
-    "title": "CRM Analytics Academy, around the world",
-    "lead": "Our campuses run in-person cohorts in a few cities across India, Europe, the USA and China. Not near one? The self-paced course is online everywhere, and free.",
-    "cta": "Express interest",
-    "free": "Or start free online",
-    "campusesWord": "campuses",
-    "regionsWord": "regions",
-    "freeCore": "Self-paced online is always free",
-    "inPerson": "In person",
-    "onlineEverywhere": "Online everywhere",
-    "plansTitle": "Three ways to learn",
-    "plansLead": "The self-paced course is the real site, and free. Cohort and mentored are the demo's paid tiers.",
-    "popular": "Most popular",
-    "startFree": "Start free",
-    "interest": "Express interest",
-    "campusesTitle": "In-person campuses",
-    "campusesLead": "These run on-site in select cities only. Pick one for its next in-person cohort. Prices are illustrative — this is a demo, not a real enrolment.",
-    "seatsLeft": "{n} seats left",
-    "cohortLabel": "Cohort",
-    "mentorLabel": "Mentored",
-    "nextCohort": "Next cohort",
-    "modalTitle": "Express interest",
-    "modalDesc": "Tell us where and how you would like to learn. We will follow up by email.",
-    "nameLabel": "Name",
-    "emailLabel": "Email",
-    "campusLabel": "Campus",
-    "planLabel": "Plan",
-    "employerLabel": "Employer (optional)",
-    "msgLabel": "Anything you would like us to know?",
-    "send": "Send interest",
-    "sentTitle": "Thanks — noted.",
-    "sentBody": "This was a demo submission; no payment was taken. We will follow up by email."
+    "homeDesc": "Learn Salesforce CRM Analytics with short video lessons. Build recipes, SAQL queries and dashboards in your own free org. Free to start."
   },
   "course": {
     "collapseContents": "Collapse course contents",
-    "comingSoon": "Coming soon",
     "completed": "Completed",
-    "contents": "Course contents",
-    "contentsPct": "Contents · {pct}%",
-    "courseProgress": "Course progress",
     "markComplete": "Mark as complete",
     "nextLesson": "Next: {title}",
-    "sectionMeta": "{lessons} lessons · {minutes}m",
-    "showContents": "Show course contents",
-    "signIn": "Sign in",
-    "signInToTrack": "Sign in to track your progress."
-  },
-  "dashboard": {
-    "kicker": "Dashboard",
-    "welcome": "Welcome back",
-    "welcomeNamed": "Welcome back, {name}",
-    "lead": "Pick up where you left off — one lesson a day adds up.",
-    "streakLead": "You are on a {n}-day streak. Keep it going today.",
-    "statCompleted": "Completed",
-    "statRemaining": "Remaining",
-    "statStreak": "Day streak",
-    "statPoints": "Points",
-    "statBadges": "Badges",
-    "lessons": "lessons",
-    "longest": "Longest {n} days",
-    "rankOf": "Rank {rank} of {n}",
-    "unranked": "Unranked",
-    "activeDays": "{n} active days",
-    "continue": "Continue learning",
-    "lessonsDone": "{done} of {total} lessons",
-    "continueCta": "Resume",
-    "startFirst": "Start the first lesson",
-    "upNext": "Up next",
-    "goal": "This week",
-    "goalDone": "Weekly goal reached. Anything more is a bonus.",
-    "goalLeft": "{n} more to reach your weekly goal.",
-    "goalSet": "Goal",
-    "browse": "Curriculum",
-    "contribute": "Contribute",
-    "activity": "Activity, last 26 weeks",
-    "less": "Less",
-    "more": "More",
-    "bySection": "By section",
-    "saved": "Saved for later",
-    "savedEmpty": "Save a lesson with the bookmark button under its title and it will wait for you here.",
-    "unsave": "Remove from saved",
-    "badges": "Badges",
-    "badge": {
-      "first": {
-        "title": "First step",
-        "desc": "Complete your first lesson"
-      },
-      "ten": {
-        "title": "Ten down",
-        "desc": "Complete 10 lessons"
-      },
-      "section": {
-        "title": "Section cleared",
-        "desc": "Finish every lesson in a section"
-      },
-      "half": {
-        "title": "Halfway",
-        "desc": "Complete half the course"
-      },
-      "all": {
-        "title": "Graduate",
-        "desc": "Complete every lesson"
-      },
-      "streak3": {
-        "title": "On a roll",
-        "desc": "Learn 3 days in a row"
-      },
-      "streak7": {
-        "title": "Week streak",
-        "desc": "Learn 7 days in a row"
-      },
-      "saver": {
-        "title": "Planner",
-        "desc": "Save a lesson for later"
-      },
-      "contributor": {
-        "title": "Contributor",
-        "desc": "Get a submission approved"
-      }
-    },
-    "leaderboard": "Leaderboard",
-    "leaderboardEmpty": "Nobody has earned points yet — be the first.",
-    "you": "you",
-    "pointsRule": "10 points per lesson, 25 per approved submission (50 for a dashboard).",
-    "recentlyCompleted": "Recently completed",
-    "nothingYet": "You have not completed a lesson yet.",
-    "practice": "Practice tools"
+    "showContents": "Show course contents"
   },
   "auth": {
     "signInTitle": "Welcome back",
     "signInDesc": "Pick up exactly where you left off.",
-    "signUpTitle": "Enroll free",
-    "signUpDesc": "One free account: your progress, saved lessons and questions follow you to every device.",
     "name": "Name",
     "email": "Email",
     "password": "Password",
@@ -631,186 +142,12 @@
     "signInLink": "Sign in",
     "noAccount": "New here?",
     "signUpLink": "Create an account",
-    "asideTitle": "Learn CRM Analytics the way it is used at work.",
-    "asideText": "Short video lessons on one sales dataset. Signed in, the site remembers your place.",
-    "asideMeta": "Free · no card",
-    "eyebrowSignIn": "Sign in",
-    "eyebrowSignUp": "Enroll",
     "pageSignIn": "Sign in",
     "pageSignUp": "Enroll free",
-    "benefitProgress": "Progress saved across devices, lesson by lesson",
-    "benefitDiscuss": "Ask questions and answer them under every lesson",
-    "benefitFree": "No ads while you are signed in",
     "verifyTitle": "Check your inbox",
     "verifyDesc": "We sent a confirmation link to {email}. Open it, then sign in.",
     "testRide": "Test ride",
     "testRideHint": "Just looking? Take a test ride — no account needed."
-  },
-  "resources": {
-    "submitTitle": "Know a resource that belongs here?",
-    "submitBody": "Docs, a course, a tool, a community — anything that taught you something about CRM Analytics. Title, link and one line on why it is worth someone’s time. A maintainer reviews it before it appears.",
-    "submitCta": "Submit a resource",
-    "header": {
-      "sheet": "Resources · {count} references",
-      "title": "The best CRM Analytics resources",
-      "lead": "Docs, courses, tools and communities worth your time.",
-      "suggest": "Suggest a resource"
-    },
-    "filter": "Filter",
-    "count": "{count} resources",
-    "open": "Open",
-    "submitEyebrow": "Submit",
-    "categories": {
-      "all": "All",
-      "docs": "Docs",
-      "learning": "Learning",
-      "books": "Books",
-      "blogs": "Blogs",
-      "tools": "Tools",
-      "community": "Community"
-    },
-    "items": {
-      "crmaHelp": {
-        "title": "CRM Analytics Help",
-        "desc": "Salesforce's official product documentation, end to end."
-      },
-      "devGuide": {
-        "title": "Developer Guide",
-        "desc": "Dashboard JSON, bindings, and platform internals for builders."
-      },
-      "saqlReference": {
-        "title": "SAQL Reference",
-        "desc": "The complete Salesforce Analytics Query Language reference."
-      },
-      "restApi": {
-        "title": "Analytics REST API",
-        "desc": "Query datasets and manage assets programmatically."
-      },
-      "trailheadCrma": {
-        "title": "Trailhead: CRM Analytics",
-        "desc": "Free, hands-on, gamified modules from Salesforce."
-      },
-      "trailheadDiscovery": {
-        "title": "Trailhead: Einstein Discovery",
-        "desc": "Build and interpret predictive models with guided projects."
-      },
-      "learningTableauCrm": {
-        "title": "Learning Tableau CRM (book)",
-        "desc": "A practical book covering datasets, dashboards, and SAQL."
-      },
-      "masteringAnalytics": {
-        "title": "Mastering Salesforce Analytics",
-        "desc": "Deeper coverage of implementation and Einstein Discovery."
-      },
-      "analyticsBlog": {
-        "title": "Salesforce Analytics Blog",
-        "desc": "Product news, tips, and release highlights from Salesforce."
-      },
-      "salesforceBen": {
-        "title": "Salesforce Ben — Analytics",
-        "desc": "Community tutorials and opinion on the analytics ecosystem."
-      },
-      "sfCli": {
-        "title": "Salesforce CLI (sf)",
-        "desc": "Script deployments and manage analytics assets from the terminal."
-      },
-      "devOrg": {
-        "title": "Developer Edition Org",
-        "desc": "A free Salesforce org where you can follow every lesson hands-on."
-      },
-      "vscode": {
-        "title": "VS Code + SF Extensions",
-        "desc": "Edit dashboards, dataflows, and metadata with full tooling."
-      },
-      "trailblazerCommunity": {
-        "title": "Analytics Trailblazer Community",
-        "desc": "Ask questions and connect with thousands of practitioners."
-      },
-      "stackExchange": {
-        "title": "Salesforce Stack Exchange",
-        "desc": "Q&A for tough CRM Analytics and SAQL problems."
-      },
-      "reddit": {
-        "title": "r/salesforce",
-        "desc": "Community discussion, tips, and career advice."
-      }
-    },
-    "search": "Search resources"
-  },
-  "about": {
-    "work": {
-      "title": "Seven years of go-to-market analytics"
-    },
-    "header": {
-      "sheet": "About",
-      "title": "Making CRM Analytics learnable for everyone",
-      "lead": "Two things to know: what this project is, and who builds it."
-    },
-    "stats": {
-      "years": "years in GTM",
-      "sections": "courses"
-    },
-    "page": {
-      "title": "Taught by someone who builds these dashboards for a living.",
-      "lead": "I spent seven years turning pipeline, CPQ and product data into dashboards sales teams open every morning. This training is that work, in order, for anyone who wants to learn it.",
-      "pillars": {
-        "free": "Free to start",
-        "path": "A path, not a pile",
-        "hands": "Built on real data"
-      }
-    },
-    "what": {
-      "title": "What this training is",
-      "free": "The core lessons are open to everyone. No card, no trial clock.",
-      "path": "Seven courses in the order you would learn them on the job.",
-      "hands": "Every lesson uses one sales dataset, so the dashboards you build look like real ones."
-    },
-    "built": {
-      "title": "What I built along the way"
-    }
-  },
-  "contribute": {
-    "seo": {
-      "title": "Contribute",
-      "description": "Full contributor guide: set up locally, write lessons, suggest resources, follow the code style, and open a pull request."
-    },
-    "hero": {
-      "eyebrow": "Contribute",
-      "title": "Help build the {em}",
-      "titleEm": "community",
-      "lead": "Everything you need to add a lesson, suggest a resource, or improve the code.",
-      "github": "View on GitHub",
-      "suggest": "Suggest a resource"
-    },
-    "page": {
-      "title": "Help make the course better.",
-      "lead": "Share what helped you, point out what is wrong, or improve the code. A person reviews everything.",
-      "ways": {
-        "resource": {
-          "title": "Share a resource",
-          "text": "An article, video or tool that helped you learn.",
-          "cta": "Share a link"
-        },
-        "lesson": {
-          "title": "Fix or suggest a lesson",
-          "text": "Something unclear or wrong, or a topic you want covered.",
-          "cta": "Send a fix"
-        },
-        "code": {
-          "title": "Improve the code",
-          "text": "The site is open source. Fix a bug or add a feature.",
-          "cta": "Read the guide"
-        }
-      },
-      "nextTitle": "What happens next",
-      "next": {
-        "1": "You send it — it takes a minute.",
-        "2": "A person reviews it, usually within a few days.",
-        "3": "Approved ones go live and earn you points."
-      },
-      "help": "Stuck or have a question?",
-      "helpLink": "Open an issue on GitHub"
-    }
   },
   "datasets": {
     "seo": {
@@ -830,7 +167,6 @@
     },
     "guide": "Read the data guide",
     "manifest": "Manifest",
-    "table": "Table {n}",
     "rowPer": "one row per",
     "rows": "{count} rows",
     "procedure": {
@@ -1037,72 +373,9 @@
     ]
   },
   "curriculumPage": {
-    "seo": {
-      "title": "CRM Analytics training: train yourself to ace Salesforce CRM Analytics",
-      "description": "All the CRM Analytics training in order: the Salesforce data model, data prep, visualization, SAQL, bindings, sharing and embedding, and Einstein Discovery. Short video lessons."
-    },
-    "hero": {
-      "eyebrow": "Training",
-      "title": "Train yourself to ace CRM Analytics",
-      "lead": "Seven courses of short video lessons, in the order you would learn them on the job.",
-      "first": "Start lesson 1",
-      "pricing": "See plans"
-    },
-    "section": "Section {n}",
-    "sidebar": "Sections",
-    "onThisPage": "On this page",
     "lessons": "{n} lessons",
-    "published": "{n} published",
-    "coming": "Coming",
-    "progress": "Your progress",
-    "progressNone": "Sign in to track lessons you finish.",
-    "how": {
-      "1": "Watch a short video",
-      "2": "Follow a worked example",
-      "3": "Build it in your own org",
-      "4": "Keep the one-page notes",
-      "title": "How each lesson works"
-    },
     "lessonOne": "1 lesson",
-    "stat": {
-      "sections": "sections",
-      "lessons": "lessons planned",
-      "live": "live now",
-      "minutes": "minutes live",
-      "languages": "learning path",
-      "free": "forever",
-      "freeValue": "Free",
-      "courses": "courses"
-    },
-    "crumb": "Training",
-    "path": "The path",
-    "pathLead": "Seven sections, one after another. Each lesson builds on the one before it.",
-    "kind": {
-      "video": "Video",
-      "article": "Reading"
-    },
-    "minutes": "{n} min",
-    "nextUp": "Next up",
-    "firstUp": "Start with",
-    "continue": "Continue",
-    "allDone": "You finished every published lesson.",
-    "courses": "All courses",
-    "course": "Course {n}",
-    "open": "Open course",
-    "lessonsDone": "{done} of {total} done",
-    "start": {
-      "account": "Create a free account"
-    },
-    "side": {
-      "eyebrow": "Training",
-      "title": "Train yourself to ace CRM Analytics",
-      "video": "Short video lessons",
-      "org": "Hands-on in your own free org",
-      "quiz": "A worked example in every lesson",
-      "notes": "One-page notes per course",
-      "languages": "Sample data to practise on",
-      "proTitle": "Unlock every lesson with Pro"
-    }
+    "crumb": "Training"
   },
   "lesson": {
     "authors": {
@@ -1132,7 +405,6 @@
     "positionTip": "Where this lesson sits in the course",
     "videoTip": "Video lesson length",
     "readTip": "Reading time",
-    "quizTip": "Quiz questions at the end",
     "transcript": {
       "title": "Video transcript",
       "lead": "The script of the video above, to read or search.",
@@ -1144,18 +416,8 @@
     "contents": "Contents"
   },
   "credits": {
-    "title": "Credits & sources",
-    "by": "by",
-    "license": "licence: {license}",
     "videoBy": "Video by",
-    "onYoutube": "Watch on YouTube",
-    "kinds": {
-      "video": "Video",
-      "post": "Post",
-      "article": "Article",
-      "image": "Image",
-      "dataset": "Dataset"
-    }
+    "onYoutube": "Watch on YouTube"
   },
   "comments": {
     "title": "Questions and discussion",
@@ -1191,243 +453,6 @@
     "convertTo": "convert to {stage}",
     "logScale": "Bar lengths are logarithmic — compare the percentages, not the bars."
   },
-  "channel": {
-    "eyebrow": "New on YouTube",
-    "title": "Watch the course on YouTube",
-    "body": "Every lesson gets a video walkthrough. Subscribe to CRM Analytics Academy and you will hear the moment a new section lands.",
-    "subscribe": "Subscribe",
-    "later": "Not now",
-    "close": "Close"
-  },
-  "wall": {
-    "eyebrow": "Community",
-    "title": "Wall of Fame",
-    "subtitle": "The people who make the CRM Analytics community what it is - the bloggers, YouTubers, authors, speakers and tool builders whose work taught the rest of us.",
-    "all": "Everyone",
-    "types": {
-      "blogger": "Blogger",
-      "youtuber": "YouTuber",
-      "author": "Author",
-      "speaker": "Speaker",
-      "builder": "Tool builder"
-    },
-    "visit": "Visit",
-    "nominateTitle": "Know someone who belongs here?",
-    "nominateDesc": "Nominate a blogger, creator or mentor whose work has helped the CRM Analytics community. Approved nominations appear on the board.",
-    "nominate": "Nominate someone",
-    "emptyPhoto": "Your photo here",
-    "emptyCaption": "Get nominated",
-    "emptyHint": "Nominate someone",
-    "filter": "Filter by kind",
-    "board": "Board",
-    "whoTitle": "Who they are"
-  },
-  "share": {
-    "label": "Share",
-    "on": "Share on {network}",
-    "more": "More ways to share",
-    "copy": "Copy link",
-    "copied": "Link copied",
-    "lessonText": "Learning “{title}” on CRM Analytics Academy — a free, open-source Salesforce CRM Analytics course.",
-    "lessonPrompt": "Found this useful? Share it with your team.",
-    "wallText": "The people who taught the CRM Analytics community — the Wall of Fame at CRM Analytics Academy.",
-    "progress": "Share my progress",
-    "progressTitle": "My CRM Analytics Academy progress",
-    "progressText": "I have completed {done} lessons on CRM Analytics Academy, with a {streak}-day streak and {badges} badges. Learning Salesforce CRM Analytics, free."
-  },
-  "interview": {
-    "eyebrow": "Interview questions",
-    "sheet": "Interview Q&A · {n} questions",
-    "title": "CRM Analytics interview questions",
-    "lead": "Real interview questions with model answers. Filter by topic and level.",
-    "seoTitle": "CRM Analytics Interview Questions and Answers",
-    "seoDesc": "{n} Salesforce CRM Analytics interview questions with model answers: SAQL, recipes, datasets, security, dashboards, bindings and Einstein Discovery, by type, level and company.",
-    "submit": "Submit a question",
-    "practiceExam": "Practice exam",
-    "shareText": "Salesforce CRM Analytics interview questions with model answers — free.",
-    "search": "Search questions",
-    "results": "{n} questions",
-    "clear": "Clear filters",
-    "empty": "No questions match these filters yet.",
-    "community": "community",
-    "filters": {
-      "type": "Type",
-      "level": "Level",
-      "topic": "Topic",
-      "company": "Company"
-    },
-    "types": {
-      "conceptual": "Conceptual",
-      "technical": "Technical",
-      "scenario": "Scenario",
-      "behavioral": "Behavioural",
-      "saql": "SAQL"
-    },
-    "levels": {
-      "junior": "Junior",
-      "mid": "Mid-level",
-      "senior": "Senior"
-    },
-    "back": "All interview questions",
-    "askedAt": "Asked at {company}",
-    "upvote": "Useful",
-    "modelAnswer": "Model answer",
-    "shareQuestion": "Interview question: {q}",
-    "betterAnswer": "Were you asked this, or something like it? Add it to the bank.",
-    "related": "Related questions",
-    "ctaTitle": "Interview questions, with answers",
-    "ctaBody": "Conceptual, technical and scenario questions by topic, level and company.",
-    "newTitle": "Submit an interview question",
-    "newLead": "Share a question you were asked — or one you ask candidates — with the answer you would give. It is reviewed before it goes live.",
-    "form": {
-      "question": "The question",
-      "questionPh": "e.g. When would you use a recipe instead of a dataflow?",
-      "answer": "Model answer",
-      "answerHelp": "Format with the toolbar: headings, bold, code, lists and links. Saved as markdown.",
-      "answerPh": "Write the answer you would give in the interview…",
-      "company": "Company that asked it",
-      "companyHelp": "Only if you are comfortable naming it.",
-      "role": "Role interviewed for",
-      "send": "Submit for review",
-      "sentTitle": "Thanks — it is in the review queue",
-      "sentBody": "Once approved it appears in the interview bank. If you named the company, your 30 days of Pro start then.",
-      "another": "Submit another",
-      "errQuestion": "Write the question (at least 10 characters).",
-      "errAnswer": "Write a model answer (at least 30 characters).",
-      "errGeneric": "Could not submit. Try again."
-    },
-    "prev": "Previous question",
-    "next": "Next question",
-    "close": "Close",
-    "view": {
-      "list": "List",
-      "grid": "Cards"
-    },
-    "editOnGithub": "Improve this answer on GitHub",
-    "answersTitle": "Answers from the community",
-    "answersLead": "Read how others answer it, or add your own.",
-    "shareTitle": "Know someone preparing for an interview? Send them this list.",
-    "statQuestions": "questions",
-    "statTopics": "topics",
-    "reward": {
-      "title": "Asked at a company? Get one month of Pro free.",
-      "body": "Share a real CRM Analytics interview question, name the company, and when it is approved your account gets 30 days of Pro.",
-      "short": "Add yours, get 1 month Pro"
-    },
-    "byCompany": "Questions by company",
-    "companyTip": "{n} questions asked at {company}"
-  },
-  "cert": {
-    "eyebrow": "Certification practice",
-    "title": "Pass the CRM Analytics & Einstein Discovery Consultant exam.",
-    "lead": "A full practice paper in the real format: 60 questions, 105 minutes, 68% to pass. Free.",
-    "seoTitle": "CRM Analytics and Einstein Discovery Consultant Practice Exams (Free)",
-    "seoDesc": "Free timed practice exams for the Salesforce CRM Analytics and Einstein Discovery Consultant certification: {q} questions, {m} minutes, {p}% to pass, scored by exam domain.",
-    "paperDesc": "A timed practice paper: {q} questions in {m} minutes. Pass mark {p}%. Scored by domain, with every answer reviewed.",
-    "startFirst": "Start the practice exam",
-    "shareText": "Free timed practice exams for the CRM Analytics & Einstein Discovery Consultant certification.",
-    "facts": {
-      "questions": "Questions",
-      "minutes": "Minutes",
-      "pass": "To pass",
-      "bank": "Questions in the bank"
-    },
-    "fullTitle": "The practice exam — the real format",
-    "best": "Best {pct}%",
-    "attempts": "{n} attempts",
-    "notTaken": "Not taken yet",
-    "domains": "Exam domains and weights",
-    "howTitle": "How the practice exams work",
-    "how": {
-      "1": "One question at a time, with a countdown that submits the paper when it reaches zero.",
-      "2": "Flag questions for review and jump around with the navigator, as in the real exam.",
-      "3": "Your answers are kept if you refresh or close the tab, until the clock runs out.",
-      "4": "Results show a pass or fail at 68%, your score in each domain and every answer explained against the right one.",
-      "5": "Signed in, your best score is saved to your dashboard."
-    },
-    "disclaimer": "These are original practice questions written for CRM Analytics Academy, not real exam questions. Check the current exam guide on Trailhead for the official format and outline.",
-    "ctaTitle": "Practice for the certification",
-    "ctaBody": "Timed papers in the real exam format, scored by domain.",
-    "rules": {
-      "1": "The timer starts when you press Begin and cannot be paused.",
-      "2": "Every question has one correct answer.",
-      "3": "Flag anything you want to revisit; unanswered questions score zero.",
-      "4": "Submit when you are done, or the paper submits itself when time runs out."
-    },
-    "begin": "Begin",
-    "resume": "Resume where you left off",
-    "allPapers": "All papers",
-    "signInToSave": "Sign in to keep your scores on your dashboard.",
-    "questionOf": "Question {n} of {total}",
-    "answeredN": "{n} answered",
-    "flaggedN": "{n} flagged",
-    "timeLeft": "Time left",
-    "submit": "Submit",
-    "flag": "Flag for review",
-    "unflag": "Remove flag",
-    "prev": "Previous",
-    "next": "Next",
-    "navigator": "Questions",
-    "goTo": "Go to question {n}",
-    "legend": {
-      "answered": "Answered",
-      "open": "Open",
-      "flagged": "Flagged"
-    },
-    "confirmTitle": "Submit the paper?",
-    "confirmBody": "You have {open} unanswered and {flagged} flagged questions. Once submitted, answers cannot be changed.",
-    "keepGoing": "Keep going",
-    "submitNow": "Submit now",
-    "timeUsed": "time used {t}",
-    "passed": "Pass",
-    "failed": "Below the {p}% pass mark",
-    "scoreLine": "{score} of {total} correct",
-    "saved": "saved to your dashboard",
-    "retake": "Retake this paper",
-    "shareResult": "I scored {pct}% on {paper} — free CRM Analytics & Einstein Discovery Consultant practice exams.",
-    "byDomain": "Score by domain",
-    "review": "Review your answers",
-    "filter": {
-      "all": "All",
-      "wrong": "Wrong",
-      "flagged": "Flagged"
-    },
-    "correct": "Correct",
-    "incorrect": "Incorrect",
-    "unanswered": "Unanswered",
-    "loading": "Loading the paper…",
-    "close": "Close the exam",
-    "leaveTitle": "Leave this exam?",
-    "leaveBody": "The clock is running. Your answers stay saved on this device, and you can resume until the time runs out.",
-    "leave": "Leave",
-    "keys": "Keyboard: A–D to answer, ← → to move, F to flag.",
-    "earn": "Pass and earn your certificate",
-    "papersTitle": "Practice papers",
-    "paperLine": "{q} questions · {m} minutes · {p}% to pass",
-    "morePapers": "More papers are coming",
-    "morePapersBody": "New papers arrive as sections are published, each with fresh questions.",
-    "paper": {
-      "issuer": "CRM Analytics Academy",
-      "kicker": "Certificate of achievement",
-      "title": "CRM Analytics Consultant — Practice Exam",
-      "awarded": "This certifies that",
-      "yourName": "Your Name",
-      "score": "Score",
-      "date": "Date",
-      "id": "Credential ID",
-      "signer": "Swarnil Singhai, instructor",
-      "sample": "SAMPLE",
-      "note": "Awarded by CRM Analytics Academy for passing its practice exam. It is not a Salesforce credential and is not affiliated with Salesforce.",
-      "download": "Save as PDF",
-      "yours": "Your certificate"
-    },
-    "setsTitle": "Full exam sets",
-    "drillsTitle": "Domain drills",
-    "sealed": "Sealed",
-    "coverage": "What this paper covers",
-    "coverageQ": "{n} questions",
-    "otherPapers": "Other papers"
-  },
   "companies": {
     "eyebrow": "Companies",
     "seoTitle": "Companies using and hiring for Salesforce CRM Analytics",
@@ -1455,10 +480,8 @@
     "disclaimer": "Compiled from public sources, last checked {date}. A listing is not an endorsement, and job postings close — follow the source for the current state. Know a company that belongs here, or one that should be removed? Suggest it with a public link."
   },
   "contrib": {
-    "eyebrow": "Contribute",
     "title": "Share something with the Academy",
     "lead": "Pick what you have, fill in a few lines, send. A person reads every contribution before anything goes public, and approved ones count toward your rank.",
-    "pick": "What are you sharing?",
     "types": {
       "resource": {
         "label": "A useful link",
@@ -1564,45 +587,8 @@
       "details": "Details"
     }
   },
-  "dash": {
-    "examTitle": "Certification readiness",
-    "examSummary": "{taken} papers taken · best {best}% · pass mark {pass}%",
-    "proTitle": "Unlock the Pro lessons",
-    "proBody": "Every lesson and its full walkthrough, with no ads.",
-    "proActive": "You are a Pro member",
-    "proActiveBody": "Every Pro lesson is open to you. Thank you for supporting the Academy."
-  },
   "pro": {
-    "eyebrow": "Pro lesson",
-    "tag": "Pro",
-    "lockedTitle": "This lesson is part of Pro",
-    "lockedBody": "You have read the opening of “{title}”. The rest of the lesson, with the full walkthrough, is in Pro.",
-    "getPro": "Get Pro · {monthly}/mo or {lifetime} once",
-    "freeTag": "Free",
-    "freeLesson": "Free lesson",
-    "forTeams": "For teams and colleges"
-  },
-  "store": {
-    "eyebrow": "Pricing",
-    "seoTitle": "CRM Analytics Academy pricing: Free, Pro and team seats",
-    "seoDesc": "Learn Salesforce CRM Analytics free, or get Pro for the whole platform with no ads. Price seats for a company, college or team with the calculator, then talk to sales.",
-    "title": "Start free. Go Pro for the whole platform.",
-    "lead": "Free lessons stay free. Pro opens every lesson, dataset and download.",
-    "sentTitle": "Thanks — your request is in.",
-    "sentBody": "Swarnil will reply by email within two working days with the next steps.",
-    "f": {
-      "firstName": "First name",
-      "lastName": "Last name",
-      "email": "Email",
-      "company": "Company",
-      "title": "Job title",
-      "teamSize": "Team size",
-      "phone": "Phone",
-      "message": "Anything we should know?"
-    },
-    "send": "Send request",
-    "toPlans": "See the plans",
-    "toCompare": "Compare with classroom training"
+    "tag": "Pro"
   },
   "human": {
     "working": "Checking you are human…",
@@ -1756,86 +742,6 @@
       "name": "Your name"
     }
   },
-  "studio": {
-    "title": "Sponsor studio",
-    "none": "No sponsorships yet.",
-    "design": "Your banner",
-    "results": "Results",
-    "saved": "Saved.",
-    "submitted": "Sent for approval.",
-    "publish": "Publish",
-    "saveDraft": "Save draft",
-    "payInvoice": "Pay invoice",
-    "views": "Views",
-    "clicks": "Clicks",
-    "ctr": "Click-through rate",
-    "byDay": "By day — clicks / views",
-    "topPages": "Top pages",
-    "noData": "No data yet.",
-    "f": {
-      "headline": "Title",
-      "body": "Description",
-      "cta": "Button label",
-      "logo": "Logo",
-      "changeLogo": "Change logo",
-      "bg": "Background",
-      "fg": "Text",
-      "accent": "Button",
-      "photo": "Photo",
-      "tagline": "Tagline",
-      "price": "Price or offer",
-      "pricePh": "From 19 USD a month",
-      "url": "Link",
-      "website": "Website shown",
-      "layout": "Layout",
-      "radius": "Corners",
-      "font": "Font"
-    },
-    "status": {
-      "requested": "Requested",
-      "invoiced": "Invoice sent",
-      "paid": "Paid",
-      "live": "Live",
-      "ended": "Ended",
-      "cancelled": "Cancelled"
-    },
-    "next": {
-      "requested": "We will email you a Stripe invoice.",
-      "invoiced": "Pay the invoice to book your dates.",
-      "paid": "Paid — it goes live once your banner is approved.",
-      "live": "Your banner is on every page.",
-      "ended": "This sponsorship has ended.",
-      "cancelled": "Cancelled."
-    },
-    "creative": {
-      "draft": "Draft",
-      "submitted": "Waiting for approval",
-      "approved": "Approved",
-      "changes": "Changes requested"
-    },
-    "g": {
-      "content": "Content",
-      "style": "Style"
-    },
-    "o": {
-      "image": "Photo on top",
-      "side": "Photo beside",
-      "text": "Text only",
-      "square": "Square",
-      "rounded": "Rounded",
-      "pill": "Pill",
-      "sans": "Sans",
-      "serif": "Serif",
-      "mono": "Mono"
-    },
-    "fmt": {
-      "bar": "Top bar, every page",
-      "card": "End of every lesson",
-      "tile": "Beside the lesson contents",
-      "phone": "Top bar on a phone"
-    },
-    "missing": "To publish, add: {fields}"
-  },
   "account": {
     "title": "Your plan",
     "current": "Your plan",
@@ -1872,311 +778,10 @@
     "invited": "{n} people invited.",
     "withdraw": "Withdraw invite"
   },
-  "roadmap": {
-    "s01": {
-      "title": "Foundations",
-      "blurb": "Know the Salesforce data CRM Analytics reads, and set up your own org.",
-      "l1": "Objects, fields and relationships",
-      "l2": "Your org and a small app",
-      "l3": "Getting data in"
-    },
-    "s02": {
-      "title": "Data Prep",
-      "blurb": "Build datasets you can trust with recipes, joins and snapshots.",
-      "l1": "The data layer",
-      "l2": "Your first recipe",
-      "l3": "Joins in depth",
-      "l4": "Append and aggregate",
-      "l5": "Formulas, buckets and dates",
-      "l6": "Transpose, flatten and split",
-      "l7": "Snapshots and history",
-      "l8": "Security in the data"
-    },
-    "s03": {
-      "title": "Visualization",
-      "blurb": "Turn a dataset into charts and dashboards people read in seconds.",
-      "l1": "Lenses and your first dashboard",
-      "l2": "Choosing the right chart",
-      "l3": "Numbers, tables and compare tables",
-      "l4": "Layout and design",
-      "l5": "Dashboard patterns"
-    },
-    "s04": {
-      "title": "SAQL",
-      "blurb": "Write the query language behind every widget, from load to windowing.",
-      "l1": "The SAQL you need",
-      "l2": "SAQL functions",
-      "l3": "Projection with foreach",
-      "l4": "Cogroup: joining in a query",
-      "l5": "Windowing",
-      "l6": "Time series and fill"
-    },
-    "s05": {
-      "title": "Interactions and Bindings",
-      "blurb": "Make dashboards respond to every click with faceting and bindings.",
-      "l1": "Faceting and filters",
-      "l2": "Selection bindings",
-      "l3": "Results bindings",
-      "l4": "Serialization functions",
-      "l5": "Dashboard JSON"
-    },
-    "s06": {
-      "title": "Sharing and Embedding",
-      "blurb": "Put dashboards where people work, securely and fast.",
-      "l1": "Apps, sharing and licences",
-      "l2": "Embedding in Lightning, Experience Cloud and Slack",
-      "l3": "Subscriptions, notifications and actions",
-      "l4": "Packaging, deployment and performance"
-    },
-    "s07": {
-      "title": "Einstein Discovery",
-      "blurb": "Predict outcomes and explain why, then put predictions on records.",
-      "l1": "Your first story",
-      "l2": "Reading a model honestly",
-      "l3": "Predictions in Salesforce"
-    }
-  },
-  "sponsor": {
-    "slotLabel": "Sponsor",
-    "slotTitle": "Your brand here",
-    "slotBody": "Reach Salesforce admins, analysts and RevOps teams while they learn.",
-    "slotCta": "Become a sponsor",
-    "eyebrow": "Sponsor the Academy",
-    "title": "Reach the people who build Salesforce analytics.",
-    "lead": "Salesforce admins, analysts, GTM engineers and RevOps teams learn CRM Analytics here. Sponsors support free lessons and appear where learners already are.",
-    "whereTitle": "Where sponsors appear",
-    "where": {
-      "lessons": {
-        "title": "Beside every lesson",
-        "body": "A card in the lesson sidebar, next to the content people came for."
-      },
-      "start": {
-        "title": "On the course page",
-        "body": "Under the course plan that every new learner reads."
-      },
-      "home": {
-        "title": "On the home page",
-        "body": "One placement, below the price comparison."
-      },
-      "newsletter": {
-        "title": "In the lesson videos",
-        "body": "A short mention in the YouTube lessons, on request."
-      }
-    },
-    "rules": "One sponsor at a time, clearly labelled, never in a pop-up, never shown to Pro members. Relevant to Salesforce, data or revenue teams only.",
-    "formTitle": "Ask about dates and pricing",
-    "company": "Company",
-    "message": "What would you like to promote, and when?",
-    "send": "Send request",
-    "seoTitle": "Sponsor CRM Analytics Academy",
-    "seoDesc": "Reach Salesforce admins, analysts and RevOps teams learning CRM Analytics. One clearly labelled sponsor at a time, beside lessons and on the course page."
-  },
-  "pwa": {
-    "install": "Install app",
-    "iosTip": "In Safari, tap Share, then “Add to Home Screen”. The course then opens like an app and works offline."
-  },
-  "notes": {
-    "eyebrow": "Notes",
-    "title": "Section notes",
-    "suffix": "notes",
-    "lead": "Every finished section on one page, with the diagrams. Read online or download.",
-    "seoTitle": "CRM Analytics notes — downloadable study sheets",
-    "pdf": "Download PDF",
-    "openPdf": "Open PDF",
-    "noViewer": "This browser cannot show the PDF here. Download it instead.",
-    "open": "Open the notes",
-    "pdfAll": "Download all as PDF",
-    "index": "Index",
-    "openSingle": "Open this sheet on its own",
-    "productTitle": "CRM Analytics notes — the whole course on a few pages",
-    "features": {
-      "f1": "One page per section, short and to the point",
-      "f2": "Hand-drawn diagrams and charts",
-      "f3": "A real PDF: preview it, download it, print it"
-    },
-    "seePreview": "See a preview",
-    "status": "{ready} of {total} sections ready",
-    "free": "Free",
-    "insideTitle": "What's inside",
-    "ready": "Ready",
-    "previewTitle": "Preview the sheets",
-    "readAll": "Read the whole sheet",
-    "readReviews": "Read the reviews",
-    "readOnline": "Read online",
-    "formats": "Formats",
-    "gallery": {
-      "label": "Notes gallery",
-      "cover": "The notes",
-      "formats": "PDF",
-      "zoom": "Zoom in",
-      "prev": "Previous",
-      "next": "Next"
-    }
-  },
-  "jobs": {
-    "eyebrow": "Jobs this week",
-    "title": "CRM Analytics jobs, posted this week.",
-    "lead": "CRM Analytics roles posted this week, newest first.",
-    "homeTitle": "New CRM Analytics jobs this week",
-    "all": "See every job",
-    "updated": "Updated {date}",
-    "search": "Search title, company, skill",
-    "remote": "Remote only",
-    "remoteTag": "Remote",
-    "level": "Level",
-    "levels": {
-      "all": "All",
-      "junior": "Junior",
-      "mid": "Mid",
-      "senior": "Senior",
-      "lead": "Lead"
-    },
-    "view": {
-      "week": "This week",
-      "today": "Today"
-    },
-    "count": "{n} jobs",
-    "apply": "Apply",
-    "emptyTitle": "The first listings are on their way.",
-    "emptyBody": "New CRM Analytics roles will appear here every day, with a full weekly round-up on Sundays. Meanwhile, get ready for them.",
-    "emptyCta": "Start learning",
-    "noMatch": "No jobs match these filters.",
-    "expiredCta": "Expired",
-    "sourceCompany": "Company site",
-    "sourceTitle": "The link goes to {source}, the employer's own posting",
-    "status": {
-      "liveCount": "{n} open",
-      "expiredCount": "{n} no longer active",
-      "checked": "Link checked {ago}",
-      "confirmed": "Last confirmed {ago}",
-      "notReached": "Site busy today, checking again tomorrow",
-      "expired": "No longer active",
-      "expiredAgo": "closed {ago}",
-      "unverified": "Couldn't verify",
-      "unverifiedTitle": "The site did not let our daily check in for several days. The job may still be open."
-    },
-    "how": {
-      "link": "How these jobs get here",
-      "eyebrow": "How it works",
-      "title": "How these jobs get here",
-      "lead": "A robot runs every morning. It only keeps jobs you can apply to at the source, and it opens every link again each day.",
-      "step": "Step {n}",
-      "steps": {
-        "find": {
-          "title": "Search",
-          "body": "Company career boards, Google Jobs and public job feeds."
-        },
-        "match": {
-          "title": "Match",
-          "body": "Only posts that name CRM Analytics, Tableau CRM or Einstein Analytics."
-        },
-        "owner": {
-          "title": "Go to the source",
-          "body": "Only the company's own careers site, its hiring system, or LinkedIn. Reposts on job boards are left out."
-        },
-        "check": {
-          "title": "Check daily",
-          "body": "Every link is opened again each day to see that the job is still open."
-        },
-        "expire": {
-          "title": "Mark and remove",
-          "body": "Closed jobs are marked no longer active, then removed after {days} days."
-        }
-      },
-      "stat": {
-        "found": "{n} found this run",
-        "dropped": "{n} reposts left out",
-        "live": "{n} open now",
-        "expired": "{n} marked closed"
-      },
-      "lastRun": "Last run {ago}.",
-      "linksGoTo": "Links go to"
-    },
-    "seoTitle": "CRM Analytics jobs this week — Tableau CRM and Einstein Analytics roles",
-    "seoDesc": "Salesforce CRM Analytics, Tableau CRM and Einstein Analytics jobs posted this week, newest first, refreshed daily."
-  },
-  "reviews": {
-    "heading": "What learners say",
-    "title": "Ratings",
-    "count": "{n} reviews",
-    "none": "No ratings yet.",
-    "write": "Rate these notes",
-    "stars": "Your rating",
-    "nStars": "{n} out of 5 stars",
-    "placeholder": "What helped you? What is missing?",
-    "send": "Post review",
-    "thanks": "Thanks — your review is posted.",
-    "signIn": "Sign in to rate the notes.",
-    "beFirst": "No reviews yet. Be the first to rate these notes.",
-    "errStars": "Pick a star rating.",
-    "errText": "Write at least a sentence.",
-    "errGeneric": "Could not post that review. Try again."
-  },
-  "soon": {
-    "eyebrow": "Coming soon",
-    "title": "This lesson is being recorded.",
-    "body": "{title} is written and on its way. It lands on YouTube first, then here with the full lesson and the notes.",
-    "youtube": "Get notified on YouTube",
-    "start": "See the whole course"
-  },
-  "capstone": {
-    "seoTitle": "Capstone: build it, demo it, get certified",
-    "seoDesc": "The final CRM Analytics challenge: one recipe, one secure dashboard with bindings, one prediction. Submit a short demo and earn a certificate of completion.",
-    "eyebrow": "Capstone",
-    "title": "Build it. Demo it. Get certified.",
-    "lead": "One build that uses the whole course. Record a short demo, submit it, and earn your certificate of completion.",
-    "briefTitle": "The challenge",
-    "brief": "Build a Pipeline Health app for the Academy in your own org.",
-    "r1": "A recipe that joins opportunities, accounts and products with no fan-out",
-    "r2": "A daily snapshot dataset and a trend chart on it",
-    "r3": "A dashboard with a selection binding and a results binding",
-    "r4": "Row-level security: reps see their deals, managers their team",
-    "r5": "One Einstein Discovery prediction on the opportunity page",
-    "howTitle": "How it works",
-    "h1": "Build all five in your free org",
-    "h2": "Record a 3 to 5 minute demo (YouTube unlisted or Loom)",
-    "h3": "Submit the link below",
-    "h4": "Get feedback, then your certificate",
-    "formTitle": "Submit your demo",
-    "fTitle": "Title",
-    "fTitlePh": "Pipeline Health app",
-    "fVideo": "Demo video link",
-    "fVideoPh": "https://youtu.be/…",
-    "fShot": "Screenshot link (optional)",
-    "fNotes": "How each requirement is met",
-    "fNotesPh": "1. The recipe aggregates products before the lookup…",
-    "submit": "Submit for review",
-    "signIn": "Sign in to submit",
-    "pending": "Submitted. Your demo is being reviewed.",
-    "rejected": "Changes requested",
-    "approved": "Approved. Here is your certificate.",
-    "credential": "Credential",
-    "print": "Download PDF",
-    "sent": "Thanks. We review demos within a few days."
-  },
   "startPage": {
-    "seo": {
-      "title": "Start here: set up and begin CRM Analytics training",
-      "description": "Four steps to start learning Salesforce CRM Analytics: create an Academy account, get a free Salesforce org, download the Academy Salesforce project and deploy it to your org, then watch lesson one."
-    },
     "title": "Set up once. Then watch and build.",
     "lead": "Four small steps and you are ready for lesson one. It takes about fifteen minutes.",
-    "begin": "Begin with step 1",
-    "toTraining": "Go to the training",
-    "concept": {
-      "eyebrow": "The concept",
-      "title": "You will build one thing, end to end",
-      "data": "Salesforce data",
-      "dataText": "Leads, accounts, deals",
-      "recipe": "Recipe",
-      "recipeText": "Clean it and join it",
-      "query": "Query",
-      "queryText": "Ask it with SAQL",
-      "dashboard": "Dashboard",
-      "dashboardText": "Show it to the team"
-    },
     "steps": {
-      "title": "Four steps to lesson one",
       "account": "Create your Academy account",
       "accountText": "Free. It saves every lesson you finish.",
       "accountDone": "You are signed in.",
@@ -2184,13 +789,18 @@
       "orgText": "A free Developer Edition org with CRM Analytics already switched on. It is yours alone, so nothing you try can break anything.",
       "orgCta": "Get a free org",
       "copy": "Download the Academy Salesforce project and deploy it to your org",
-      "copyText": "Run these in a terminal. Only the Salesforce folder is downloaded. You need Git and the Salesforce CLI installed.",
+      "copyText": "Only the Salesforce folder is downloaded. The practice data is a separate download.",
       "copied": "Copied",
-      "copyNote": "The practice data is a separate download.",
+      "copyNote": "Run these in a terminal. You need Git and the Salesforce CLI installed.",
       "copyData": "See the practice data",
       "watch": "Start watching",
       "watchText": "Open lesson one and follow along in your own org.",
-      "copyBtn": "Copy"
-    }
+      "copyBtn": "Copy",
+      "accountCta": "Create a free account",
+      "watchCta": "Start lesson 1",
+      "commands": "Show the terminal commands for step 3"
+    },
+    "time": "About 15 minutes",
+    "step": "Step {n}"
   }
 }

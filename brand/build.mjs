@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Brand assets for CRM Analytics Academy, on the Namaste Salesforce system
- * (navy #001A3E / #032D60, signal #0176D3, bright #1B96FF, hairline grid,
- * Switzer for channel art, mono uppercase tracked labels).
+ * Brand assets for CRM Analytics Academy, in the site's colours: Salesforce
+ * blue #0176D3 (bright #1B96FF) on the light page #F6F9FC, navy ink #0B1F3A,
+ * a hairline grid, Switzer for channel art. The YouTube picture and banner
+ * are on a LIGHT ground (2026-12-25), like the site itself.
  *
  *   node brand/build.mjs        writes SVGs, then PNGs with rsvg-convert
  *
@@ -23,7 +24,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const C = { navy900: '#001A3E', navy800: '#032D60', brand: '#0176D3', bright: '#1B96FF', light: '#7CBEFF', pale: '#B0D7FF', white: '#FFFFFF' }
+const C = { navy900: '#001A3E', navy800: '#032D60', brand: '#0176D3', deep: '#0B5CAB', bright: '#1B96FF', light: '#7CBEFF', pale: '#B0D7FF', ice: '#EEF6FF', paper: '#F6F9FC', ink: '#0B1F3A', ink2: '#4A5D78', white: '#FFFFFF' }
 const SANS = 'Switzer, Figtree, \'Helvetica Neue\', Helvetica, Arial, sans-serif'
 const MONO = '\'SF Mono\', Menlo, Consolas, monospace'
 
@@ -40,7 +41,7 @@ const bars = (x, y, s, [a, b, c] = [C.light, C.bright, C.brand]) => {
 
 const grid = (w, h, step, alpha) => `
   <defs><pattern id="g" width="${step}" height="${step}" patternUnits="userSpaceOnUse">
-    <path d="M ${step} 0 L 0 0 0 ${step}" fill="none" stroke="rgb(124,190,255)" stroke-opacity="${alpha}" stroke-width="1"/>
+    <path d="M ${step} 0 L 0 0 0 ${step}" fill="none" stroke="rgb(1,118,211)" stroke-opacity="${alpha}" stroke-width="1"/>
   </pattern></defs>
   <rect width="${w}" height="${h}" fill="url(#g)"/>`
 
@@ -52,14 +53,14 @@ const markDarkSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 51
 `
 
 // Profile: YouTube crops to a circle and shows it at 24–88px, so the mark is
-// big, high-contrast and alone. White tallest bar = the "reading" bar.
+// big and alone, in the three blues on a light ground.
 const profileSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-  <defs><radialGradient id="r" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#0B3B78"/><stop offset="1" stop-color="${C.navy900}"/></radialGradient></defs>
-  <rect width="800" height="800" fill="url(#r)"/>${bars(220, 220, 360, [C.light, C.bright, C.white])}
+  <defs><radialGradient id="r" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="${C.white}"/><stop offset="1" stop-color="#DCEBFB"/></radialGradient></defs>
+  <rect width="800" height="800" fill="url(#r)"/>${bars(220, 220, 360, [C.light, C.bright, C.brand])}
 </svg>
 `
 
-const TOPICS = ['DATA MODEL', 'RECIPES', 'SAQL', 'DASHBOARDS', 'BINDINGS', 'EINSTEIN']
+const TOPICS = ['DATA', 'RECIPES', 'DASHBOARDS', 'SAQL', 'BINDINGS', 'SECURITY']
 const coverSvg = (() => {
   const W = 2560
   const H = 1440
@@ -71,19 +72,19 @@ const coverSvg = (() => {
   let x = cx - total / 2
   const chips = TOPICS.map((t, i) => {
     const w = chipW[i]
-    const out = `<rect x="${x}" y="${sy + 336}" width="${w}" height="48" rx="24" fill="none" stroke="${C.light}" stroke-opacity=".45"/>
-    <text x="${x + w / 2}" y="${sy + 368}" text-anchor="middle" font-family="${MONO}" font-size="21" font-weight="700" letter-spacing="2.5" fill="${C.pale}">${t}</text>`
+    const out = `<rect x="${x}" y="${sy + 336}" width="${w}" height="48" rx="24" fill="${C.white}" stroke="${C.pale}"/>
+    <text x="${x + w / 2}" y="${sy + 368}" text-anchor="middle" font-family="${MONO}" font-size="21" font-weight="700" letter-spacing="2.5" fill="${C.deep}">${t}</text>`
     x += w + 14
     return out
   }).join('\n    ')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <defs><radialGradient id="r" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#0B3B78"/><stop offset="1" stop-color="${C.navy900}"/></radialGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#r)"/>${grid(W, H, 80, 0.06)}
+  <defs><radialGradient id="r" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="${C.white}"/><stop offset="1" stop-color="#E3EEFA"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#r)"/>${grid(W, H, 80, 0.07)}
   <rect width="${W}" height="12" fill="${C.brand}"/>
-  <g opacity=".07">${bars(140, 860, 420)}${bars(2000, 120, 420)}</g>
-  <g>${bars(cx - 55, sy - 6, 110, [C.light, C.bright, C.white])}</g>
-  <text x="${cx}" y="${sy + 218}" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="116" letter-spacing="-3" fill="#FFFFFF" xml:space="preserve">CRM Analytics <tspan fill="${C.bright}">Academy</tspan></text>
-  <text x="${cx}" y="${sy + 290}" text-anchor="middle" font-family="${SANS}" font-size="46" font-weight="500" fill="#FFFFFF" fill-opacity=".9">Learn Salesforce CRM Analytics on real GTM data.</text>
+  <g opacity=".16">${bars(140, 860, 420)}${bars(2000, 120, 420)}</g>
+  <g>${bars(cx - 55, sy - 6, 110, [C.light, C.bright, C.brand])}</g>
+  <text x="${cx}" y="${sy + 218}" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="116" letter-spacing="-3" fill="${C.ink}" xml:space="preserve">CRM Analytics <tspan fill="${C.brand}">Academy</tspan></text>
+  <text x="${cx}" y="${sy + 290}" text-anchor="middle" font-family="${SANS}" font-size="46" font-weight="500" fill="${C.ink2}">Learn Salesforce CRM Analytics, step by step.</text>
     ${chips}
 </svg>
 `

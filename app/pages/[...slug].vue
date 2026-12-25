@@ -91,7 +91,8 @@ const renderedPage = computed(() => {
   const p = page.value
   if (!p?.body?.value) return p
   const body = p.body.value[0]?.[0] === 'h1' ? p.body.value.slice(1) : p.body.value
-  return { ...p, body: { ...p.body, value: body } }
+  // A long lesson carries up to two in-article units between its blocks.
+  return { ...p, body: { ...p.body, value: withInArticlePromos(body) } }
 })
 const hasBody = computed(() => Boolean(renderedPage.value?.body?.value?.length))
 
@@ -231,6 +232,9 @@ if (video?.id) {
 
 useJsonLd(jsonLd)
 
+// The details strip under the title: kind, length, place in the section.
+const minutesLabel = kind === 'video' ? `${lessonMeta.minutes} min video` : `${lessonMeta.minutes} min read`
+
 // The part's colour, the same one the /training list gives it.
 const tone = `var(--${part?.tone ?? 'signal'})`
 const { isSaved, setSaved, isDone, admin } = useProgress()
@@ -250,8 +254,9 @@ async function toggleSaved() {
 const { of: metaOf } = useLessonMeta()
 const sectionLessons = (section?.lessons ?? []).map((l, i) => {
   const path = `${sectionPath}/${l.slug}`
-  return { n: String(i + 1).padStart(2, '0'), title: l.title, kind: l.kind, path, members: Boolean(metaOf(path).members) }
+  return { n: String(i + 1).padStart(2, '0'), title: l.title, kind: l.kind, path, members: Boolean(metaOf(path).members), minutes: metaOf(path).minutes }
 })
+const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
 
 // Member-only videos: YouTube decides who can play them. The site only says
 // so and points at the channel's Join page and the video itself.
@@ -280,7 +285,8 @@ const watchUrl = video?.id ? `https://www.youtube.com/watch?v=${video.id}` : ''
         flush
       />
 
-      <div class="mx-auto max-w-[54rem] px-4 pb-6 pt-5 sm:px-8">
+      <!-- Not centred: the title and the text start where the video starts. -->
+      <div class="max-w-[58rem] px-4 pb-6 pt-5 sm:px-8">
         <!-- Member-only video: who can watch, and where to join. -->
         <aside
           v-if="isMembers && video?.id"
@@ -367,38 +373,80 @@ const watchUrl = video?.id ? `https://www.youtube.com/watch?v=${video.id}` : ''
           {{ page.description }}
         </p>
 
-        <div class="mt-3 flex min-h-7 flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-semibold text-(--ink2)">
-          <span
-            v-if="isOverview"
-            class="flex items-center gap-1.5"
-          ><UIcon
-            name="i-lucide-list"
-            class="size-4"
-          />{{ sectionLessons.length }} lessons</span>
-          <span
-            v-else
-            class="flex items-center gap-1.5"
-          ><UIcon
-            :name="kind === 'video' ? 'i-lucide-circle-play' : 'i-lucide-file-text'"
-            class="size-4"
-          />{{ kind === 'video' ? 'Video' : 'Article' }}</span>
-          <ClientOnly v-if="!isOverview">
-            <UButton
-              :icon="saved ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
-              size="xs"
-              :color="saved ? 'primary' : 'neutral'"
-              variant="ghost"
-              class="-my-1 ms-auto"
-              @click="toggleSaved"
+        <!-- Lesson details: kind, length, place, access. -->
+        <ul class="mt-4 flex min-h-8 flex-wrap items-center gap-2 text-[13px] font-semibold text-(--ink2)">
+          <template v-if="isOverview">
+            <li class="detail">
+              <UIcon
+                name="i-lucide-list"
+                class="size-4 text-(--tone)"
+              />{{ sectionLessons.length }} lessons
+            </li>
+            <li class="detail">
+              <UIcon
+                name="i-lucide-clock"
+                class="size-4 text-(--tone)"
+              />{{ sectionMinutes }} min
+            </li>
+          </template>
+          <template v-else>
+            <li class="detail">
+              <UIcon
+                :name="kind === 'video' ? 'i-lucide-circle-play' : 'i-lucide-file-text'"
+                class="size-4 text-(--tone)"
+              />{{ kind === 'video' ? 'Video' : 'Article' }}
+            </li>
+            <li class="detail">
+              <UIcon
+                name="i-lucide-clock"
+                class="size-4 text-(--tone)"
+              />{{ minutesLabel }}
+            </li>
+            <li
+              v-if="section && lessonNumber"
+              class="detail"
             >
-              {{ saved ? t('lesson.saved') : t('lesson.save') }}
-            </UButton>
-          </ClientOnly>
-        </div>
+              <UIcon
+                name="i-lucide-list-ordered"
+                class="size-4 text-(--tone)"
+              />Lesson {{ lessonNumber }} of {{ section.lessons.length }}
+            </li>
+            <li class="detail">
+              <UIcon
+                :name="isMembers ? 'i-lucide-lock-keyhole' : 'i-lucide-gift'"
+                class="size-4 text-(--tone)"
+              />{{ isMembers ? 'Members' : 'Free' }}
+            </li>
+            <ClientOnly>
+              <li
+                v-if="isDone(route.path)"
+                class="detail text-(--leaf)"
+              >
+                <UIcon
+                  name="i-lucide-circle-check-big"
+                  class="size-4"
+                />Completed
+              </li>
+            </ClientOnly>
+            <li class="ms-auto">
+              <ClientOnly>
+                <UButton
+                  :icon="saved ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
+                  size="xs"
+                  :color="saved ? 'primary' : 'neutral'"
+                  variant="ghost"
+                  @click="toggleSaved"
+                >
+                  {{ saved ? t('lesson.saved') : t('lesson.save') }}
+                </UButton>
+              </ClientOnly>
+            </li>
+          </template>
+        </ul>
       </div>
     </header>
 
-    <div class="mx-auto flex max-w-[54rem] flex-col gap-6 px-4 py-6 sm:px-8">
+    <div class="flex max-w-[58rem] flex-col gap-8 px-4 py-8 sm:px-8">
       <!-- A section overview: its lessons, as an index. -->
       <ol
         v-if="isOverview && sectionLessons.length"
@@ -426,7 +474,7 @@ const watchUrl = video?.id ? `https://www.youtube.com/watch?v=${video.id}` : ''
               name="i-lucide-lock-keyhole"
               class="size-3"
             />Members</span>
-            <span class="hidden flex-none text-xs font-semibold text-(--ink2) sm:inline">{{ l.kind === 'video' ? 'Video' : 'Article' }}</span>
+            <span class="hidden flex-none text-xs font-semibold tabular-nums text-(--ink2) sm:inline">{{ l.kind === 'video' ? 'Video' : 'Article' }} · {{ l.minutes }} min</span>
             <UIcon
               name="i-lucide-chevron-right"
               class="size-4 flex-none text-(--ink2)"
@@ -471,10 +519,25 @@ const watchUrl = video?.id ? `https://www.youtube.com/watch?v=${video.id}` : ''
         :lesson-path="lessonKey"
       />
 
+      <!-- Only beside real content: never on a lesson that is still a title. -->
       <PromoSlot
+        v-if="hasBody || video?.id"
         :key="`lesson-${route.path}`"
         unit="responsiveLeaderboard"
       />
     </div>
   </article>
 </template>
+
+<style scoped>
+.detail {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  padding: .25rem .625rem;
+  white-space: nowrap;
+}
+</style>
