@@ -12,14 +12,8 @@ export interface CloudflareContext {
   // What Cloudflare derives from the client address (the address itself is
   // never read for this): used by enrich.ts.
   request?: { cf?: { country?: string, region?: string, city?: string, timezone?: string, asn?: number, asOrganization?: string } }
-  env?: Record<string, unknown> & { MEDIA?: R2BucketLike }
+  env?: Record<string, unknown>
   context?: { waitUntil?: (p: Promise<unknown>) => void }
-}
-
-/** The subset of an R2 bucket this site uses. */
-export interface R2BucketLike {
-  get: (key: string) => Promise<{ body: ReadableStream, httpMetadata?: { contentType?: string }, httpEtag?: string, size?: number } | null>
-  put: (key: string, value: ArrayBuffer | ReadableStream | Uint8Array | string, options?: { httpMetadata?: { contentType?: string, cacheControl?: string } }) => Promise<unknown>
 }
 
 export function cloudflareOf(event: H3Event): CloudflareContext {

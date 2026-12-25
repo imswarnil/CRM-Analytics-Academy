@@ -71,15 +71,6 @@
     "head_sampling_rate": 0.1
   },
 
-  // Media bucket (dashboard screenshots from the submit form, lesson images).
-  // Prefixes in use: submissions/, images/, course-lessons/, media/.
-  // Served through /media/* and written by /api/upload — the bucket itself
-  // stays private.
-  // NOTE: the CI deploy token needs the "Workers R2 Storage: Edit"
-  // permission for this binding to pass validation in Actions.
   // Hourly: the email journeys and the Salesforce sync (server/tasks/).
-  "triggers": { "crons": ["0 * * * *"] },
-  "r2_buckets": [
-    { "binding": "MEDIA", "bucket_name": "crm-analytics-academy" }
-  ]
+  "triggers": { "crons": ["0 * * * *"] }
 }
