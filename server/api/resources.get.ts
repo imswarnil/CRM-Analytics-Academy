@@ -2,7 +2,7 @@
  * Community resources for /resources: `resource` submissions a person
  * approved in /admin, newest first. Public and the same for everyone, so it
  * may be cached; the curated list is in app/data/resources.ts and ships with
- * the page. Only the first name of the person who shared it is returned.
+ * the page. Only the first name and picture of the person who shared it are returned.
  */
 import { isResourceType } from '#shared/utils/resources'
 
@@ -12,7 +12,7 @@ const LEGACY: Record<string, string> = { dataset: 'tool' }
 export default defineEventHandler(async (event) => {
   const sql = useDb()
   const rows = await sql`
-    select s.id, s.title, s.url, s.description, s.details->>'resType' as res_type, s.created_at, u.name
+    select s.id, s.title, s.url, s.description, s.details->>'resType' as res_type, s.created_at, u.name, u.image
     from app.submission s
     left join neon_auth."user" u on u.id::text = s.user_id
     where s.status = 'approved' and s.kind = 'resource' and s.url is not null
@@ -30,7 +30,8 @@ export default defineEventHandler(async (event) => {
         title: r.title as string,
         url: r.url as string,
         note: r.description as string,
-        by: String(r.name || 'A learner').trim().split(/\s+/)[0]!
+        by: String(r.name || 'A learner').trim().split(/\s+/)[0]!,
+        image: typeof r.image === 'string' && r.image.startsWith('https://') ? r.image : null
       }
     })
   }

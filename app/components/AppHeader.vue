@@ -11,8 +11,8 @@ const route = useRoute()
 // "Start here" IS the training: the plan, from lesson one.
 const NAV = [
   { key: 'start', icon: 'i-lucide-flag', to: '/training' },
-  { key: 'resources', icon: 'i-lucide-library', to: '/resources' },
   { key: 'pricing', icon: 'i-lucide-tag', to: '/pro' },
+  { key: 'resources', icon: 'i-lucide-library', to: '/resources' },
   { key: 'about', icon: 'i-lucide-info', to: '/about' }
 ] as const
 
@@ -127,8 +127,8 @@ const accountItems = computed(() => [
                 <div class="flex items-center gap-3 px-1 py-1.5">
                   <span class="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--signal) text-sm font-bold text-white">
                     <img
-                      v-if="user?.image"
-                      :src="user.image"
+                      v-if="user"
+                      :src="avatarFor(user.image, user.name || user.email)"
                       alt=""
                       class="size-full object-cover"
                     >
@@ -153,8 +153,8 @@ const accountItems = computed(() => [
               >
                 <span class="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--signal) text-xs font-bold text-white">
                   <img
-                    v-if="user?.image"
-                    :src="user.image"
+                    v-if="user"
+                    :src="avatarFor(user.image, user.name || user.email)"
                     alt=""
                     class="size-full object-cover"
                   >

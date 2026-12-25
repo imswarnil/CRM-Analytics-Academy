@@ -234,7 +234,7 @@ const when = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day:
         >
           <div class="flex gap-3">
             <UAvatar
-              :src="c.image || undefined"
+              :src="avatarFor(c.image, c.name)"
               :alt="c.name"
               size="sm"
             />
@@ -275,7 +275,7 @@ const when = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day:
                   class="flex gap-3"
                 >
                   <UAvatar
-                    :src="r.image || undefined"
+                    :src="avatarFor(r.image, r.name)"
                     :alt="r.name"
                     size="xs"
                   />
