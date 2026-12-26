@@ -39,15 +39,17 @@ are one short lesson per function.
 ## Part A — The business
 
 ### 1. Start
-1. What CRM Analytics is
-2. Reports vs CRM Analytics
-3. How this training works
-4. Get your free org
-5. Turn on CRM Analytics
-6. Permission sets and licences
-7. Load the Academy data
-8. Tour of Analytics Studio
-9. Your first dashboard in ten minutes
+1. Welcome *(article)*
+2. What CRM Analytics is
+3. Reports vs CRM Analytics
+4. How this training works *(article)*
+5. Meet the business *(article)*
+6. Get your free org
+7. Turn on CRM Analytics
+8. Permission sets and licences
+9. Load the Academy data
+10. Tour of Analytics Studio
+11. Your first dashboard in ten minutes
 
 ### 2. Business terms
 1. Customer, prospect, lead
@@ -1078,6 +1080,15 @@ are one short lesson per function.
 8. Mobile version
 9. Security pass
 10. Review and release
+11. Start from a template instead
+12. The template gallery
+13. Revenue Analytics for sales
+14. Service Analytics
+15. Adoption Analytics and the adoption gap
+16. Run the configuration wizard
+17. What the template built
+18. Customise a templated app
+19. Template or build from scratch
 
 ---
 

@@ -394,26 +394,16 @@ button:hover > .bp-arrow {
     min-height: 44px;
   }
 }
+/* ---------------------------------------------------------------------------
+   Lesson prose: sizing, headings and spacing live in app.config.ts (ui.prose,
+   the MDC prose components). Here we only keep what those can't express — a
+   comfortable reading measure and the marker colour.
+--------------------------------------------------------------------------- */
 .bp-prose > :where(p, ul, ol, blockquote) {
-  max-width: 72ch;
+  max-width: 68ch;
 }
-
-/* Lesson prose inside the player: § numbered headings. */
-.bp-prose {
-  counter-reset: bp-sec;
-}
-.bp-prose h2 {
-  counter-increment: bp-sec;
-}
-.bp-prose h2::before {
-  content: "§" counter(bp-sec) " ";
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: .55em;
-  letter-spacing: .06em;
-  color: var(--signal);
-  vertical-align: middle;
-  margin-right: .5em;
+.bp-prose li::marker {
+  color: var(--ink2);
 }
 
 /* ---------------------------------------------------------------------------

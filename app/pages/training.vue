@@ -21,6 +21,37 @@ const description = `The full CRM Analytics Academy plan: ${PLAN.length} parts, 
 useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
 defineOgImage('Docs', { title: 'Start here: learn CRM Analytics step by step', description, headline: 'Training', spec: `${PLAN_SECTIONS.length} SECTIONS · CRM ANALYTICS` })
 
+// The whole plan as one Course, with each Part a sub-Course, so search engines
+// read /training as coursework rather than a list page. Individual lessons add
+// their own LearningResource/HowTo/VideoObject graphs on their pages.
+useJsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  'name': `${SITE.name} — Salesforce CRM Analytics training`,
+  'url': `${SITE.url}/training`,
+  'description': description,
+  'inLanguage': 'en-US',
+  'isAccessibleForFree': true,
+  'educationalLevel': 'Beginner to advanced',
+  'author': { '@type': 'Person', 'name': SITE.author },
+  'provider': { '@type': 'Organization', 'name': SITE.name, 'url': SITE.url },
+  'teaches': [
+    'Salesforce CRM Analytics', 'Data Prep and recipes', 'Datasets and dataflows',
+    'Lenses, charts and dashboards', 'SAQL and SQL', 'Interactions and bindings',
+    'Row-level security', 'Einstein Discovery'
+  ],
+  'hasPart': PLAN.map((p, i) => ({
+    '@type': 'Course',
+    'name': `Part ${p.letter}: ${p.title}`,
+    'url': `${SITE.url}/training`,
+    'position': i + 1,
+    'description': `${p.sections.length} sections, ${p.sections.reduce((n, s) => n + s.lessons.length, 0)} lessons.`,
+    'isAccessibleForFree': true,
+    'inLanguage': 'en-US',
+    'provider': { '@type': 'Organization', 'name': SITE.name, 'url': SITE.url }
+  }))
+})
+
 const lessonPath = (section: string, lesson: string) => `/training/${section}/${lesson}`
 const parts = PLAN.map(p => ({
   ...p,

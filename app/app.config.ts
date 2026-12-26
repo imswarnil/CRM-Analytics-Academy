@@ -246,12 +246,13 @@ export default defineAppConfig({
     // ---- Prose (lesson bodies) ---------------------------------------------
     prose: {
       h1: { slots: { base: 'font-extrabold tracking-[-0.025em]' } },
-      h2: { slots: { base: 'font-bold tracking-[-0.02em] mt-10' } },
-      h3: { slots: { base: 'font-bold tracking-[-0.01em]' } },
-      // Reading text: 16px on phones, 17px from tablet up, 1.65 leading.
-      // Lists and table cells follow the paragraphs.
-      p: { base: 'text-base sm:text-[1.0625rem] leading-[1.65] text-(--ink)' },
-      li: { base: 'text-base sm:text-[1.0625rem] leading-[1.65]' },
+      h2: { slots: { base: 'text-[1.5rem] sm:text-[1.8rem] font-extrabold tracking-[-0.02em] mt-14' } },
+      h3: { slots: { base: 'text-[1.25rem] font-bold tracking-[-0.01em] mt-9' } },
+      // Reading text: 18px on phones, 19px from tablet up, 1.75 leading — a
+      // comfortable long-form column, larger than the surrounding UI.
+      // Lists follow the paragraphs; table cells stay a touch smaller.
+      p: { base: 'text-[1.125rem] sm:text-[1.1875rem] leading-[1.75] text-(--ink)' },
+      li: { base: 'text-[1.125rem] sm:text-[1.1875rem] leading-[1.75]' },
       td: { base: 'text-[0.9375rem] border-(--line) first:border-s-0 last:border-e-0' },
       a: { base: 'border-(--signal)/30' },
       code: {

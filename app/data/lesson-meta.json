@@ -3,17 +3,25 @@
   "minutes": 3,
   "type": "article"
  },
+ "/training/start/welcome": {
+  "minutes": 4,
+  "type": "article"
+ },
  "/training/start/what-crm-analytics-is": {
-  "minutes": 3,
+  "minutes": 4,
   "type": "video"
  },
  "/training/start/reports-vs-crm-analytics": {
-  "minutes": 3,
+  "minutes": 4,
   "type": "video"
  },
  "/training/start/how-this-training-works": {
   "minutes": 3,
-  "type": "video"
+  "type": "article"
+ },
+ "/training/start/meet-the-business": {
+  "minutes": 3,
+  "type": "article"
  },
  "/training/start/get-your-free-org": {
   "minutes": 3,

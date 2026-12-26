@@ -39,6 +39,11 @@ export const PLAN: PlanPart[] = [
         icon: 'i-lucide-flag',
         lessons: [
           {
+            slug: 'welcome',
+            title: 'Welcome',
+            kind: 'article'
+          },
+          {
             slug: 'what-crm-analytics-is',
             title: 'What CRM Analytics is',
             kind: 'video'
@@ -51,7 +56,12 @@ export const PLAN: PlanPart[] = [
           {
             slug: 'how-this-training-works',
             title: 'How this training works',
-            kind: 'video'
+            kind: 'article'
+          },
+          {
+            slug: 'meet-the-business',
+            title: 'Meet the business',
+            kind: 'article'
           },
           {
             slug: 'get-your-free-org',
@@ -5005,6 +5015,51 @@ export const PLAN: PlanPart[] = [
           {
             slug: 'review-and-release',
             title: 'Review and release',
+            kind: 'video'
+          },
+          {
+            slug: 'start-from-a-template-instead',
+            title: 'Start from a template instead',
+            kind: 'video'
+          },
+          {
+            slug: 'the-template-gallery',
+            title: 'The template gallery',
+            kind: 'video'
+          },
+          {
+            slug: 'revenue-analytics-for-sales',
+            title: 'Revenue Analytics for sales',
+            kind: 'video'
+          },
+          {
+            slug: 'service-analytics',
+            title: 'Service Analytics',
+            kind: 'video'
+          },
+          {
+            slug: 'adoption-analytics-and-the-adoption-gap',
+            title: 'Adoption Analytics and the adoption gap',
+            kind: 'video'
+          },
+          {
+            slug: 'run-the-configuration-wizard',
+            title: 'Run the configuration wizard',
+            kind: 'video'
+          },
+          {
+            slug: 'what-the-template-built',
+            title: 'What the template built',
+            kind: 'video'
+          },
+          {
+            slug: 'customise-a-templated-app',
+            title: 'Customise a templated app',
+            kind: 'video'
+          },
+          {
+            slug: 'template-or-build-from-scratch',
+            title: 'Template or build from scratch',
             kind: 'video'
           }
         ]

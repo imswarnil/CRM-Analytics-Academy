@@ -61,6 +61,10 @@ const nextStep: Step | null = isOverview
 const title = page.value.seo?.title || page.value.title
 const video = page.value.video
 const kind: 'video' | 'article' = video?.id ? 'video' : 'article'
+// The generator stamps every not-yet-recorded video lesson with this placeholder
+// id. Until a real recording replaces it, show a poster — never a random clip.
+const PLACEHOLDER_VIDEO = 'ZSy0Fc4iHKM'
+const hasRealVideo = computed(() => Boolean(video?.id && video.id !== PLACEHOLDER_VIDEO))
 const isMembers = Boolean(page.value.members)
 // Lessons carry a title only until their text is written: say where the
 // lesson sits, so a search result is not left with an empty description.
@@ -202,7 +206,7 @@ if (shots?.length) {
 }
 
 // VideoObject for the lesson video (helps this lesson surface as a video result).
-if (video?.id) {
+if (hasRealVideo.value && video) {
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -233,7 +237,7 @@ if (video?.id) {
 useJsonLd(jsonLd)
 
 // The details strip under the title: kind, length, place in the section.
-const minutesLabel = kind === 'video' ? `${lessonMeta.minutes} min video` : `${lessonMeta.minutes} min read`
+const minutesLabel = kind === 'video' ? `${lessonMeta.minutes} min` : `${lessonMeta.minutes} min read`
 
 // The part's colour, the same one the /training list gives it.
 const tone = `var(--${part?.tone ?? 'signal'})`
@@ -268,7 +272,7 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
     <!-- A video lesson opens with the video, edge to edge under the navbar. -->
     <header class="border-b border-(--line) bg-(--card)">
       <YoutubeEmbed
-        v-if="video?.id"
+        v-if="hasRealVideo && video"
         :id="video.id"
         :start="video.start"
         :end="video.end"
@@ -279,9 +283,24 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
         autoplay
         flush
       />
+      <!-- A planned video that has not been recorded yet: a poster, not a clip. -->
+      <div
+        v-else-if="video?.id"
+        class="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-(--navy) px-6 text-center text-white"
+      >
+        <UIcon
+          name="i-lucide-clapperboard"
+          class="size-9 opacity-80"
+        />
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-white/90">
+          Video coming soon
+        </p>
+        <p class="max-w-md text-sm leading-relaxed text-white/70">
+          The walkthrough for this lesson is being recorded. The written steps are below.
+        </p>
+      </div>
 
-      <!-- Not centred: the title and the text start where the video starts. -->
-      <div class="max-w-[58rem] px-4 pb-6 pt-5 sm:px-8">
+      <div class="mx-auto max-w-[58rem] px-4 pb-6 pt-5 sm:px-8">
         <!-- Member-only lesson: say so, and where the plans are. -->
         <aside
           v-if="isMembers && video?.id"
@@ -433,7 +452,7 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
       </div>
     </header>
 
-    <div class="flex max-w-[58rem] flex-col gap-8 px-4 py-8 sm:px-8">
+    <div class="mx-auto flex w-full max-w-[58rem] flex-col gap-8 px-4 py-8 sm:px-8">
       <!-- A section overview: its lessons, as an index. -->
       <ol
         v-if="isOverview && sectionLessons.length"
@@ -483,7 +502,7 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
 
       <div
         v-if="hasBody"
-        class="bp-prose min-w-0 text-[1.0625rem] leading-[1.65]"
+        class="bp-prose min-w-0"
       >
         <ContentRenderer :value="renderedPage!" />
       </div>
