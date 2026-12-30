@@ -4,7 +4,6 @@
  *
  *   - two-digit numeric prefixes, no duplicate numbers in a section
  *   - title and description present; description no longer than 200 characters
- *   - `access` is free or pro; Pro lessons are not section indexes
  *   - internal links (/section/lesson) point at a lesson that exists
  *
  *   pnpm lesson:check        # exits 1 on any error; warnings are printed only
@@ -55,8 +54,6 @@ for (const rel of lessons) {
   if (!fm.title) errors.push(`${rel}: no title`)
   if (!fm.description) errors.push(`${rel}: no description`)
   else if (String(fm.description).length > 200) warnings.push(`${rel}: description is ${String(fm.description).length} characters (search results show about 160)`)
-  if (fm.access && !['free', 'pro'].includes(fm.access)) errors.push(`${rel}: access must be free or pro`)
-  if (fm.access === 'pro' && rel.endsWith('/01.index.md')) errors.push(`${rel}: a section index cannot be Pro`)
   const body = src.slice(m[0].length)
   for (const [, link] of body.matchAll(/\]\((\/[a-z0-9/-]+)(?:#[^)]*)?\)/g)) {
     const first = link.split('/')[1]
@@ -64,7 +61,7 @@ for (const rel of lessons) {
     // works through a redirect. Course links are /training/<section>/<lesson>.
     // (A real page of the same name, like /datasets, is not one of those.)
     if (!sitePages.has(first) && [...routes].some(r => r.split('/')[2] === first)) errors.push(`${rel}: link ${link} is an old URL — use /training${link}`)
-    // Only course links are checked; pages like /pro or /visualiser are app routes.
+    // Only course links are checked; pages like /datasets are app routes.
     if (first !== 'training' || link.replace(/\/$/, '') === '/training') continue
     if (!routes.has(link.replace(/\/$/, ''))) errors.push(`${rel}: link ${link} points at no lesson`)
   }

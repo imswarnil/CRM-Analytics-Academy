@@ -1,12 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { defineContentConfig, defineCollection, z } from '@nuxt/content'
-
-// Pro lessons, as paths under content/, written by scripts/gate-content.mjs
-// before every build. Absent means nothing is gated.
-const gatedFiles: string[] = existsSync('.gated-files.json')
-  ? JSON.parse(readFileSync('.gated-files.json', 'utf8'))
-  : []
 
 export default defineContentConfig({
   collections: {
@@ -39,16 +31,10 @@ export default defineContentConfig({
       type: 'page',
       // Lessons: content/en/training/<NN.section>/<NN.lesson>.md (URL /training/<section>/<lesson>).
       // The collections above are excluded so they aren't ingested twice.
-      // Pro lessons are swapped for their public stubs (scripts/gate-content.mjs):
-      // this collection ships to the browser whole, so a body that must stay
-      // private can never be in it.
-      source: [
-        {
-          include: '**',
-          exclude: ['people/**', ...gatedFiles]
-        },
-        ...(gatedFiles.length ? [{ cwd: resolve('.gated-stubs'), include: '**' }] : [])
-      ],
+      source: {
+        include: '**',
+        exclude: ['people/**']
+      },
       schema: z.object({
         // A section page standing in for lessons not published yet. It is in
         // the sidebar and llms.txt, but not in the course order or progress.
@@ -56,13 +42,6 @@ export default defineContentConfig({
         // A hero image for the lesson (public/ path). Without one, the hero
         // shows an illustration for its section (LessonArt.vue).
         image: z.string().optional(),
-        // `pro` = Pro members (monthly, lifetime or a team seat); see
-        // scripts/gate-content.mjs.
-        access: z.enum(['free', 'pro']).optional(),
-        // A member-only video: only YouTube channel members can play it.
-        // YouTube enforces that in the player; the site only labels the
-        // lesson and links to the channel's Join page.
-        members: z.boolean().optional(),
         links: z.array(z.object({
           label: z.string(),
           icon: z.string(),
@@ -97,11 +76,8 @@ export default defineContentConfig({
           license: z.string().optional(),
           note: z.string().optional()
         })).optional(),
-        // The lesson's screen walkthrough, as a recording script. Rendered by
-        // LessonWalkthrough where the video goes: open when the lesson has no
-        // video yet, collapsed once one lands. The `say` lines are written as
-        // teaching prose rather than stage direction, so the script reads as a
-        // text tour on its own -- which is what it is until the video exists.
+        // The lesson's screen walkthrough, as a recording script. Not shown on
+        // the page; it feeds the HowTo structured data and the lesson length.
         walkthrough: z.object({
           // What to have on screen before recording starts.
           org: z.string().optional(),
@@ -113,8 +89,7 @@ export default defineContentConfig({
             // Text overlay for this shot, if any.
             onscreen: z.string().optional(),
             // Editing direction for the cut: what to show while the line is
-            // spoken (zoom, callout, diagram, B-roll, pace). Shown to the
-            // admin only; learners read the script without it.
+            // spoken (zoom, callout, diagram, B-roll, pace).
             edit: z.string().optional(),
             seconds: z.number().optional()
           })).min(1)

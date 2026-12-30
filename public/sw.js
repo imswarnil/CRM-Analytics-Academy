@@ -11,7 +11,7 @@
 //   public pages, payloads   network-first, using the preloaded response so
 //                the worker starting up costs nothing; the saved copy when
 //                offline or when the network takes longer than 4 seconds
-//   private pages and /api/  never cached — they are per-user
+//   the editor, /mcp, /raw    never cached
 //   an unsaved page offline  /offline.html
 //
 // Bump CACHE_NAME when a release must invalidate what returning visitors hold:
@@ -21,15 +21,15 @@
 //   v6 = the course moved to /course and every lesson under /course/<section>/.
 //   v7 = redesign; /course became /training.
 //   v8 = Start here folded into /training; the course is saved on request only.
-const CACHE_NAME = 'crma-v8'
+//   v9 = no accounts: the signed-in pages are gone.
+const CACHE_NAME = 'crma-v9'
 // A page that has a saved copy is shown from it when the network is this slow.
 const NETWORK_TIMEOUT_MS = 4000
 const OFFLINE_URL = '/offline.html'
 const SHELL = [OFFLINE_URL, '/', '/training', '/icon.svg', '/manifest.webmanifest']
 const STATIC_ASSET_RE = /\/_nuxt\/|\.(?:png|jpg|jpeg|svg|webp|ico|woff2?)$/
-// Signed-in, per-user or rendered per request: caching any of these would hand
-// one visit's page to the next (or to another account on the same device).
-const PRIVATE_RE = /^\/(?:[a-z]{2}\/)?(?:api|admin|dashboard|account|team|submit|sign-in|sign-up|_studio|raw|media|mcp)(?:\/|$)/
+// Rendered per request, or not pages.
+const PRIVATE_RE = /^\/(?:[a-z]{2}\/)?(?:_studio|raw|media|mcp)(?:\/|$)/
 
 // Only ever store a real, complete, same-origin success — a cached 404/5xx
 // would otherwise be replayed forever.

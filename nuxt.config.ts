@@ -11,23 +11,11 @@ const locales = [
   { code: 'en', language: 'en-US', name: 'English', file: 'en.json' }
 ] as const
 
-/**
- * Signed-in surfaces, excluded from the prerender: they are personal, so a
- * prerendered copy is by definition the wrong user's view of them.
- *
- * These are REGULAR EXPRESSIONS anchored at a path boundary, not bare strings.
- * Nitro matches a string in this list as a PREFIX, so '/dashboard' also
- * excluded /dashboard-json and '/api' excluded /apis-and-automation — two whole
- * sections silently absent from the build, with no error anywhere, because
- * their slugs happen to start with the same characters as a private route.
- */
-const PRIVATE_PATHS = ['/dashboard', '/account', '/team', '/submit', '/admin', '/api']
-
 /** Pages that were removed, and where their visitors now go. */
 const RETIRED: Record<string, string> = {
   // 2026-12-22: certification retired — old exam permalinks fold into the course.
   '/certification/paper-1': '/training',
-  '/leaderboard': '/dashboard',
+  '/leaderboard': '/training',
   // 2026-12-24: the handwritten notes sheets and the fictional campuses demo
   // retired; the training plan is the one place to learn from.
   '/notes': '/training',
@@ -40,9 +28,9 @@ const RETIRED: Record<string, string> = {
   '/experts': '/about',
   '/experts/join': '/about',
   // 2026-10-22: payments, teams and sponsorship removed — every lesson is free.
-  '/pricing': '/pro',
-  '/teams': '/pro',
-  '/join': '/sign-up',
+  '/pricing': '/training',
+  '/teams': '/training',
+  '/join': '/training',
   '/nominate': '/training',
   // 2026-10-23: lessons published section by section; these pages retired.
   '/showcase': '/training',
@@ -79,6 +67,15 @@ const RETIRED: Record<string, string> = {
   // 2026-12-25: "Start here" is the first block of the training page.
   '/start': '/training',
   '/concept': '/training',
+  // 2026-12-30: no accounts, payments or database — the site is the course.
+  '/dashboard': '/training',
+  '/account': '/training',
+  '/team': '/training',
+  '/submit': '/resources',
+  '/admin': '/training',
+  '/sign-in': '/training',
+  '/sign-up': '/training',
+  '/pro': '/training',
   // 2026-12-24: one language, so one sitemap file instead of an index of them.
   '/sitemap_index.xml': '/sitemap.xml'
 }
@@ -116,8 +113,7 @@ const replacedSectionRules = Object.fromEntries(Object.values(LEGACY_SECTIONS).f
 const redirectRules = Object.fromEntries(Object.entries(RETIRED).map(([from, to]) =>
   [from, { redirect: { to, statusCode: 301 } }]))
 
-// Security headers on everything the Worker answers (pages it renders, the
-// API). Static files get the same set from public/_headers. The CSP is narrow
+// Security headers on everything the Worker answers. Static files get the same set from public/_headers. The CSP is narrow
 // on purpose: AdSense loads scripts from many Google hosts, so a script
 // allow-list would silently break the promos; this one blocks framing,
 // plugins, <base> hijacking and off-site form posts.
@@ -130,9 +126,6 @@ const SECURITY_HEADERS = {
   'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
   'Content-Security-Policy': 'frame-ancestors \'self\'; object-src \'none\'; base-uri \'self\'; form-action \'self\'; upgrade-insecure-requests'
 }
-
-const privateRoutes = PRIVATE_PATHS
-  .map(route => new RegExp(`^${route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$)`))
 
 export default defineNuxtConfig({
   modules: [
@@ -189,9 +182,6 @@ export default defineNuxtConfig({
       // AdSense, loaded once. Units are <PromoSlot>s (app/utils/promo.ts for
       // the inventory); Auto ads (incl. Vignette) are switched on in AdSense.
       script: [
-        // Pro members see no promos at all — not even Auto ads. This runs
-        // before the library loads; useProgress sets the cookie.
-        { innerHTML: 'if(/(?:^|; )crma_pro=1/.test(document.cookie)){(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1}', tagPosition: 'head' },
         { src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1291242080282540', async: true, crossorigin: 'anonymous' }
       ]
     }
@@ -228,7 +218,7 @@ export default defineNuxtConfig({
     ...(process.env.CONTENT_LOCAL_DB ? { _localDatabase: { type: 'sqlite' as const, filename: process.env.CONTENT_LOCAL_DB } } : {})
   },
 
-  // GTM integrations — static, no Worker requests (admin → Integrations).
+  // Traffic and Search Console: static, no Worker requests.
   // Set NUXT_PUBLIC_CF_BEACON_TOKEN / NUXT_PUBLIC_GSC_VERIFICATION at build time.
   runtimeConfig: {
     public: {
@@ -283,19 +273,13 @@ export default defineNuxtConfig({
     // The whole curriculum is still prerendered into .output/public and served
     // straight off Cloudflare's edge without ever waking the Worker — the same
     // static delivery GitHub Pages gave us. The Worker only runs for what has
-    // no static file: /api/*, /mcp and the signed-in surface.
+    // no static file: redirects, /mcp and the editor at /_studio.
     preset: 'cloudflare_module',
 
-    // Email journeys, hourly. The Cron Trigger itself is triggers.crons in
-    // wrangler.jsonc; Nitro runs the task whose schedule matches it.
-    experimental: { tasks: true },
-    // 'salesforce:sync' is unscheduled while SALESFORCE_LINKED is off (server/utils/salesforce.ts).
-    scheduledTasks: { '0 * * * *': ['email:journeys'] },
-
     cloudflare: {
-      // The Neon driver and h3 both reach for node builtins. Declared here as
-      // well as in wrangler.jsonc because Nitro decides whether to ship real
-      // node compat or unenv polyfills before it ever reads the wrangler file.
+      // h3 reaches for node builtins. Declared here as well as in
+      // wrangler.jsonc because Nitro decides whether to ship real node compat
+      // or unenv polyfills before it ever reads the wrangler file.
       nodeCompat: true
     },
 
@@ -308,18 +292,12 @@ export default defineNuxtConfig({
       // Don't abort the whole build if a single crawled route errors.
       failOnError: false,
       ignore: [
-        // The signed-in surface. Prerendering it bakes the
-        // logged-out shell into a public file, which then has to be corrected
-        // on the client on every visit — a flash of the wrong state, and files
-        // that exist only to be replaced.
-        ...privateRoutes,
         // Redirect sources are answered by the Worker (routeRules above), and
         // must never be crawled: the lesson catch-all would render each one
         // as a page of its own.
         ...Object.keys({ ...redirectRules, ...legacyCourseRules, ...courseEraRules, ...replacedSectionRules }).filter(path => !path.endsWith('/**')).map(path => new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/|$|\\?)`)),
         new RegExp(`^/(${DROPPED_LOCALES.join('|')})(/|$)`),
-        // The editor is a signed-in surface too; a prerendered copy would be
-        // a logged-out shell.
+        // The editor signs in; a prerendered copy would be a logged-out shell.
         '/_studio',
         '/__nuxt_studio'
       ]
@@ -381,7 +359,7 @@ export default defineNuxtConfig({
     // that is already inlined in the HTML it just loaded.
     clientBundle: {
       // Data files (app/data, shared/utils, content navigation) name icons
-      // too — the roadmap, plans, admin tools — so they are scanned as well.
+      // too (the roadmap, resources) so they are scanned as well.
       scan: {
         globInclude: ['app/**/*.{vue,ts}', 'shared/**/*.ts', 'content/en/**/*.{md,yml}'],
         globExclude: ['node_modules', '.nuxt', '.output', 'dist']
@@ -400,11 +378,8 @@ export default defineNuxtConfig({
   // what was actually built rather than from a hand-kept list that drifts the
   // first time a lesson is added.
   sitemap: {
-    // Personal or auth-gated surfaces. They are already excluded from the
-    // prerender and marked noindex, but a sitemap is a positive assertion
-    // that a URL is worth indexing — listing them would contradict the meta.
     exclude: [
-      '/dashboard', '/account', '/submit', '/admin', '/_studio', '/team', '/sign-in', '/sign-up',
+      '/_studio',
       // The raw-markdown surface is for LLMs and is already advertised by
       // llms.txt. In a sitemap it would be duplicate content.
       '/raw/**'

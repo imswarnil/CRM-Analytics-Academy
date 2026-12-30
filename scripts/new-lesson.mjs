@@ -4,10 +4,9 @@
  *
  *   pnpm new-lesson                                   # asks for everything
  *   pnpm new-lesson --section 07 --title "Streams: load, filter, foreach" \
- *     --access pro --kind video --publish
+ *     --kind video --publish
  *
  * --section  the two-digit section number (or its folder name)
- * --access   free (default) | pro
  * --kind     article (default) | video — video adds a walkthrough script to record
  * --publish  drop `comingSoon` from the section index, publishing the section
  *
@@ -52,7 +51,6 @@ if (!title || title === true) {
   console.error('A title is required.')
   process.exit(1)
 }
-const access = (flag('access') ?? await ask('Access: free or pro', 'free')) === 'pro' ? 'pro' : 'free'
 const kind = (flag('kind') ?? await ask('Kind: article or video', 'article')) === 'video' ? 'video' : 'article'
 const description = flag('description') ?? await ask('One-sentence description (shown in search results)', `${title}.`)
 rl.close()
@@ -73,7 +71,6 @@ const fm = [
   'navigation:',
   `  title: ${q(title.length > 40 ? title.split(/[:—-]/)[0].trim() : title)}`,
   `description: ${q(description)}`,
-  ...(access === 'pro' ? ['access: pro'] : []),
   ...(kind === 'video'
     ? ['walkthrough:', '  org: "The Academy org, Analytics Studio open"', '  shots:', '    - shot: "Intro"', '      say: "What this lesson builds, in one sentence."', '      seconds: 20', '    - shot: "Build"', '      screen: "Analytics Studio -> Create -> Recipe"', '      say: "The step, and why."', '      seconds: 90']
     : []),
@@ -105,4 +102,4 @@ if (flag('publish')) {
 }
 
 const route = `/training/${folder.replace(/^\d{2}\./, '')}/${slug}`
-console.log(`\nWrote ${path.relative(ROOT, file)}\nRoute: ${route}  ·  ${access.toUpperCase()}  ·  ${kind}\nNext: write it, then pnpm lesson:check`)
+console.log(`\nWrote ${path.relative(ROOT, file)}\nRoute: ${route}  ·  ${kind}\nNext: write it, then pnpm lesson:check`)

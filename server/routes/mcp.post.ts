@@ -12,8 +12,7 @@
  * so at runtime the file is fetched through the ASSETS binding; in `nuxt dev`
  * there is no binding and it is read from disk instead.
  *
- * Read-only by design — no auth, no writes, a per-IP rate limit (same in-memory
- * pattern as server/api/submissions.post.ts). See ai.md "What not to do".
+ * Read-only by design — no auth, no writes, an in-memory per-IP rate limit.
  */
 
 import type { H3Event } from 'h3'

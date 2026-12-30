@@ -6,14 +6,13 @@ import { PLAN, PLAN_SECTIONS } from '~/data/curriculum'
  * a list of sections that unfold into their lessons with their kind and
  * length. The one-time setup (account, free org, the Academy project) is
  * taught as lessons in section 1, not as a block on this page. The plan is app/data/curriculum.ts
- * (generated from CURRICULUM.md with the lesson files), so everything listed
- * here has a page at /training/<section>/<lesson>. Prerendered; progress
- * hydrates on top for signed-in learners. /start, /course and /curriculum 301 here.
+ * (kept in step with the lesson files), so everything listed
+ * here has a page at /training/<section>/<lesson>. Prerendered; the
+ * reader's own ticks (this browser only) hydrate on top. /start, /course and /curriculum 301 here.
  */
 const localePath = useLocalePath()
 const route = useRoute()
 const { isDone } = useProgress()
-const { isSignedIn } = useAuth()
 
 const lessonCount = PLAN_SECTIONS.reduce((n, s) => n + s.lessons.length, 0)
 const title = 'Start here: CRM Analytics training, every section and lesson'
@@ -74,7 +73,7 @@ const doneIn = (section: { slug: string, lessons: { slug: string }[] }) =>
   section.lessons.filter(l => isDone(lessonPath(section.slug, l.slug))).length
 const doneTotal = computed(() => PLAN_SECTIONS.reduce((n, s) => n + doneIn(s), 0))
 const pct = computed(() => Math.round((doneTotal.value / lessonCount) * 100))
-const started = computed(() => isSignedIn.value && doneTotal.value > 0)
+const started = computed(() => doneTotal.value > 0)
 // The next lesson to open: the first one not finished yet.
 const nextUp = computed(() => {
   for (const s of PLAN_SECTIONS) {

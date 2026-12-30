@@ -3,7 +3,7 @@
  * The footer: the brand and what the site is, then three short columns of
  * links (each with its icon), then one line of copyright, legal links and the
  * theme. It also carries what the header leaves out on purpose (Hire me,
- * sharing a resource, GitHub), which keeps those pages link-reachable from every page.
+ * suggesting a resource, GitHub), which keeps those pages link-reachable from every page.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -20,17 +20,15 @@ const columns = computed<{ title: string, links: FooterLink[] }[]>(() => [
     title: t('footer.learn'),
     links: [
       { label: t('nav.main.start'), icon: 'i-lucide-flag', to: localePath('/training') },
-      { label: t('nav.main.resources'), icon: 'i-lucide-library', to: localePath('/resources') },
-      { label: t('nav.dashboard'), icon: 'i-lucide-layout-dashboard', to: localePath('/dashboard') }
+      { label: t('nav.main.resources'), icon: 'i-lucide-library', to: localePath('/resources') }
     ]
   },
   {
     title: t('footer.project'),
     links: [
-      { label: t('nav.pro'), icon: 'i-lucide-tag', to: localePath('/pro') },
       { label: t('nav.about'), icon: 'i-lucide-info', to: localePath('/about') },
       { label: t('nav.hire'), icon: 'i-lucide-briefcase', to: localePath('/hire') },
-      { label: t('nav.submit'), icon: 'i-lucide-circle-plus', to: localePath('/submit') }
+      { label: t('nav.submit'), icon: 'i-lucide-circle-plus', to: SITE.suggest, external: true }
     ]
   },
   {

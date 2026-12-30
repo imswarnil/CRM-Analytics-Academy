@@ -13,7 +13,7 @@
  * Registered globally (.global) so lesson bodies can use it — see
  * withInArticlePromos in app/utils/promo.ts.
  */
-import { PROMO_CLIENT, PROMO_UNITS, promoAllowed, type PromoUnit, type PromoUnitName } from '~/utils/promo'
+import { PROMO_CLIENT, PROMO_UNITS, type PromoUnit, type PromoUnitName } from '~/utils/promo'
 
 const props = withDefaults(defineProps<{
   unit: PromoUnitName
@@ -21,15 +21,12 @@ const props = withDefaults(defineProps<{
   bare?: boolean
 }>(), { bare: false })
 
-const route = useRoute()
 // The unit actually requested: the one asked for, or its responsive
 // counterpart when a fixed size is wider than the space it landed in (a
 // 728×90 in a phone column, a 336×280 in a narrow sidebar).
 const active = ref<PromoUnitName>(props.unit)
 const ready = ref(false)
 const u = computed<PromoUnit>(() => PROMO_UNITS[active.value])
-const promoFree = usePromoFree()
-const allowed = computed(() => promoAllowed(route.path) && !promoFree.value)
 const dev = import.meta.dev
 const box = ref<HTMLElement | null>(null)
 
@@ -61,7 +58,7 @@ function request() {
 onMounted(() => {
   active.value = fitUnit(box.value?.clientWidth || window.innerWidth)
   ready.value = true
-  if (dev || !allowed.value || !box.value) return
+  if (dev || !box.value) return
   io = new IntersectionObserver(async (entries) => {
     if (!entries.some(e => e.isIntersecting)) return
     io?.disconnect()
@@ -92,7 +89,7 @@ const style = computed(() => {
 
 <template>
   <aside
-    v-if="allowed && !unfilled"
+    v-if="!unfilled"
     class="promo-slot relative mx-auto w-full"
     :class="bare ? '' : 'my-8 rounded-lg border border-(--line) bg-(--card) p-3'"
     :style="u.size && !bare ? { maxWidth: `${u.size[0] + 26}px` } : undefined"

@@ -78,19 +78,6 @@
       ]
     },
     {
-      "name": "Continue learning",
-      "short_name": "Dashboard",
-      "description": "Your progress and where you left off",
-      "url": "/dashboard?source=pwa",
-      "icons": [
-        {
-          "src": "/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "Resources",
       "short_name": "Resources",
       "description": "Docs, books, blogs and channels worth your time",

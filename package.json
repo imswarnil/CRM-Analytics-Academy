@@ -7,23 +7,19 @@
   },
   "scripts": {
     "dev": "bash scripts/dev.sh",
-    "build": "node scripts/prebuild.mjs && NODE_OPTIONS=--max-old-space-size=12288 nuxt build && NODE_OPTIONS=--max-old-space-size=8192 node scripts/verify-gating.mjs",
+    "build": "node scripts/prebuild.mjs && NODE_OPTIONS=--max-old-space-size=12288 nuxt build",
     "preview": "pnpm build && wrangler dev",
     "preview:last": "wrangler dev",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "stripe:setup": "node scripts/stripe-setup.mjs",
     "new-lesson": "node scripts/new-lesson.mjs",
     "lesson:check": "node scripts/lesson-check.mjs",
-    "gtm:check": "node scripts/check-gtm.mjs",
-    "postinstall": "nuxt prepare",
-    "keys": "node scripts/keys.mjs"
+    "postinstall": "nuxt prepare"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.114",
     "@iconify-json/simple-icons": "^1.2.87",
     "@iconify-json/vscode-icons": "^1.2.62",
-    "@neondatabase/serverless": "^1.1.0",
     "@nuxt/content": "^3.14.0",
     "@nuxt/image": "^2.0.0",
     "@nuxt/ui": "^4.9.0",

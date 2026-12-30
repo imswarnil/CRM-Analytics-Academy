@@ -1,9 +1,8 @@
 import type { ResourceType } from '#shared/utils/resources'
 
 /**
- * The curated half of /resources: links worth a learner's time, each checked
- * by hand (2026-12-25). The other half is community submissions approved in
- * /admin, loaded in the browser from /api/resources. Add an entry here only
+ * Everything on /resources: links worth a learner's time, each checked by
+ * hand (2026-12-25). Add an entry here only
  * with a link you have opened; `by` is the author or publisher.
  */
 export interface Resource {

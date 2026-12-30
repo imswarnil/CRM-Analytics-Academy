@@ -1,7 +1,6 @@
 /**
  * The training plan: parts, sections and lessons, in teaching order.
- * Generated from CURRICULUM.md together with content/en/training/. Edit the
- * plan there, not here.
+ * Keep it in step with the lesson files in content/en/training/.
  */
 export interface PlanLesson {
   slug: string

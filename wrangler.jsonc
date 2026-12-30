@@ -8,22 +8,10 @@
   "main": ".output/server/index.mjs",
   "compatibility_date": "2026-08-28",
 
-  // The Neon serverless driver and h3's body handling both use node builtins
+  // h3's body handling uses node builtins
   // (Buffer, crypto, events). Without this the Worker fails at import time,
   // not at request time, so it fails the whole deploy rather than one route.
   "compatibility_flags": ["nodejs_compat"],
-
-  // Payments (not secret): Dodo Payments as merchant of record, in TEST mode.
-  // Switch DODO_ENV to "live" (and the product ids to the live ones) to take
-  // real payments. The API key and webhook secret are Worker secrets
-  // (MY_DODO_API_KEY, DODO_WEBHOOK_SECRET): `pnpm keys`.
-  "vars": {
-    "PAYMENT_PROVIDER": "dodo",
-    "DODO_ENV": "test",
-    "DODO_PRODUCT_PRO_MONTHLY": "pdt_0Nokip9dnpjLytGnzgvXo",
-    "DODO_PRODUCT_PRO_ANNUAL": "pdt_0NokipGBWRjjYVjIMBPYq",
-    "DODO_PRODUCT_PRO_LIFETIME": "pdt_0NoeJqrWy3iAfPyO3DBG7"
-  },
 
   "assets": {
     // The prerendered curriculum — every lesson, plus
@@ -31,8 +19,8 @@
     // the edge and never starts the Worker, so the reading experience costs
     // no compute and stays as fast as the old GitHub Pages build.
     //
-    // Requests with no matching file (/api/*, /dashboard, gated lessons) fall
-    // through to the Worker. That fallthrough is the dynamic site.
+    // Requests with no matching file (old URLs to redirect, /mcp,
+    // /_studio) fall through to the Worker.
     "directory": ".output/public",
 
     // Nitro's cloudflare-module entry checks `env.ASSETS` by this exact name
@@ -71,6 +59,7 @@
     "head_sampling_rate": 0.1
   },
 
-  // Hourly: the email journeys and the Salesforce sync (server/tasks/).
-  "triggers": { "crons": ["0 * * * *"] }
+  // No scheduled work. The empty list matters: leaving `triggers` out would
+  // keep the hourly cron that earlier versions deployed.
+  "triggers": { "crons": [] }
 }

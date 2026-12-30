@@ -1,7 +1,6 @@
 /**
- * What a resource on /resources can be. One list for the page's filter, the
- * submit form (/submit?type=resource) and the API that returns the approved
- * community ones, so a type is added in one place.
+ * What a resource on /resources can be. The page's filter and
+ * the cards read this one list.
  */
 export const RESOURCE_TYPES = [
   { value: 'docs', label: 'Official docs', icon: 'i-lucide-book-open' },
@@ -17,5 +16,4 @@ export const RESOURCE_TYPES = [
 
 export type ResourceType = typeof RESOURCE_TYPES[number]['value']
 
-export const isResourceType = (v: unknown): v is ResourceType => RESOURCE_TYPES.some(t => t.value === v)
 export const resourceType = (v: unknown) => RESOURCE_TYPES.find(t => t.value === v) ?? RESOURCE_TYPES[4]

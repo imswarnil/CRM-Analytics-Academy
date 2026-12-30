@@ -22,7 +22,6 @@
  *
  * Runs before `nuxt build` (scripts/prebuild.mjs).
  */
-import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parse as parseYaml } from 'yaml'
@@ -40,15 +39,7 @@ const TEXT_CAP = 2000
 
 const NON_LESSON = new Set(['notes'])
 
-// Pro lessons publish only their stub (scripts/gate-content.mjs): the search
-// index, /raw/*.md and llms-full.txt never carry a members-only body.
-const GATED = new Set(existsSync(path.join(ROOT, '.gated-files.json'))
-  ? JSON.parse(readFileSync(path.join(ROOT, '.gated-files.json'), 'utf8'))
-  : [])
-function readLesson(file) {
-  const rel = path.relative(CONTENT_ROOT, file)
-  return readFile(GATED.has(rel) ? path.join(ROOT, '.gated-stubs', rel) : file, 'utf8')
-}
+const readLesson = file => readFile(file, 'utf8')
 
 /** Recursive file walk, lessons only. */
 async function walk(dir, out = []) {
@@ -71,7 +62,7 @@ async function walk(dir, out = []) {
 /**
  * content/en/training/01.foundations/02.objects.md -> /training/foundations/objects
  * Numeric prefixes stripped, index.md collapses to the directory route —
- * matching how [...slug].vue and gate-content.mjs map content to routes.
+ * matching how [...slug].vue maps content to routes.
  */
 function toRoute(file, base = CONTENT) {
   const rel = path.relative(base, file).replace(/\.md$/, '')
@@ -242,8 +233,8 @@ async function buildLlms() {
     '',
     '## How to learn with this course',
     '',
-    '- The sections are numbered and build on each other; take them in order: Salesforce Foundations → Data Prep → Visualization → SAQL → Interactions and Bindings → Sharing and Embedding → Einstein Discovery. Every lesson is at ' + SITE + '/training/<section>/<lesson>. The course is published lesson by lesson; ' + SITE + '/training shows the whole plan and what is live.',
-    '- Free lessons are open to everyone. Pro (monthly, or one lifetime payment) unlocks every lesson and every dataset with no ads. Companies, colleges and teams buy seats for their people.',
+    '- The sections are numbered and build on each other; take them in order: the business, the Salesforce core, then CRM Analytics. Every lesson is at ' + SITE + '/training/<section>/<lesson>. The course is published lesson by lesson; ' + SITE + '/training shows the whole plan and what is live.',
+    '- Every lesson is free and needs no account.',
     '- Every lesson opens with what it teaches and embeds its YouTube video.',
     '- Practise in a free Salesforce Developer Edition org; the datasets are at ' + SITE + '/datasets.',
     '- Each lesson link below is the raw markdown of that lesson. The rendered page is the same path without /raw and .md.',
@@ -277,8 +268,7 @@ async function buildLlms() {
   const more = [
     '## More',
     '',
-    `- [Training](${SITE}/training): every course on one page — every planned lesson, what is live, length and Free or Pro.`,
-    `- [Plans](${SITE}/pro): Free; Pro Monthly; Pro Lifetime (one payment); Teams & institutions — seats for companies, colleges and teams.`,
+    `- [Training](${SITE}/training): every course on one page — every planned lesson, what is live, and its length.`,
     `- [YouTube channel](https://www.youtube.com/@crmanalyticsacademy): the lesson videos.`,
     `- [Datasets](${SITE}/datasets): practice data for the exercises.`,
     `- [Full text](${SITE}/llms-full.txt): this index followed by all ${n} lessons in order.`,
@@ -315,7 +305,7 @@ async function buildSearch() {
  */
 async function buildOfflineList() {
   const lessons = (await walk(CONTENT)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => toRoute(f))
-  const pages = ['/', '/training', '/pro', ...lessons]
+  const pages = ['/', '/training', ...lessons]
   const urls = [...pages.flatMap(p => [p, `${p === '/' ? '' : p}/_payload.json`]), '/search/en.json']
   await writeFile(path.join(ROOT, 'public', 'offline-pages.json'), JSON.stringify({ urls }), 'utf8')
   console.log(`[offline] ${pages.length} pages -> public/offline-pages.json`)

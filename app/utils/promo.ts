@@ -44,11 +44,6 @@ export const PROMO_UNITS = {
 
 export type PromoUnitName = keyof typeof PROMO_UNITS
 
-/** No promos on these: the console, the auth forms and the submit form. */
-export function promoAllowed(path: string): boolean {
-  return !/^(\/[a-z]{2})?\/(admin|sign-in|sign-up|submit)(\/|$)/.test(path)
-}
-
 /**
  * Splices an in-article unit into a lesson body (minimark: [tag, props,
  * ...children] nodes) after every `every`-th top-level block, never before a

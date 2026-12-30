@@ -3,10 +3,6 @@ import meta from '~/data/lesson-meta.json'
 export interface LessonMeta {
   minutes: number
   type: 'video' | 'article'
-  /** Members only (`access: pro` on the English lesson). */
-  pro?: boolean
-  /** A member-only lesson (`members: true`): the page points at the plans on /pro. */
-  members?: boolean
 }
 
 const table = meta as Record<string, LessonMeta>

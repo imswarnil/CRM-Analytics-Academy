@@ -8,8 +8,7 @@ import { PLAN } from '~/data/curriculum'
  * A header names the part and links back to all training, with the reader's
  * progress through this part. Under it, the part's sections — closed except
  * the one being read — and in an open section one line per lesson: a check
- * when done, otherwise a play or file icon by kind, and a lock on a
- * member-only video. Previous and next part at the foot.
+ * when done, otherwise a play or file icon by kind. Previous and next part at the foot.
  *
  * Collapsed, it becomes a 60px rail of section rings.
  */
@@ -19,7 +18,6 @@ const emit = defineEmits<{ toggle: [], navigate: [] }>()
 const route = useRoute()
 const localePath = useLocalePath()
 const { isDone, normalise } = useProgress()
-const { of: metaOf } = useLessonMeta()
 const { t } = useI18n()
 
 const here = computed(() => normalise(route.path).replace(/\/+$/, ''))
@@ -40,7 +38,7 @@ const sections = computed(() =>
     const path = `${COURSE_BASE}/${s.slug}`
     const lessons = s.lessons.map((l) => {
       const lessonPath = `${path}/${l.slug}`
-      return { title: l.title, path: lessonPath, kind: l.kind, members: Boolean(metaOf(lessonPath).members) }
+      return { title: l.title, path: lessonPath, kind: l.kind }
     })
     return {
       n: s.n,
@@ -250,12 +248,6 @@ onMounted(() => revealCurrent(true))
                 :class="isDone(l.path) || isHere(l.path) ? 'text-(--signal)' : 'text-(--ink2)'"
               />
               <span class="min-w-0 flex-1 truncate">{{ l.title }}</span>
-              <UIcon
-                v-if="l.members"
-                name="i-lucide-lock-keyhole"
-                class="size-3.5 flex-none text-(--ink2)"
-                aria-label="Members"
-              />
             </NuxtLink>
           </li>
         </ol>

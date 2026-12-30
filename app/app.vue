@@ -18,7 +18,7 @@ const { data: navTree, refresh: refreshNav } = await useAsyncData(
 )
 
 // On a prerendered page this resolved at build time and arrives in the
-// payload. On a route the Worker renders at runtime — /dashboard, /admin —
+// payload. On a page the Worker renders at runtime (an error page)
 // there is no content database bound to the Worker, so the query comes back
 // empty. Rather than query the client-side database, borrow the tree from a
 // prerendered page's payload, which already carries the navigation.
@@ -30,14 +30,9 @@ onMounted(async () => {
   else refreshNav()
 })
 
-// Session bootstrap. app.vue is on every page, which is what makes it the
-// right place for the single fetch; progress loads once a session exists.
-const { isSignedIn, restoreSession } = useAuth()
+// Completed lessons are kept in this browser; read them once, after hydration.
 const { load: loadProgress } = useProgress()
-onMounted(() => {
-  restoreSession()
-})
-watch(isSignedIn, ok => ok && loadProgress(), { immediate: true })
+onMounted(loadProgress)
 // The sections sit under content/en/training/ (URLs /training/<section>/…),
 // so the tree is /en → /en/training → sections. Everything that injects
 // `navigation` wants the sections, so the course level is unwrapped.
@@ -77,7 +72,7 @@ useHead({
     { rel: 'manifest', href: '/manifest.webmanifest' }
   ]
 })
-// Integrations that cost the Worker nothing (admin → Integrations):
+// Integrations that cost the Worker nothing:
 // Cloudflare Web Analytics loads its own beacon; Search Console reads a meta tag.
 const { public: integrations } = useRuntimeConfig()
 useHead({

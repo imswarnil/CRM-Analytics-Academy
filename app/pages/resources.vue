@@ -7,15 +7,11 @@ import { RESOURCE_TYPES, resourceType, type ResourceType } from '#shared/utils/r
  * Analytics: official docs, Trailhead, books, blogs and posts, YouTube
  * channels, people worth following, tools. Filter by kind, or search.
  *
- * Two sources. The curated list (app/data/resources.ts) is part of the page,
- * so it is prerendered and indexed. Resources shared by learners and approved
- * in /admin arrive in the browser from /api/resources and are merged in.
- * Anyone signed in can share one at /submit?type=resource.
+ * The list is app/data/resources.ts, so the page is prerendered and indexed.
+ * Suggestions arrive as GitHub issues (SITE.suggest).
  */
-const localePath = useLocalePath()
-
 const title = 'CRM Analytics resources: docs, Trailhead, books, blogs and channels'
-const description = `${RESOURCES.length} hand-picked resources for learning Salesforce CRM Analytics: official documentation, Trailhead trails, books, blogs, YouTube channels and tools, plus the ones learners share.`
+const description = `${RESOURCES.length} hand-picked resources for learning Salesforce CRM Analytics: official documentation, Trailhead trails, books, blogs, YouTube channels and tools.`
 useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
 defineOgImage('Docs', { title: 'The best CRM Analytics resources', description, headline: 'Resources' })
 usePageSchema(() => ({
@@ -29,37 +25,19 @@ usePageSchema(() => ({
   }]
 }))
 
-interface Row extends Resource {
-  community?: boolean
-  image?: string | null
-  added: string
-}
-const { data: shared } = useLazyFetch<{ resources: (Resource & { id: number, image: string | null })[] }>('/api/resources', { server: false, default: () => ({ resources: [] }) })
-const all = computed<Row[]>(() => {
-  const seen = new Set(RESOURCES.map(r => r.url.replace(/\/+$/, '')))
-  const community = (shared.value?.resources ?? [])
-    .filter(r => !seen.has(r.url.replace(/\/+$/, '')))
-    .map(r => ({ ...r, added: r.added ?? CURATED_ON, community: true }))
-  return [...RESOURCES.map(r => ({ ...r, added: r.added ?? CURATED_ON })), ...community]
-})
+type Row = Resource & { added: string }
+const all: Row[] = RESOURCES.map(r => ({ ...r, added: r.added ?? CURATED_ON }))
 
 // The kinds ticked in the sidebar. None ticked means everything.
 const picked = ref<ResourceType[]>([])
-// Who added it: the Academy, learners, or both.
-const source = ref<('academy' | 'learners')[]>([])
 const query = ref('')
-const counts = computed(() => {
-  const n: Record<string, number> = {}
-  for (const r of all.value) n[r.type] = (n[r.type] ?? 0) + 1
-  return n
-})
+const counts: Record<string, number> = {}
+for (const r of all) counts[r.type] = (counts[r.type] ?? 0) + 1
 // Only the kinds that have something in them.
-const filters = computed(() => RESOURCE_TYPES.filter(t => counts.value[t.value]))
-const learnerCount = computed(() => all.value.filter(r => r.community).length)
+const filters = RESOURCE_TYPES.filter(t => counts[t.value])
 const shown = computed(() => {
   const q = query.value.trim().toLowerCase()
-  return all.value.filter(r => (!picked.value.length || picked.value.includes(r.type))
-    && (!source.value.length || source.value.includes(r.community ? 'learners' : 'academy'))
+  return all.filter(r => (!picked.value.length || picked.value.includes(r.type))
     && (!q || `${r.title} ${r.by} ${r.note}`.toLowerCase().includes(q)))
 })
 // How the results are laid out. The timeline is newest first, by the day added.
@@ -77,7 +55,7 @@ const timeline = computed(() => {
   }
   return [...groups].map(([date, items]) => ({ date, label: day(date), items }))
 })
-const filtering = computed(() => picked.value.length > 0 || source.value.length > 0 || query.value.trim() !== '')
+const filtering = computed(() => picked.value.length > 0 || query.value.trim() !== '')
 const host = (url: string) => {
   try {
     return new URL(url).hostname.replace(/^www\./, '')
@@ -87,7 +65,6 @@ const host = (url: string) => {
 }
 function reset() {
   picked.value = []
-  source.value = []
   query.value = ''
 }
 </script>
@@ -104,11 +81,13 @@ function reset() {
             The best CRM Analytics resources
           </h1>
           <p class="mt-3 text-[1.0625rem] leading-relaxed text-(--ink2)">
-            Docs, Trailhead, books, blogs, channels and people worth your time. Picked by hand, and added to by learners.
+            Docs, Trailhead, books, blogs, channels and people worth your time. Picked by hand.
           </p>
         </div>
         <UButton
-          :to="{ path: localePath('/submit'), query: { type: 'resource' } }"
+          :to="SITE.suggest"
+          target="_blank"
+          rel="noopener"
           size="lg"
           icon="i-lucide-circle-plus"
         >
@@ -160,31 +139,6 @@ function reset() {
               </label>
             </div>
           </fieldset>
-          <fieldset>
-            <legend class="eyebrow">
-              Added by
-            </legend>
-            <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 lg:grid-cols-1">
-              <label class="check">
-                <input
-                  v-model="source"
-                  type="checkbox"
-                  value="academy"
-                >
-                <span class="min-w-0 flex-1 truncate">Admin</span>
-                <span class="text-xs tabular-nums text-(--label)">{{ all.length - learnerCount }}</span>
-              </label>
-              <label class="check">
-                <input
-                  v-model="source"
-                  type="checkbox"
-                  value="learners"
-                >
-                <span class="min-w-0 flex-1 truncate">Learners</span>
-                <span class="text-xs tabular-nums text-(--label)">{{ learnerCount }}</span>
-              </label>
-            </div>
-          </fieldset>
           <PromoSlot
             unit="square300x250"
             class="hidden lg:block"
@@ -231,7 +185,7 @@ function reset() {
             <a
               :href="r.url"
               target="_blank"
-              :rel="r.community ? 'noopener nofollow ugc' : 'noopener'"
+              rel="noopener"
               class="group flex h-full flex-col rounded-xl border border-(--line) bg-(--card) p-4 transition-colors hover:border-(--signal)"
             >
               <span class="flex items-center gap-3">
@@ -249,13 +203,7 @@ function reset() {
               </span>
               <span class="mt-3 font-bold leading-snug text-(--ink) group-hover:text-(--signal)">{{ r.title }}</span>
               <span class="mt-1 line-clamp-2 flex-1 text-sm leading-relaxed text-(--ink2)">{{ r.note }}</span>
-              <span class="mt-3 flex items-center gap-2 text-xs text-(--ink2)">
-                <ResourceBy
-                  :community="r.community"
-                  :image="r.image"
-                  :name="r.by"
-                />
-              </span>
+              <span class="mt-3 truncate text-xs font-semibold text-(--ink2)">{{ r.by }}</span>
             </a>
           </li>
         </ul>
@@ -272,7 +220,7 @@ function reset() {
             <a
               :href="r.url"
               target="_blank"
-              :rel="r.community ? 'noopener nofollow ugc' : 'noopener'"
+              rel="noopener"
               class="group flex items-center gap-3 px-4 py-3 hover:bg-(--paper)"
             >
               <ResourceIcon
@@ -284,13 +232,7 @@ function reset() {
                 <span class="block truncate font-semibold text-(--ink) group-hover:text-(--signal)">{{ r.title }}</span>
                 <span class="block truncate text-xs text-(--ink2)">{{ resourceType(r.type).label }} · {{ host(r.url) }}</span>
               </span>
-              <span class="hidden items-center gap-2 text-xs text-(--ink2) sm:flex">
-                <ResourceBy
-                  :community="r.community"
-                  :image="r.image"
-                  :name="r.by"
-                />
-              </span>
+              <span class="hidden max-w-56 truncate text-xs font-semibold text-(--ink2) sm:block">{{ r.by }}</span>
               <UIcon
                 name="i-lucide-arrow-up-right"
                 class="size-4 flex-none text-(--label) group-hover:text-(--signal)"
@@ -321,7 +263,7 @@ function reset() {
                 <a
                   :href="r.url"
                   target="_blank"
-                  :rel="r.community ? 'noopener nofollow ugc' : 'noopener'"
+                  rel="noopener"
                   class="group flex items-center gap-3 px-4 py-3 hover:bg-(--paper)"
                 >
                   <ResourceIcon
@@ -333,13 +275,7 @@ function reset() {
                     <span class="block truncate font-semibold text-(--ink) group-hover:text-(--signal)">{{ r.title }}</span>
                     <span class="block truncate text-xs text-(--ink2)">{{ resourceType(r.type).label }} · {{ host(r.url) }}</span>
                   </span>
-                  <span class="hidden items-center gap-2 text-xs text-(--ink2) sm:flex">
-                    <ResourceBy
-                      :community="r.community"
-                      :image="r.image"
-                      :name="r.by"
-                    />
-                  </span>
+                  <span class="hidden max-w-56 truncate text-xs font-semibold text-(--ink2) sm:block">{{ r.by }}</span>
                 </a>
               </li>
             </ul>
@@ -370,11 +306,13 @@ function reset() {
               Know a good one that is missing?
             </h2>
             <p class="mt-1 text-sm leading-relaxed text-(--ink2)">
-              A book, a blog, a post you bookmarked, a YouTube channel, an author or a Trailblazer to follow. Send the link; a person reads every one before it is listed.
+              A book, a blog, a post you bookmarked, a YouTube channel, an author or a Trailblazer to follow. Send the link as a GitHub issue; a person reads every one before it is listed.
             </p>
           </div>
           <UButton
-            :to="{ path: localePath('/submit'), query: { type: 'resource' } }"
+            :to="SITE.suggest"
+            target="_blank"
+            rel="noopener"
             icon="i-lucide-circle-plus"
             class="flex-none"
           >

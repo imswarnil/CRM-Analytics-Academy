@@ -3,9 +3,6 @@ name: Deploy to Cloudflare Workers
 on:
   push:
     branches: [main]
-    # salesforce/ is its own project with its own pipeline (salesforce.yml):
-    # a commit that only touches it does not rebuild the site.
-    paths-ignore: ['salesforce/**', '.github/workflows/salesforce.yml']
   # Lets you re-deploy from the Actions tab without pushing a commit.
   workflow_dispatch:
     inputs:
@@ -59,7 +56,7 @@ jobs:
           test -f .output/server/index.mjs   || { echo "::error::no Worker entry"; exit 1; }
           echo "pages: $(find .output/public -name '*.html' | wc -l)"
 
-      # Secrets (DATABASE_URL, NEON_AUTH_*, DEMO_USER_*, STUDIO_*) are NOT set here.
+      # Secrets (STUDIO_GITHUB_*) are NOT set here.
       # They are stored on the Worker itself via `wrangler secret put` and
       # survive deploys, so they never have to exist in CI at all.
       - name: Deploy Worker

@@ -1,17 +1,15 @@
 <script setup lang="ts">
-// The phone's bottom tab bar: four thumb-reach destinations, so the site
+// The phone's bottom tab bar: three thumb-reach destinations, so the site
 // moves like an installed app. Hidden from lg up (the header has the links)
 // body gets `has-tabbar` so content clears it.
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
-const { isSignedIn } = useAuth()
 
 const tabs = computed(() => [
   { key: 'home', icon: 'i-lucide-house', to: localePath('/'), exact: true },
   { key: 'start', icon: 'i-lucide-flag', to: localePath('/training') },
-  { key: 'resources', icon: 'i-lucide-library', to: localePath('/resources') },
-  { key: 'me', icon: 'i-lucide-circle-user-round', to: localePath(isSignedIn.value ? '/dashboard' : '/sign-in') }
+  { key: 'resources', icon: 'i-lucide-library', to: localePath('/resources') }
 ])
 const active = (tab: { to: string, exact?: boolean }) => {
   const path = route.path.replace(/\/+$/, '') || '/'
@@ -26,7 +24,7 @@ useHead({ bodyAttrs: { class: 'has-tabbar' } })
     class="tabbar fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--card)/95 backdrop-blur lg:hidden"
     aria-label="App"
   >
-    <ul class="mx-auto grid max-w-md grid-cols-4">
+    <ul class="mx-auto grid max-w-md grid-cols-3">
       <li
         v-for="tab in tabs"
         :key="tab.key"

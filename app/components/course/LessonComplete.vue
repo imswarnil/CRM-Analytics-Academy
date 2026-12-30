@@ -20,14 +20,13 @@ const props = withDefaults(defineProps<{
 
 const route = useRoute()
 const localePath = useLocalePath()
-const { isSignedIn } = useAuth()
 const { isDone, setDone } = useProgress()
 const { t } = useI18n()
 
 const done = computed(() => isDone(route.path))
 
-async function toggle() {
-  await setDone(route.path, !done.value)
+function toggle() {
+  setDone(route.path, !done.value)
 }
 </script>
 
@@ -42,25 +41,17 @@ async function toggle() {
     >
       <ClientOnly>
         <UButton
-          v-if="isSignedIn"
           :icon="done ? 'i-lucide-check-check' : 'i-lucide-check'"
           :color="done ? 'secondary' : 'neutral'"
           :variant="done ? 'solid' : 'outline'"
           :label="done ? t('course.completed') : t('course.markComplete')"
           @click="toggle"
         />
-        <p
-          v-else
-          class="text-sm font-medium text-(--ink2)"
-        >
-          <ULink
-            :to="{ path: localePath('/sign-in'), query: { redirect: route.fullPath } }"
-            class="font-semibold text-(--signal)"
-          >Sign in</ULink> to track your progress.
+        <p class="text-sm font-medium text-(--ink2)">
+          Saved in this browser. No account needed.
         </p>
 
-        <!-- Reserves the control's height during SSR, so resolving the session
-             does not shove everything below it down the page after paint. -->
+        <!-- Reserves the control's height during SSR, so nothing below moves. -->
         <template #fallback>
           <div class="h-8 w-40" />
         </template>

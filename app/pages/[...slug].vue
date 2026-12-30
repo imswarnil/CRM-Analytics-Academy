@@ -20,7 +20,6 @@ const { t } = useI18n()
 const contentPath = computed(() => routeToContentPath(route.path))
 
 const { normalise } = useProgress()
-const lessonKey = computed(() => normalise(route.path))
 
 const { data: page } = await useAsyncData(`page-${route.path}`, () => queryCollection('docs').path(contentPath.value).first())
 if (!page.value) {
@@ -65,7 +64,6 @@ const kind: 'video' | 'article' = video?.id ? 'video' : 'article'
 // id. Until a real recording replaces it, show a poster — never a random clip.
 const PLACEHOLDER_VIDEO = 'ZSy0Fc4iHKM'
 const hasRealVideo = computed(() => Boolean(video?.id && video.id !== PLACEHOLDER_VIDEO))
-const isMembers = Boolean(page.value.members)
 // Lessons carry a title only until their text is written: say where the
 // lesson sits, so a search result is not left with an empty description.
 const description = page.value.seo?.description || page.value.description
@@ -122,8 +120,7 @@ const crumbs = computed(() => {
 })
 
 const lessonMeta = useLessonMeta().of(route.path)
-// A member-only video is not free to watch; everything else is.
-const paywall = { isAccessibleForFree: !isMembers }
+const paywall = { isAccessibleForFree: true }
 
 const articleId = `${SITE.url}${normalise(route.path)}#article`
 
@@ -241,24 +238,14 @@ const minutesLabel = kind === 'video' ? `${lessonMeta.minutes} min` : `${lessonM
 
 // The part's colour, the same one the /training list gives it.
 const tone = `var(--${part?.tone ?? 'signal'})`
-const { isSaved, setSaved, isDone, admin } = useProgress()
-const { isSignedIn } = useAuth()
+const { isDone } = useProgress()
 const mobileContents = useState('bp-contents-mobile', () => false)
-
-const saved = computed(() => isSaved(route.path))
-async function toggleSaved() {
-  if (!isSignedIn.value) {
-    await navigateTo({ path: localePath('/sign-in'), query: { redirect: useRouter().currentRoute.value.fullPath } })
-    return
-  }
-  await setSaved(route.path, !saved.value)
-}
 
 // A section overview is an index of its lessons.
 const { of: metaOf } = useLessonMeta()
 const sectionLessons = (section?.lessons ?? []).map((l, i) => {
   const path = `${sectionPath}/${l.slug}`
-  return { n: String(i + 1).padStart(2, '0'), title: l.title, kind: l.kind, path, members: Boolean(metaOf(path).members), minutes: metaOf(path).minutes }
+  return { n: String(i + 1).padStart(2, '0'), title: l.title, kind: l.kind, path, minutes: metaOf(path).minutes }
 })
 const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
 </script>
@@ -301,27 +288,6 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
       </div>
 
       <div class="mx-auto max-w-[58rem] px-4 pb-6 pt-5 sm:px-8">
-        <!-- Member-only lesson: say so, and where the plans are. -->
-        <aside
-          v-if="isMembers && video?.id"
-          class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-(--line) bg-(--ice) px-4 py-3"
-          aria-label="Member-only lesson"
-        >
-          <UIcon
-            name="i-lucide-lock-keyhole"
-            class="hidden size-5 flex-none text-(--signal) sm:block"
-          />
-          <p class="min-w-[14rem] flex-1 text-sm font-medium leading-snug text-(--ink)">
-            This lesson is for members: one plan for you, or seats for your team or college.
-          </p>
-          <UButton
-            :to="localePath('/pro')"
-            icon="i-lucide-tag"
-            label="See plans"
-            class="flex-none"
-          />
-        </aside>
-
         <div class="flex items-start gap-3">
           <!-- Part · section · lesson: where this page sits, as links. -->
           <p class="min-w-0 flex-1 text-[13px] font-semibold leading-relaxed text-(--ink2)">
@@ -363,13 +329,6 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
           <h1 class="min-w-0 text-[1.75rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-(--ink) sm:text-[2rem]">
             {{ page.title }}
           </h1>
-          <span
-            v-if="isMembers"
-            class="inline-flex flex-none items-center gap-1 rounded-full bg-(--ice) px-2.5 py-1 text-xs font-bold text-(--signal)"
-          ><UIcon
-            name="i-lucide-lock-keyhole"
-            class="size-3.5"
-          />Members</span>
         </div>
 
         <p
@@ -379,7 +338,7 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
           {{ page.description }}
         </p>
 
-        <!-- Lesson details: kind, length, place, access. -->
+        <!-- Lesson details: kind, length, place. -->
         <ul class="mt-4 flex min-h-8 flex-wrap items-center gap-2 text-[13px] font-semibold text-(--ink2)">
           <template v-if="isOverview">
             <li class="detail">
@@ -417,12 +376,6 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
                 class="size-4 text-(--tone)"
               />Lesson {{ lessonNumber }} of {{ section.lessons.length }}
             </li>
-            <li class="detail">
-              <UIcon
-                :name="isMembers ? 'i-lucide-lock-keyhole' : 'i-lucide-gift'"
-                class="size-4 text-(--tone)"
-              />{{ isMembers ? 'Members' : 'Free' }}
-            </li>
             <ClientOnly>
               <li
                 v-if="isDone(route.path)"
@@ -434,19 +387,6 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
                 />Completed
               </li>
             </ClientOnly>
-            <li class="ms-auto">
-              <ClientOnly>
-                <UButton
-                  :icon="saved ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
-                  size="xs"
-                  :color="saved ? 'primary' : 'neutral'"
-                  variant="ghost"
-                  @click="toggleSaved"
-                >
-                  {{ saved ? t('lesson.saved') : t('lesson.save') }}
-                </UButton>
-              </ClientOnly>
-            </li>
           </template>
         </ul>
       </div>
@@ -473,13 +413,6 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
               :class="isDone(l.path) ? 'text-(--signal)' : 'text-(--ink2)'"
             />
             <span class="min-w-0 flex-1 truncate group-hover:text-(--signal)">{{ l.title }}</span>
-            <span
-              v-if="l.members"
-              class="inline-flex flex-none items-center gap-1 rounded-full bg-(--ice) px-2 py-0.5 text-xs font-bold text-(--signal)"
-            ><UIcon
-              name="i-lucide-lock-keyhole"
-              class="size-3"
-            />Members</span>
             <span class="hidden flex-none text-xs font-semibold tabular-nums text-(--ink2) sm:inline">{{ l.kind === 'video' ? 'Video' : 'Article' }} · {{ l.minutes }} min</span>
             <UIcon
               name="i-lucide-chevron-right"
@@ -488,17 +421,6 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
           </NuxtLink>
         </li>
       </ol>
-
-      <!-- The recording script, for the admin only. -->
-      <ClientOnly v-if="page.walkthrough?.shots?.length">
-        <LessonWalkthrough
-          v-if="admin"
-          :shots="page.walkthrough.shots"
-          :org="page.walkthrough.org"
-          :has-video="Boolean(video?.id)"
-          director
-        />
-      </ClientOnly>
 
       <div
         v-if="hasBody"
@@ -517,12 +439,6 @@ const sectionMinutes = sectionLessons.reduce((n, l) => n + l.minutes, 0)
         :previous="previousStep"
         :next="nextStep"
         :completable="!isOverview"
-      />
-
-      <!-- One discussion per lesson, keyed by its path. -->
-      <CourseLessonComments
-        v-if="!isOverview"
-        :lesson-path="lessonKey"
       />
 
       <!-- Only beside real content: never on a lesson that is still a title. -->

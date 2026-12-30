@@ -4,7 +4,7 @@
   "type": "article"
  },
  "/training/start/welcome": {
-  "minutes": 4,
+  "minutes": 3,
   "type": "article"
  },
  "/training/start/what-crm-analytics-is": {
@@ -1473,8 +1473,7 @@
  },
  "/training/joins/lookup-multiple-values": {
   "minutes": 3,
-  "type": "video",
-  "members": true
+  "type": "video"
  },
  "/training/joins/left-join": {
   "minutes": 3,
@@ -3761,6 +3760,42 @@
   "type": "video"
  },
  "/training/build-an-app/review-and-release": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/start-from-a-template-instead": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/the-template-gallery": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/revenue-analytics-for-sales": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/service-analytics": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/adoption-analytics-and-the-adoption-gap": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/run-the-configuration-wizard": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/what-the-template-built": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/customise-a-templated-app": {
+  "minutes": 3,
+  "type": "video"
+ },
+ "/training/build-an-app/template-or-build-from-scratch": {
   "minutes": 3,
   "type": "video"
  },
